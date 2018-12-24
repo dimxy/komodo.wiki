@@ -18,6 +18,13 @@ To allow enforcing other contracts business logic rules for tokens, Assets contr
 
 Assets contract should also provide other contracts using tokens with AddAssetsInputs() function which would add only correct uxtos (skipping possibe fake tx) as token inputs.
 
+For this thing to work, transactions in Asset contract should have tokenid (assetd) in their opret:
+_opret: <evalcode><funcid><tokenid><other contract payload>_
+
+It is also necessary for Assets tokentransfer function to forward all opret data when tokens are transferred.
+
+***
+
 The benefits of this Assets contract would be:
 * unification of token usage across all contracts
 * separation of token address space and other contracts cc address space which avoids the need of balancing cc value in those contracts (contract simplification, error number decreasing)
