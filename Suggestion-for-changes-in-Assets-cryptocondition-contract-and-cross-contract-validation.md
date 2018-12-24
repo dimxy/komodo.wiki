@@ -29,5 +29,6 @@ Other contracts may format opret's additional payload for their needs.
 ***
 
 The benefits of this Assets contract would be:
+* Other contracts do not need to ensure token balance any more.
 * unification of token usage across all contracts
 * separation of token address space and other contracts cc address space which avoids the need of balancing cc value in those contracts (contract simplification, error number decreasing)
