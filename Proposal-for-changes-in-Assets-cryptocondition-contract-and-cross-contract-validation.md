@@ -1,0 +1,15 @@
+The current implementation for token based cryptocondition contracts (lie Gateways, Heir) based on conversion of tokens by tokenconvert rpc is hard to maintain and error-prone. 
+Things became even more complicated as the fix for 'fake tokens' had been tried to be implemented as every contract transaction needed to be balanced in its token value, otherwise it was detected as a 'fake tx'.
+
+This is a proposal for change of this approach.
+
+The conversion of tokens will be deprecated.
+Tokens are issued and remain only within Assets contract and never should be converted outside.
+All business logic is removed from the Asset contract to other contracts like Gateways, Heir etc and Assets contract becomes a basic for token support for usage in other contracts which need tokens.
+We may call the Assets contract as 'bitcoin for tokens'.
+The Assets should contract contain only basic operations with tokens like create ('c'), transfer tokens ('t') and in future may be burn tokens ('b') and add more tokens ('a').
+
+The Asset contract should enforce 'fake token' detection (to prevent token injection or leakage) by validating token value balance for token transactions' cc inputs and cc outputs.
+To allow enforcing other contracts business logic rules for tokens, Assets contract should, after applying its own rules, forward token validation to other contracts' validation code on the basis of eval code in opret of a tx being validated (this is show in the picture).
+![Token cross-contract validation](https://drive.google.com/open?id=1vGAIK4lmCwjE5jWfT6H183gl0S3COq28)
+
