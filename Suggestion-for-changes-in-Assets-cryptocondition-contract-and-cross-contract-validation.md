@@ -19,7 +19,8 @@ To allow enforcing other contracts business logic rules for tokens, Assets contr
 Assets contract should also provide other contracts using tokens with AddAssetsInputs() function which would add only correct uxtos (skipping possibe fake tx) as token inputs.
 
 For this thing to work, transactions in Asset contract should have tokenid (assetd) in their opret:
-_opret: <evalcode><funcid><tokenid><other contract payload>_
+
+opret: \<evalcode\>\<funcid\>\<tokenid\>\<other contract payload...\>
 
 It is also necessary for Assets tokentransfer function to forward all opret data when tokens are transferred.
 
