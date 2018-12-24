@@ -5,7 +5,7 @@ This is a suggestion for change of this token usage approach.
 
 The conversion of tokens will be deprecated.
 Tokens are issued and remain only within Assets contract and never should be converted outside.
-All business logic is removed from the Asset contract to other contracts like Gateways, Heir etc and Assets contract becomes a basic for token support for usage in other contracts which need tokens.
+All business logic is removed from Asset contract to other contracts like Gateways, Heir etc, and Assets contract becomes a basis for token support for their usage in other contracts which need tokens.
 
 In a way we may call this Assets contract as 'bitcoin for tokens' as its sole purpose is only enforcing token issue and transfer.
 
@@ -16,7 +16,7 @@ To allow enforcing other contracts business logic rules for tokens, Assets contr
 
 ![Token cross-contract validation](https://user-images.githubusercontent.com/21120539/50393581-06523980-0779-11e9-956c-2459ad5b5b4d.png)
 
-Assets contract should also provide other contracts using tokens with AddAssetsInputs() function which would add only correct uxtos (skipping possibe fake tx) as token inputs.
+Assets contract should also provide other contracts using tokens with AddAssetsInputs() function which would add only valid uxtos  as token inputs (skipping possible fake tx).
 
 For this thing to work, transactions in Asset contract should have tokenid (assetd) in their opret:
 
