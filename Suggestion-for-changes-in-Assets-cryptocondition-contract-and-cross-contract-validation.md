@@ -24,6 +24,8 @@ For this thing to work, transactions in Asset contract should have tokenid (asse
 
 It is also necessary for Assets tokentransfer function to forward all opret data when tokens are transferred.
 
+Other contracts may format opret's additional payload for their needs.
+
 ***
 
 The benefits of this Assets contract would be:
