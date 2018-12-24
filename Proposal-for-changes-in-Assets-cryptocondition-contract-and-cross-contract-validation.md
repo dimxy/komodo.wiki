@@ -7,7 +7,7 @@ The conversion of tokens will be deprecated.
 Tokens are issued and remain only within Assets contract and never should be converted outside.
 All business logic is removed from the Asset contract to other contracts like Gateways, Heir etc and Assets contract becomes a basic for token support for usage in other contracts which need tokens.
 
-In a way we may call the Assets contract as 'bitcoin for tokens'.
+In a way we may call this Assets contract as 'bitcoin for tokens' as its sole purpose is only enforcing token issue and transfer.
 
 The Assets should contract contain only basic operations with tokens like create ('c'), transfer tokens ('t') and in future may be burn tokens ('b') and add more tokens ('a').
 
