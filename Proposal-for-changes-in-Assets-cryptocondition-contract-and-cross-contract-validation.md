@@ -12,5 +12,5 @@ The Assets should contract contain only basic operations with tokens like create
 The Asset contract should enforce 'fake token' detection (to prevent token injection or leakage) by validating token value balance for token transactions' cc inputs and cc outputs.
 To allow enforcing other contracts business logic rules for tokens, Assets contract should, after applying its own rules, forward token validation to other contracts' validation code on the basis of eval code in opret of a tx being validated (this is show in the picture).
 
-![Token cross-contract validation](https://drive.google.com/open?id=1T4w5aU7e0GmIv6C7HML_H3J7vQ8UClnE)
+![Token cross-contract validation](https://github.com/dimxy/images/blob/master/TokenCrossContractValidation.png)
 
