@@ -20,4 +20,4 @@ Assets contract should also provide other contracts using tokens with AddAssetsI
 
 The benefits of this Assets contract would be:
 * unification of token usage across all contracts
-* separation of token address space and other contracts cc address space which avoids the need of balancing cc value in those contracts (contract simplification, error decreasing)
+* separation of token address space and other contracts cc address space which avoids the need of balancing cc value in those contracts (contract simplification, error number decreasing)
