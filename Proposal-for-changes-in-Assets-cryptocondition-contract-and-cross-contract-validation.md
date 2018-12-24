@@ -1,4 +1,4 @@
-The current implementation for token based cryptocondition contracts (lie Gateways, Heir) based on conversion of tokens by tokenconvert rpc is hard to maintain and error-prone. 
+The current implementation for token based cryptocondition contracts (like Gateways, Heir) based on conversion of tokens by tokenconvert rpc is hard to maintain and error-prone. 
 Things became even more complicated as the fix for 'fake tokens' had been tried to be implemented as every contract transaction needed to be balanced in its token value, otherwise it was detected as a 'fake tx'.
 
 This is a proposal for change of this approach.
