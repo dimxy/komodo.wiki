@@ -20,7 +20,7 @@ Assets contract should also provide other contracts using tokens with AddAssetsI
 
 For this thing to work, transactions in Asset contract should have tokenid (assetd) in their opret:
 
-opret: \<evalcode\>\<funcid\>\<tokenid\>\<other contract payload...\>
+    opret: \<evalcode\>\<funcid\>\<tokenid\>\<other contract payload...\>
 
 It is also necessary for Assets tokentransfer function to forward all opret data when tokens are transferred.
 
