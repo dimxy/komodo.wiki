@@ -12,7 +12,7 @@ In a way we may call the Assets contract as 'bitcoin for tokens'.
 The Assets should contract contain only basic operations with tokens like create ('c'), transfer tokens ('t') and in future may be burn tokens ('b') and add more tokens ('a').
 
 The Asset contract should enforce 'fake token' detection (to prevent token injection or leakage) by validating token value balance for token transactions' cc inputs and cc outputs.
-To allow enforcing other contracts business logic rules for tokens, Assets contract should, after applying its own rules, forward token validation to other contracts' validation code on the basis of eval code in opret of a tx being validated (this is show in the picture).
+To allow enforcing other contracts business logic rules for tokens, Assets contract should, after applying its own rules, forward token validation to other contracts' validation code on the basis of eval code in opret of the tx being validated (this is shown in the picture).
 
 ![Token cross-contract validation](https://user-images.githubusercontent.com/21120539/50393581-06523980-0779-11e9-956c-2459ad5b5b4d.png)
 
