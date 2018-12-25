@@ -3,7 +3,7 @@ Things became even more complicated as the fix for 'fake tokens' was tried to be
 
 This is a suggestion for change of this token usage approach.
 
-The conversion of tokens from Assets contract to other contracts will be deprecated.The Assets contract is split into Tokens and Assets contracts. 
+The conversion of tokens from Assets contract to other contracts will be deprecated. The Assets contract is split into Tokens and Assets contracts. 
 Tokens are issued and remain only within the Tokens contract and never should be converted outside.
 All business logic is removed from the Tokens contract to other contracts like Assets, Gateways, Heir etc, and the Tokens contract becomes a basis for token support for any other contracts which need tokens.
 
