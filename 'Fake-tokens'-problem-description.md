@@ -13,7 +13,7 @@ Additionally, Assets contract has been split into Tokens and Assets contract for
 
 The fake token detection algorithm is added to Tokens contract validation code. 
 
-Its purpose is to provide that for tx being validated all input trancations are fed from token inputs too.
+Its purpose is to provide that for tx being validated all input transactions' token vouts are also only fed from token inputs.
 For this it selects all validated transaction's cc vins with token eval code, loads corresponding incoming transactions (vintx) and validates that for each vintx sum of its token vouts is equal to sum of token inputs.
 The algoritm is depicted on the picture below:
 
