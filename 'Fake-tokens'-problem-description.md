@@ -9,7 +9,7 @@ It is found that if, after creating tokens, someone sends some value from normal
 
 ![Fake token problem illustration](https://user-images.githubusercontent.com/21120539/50727038-ecc8ce80-1136-11e9-9cfb-06f0ed91a3f6.png)
 
-Additionally, Assets contract has been split into Tokens and Assets contract for simplifying solving this problem. The Tokens contract is the place where tokens live, in the Assets contract current DEX functionality remains. Other contracts working with tokens are  supposed to use the new Tokens contract. 
+For simplification of solving this problem (validation localization) the Assets contract has been split into Tokens and Assets contracts. The Tokens contract is the place where all tokens live and in the Assets contract current DEX functionality remains. Other contracts working with tokens are supposed to use this new Tokens contract. 
 
 The fake token detection algorithm is added to Tokens contract validation code. 
 
