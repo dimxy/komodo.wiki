@@ -15,7 +15,7 @@ The fake token detection algorithm is added to Tokens contract validation code.
 
 Its purpose is to provide that for tx being validated all input transactions' token vouts are also only fed from token inputs.
 For this it selects all validated transaction's cc vins with token eval code, loads corresponding incoming transactions (vintx) and validates that for each vintx sum of its token vouts is equal to sum of token inputs.
-The algoritm is depicted on the picture below:
+The algorithm is depicted on the picture below:
 
 ![Fake tx detection principle](https://user-images.githubusercontent.com/21120539/50727287-a5dcd800-113a-11e9-8f8a-a89167d8515a.png)
 
