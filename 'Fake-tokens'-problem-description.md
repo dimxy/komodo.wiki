@@ -21,5 +21,5 @@ The algorithm is depicted on the picture below:
 
 The initial token creation tx is treated as the special case.
 
-If a fake tx (that is a tx for which token inputs != token outputs) is found in the vintx while the validation, the tx is invalidated.
+If a fake tx (that is a tx for which token inputs != token outputs) is found among the validated transaction's vintx during the validation, the validated transaction is invalidated.
 Token rpc functions creating token transactions simply ignore such fake uxto, not adding them as cc inputs.
