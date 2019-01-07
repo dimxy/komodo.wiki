@@ -3,11 +3,11 @@ Things became even more complicated as the fix for 'fake tokens' was tried to be
 
 This is a suggestion for change of this token usage approach.
 
-The conversion of tokens from Assets contract to other contracts will be deprecated. The Assets contract is split into Tokens and Assets contracts. 
+The conversion of tokens from Assets contract to other contracts by the _tokenconvert_ rpc is deprecated. The Assets contract is split into Tokens and Assets contracts. 
 Tokens are issued and remain only within the Tokens contract and never should be converted outside.
-All business logic is removed from the Tokens contract to other contracts like Assets, Gateways, Heir etc, and the Tokens contract becomes a basis for token support for any other contracts which need tokens.
+Business logic is removed from the Tokens contract to other contracts like Assets, Gateways, Heir etc, and the Tokens contract becomes a basis for token support for any other contracts which need tokens.
 
-In a way we may call this Tokens contract as 'bitcoin for tokens' as its sole purpose is only enforcing token issue and transfer.
+In a way we may call this Tokens contract as 'bitcoin for tokens' as its sole purpose is only enforcing token issuance and transfer.
 
 The Tokens contract should contain only basic operations with tokens like create ('c'), transfer tokens ('t') and in future may be burn tokens ('b') and add more tokens ('a').
 
