@@ -1,4 +1,4 @@
-This is dimxy notes and suggestions for Komodo platform
+This is dimxy notes and suggestions for Komodo platform cryptocondition contracts
 
 [['Fake tokens' problem description]]
 
