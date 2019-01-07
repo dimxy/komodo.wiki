@@ -4,3 +4,7 @@ This is dimxy notes and suggestions for Komodo platform
 
 [[Description of splitting Assets cryptocondition contract and cross contract token validation]]
 
+[[Developing my first cryptocondition contract 'Heir' what I have learnt]]
+
+[[An idea of Escrow cryptocondition contract to develop]]
+
