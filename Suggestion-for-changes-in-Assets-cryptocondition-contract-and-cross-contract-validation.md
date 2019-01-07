@@ -1,0 +1,1 @@
+content is now here: [[Description of splitting Assets cryptocondition contract and cross contract validation]]
