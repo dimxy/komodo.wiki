@@ -14,7 +14,7 @@ The Tokens contract should contain only basic operations with tokens like create
 The Tokens contract enforces 'fake token' detection (to prevent token injection or leakage) by validating token value balance for token transactions' cc inputs and cc outputs.
 To allow enforcing other contracts business logic rules for tokens, the Tokens contract should, after applying its own rules, forward token validation call to other contracts' validation code on the basis of eval code in opret of the tx being validated (this is shown in the picture).
 
-![Token cross-contract validation](https://user-images.githubusercontent.com/21120539/50426643-43bbe180-08b5-11e9-8ba8-a1894c180d6d.png)
+![Token cross-contract validation](https://user-images.githubusercontent.com/21120539/50763895-f5361c00-1292-11e9-91e4-f0a31e407617.png)
 
 The Tokens contract provides other contracts, using tokens, with AddTokensCCInputs() function which adds only valid uxtos  as token inputs (skipping possible fake tx).
 
