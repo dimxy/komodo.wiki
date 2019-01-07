@@ -31,6 +31,6 @@ Note that the Tokens contract _tokentransfer_ rpc function does not forward (but
 
 ***
 
-The benefits of this Tokens contract would be:
+The benefits of this Tokens contract are:
 * Unification of token usage across all contracts
 * Separation of token address space and other contracts cc address space which avoids the need of balancing token cc value in those other contracts (what leads to contracts' simplification, errors decreasing).
