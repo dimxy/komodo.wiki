@@ -4,6 +4,8 @@ This is my notes and suggestions for Komodo platform cryptocondition contracts
 
 [[Description of splitting Assets cryptocondition contract and cross contract token validation]]
 
+[[Token vouts validation in token transactions]]
+
 [[Developing my first cryptocondition contract 'Heir' - what I have learnt]]
 
 [[An idea of Escrow cryptocondition contract to develop]]
