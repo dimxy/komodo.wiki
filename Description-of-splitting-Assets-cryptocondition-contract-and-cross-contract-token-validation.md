@@ -12,9 +12,7 @@ In a way we may call this Tokens contract as 'bitcoin for tokens' as its sole pu
 The Tokens contract should contain only basic operations with tokens like create ('c'), transfer tokens ('t') and in future may be burn tokens ('b') and add more tokens ('a').
 
 The Tokens contract enforces 'fake token' detection (to prevent token injection or leakage) by validating token value balance for token transactions' cc inputs and cc outputs.
-To allow enforcing other contracts business logic rules for tokens, the Tokens contract should, after applying its own rules, forward token validation call to other contracts' validation code on the basis of eval code in opret of the tx being validated (this is shown in the picture).
-
-![Token cross-contract validation](https://user-images.githubusercontent.com/21120539/50763895-f5361c00-1292-11e9-91e4-f0a31e407617.png)
+To allow enforcing both tokens and the other contract rules token vouts should contain both eval codes (as cc eval cryptoconditions). This would trigger validation functions TokensValidate and OtherContractValidate.
 
 The Tokens contract provides other contracts, using tokens, with AddTokensCCInputs() function which adds only valid uxtos  as token inputs (skipping possible fake tx).
 
