@@ -18,12 +18,12 @@ The Tokens contract provides other contracts using tokens with AddTokensCCInputs
 
 For this thing to work, transactions in Tokens contract should have tokenid (assetid) in their opret:
 
-    opret: <evalcode><funcid><tokenid><ccType>{<vout pubkey1>,...}<other contract payload...>
+    opret: EVAL_TOKENS<funcid><tokenid><ccType>{<vout pubkey1>,...}<evalcode><other payload...>
 
 As we can see, the Tokens contract's opret contains evalcode of some other contract and tokenid. Apart of that it contains several vout pubkeys, with which token transactions' vouts are validated, that is, if they belong to EVAL_TOKENS address space. It is done to control token leakage to other contracts (which is prohibited from now on). Currently uint8_t ccType may take values of '0' (no pubkeys following), '1' (one pubkey) or '2' (two pubkeys for 1of2 cryptoconditions).
 That is, it is important for token validation to work that the contract creating a token transaction attaches one or two destination pubkeys to the tx opret. More information about using these pubkeys is here: [[Token vouts validation in token transactions]]
 
-The rest of the opret is the payload of any other contract using tokens. Those other contracts may format this opret's additional payload for their needs.
+The rest of the opret is the payload of any other contract using tokens. It is critical that first uint8_t field contains the other contracts eval code.The rest of the opret other contracts may format for their needs.
 
 Note that the Tokens contract _tokentransfer_ rpc function does not forward (but simply drops) other contracts payload when tokens are transferred. This is not necessary and this is actually allows to move tokens between contracts of different type (each of which may attach its own token payload).
 Also _tokentransfer_ would need target eval code param where tokens are transferred.
