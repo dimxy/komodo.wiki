@@ -25,10 +25,11 @@ That is, it is important for token validation to work that the contract creating
 
 The rest of the opret is the payload of any other contract using tokens. Those other contracts may format this opret's additional payload for their needs.
 
-Note that the Tokens contract _tokentransfer_ rpc function does not forward (but simply drops) other contracts payload when tokens are transferred. This is not necessary and this is actually allows to move tokens between contracts of different type (each of which may attach its own token payload) 
+Note that the Tokens contract _tokentransfer_ rpc function does not forward (but simply drops) other contracts payload when tokens are transferred. This is not necessary and this is actually allows to move tokens between contracts of different type (each of which may attach its own token payload).
+Also _tokentransfer_ would need target eval code param where tokens are transferred.
 
 ***
 
 The benefits of this Tokens contract are:
 * Unification of token usage across all contracts
-* Separation of token address space and other contracts cc address space which avoids the need of balancing token cc value in those other contracts (what leads to contracts' simplification, errors decreasing).
+* Dedicating complicated token-specific validation rules in the single Token contract.
