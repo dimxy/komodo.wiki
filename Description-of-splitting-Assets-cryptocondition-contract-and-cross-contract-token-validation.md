@@ -32,4 +32,4 @@ The function _tokenconvert_ is used to add the second eval code to token vouts, 
 
 The benefits of this Tokens contract are:
 * Unification of token usage across all contracts
-* Dedicating complicated token-specific validation rules in the single Tokens contract.
+* Concentration of complex token-specific validation rules in the single Tokens contract.
