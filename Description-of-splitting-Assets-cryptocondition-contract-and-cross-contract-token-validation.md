@@ -26,7 +26,7 @@ That is, it is important for token validation to work that the contract creating
 The rest of the opret is the payload of any other contract using tokens. It is critical that first uint8_t field contains the other contracts eval code.The rest of the opret other contracts may format for their needs.
 
 Note that the Tokens contract _tokentransfer_ rpc function does not forward (but simply drops) other contracts payload when tokens are transferred. This is not necessary and this is actually allows to move tokens between contracts of different type (each of which may attach its own token payload).
-Also _tokentransfer_ would need target eval code param where tokens are transferred.
+Also _tokentransfer_ would need target eval code param where tokens are transferred to.
 
 ***
 
