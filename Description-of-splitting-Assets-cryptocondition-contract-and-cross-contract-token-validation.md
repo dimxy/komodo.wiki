@@ -1,7 +1,7 @@
 The previous implementation of token based cryptocondition contracts (like Assets, Gateways,...) based on conversion of tokens by _tokenconvert_ rpc, moving tokens from the base Assets contract to other contracts, was hard to maintain and error-prone. 
 Things became even more complicated when the fix for 'fake tokens' problem was implemented which supposed each token transaction should be balanced on its token value, otherwise it would be considered as a 'fake tx' (see also [['Fake tokens' problem description]]).
 
-This is a description of the change of the token implementation approach.
+This is a description of the change of the token implementation approach in cryptocondition contracts.
 
 The Assets contract is split into Tokens and Assets contracts. 
 Tokens circulate both within the Tokens contract and other contracts using tokens due to dual eval vouts.
