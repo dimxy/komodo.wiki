@@ -13,8 +13,8 @@ This is again shown in the diagram below:
 
 As we cannot look into vouts (as they are hashed) we cannot prevent creating such 'fake' vouts.
 Therefore, we should prevent using these 'fake' vouts as UTXO when one adds token inputs for vins of a spending transaction.
-For this, we should again check token vouts with the use of the pubkeys in the opret.
+For this, we should again check token vouts with the use of those pubkeys in the opret.
 
-So, one more time: to spend any token uxto you SHOULD NOT simply add them as tx vins. You SHOULD validate them with the use of pubkeys stored in the transaction's opret (the transaction to which those uxto belong). This is exactly what the function AddTokenCCInputs() does! 
-And if you are implementing your own add token inputs function you may use IsTokenvout() function to check whether picking token inputs are correct. 
+So one more time, to spend any token uxto you SHOULD NOT simply add them as tx vins. You SHOULD validate them with the use of pubkeys stored in the transaction's opret (the transaction to which those uxto belong). This is exactly what the function AddTokenCCInputs() does! 
+And if you are implementing your own add token inputs function you may use IsTokenvout() function to check whether token inputs you are picking are correct. 
  
