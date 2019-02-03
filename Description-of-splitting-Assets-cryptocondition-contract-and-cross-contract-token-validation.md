@@ -14,6 +14,8 @@ The Tokens contract should contain only basic operations with tokens like create
 The Tokens contract ensures 'fake token' detection (to prevent token injection or leakage) by validating token value balance for token transactions' cc inputs and cc outputs.
 To allow enforcing both tokens and the other contract rules token vouts should contain both eval codes (as cc eval cryptoconditions). This would trigger validation functions TokensValidate() and the other contract's XXXValidate().
 
+![dual-eval token tx validation principle](https://user-images.githubusercontent.com/21120539/52175481-67cce580-27c6-11e9-81b9-d5588f0ccace.png)
+
 The Tokens contract provides other contracts using tokens with AddTokensCCInputs() function which adds only valid uxtos  as token inputs (skipping possible fake and incorrect formed tx).
 
 For this thing to work, transactions in Tokens contract should have tokenid (assetid) in their opret:
