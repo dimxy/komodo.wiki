@@ -6,7 +6,7 @@ This is my notes and suggestions for Komodo platform cryptocondition contracts
 
 [[Token vouts validation in token transactions]]
 
-[[Developing my first cryptocondition contract 'Heir' - what I have learnt]]
+[[Developing my first cryptocondition contract 'Heir сс' what I have learnt]]
 
 [[An idea of Escrow cryptocondition contract to develop]]
 
