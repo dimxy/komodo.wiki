@@ -1,5 +1,7 @@
 This is my notes and suggestions for Komodo platform cryptocondition contracts
 
+***
+
 [['Fake tokens' problem description]]
 
 [[Description of splitting Assets cryptocondition contract and dual evalcode token tx validation]]
