@@ -10,3 +10,7 @@ This is my notes and suggestions for Komodo platform cryptocondition contracts
 
 [[An idea of Escrow cryptocondition contract to develop]]
 
+***
+
+[[Various issues]]
+
