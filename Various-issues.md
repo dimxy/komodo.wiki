@@ -1,0 +1,11 @@
+
+
+### Errors 'tx inputs not found' on komodod start:
+tx inputs not found tx=982ca8a3fea28d2c19f145ff7796450df4ffabb6faa95ab2d29d6dd9ec7f14a4 prev=a8e6f4673a760c558bec610c68ebde4368fc21a579ca221ec4a92548a24c1607
+ERROR: AcceptToMemoryPool: tx inputs not found
+tx inputs not found tx=1681b0f9c04ad1850c09676131559ba5d6519ae4b5757c90decc3ed11e5eed8c prev=cbf952effe5335db952092976dcffba69d571ba44cc5561aeaee541bc4083810
+ERROR: AcceptToMemoryPool: tx inputs not found
+...
+'prev' is the coinbase tx. The research showed that its block (which hash was not output in gettransactions rpc but it was present in the wtx object) was not in the chain. Seems I sent the tx like 982ca8a3fea28d2c19f145ff7796450df4ffabb6faa95ab2d29d6dd9ec7f14a4 and it was saved in the wallet. But later the chain was reorged and its block was disconnected.
+On start komodod tried to add wallet txes and got that error.
+
