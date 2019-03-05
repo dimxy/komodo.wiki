@@ -1,4 +1,4 @@
-This is my notes and suggestions for Komodo platform cryptocondition contracts
+### This is my notes and suggestions for Komodo platform cryptocondition contracts
 
 ***
 
