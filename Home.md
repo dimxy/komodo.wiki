@@ -10,6 +10,10 @@
 
 [[Developing my first cryptocondition contract 'Heir сс' what I have learnt]]
 
+[[MoMoM token migration issues]]
+
+***
+
 [[An idea of Escrow cryptocondition contract to develop]]
 
 ***
