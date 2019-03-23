@@ -1,6 +1,6 @@
 ## Some notes about token migration between Komodo notarized asset chains
 
-###Extending import coin feature for migration tokens
+### Extending import coin feature for migration tokens
 There already exists a framework for coin migration between asset chains.
 The workflow of coin migration is like that:
 * On the source asset chain user calls migrate_createburntransaction rpc and sends the burn transaction by sendrawtransaction call. This burn transaction burn some amount of coins by sending them to the OP_RETURN vout, making them unspendable.
