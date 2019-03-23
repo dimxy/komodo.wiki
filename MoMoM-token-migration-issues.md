@@ -17,7 +17,12 @@ So a token constitutes token transactions with unspent vouts plus a token base t
 
 Note: we now support migration of only non-fungible token transactions: such tokens always have non-divisible value = 1 token. It is much simpler to burn and migrate such txns.
 
-From that we may conclude that tokens' import is more complex than coins': we need not only to prove that token burn tx exists in the destination chain but also prove that it refers to the token base tx and verify token base parameters.
+For importing tokens we use the same feature that is used for coins: an import tx which is processed and validated in a special way on daemon core level and for which the eval::Importcoin() validation function is called.
+An import tx also contains a burn tx in its opret and proof object which may be used on the destination chain to check that the burn tx exists on the source chain.
 
-It is implemented this way of solving the token migration issue:
+From all that we may conclude that token import is more complex than coin import: we need not only to prove that token burn tx exists in the destination chain but also prove that it refers to the real token base tx and verify the token base parameters.
+
+So there are following additional token migration issues and their solving:
+
+
 
