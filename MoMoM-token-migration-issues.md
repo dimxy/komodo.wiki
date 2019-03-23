@@ -1,6 +1,7 @@
-### Some notes about token migration between Komodo notarized asset chains.
+## Some notes about token migration between Komodo notarized asset chains
 
-There already exists a method of coin migration between asset chains.
+###Extending import coin feature for migration tokens
+There already exists a framework for coin migration between asset chains.
 The workflow of coin migration is like that:
 * On the source asset chain user calls migrate_createburntransaction rpc and sends the burn transaction by sendrawtransaction call. This burn transaction burn some amount of coins by sending them to the OP_RETURN vout, making them unspendable.
 * Notaries periodically calculate MoM value (merkle root of merkle roots) for several blocks and send a notary tx to the KMD chain. The merkle tree for the block with the burn tx also once gets into one of the such MoM fingerprints.
@@ -17,12 +18,28 @@ So a token constitutes token transactions with unspent vouts plus a token base t
 
 Note: we now support migration of only non-fungible token transactions: such tokens always have non-divisible value = 1 token. It is much simpler to burn and migrate such txns.
 
-For importing tokens we use the same feature that is used for coins: an import tx which is processed and validated in a special way on daemon core level and for which the eval::Importcoin() validation function is called.
+For importing tokens we use the same feature that is used for coins: an import tx, which is a special transaction that is processed and validated in a special manner on daemon core level and for which the eval::Importcoin() validation function is called where we may add consensus code for validating the import txns.
 An import tx also contains a burn tx in its opret and proof object which may be used on the destination chain to check that the burn tx exists on the source chain.
 
-From all that we may conclude that token import is more complex than coin import: we need not only to prove that token burn tx exists in the destination chain but also prove that it refers to the real token base tx and verify the token base parameters.
+In case of token migration an import tx becomes actually a new token creation tx in the new chain (so we create a new token with a new tokenid but which is linked to the source token). Import tx has a usual token opreturn vout in its back with the name, description and originator pubkey which are exactly the same as in the source token base tx (from the source chain).
+Import tx is also extended that its opret also contains an additional blob with the necessary data for validating the source migrated token (burn tx and proof object)
 
-So there are following additional token migration issues and their solving:
+### Token migration issues
+We may conclude that the migration of tokens is more complex than the migration of coins: we need not only to prove that token burn tx exists in the destination chain but also prove that it refers to the real token base tx and verify the token base parameters.
+
+So there are some additional token migration issues and how they are solved:
+
+* for imported token we want to ensure that it links to the source token. For this tokeninfo rpc outputs the burn tx  tokenid and source chain name. So a user may check that this is an imported token and that it is linked to the burn token tx. 
+Also, the tombstone feature ensures that there could be only one burn transaction in the destination chain that burns  this source token token and together with that we burn only non-fungible non-divisible token provides one-to-one relation between the source and imported token
+
+* for imported token we want to ensure that its token name, description and originator pubkey are really match to the source token corresponding params. This is because the token user/buyer should trust these parameters in the imported token data. For this, we put the source token creation tx into the import tx data and validate (compare) those parameters. We also check that the burn tx tokenid matches the source token base tx hash (and this would mean that this token base tx is really the token creation tx for the burn tx)
+
+* This itself does not prove that the source token creation tx does really exist in the source chain.
+It could be mined in some other chain and the burn tx could be faked and made not as a token tx but just a normal tx with the opret imitating token opret. To prevent such faking of the burn tx we need to validate (on the destination chain) that it is a really token transaction and it has both token inputs and outputs. For this TokenExactAmounts is called for burn tx which ensures that token input value >= token output value. This would mean that the burn tx is really a token transaction and passed token validation on the source chain (that is, has the correct token opret with the right tokenid)
+
+Those extra measures allow to ensure migrated token validity. 
+
+
 
 
 
