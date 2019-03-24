@@ -37,6 +37,8 @@ Also, the tombstone feature ensures that there could be only one burn transactio
 * There stil remains a problem that we have no proof yet that the source token creation tx does really exist in the source chain (the notaries currently do not know about tokens and their specifics).
 Such a tx could be mined in some other chain and a burn tx could be faked making it not as a token tx but just a normal tx with the opret imitating a correct token opret. To prevent such faking we need to validate (on the destination chain) that the burn tx is really a token transaction, that is it has both token inputs and outputs. For this TokenExactAmounts is called for burn tx which ensures that token input value >= token output value. This would mean that the burn tx is really a token transaction and passed token validation on the source chain (that is, has the correct token opret with the right tokenid)
 
+* There might be another issue if we discovered that an import tx is a token and do not pay attention to normal vouts in it. The user could try to cheat the system adding some normal vouts that were not burned. So we should check normal vouts amount to burned amount for token imports too.
+
 These extra measures (together with the validation features for importing coins) allow to ensure the validity of migrated tokens. 
 
 
