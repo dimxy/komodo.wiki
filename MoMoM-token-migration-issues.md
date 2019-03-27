@@ -40,11 +40,18 @@ The tombstone feature ensures that there may be only one burn transaction in the
 
 * There stil remains a problem that we have no proof yet that the source token creation tx does really exist in the source chain (the notaries currently do not know about tokens and their specifics).
 
-Such a tx could be mined in some other chain and a burn tx could be faked making it not as a token tx but just a normal tx with the opret imitating a correct token opret. To prevent such faking we need to validate (on the destination chain) that the burn tx is really a token transaction, that is it has both token inputs and outputs. For this TokenExactAmounts is called for burn tx which ensures that token input value >= token output value. This would mean that the burn tx is really a token transaction and passed token validation on the source chain (that is, has the correct token opret with the right tokenid).
+Such a tx could be mined in some other chain and a burn tx could be faked making it not as a token tx but just a normal tx with the opret imitating a correct token opret. 
+
+To prevent such fakes we need to validate that the burn tx is really a token transaction, that is it has both token inputs and outputs. For this the rpc method `migrate_createburntransactionsource` now calls TokenExactAmounts for burn txid which ensures that token cc input value == token cc output value and verify that tokenbase tx exists in the source chain. This ensures that the passed burn tx is really a token, has a correct token opret and refers to real token transactions and tokenbase.
+
+The rpc `migrate_createburntransactionsource` can verify not only token burn transactions but coin too. So notaries should call 
 
 * There might be another issue if we discovered that an import tx is a token and do not pay attention to normal vouts in it. The user could try to cheat the system adding some normal vouts that were not burned. 
 
-So we should also check normal import tx vouts amount whick must match to burned normal amount, too.
+So we should also check that import tx normal vout total amount matches to burned normal amount.
+
+
+***
 
 These extra measures (together with the basic validation features for importing coins) allow to ensure the validity of migrated tokens. 
 
