@@ -2,7 +2,7 @@
 
 ### Extending import coin features for the migration of tokens
 There already exists a framework for coin migration between asset chains.
-The workflow of coin migration is like that:
+The workflow of coin migration is like this:
 * On the source asset chain user calls `migrate_createburntransaction` rpc and sends the burn transaction by sendrawtransaction call. This transaction burns some amount of coins by sending them to the OP_RETURN vout, making them unspendable and this amount will be restored in the destination chain providing the balance of burned and imported value.
 * Notaries periodically calculate MoM value (merkle root of merkle roots) for several blocks and send a notary tx to the KMD chain. The merkle tree for the block with the burn tx also once gets into one of the such MoM fingerprints.
 * Also, on the KMD chain notaries periodically calculate MoMoM (merkle root of MoM) value for a bunch of recent MoMs and send it along with MoMs back to asset chains.
@@ -11,19 +11,19 @@ The workflow of coin migration is like that:
 * Finally the user sends this import transaction to the destination chain where it will be validated and added to a block.
 
 That's okay for coins migration but for tokens this is more complicated.
-A token tx is actually a coin tx with cryptocondition vouts with some amount and the token eval code in them plus a specially formatted OP_RETURN vout where the token's id is stored. 
+A token tx is actually a tx with cryptocondition vouts with token eval code and some amount, plus a specially formatted OP_RETURN vout where the token's id is stored. 
 
-A tokenid is actually a txid of the token base transaction which has some token parameters (like token name and issuer pubkey).
+A tokenid is actually a txid of the token base transaction which has basic token parameters (name and issuer pubkey).
 
-So a token constitutes token transactions with unspent vouts plus a token base tx.
+So a token is actually token transactions with unspent vouts plus a tokenbase tx.
 
 Note: there exist both fungible and non-fungible kinds of tokens, migration is supported for both of them. A non-fungible token is actually a non-divisible token with value always equal to 1. Fungible token could have any value. For fungible token it could be an issue with token splitting with our token migration method if token value was migrated several times into one destination chain - see later how this is solved.
 
-For importing tokens we use the same features that is used for coins: an import tx, which is a special transaction that is processed and validated in a special manner on daemon core level and for which the eval::Importcoin() validation function is called where we can add some consensus code for validating imported tokens.
-An import tx also contains a burn tx in its opret and proof object with which on the destination chain we may check that the burn tx really exists on the source chain.
+For importing tokens we use the same features that is used for coins: an import tx, which is a special transaction that is processed and validated in a special manner on Komodo daemon core level. For an import tx eval::Importcoin() validation function is called where some consensus code for validating imported tokens is added.
+An import tx contains the burn tx and its proof object which guarantees the burn tx really exists on the source chain.
 
-In case of token migration an import tx becomes actually a new token creation transaction ('tokenbase') in the destination chain (actually in the destination we create a new token with a new tokenid but this token is linked to the source token). Import tx has a usual token opreturn vout with the name, description and originator pubkey which are exactly the same as in the source token base tx (from the source chain).
-Also import tx is extended that its opret contains an additional 'import data' blob with the necessary data for validating the link to the source token (burn tx and proof object).
+In case of token migration, an import tx becomes a new token in the destination chain linked to the source token. A token import tx is a tokenbase tx with a token opreturn vout with the name, description and originator pubkey which are exactly the same in the source tokenbase tx (from the source chain).
+Also token import tx contains an additional token import data with objects needed for validating the link to the source token (burn tx and proof object).
 
 ### Token migration issues
 Obviously the migration of tokens is more complex than the migration of coins: we need not only to prove that the burn tx exists in the source chain but also prove that it refers to the real tokenbase transaction and verify the token base parameters.
