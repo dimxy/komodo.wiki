@@ -53,7 +53,7 @@ So there is also a validation added that import tx normal vout total matches to 
 
 ***
 
-Above are described extra validations (applied together with the basic validations of imported coins) to ensure validity of migrated tokens. 
+Above described some extra validations (applied together with the basic validations of imported coins) to ensure validity of migrated tokens. 
 
 
 
