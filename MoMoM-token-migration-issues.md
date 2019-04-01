@@ -31,23 +31,15 @@ Obviously the migration of tokens is more complex than the migration of coins: w
 So there are some additional token migration issues and how they are solved:
 
 * for imported token we want to ensure that it links to the source token. 
-
 For this `tokeninfo` rpc now outputs the burn tx  tokenid and source chain name. So a user would know that this is an imported token and that it is linked to some token in the source chain. 
-
 The tombstone feature ensures that there may be only one burn transaction in the destination chain that burns this source token, and if we allow to burn only non-fungible non-divisible token it provides one-to-one relation between the source and imported token.
 
 * for imported token we want to ensure that its token name, description and originator pubkey really match to the source token corresponding params. This is needed because a token user/buyer should trust these parameters in the imported token too. For this, we put the source token creation tx marshalled into the import tx opreturn data and validate (compare) those parameters in the import tx and the source tx. We also check that the burn tx tokenid matches the hash of the source token base tx and this would mean that this token base tx is really the token creation tx for the burn tx.
 
-* There is two huge problems with token that we cannot prove on the destination chain yet that the source token creation tx does really exist in the source chain. 
-
-For example, such a tx could be mined in some other chain and a burn tx could be faked making it not as a token tx but just a normal tx with the opret imitating a correct token opret. 
-
-
-
-To prevent such fakes we need to validate that the burn tx is really a token transaction, that is it has both token inputs and outputs. For this the rpc method `migrate_createburntransactionsource` now calls TokenExactAmounts for burn txid which ensures that token cc input value == token cc output value and verify that tokenbase tx exists in the source chain. This ensures that the passed burn tx is really a token, has a correct token opret and refers to real token transactions and tokenbase.
+* On a destination chain we want to ensure that a burn tx is a real token tx in the source chain, that for it a token creation tx exist and burn tx value is balanced (that is, its spent token value equals to token output value). 
+For this we need to know that a burn tx has passed validation by the token cc contract. This would ensure a burn tx is a correct token tx. In turn, a tx gets into cc contract validation code if it has this cc contract eval code in its vins. SO we need to ensure that a burn tx has cc vins with eval code EVAL_TOKENS.
 
 * There might be another issue if we discovered that an import tx is a token and do not pay attention to normal vouts in it. The user could try to cheat the system adding some normal vouts that were not burned. 
-
 So there is also a validation added that import tx normal vout total matches to burned normal amount (minus extra txfee for miners).
 
 
