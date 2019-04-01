@@ -17,7 +17,7 @@ A tokenid is actually a txid of the token base transaction which has basic token
 
 So a token is actually token transactions with unspent vouts plus a tokenbase tx.
 
-Note: there exist both fungible and non-fungible kinds of tokens, migration is supported for both of them. A non-fungible token is actually a non-divisible token with value always equal to 1. Fungible token could have any value. For fungible token it could be an issue with token splitting with our token migration method if token value was migrated several times into one destination chain - see later how this is solved.
+Note: there exist both fungible and non-fungible kinds of tokens, migration is supported for both of them. A non-fungible token is actually a non-divisible token with value always equal to 1. Fungible token could have any value. For fungible token it could be an issue with token splitting with our token migration method if token value was migrated several times into one destination chain - see later on this page considerations about this issue.
 
 For importing tokens we use the same features that is used for coins: an import tx, which is a special transaction that is processed and validated in a special manner on Komodo daemon core level. For an import tx eval::Importcoin() validation function is called where some consensus code for validating imported tokens is added.
 An import tx contains the burn tx and its proof object which guarantees the burn tx really exists on the source chain.
@@ -44,7 +44,7 @@ So there is also a validation added that import tx normal vout total matches to 
 
 * Total burned value in burn tx should be greater than total output value in import tx because burn tx value is used as import tx input value and the differencegoes to import tx miners and for its propagation.
 
-* There is an issue with splitting tokens if token value was migrated seveal times into one destination chain. Actually there could be several new tokens in the destination chain. Solution for this issue might be a token swap transaction (and `tokenswap` rpc for its creation) which would allow to do swap of value for a pair of imported tokens having a common source token.
+* There is an issue with token splitting if a fungible token was migrated several times into one destination chain. From that there could be several new tokens created in the destination chain. Such tokens, with common source, should be considered as a single token.
 
 ***
 
