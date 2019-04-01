@@ -44,7 +44,7 @@ So there is also a validation added that import tx normal vout total matches to 
 
 * Total burned value in burn tx should be greater than total output value in import tx because burn tx value is used as import tx input value and the differencegoes to import tx miners and for its propagation.
 
-* There is an issue with splitting tokens if token value was migrated seveal times into one destination chain. Actually there could be several new tokens in the destination chain. Solution for this issue might be a token swap transaction which would allow to do swap of value for a pair of imported tokens having a common source token.
+* There is an issue with splitting tokens if token value was migrated seveal times into one destination chain. Actually there could be several new tokens in the destination chain. Solution for this issue might be a token swap transaction (and `tokenswap` rpc for its creation) which would allow to do swap of value for a pair of imported tokens having a common source token.
 
 ***
 
