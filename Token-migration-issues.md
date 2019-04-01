@@ -1,4 +1,4 @@
-## Some notes about token migration between Komodo notarized asset chains
+## Notes about token migration between Komodo notarized asset chains
 
 ### Extending import coin features for the migration of tokens
 There already exists a framework for coin migration between asset chains.
