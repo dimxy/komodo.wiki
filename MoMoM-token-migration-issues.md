@@ -17,7 +17,7 @@ A tokenid is actually a txid of the token base transaction which has some token 
 
 So a token constitutes token transactions with unspent vouts plus a token base tx.
 
-Note: we now support token migration for only non-fungible token: such tokens always have non-divisible value equal to strictly 1 token. It is much simpler to burn and migrate such tokens.
+Note: there exist both fungible and non-fungible kinds of tokens, migration is supported for both of them. A non-fungible token is actually a non-divisible token with value always equal to 1. Fungible token could have any value. For fungible token it could be an issue with token splitting with our token migration method if token value was migrated several times into one destination chain - see later how this is solved.
 
 For importing tokens we use the same features that is used for coins: an import tx, which is a special transaction that is processed and validated in a special manner on daemon core level and for which the eval::Importcoin() validation function is called where we can add some consensus code for validating imported tokens.
 An import tx also contains a burn tx in its opret and proof object with which on the destination chain we may check that the burn tx really exists on the source chain.
@@ -39,9 +39,12 @@ The tombstone feature ensures that there may be only one burn transaction in the
 * On a destination chain we want to ensure that a burn tx is a real token tx in the source chain, that for it a token creation tx exist and burn tx value is balanced (that is, its spent token value equals to token output value). 
 For this we need to know that a burn tx has passed validation by the token cc contract. This would ensure a burn tx is a correct token tx. In turn, a tx gets into cc contract validation code if it has this cc contract eval code in its vins. SO we need to ensure that a burn tx has cc vins with eval code EVAL_TOKENS.
 
-* There might be another issue if we discovered that an import tx is a token and do not pay attention to normal vouts in it. The user could try to cheat the system adding some normal vouts that were not burned. 
+* We should pay attention to normal vouts in token import tx. Someone could try to cheat the system adding some normal vouts that were not burned. 
 So there is also a validation added that import tx normal vout total matches to burned normal amount (minus extra txfee for miners).
 
+* Total burned value in burn tx should be greater than total output value in import tx because burn tx value is used as import tx input value and the differencegoes to import tx miners and for its propagation.
+
+* There is an issue with splitting tokens if token value was migrated seveal times into one destination chain. Actually there could be several new tokens in the destination chain. Solution for this issue might be a token swap transaction which would allow to do swap of value for a pair of imported tokens having a common source token.
 
 ***
 
