@@ -34,15 +34,17 @@ So there are some additional token migration issues and how they are solved:
 For this `tokeninfo` rpc now outputs the burn tx  tokenid and source chain name. So a user would know that this is an imported token and that it is linked to some token in the source chain. 
 The tombstone feature ensures that there may be only one burn transaction in the destination chain that burns this source token, and if we allow to burn only non-fungible non-divisible token it provides one-to-one relation between the source and imported token.
 
-* for imported token we want to ensure that its token name, description and originator pubkey really match to the source token corresponding params. This is needed because a token user/buyer should trust these parameters in the imported token too. For this, we put the source token creation tx marshalled into the import tx opreturn data and validate (compare) those parameters in the import tx and the source tx. We also check that the burn tx tokenid matches the hash of the source token base tx and this would mean that this token base tx is really the token creation tx for the burn tx.
+* for an imported token we want to ensure that its token name, description and originator pubkey really match to the source token same params. This is needed because a token user/buyer should trust these parameters in the imported token too. For this, we put the source token creation tx marshalled into the import tx opreturn data and validate (compare) those parameters in the import tx and the source tx. We also check that the burn tx tokenid matches the hash of the source token base tx and this would mean that this token base tx is really the token creation tx for the burn tx.
 
 * On a destination chain we want to ensure that a burn tx is a real token tx in the source chain, that is, for it a token creation tx exist and its cc value is balanced (that is, spent cc value equals to output cc value for the same eval code). 
 For this we need to know that a burn tx has passed validation by the token cc contract. This would ensure a burn tx is a correct token tx. In turn, a tx gets into cc contract validation code if it has this cc contract eval code in its vins. So in import tx validation code we need just to ensure that a token burn tx has cc vins with eval code EVAL_TOKENS.
 
-* We should pay attention to normal vouts in token import tx. Someone could try to cheat the system adding some normal vouts that were not burned. 
+* We also should pay attention to normal vouts in token import tx. Someone could try to cheat the system adding some normal vouts that were not burned. 
 So there is also a validation added that import tx normal vout total matches to burned normal amount (minus extra txfee for miners).
 
-* Total burned value in burn tx should be greater than total output value in import tx because burn tx value is used as import tx input value and the differencegoes to import tx miners and for its propagation.
+* There is a validation rule that total burned cc token value in a burn tx equals to the import tx cc output value to prevent token leakage or injection issue while importing token value.
+
+* We validate that total burned value (both cc and normal) in a burn tx should be greater than total output value in the import tx because burn tx value is treated as import tx input value in the destination chain, and the difference goes to miners and is checked while the propagation of the import tx.
 
 * There is an issue with token splitting if a fungible token was migrated several times into one destination chain. From that there could be several new tokens created in the destination chain. Such tokens, with common source, should be considered as a single token.
 
