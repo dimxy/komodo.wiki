@@ -9,3 +9,6 @@ ERROR: AcceptToMemoryPool: tx inputs not found
 'prev' is the coinbase tx. The research showed that its block (which hash was not output in gettransactions rpc but it was present in the wtx object) was not in the chain. Seems I sent the tx like 982ca8a3fea28d2c19f145ff7796450df4ffabb6faa95ab2d29d6dd9ec7f14a4 and it was saved in the wallet. But later the chain was reorged and its block was disconnected.
 On start komodod tried to add wallet txes and got that error.
 
+### Error 'Coinbase pays too much' when node starts to resync (at height=1)
+In my case it was because I added key chain params (namely ac_import=pubkey) not when chain first run but at some height
+so magic value changed with adding new params, but the magic number is used in the first coinbase tx (h=1) for calc reward. So I temporary removed new param and restared a node from h=0 and resync was okay
