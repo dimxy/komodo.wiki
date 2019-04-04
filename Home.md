@@ -18,5 +18,5 @@
 
 ***
 
-[[Various issues]]
+[[Various Komodo issues]]
 
