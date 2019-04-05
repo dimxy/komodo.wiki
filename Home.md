@@ -8,7 +8,7 @@
 
 [[Token vouts validation in token transactions]]
 
-[[Total tokens validation features]]
+[[All Tokens contract validation features]]
 
 ***
 
