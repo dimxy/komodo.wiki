@@ -25,8 +25,17 @@ To identify such txns, we check each tx added to chain and all token txns which 
 This also prevents token value leakage when someone might convert token value to normal coins.
 Additional info is here [['Fake tokens' problem description]] 
 
-### Issue when some one tries to send token value to cryprocondition vouts with other eval codes
+### Token value leakage to cryptocondition vouts with other eval codes
 This might be a token leakage problem. 
 if we can easy find token eval code vins and calculate their value on vin txns, but differentiate cryptocondition vouts are not so easy cause they are hashed.
 So we need a way to pick token vouts. For this in opreturn destination pubkeys are added, with which the token vouts in a tx can be recreated and picked by Token cc validation code. 
-More info is here [[]]
+More info is here [[Token vouts validation in token transactions]]
+
+### Validating originator pubkey
+Some attack could try to create a token and put a false originator pubkey in its params. Users who trust in token pubkey issuer might get into deceiption.
+To prevent this Tokens cc validation code has 2 checks:
+it checks token vouts with the originator pubkey in tokenbase params to pick up only the vouts sent to the token issuer
+it also checks tokenbase normal vins that at least some of token value is sent from originator's pubkey normal inputs (it would mean that the originator pubkey  really created the tokenbase tx)
+
+
+
