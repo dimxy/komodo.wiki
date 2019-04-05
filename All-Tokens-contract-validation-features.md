@@ -33,9 +33,17 @@ More info is here [[Token vouts validation in token transactions]]
 
 ### Validating originator pubkey
 Some attack could try to create a token and put a false originator pubkey in its params. Users who trust in token pubkey issuer might get into deceiption.
-To prevent this Tokens cc validation code has 2 checks:
-it checks token vouts with the originator pubkey in tokenbase params to pick up only the vouts sent to the token issuer
+To prevent this Tokens cc contract validation code has 2 checks:
+
+it checks token vouts with the originator pubkey in tokenbase params to pick up only the vouts sent to the token issuer. This allows to follow a common way of selecting token vouts with pubkeys. 
+
 it also checks tokenbase normal vins that at least some of token value is sent from originator's pubkey normal inputs (it would mean that the originator pubkey  really created the tokenbase tx)
+
+### Validating tokens in other contracts
+Other contracts supposed to use tokens also may be cheated if someone tries to send value to their vouts not from token vins.
+So it might not actually tokens sent to a contract while it expects tokens.
+To prevent this, for a validated tx the contract should check its vin with cpTokens->ismyvin() function. If vintx has token vins, it is a correct token because such vin would be validated by Tokens cc contract validation func.
+But if the contract did not do this it still would not be a big problem because it would not be possible to get value as tokens from these vouts.
 
 
 
