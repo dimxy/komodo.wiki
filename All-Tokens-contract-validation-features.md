@@ -46,6 +46,6 @@ To prevent this, for a validated tx the contract should check its vin with cpTok
 But if the contract did not do this it still would not be a big problem because it would not be possible to get value as tokens from these vouts.
 
 ### Issues with migrated tokens in assets chains
-Info about token migration and issues related witj this is here [[]]
+Info about token migration and issues related witj this is here [[Token migration issues]]
 
 
