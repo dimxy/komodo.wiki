@@ -3,18 +3,19 @@ Here I want to describe currently discovered Komodo token security risks and val
 Token is a value that represents real world assets.
 Tokens are not mined like coins but issued by asset owners and may be transferred or sold to other users.
 
-So what is technically a Komodo token?
+So what is technically a Komodo blockchain token?
 
-Komodo token is actually a value calculated from a number of token uxtos. A token uxto has some value and scriptPubKey with the token eval code (EVAL_TOKENS) cryptocondition. A token is identified with a tokenid which is the txid of the first token transaction (tokenbase). For non-tokenbase token tx tokenid is stored in opreturn vout which is present in every token tx.
+Komodo token is actually value calculated from a number of token uxtos. A token uxto has some value and the token eval code (EVAL_TOKENS) cryptocondition in the scriptPubKey. A token is also identified with a tokenid which is the txid of the first token transaction (tokenbase). For every other token tx (that is not tokenbase) the tokenid is stored in the tx opreturn vout. Such opreturn vout is present in every token tx.
 
-Tokenbase transaction also has basic token parameters (name, description and issuer pubkey).
-For token validation a Tokens cc contract is reponsible. This validation is triggered when a tx, having the token eval code in its vouts, is added to blockchain.
+Tokenbase tx also has basic token parameters (name, description and issuer pubkey).
 
-When a token is created the owner converts his normal coins to tokens (1 satoshi == 1 token).
+Tokens cc contract is reponsible for validation of token tx. This validation is triggered when a token tx, with token eval code in its vins, is added to blockchain.
 
-Tokens may be used with other cc contracts, for this a contract eval code (for instance, EVAL_ASSETS) is added to token vouts what provides that the contract validation is triggered too.
+When a token is created the owner actually converts his normal coins to tokens (with rate 1 satoshi == 1 token).
 
-With this token architecture there might be several security risks for tokens when attacker might try to cheat or by pass token or other contract's validation code for stealing or adding token value or disrupting tokens in any other way.
+Tokens may be used with other cc contracts, for this such a contract eval code (for instance, EVAL_ASSETS) is also added to token vouts, which provides that this contract validation is triggered for token tx, too.
+
+With this token architecture there might be several security risks for tokens when attacker might try to cheat or bypass token or other contract's validation code for stealing or adding token value or disrupting tokens in any other way.
 
 The validation code must provide token value balanced, preventing stealing or injecting.
 
@@ -25,8 +26,8 @@ To identify such txns, we check each tx added to chain and all token txns which 
 This also prevents token value leakage when someone might convert token value to normal coins.
 Additional info is here [['Fake tokens' problem description]] 
 
-### Token value leakage to cryptocondition vouts with other eval codes
-This might be a token leakage problem. 
+### Token value leakage to cryptocondition vouts with some other eval code
+This is actually a token leakage problem. 
 if we can easy find token eval code vins and calculate their value on vin txns, but differentiate cryptocondition vouts are not so easy because they are hashed.
 So we need a way to select token vouts from other vouts in the same tx. For this, destination pubkeys are added in token opreturn. With this pubkeys the token vouts can be recreated and picked out by Token cc contract validation code. 
 More info is here [[Token vouts validation in token transactions]]
