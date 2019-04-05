@@ -8,7 +8,13 @@
 
 [[Token vouts validation in token transactions]]
 
+[[Total tokens validation features]]
+
+***
+
 [[Developing my first cryptocondition contract 'Heir сс' what I have learnt]]
+
+***
 
 [[Token migration issues]]
 
