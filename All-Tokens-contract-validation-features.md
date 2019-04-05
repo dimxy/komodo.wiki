@@ -1,15 +1,24 @@
-Here I want to describe currently discovered Komodo token security risks and validation feature to prevent them
+Here I want to describe currently discovered Komodo token security risks and validation feature to prevent those risks.
 
 Token is a value that represents real world assets.
 Tokens are not mined like coins but issued by asset owners and may be transferred or sold to other users.
 
 So what is technically a Komodo token?
-Komodo token is actually a value from a number of token uxtos. A token uxto has some value and scriptPubKey with the token eval code (EVAL_TOKENS) cryptocondition. A token is identified with a tokenid which is the txid of the first token transaction (tokenbase). For non-tokenbase token tx tokenid is stored in opreturn vout which is present in every token tx.
+
+Komodo token is actually a value calculated from a number of token uxtos. A token uxto has some value and scriptPubKey with the token eval code (EVAL_TOKENS) cryptocondition. A token is identified with a tokenid which is the txid of the first token transaction (tokenbase). For non-tokenbase token tx tokenid is stored in opreturn vout which is present in every token tx.
+
 Tokenbase transaction also has basic token parameters (name, description and issuer pubkey).
 For token validation a Tokens cc contract is reponsible. This validation is triggered when a tx, having the token eval code in its vouts, is added to blockchain.
 
+When a token is created the owner converts his normal coins to tokens (1 satoshi == 1 token).
+
 Tokens may be used with other cc contracts, for this a contract eval code (for instance, EVAL_ASSETS) is added to token vouts what provides that the contract validation is triggered too.
 
-With this token architecture there might be several security risks for tokens when attacker might try to cheat or by pass validation code.
+With this token architecture there might be several security risks for tokens when attacker might try to cheat or by pass token or other contract's validation code for stealing or adding token value or disrupting tokens in any other way.
 
-### 
+The validation code must provide token value balanced, preventing stealing or injecting.
+
+### Token value injection or leakage by an attacker.
+As token cc validation is triggered when tx vin has the token eval code, an attacker might try to create a fake tx with right token vouts and opret, but with no token vins, bypassing the cc token validation.
+As we do not prevent creation of such txns we should identify and skip them.
+To identify such txns, we check each tx added to chain and all token txns which this tx is spending (vin tx). This check ensures that this tx and its each token vintx are correct token txns, that is its token value is balanced. Additiona info is here [[]] 
