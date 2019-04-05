@@ -21,4 +21,12 @@ The validation code must provide token value balanced, preventing stealing or in
 ### Token value injection or leakage by an attacker.
 As token cc validation is triggered when tx vin has the token eval code, an attacker might try to create a fake tx with right token vouts and opret, but with no token vins, bypassing the cc token validation.
 As we do not prevent creation of such txns we should identify and skip them.
-To identify such txns, we check each tx added to chain and all token txns which this tx is spending (vin tx). This check ensures that this tx and its each token vintx are correct token txns, that is its token value is balanced. Additiona info is here [[]] 
+To identify such txns, we check each tx added to chain and all token txns which this tx is spending (vin tx). This check ensures that this tx and its each token vintx are correct token txns, that is its token value is balanced. 
+This also prevents token value leakage when someone might convert token value to normal coins.
+Additional info is here [['Fake tokens' problem description]] 
+
+### Issue when some one tries to send token value to cryprocondition vouts with other eval codes
+This might be a token leakage problem. 
+if we can easy find token eval code vins and calculate their value on vin txns, but differentiate cryptocondition vouts are not so easy cause they are hashed.
+So we need a way to pick token vouts. For this in opreturn destination pubkeys are added, with which the token vouts in a tx can be recreated and picked by Token cc validation code. 
+More info is here [[]]
