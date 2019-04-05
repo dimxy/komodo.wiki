@@ -27,15 +27,15 @@ Additional info is here [['Fake tokens' problem description]]
 
 ### Token value leakage to cryptocondition vouts with other eval codes
 This might be a token leakage problem. 
-if we can easy find token eval code vins and calculate their value on vin txns, but differentiate cryptocondition vouts are not so easy cause they are hashed.
-So we need a way to pick token vouts. For this in opreturn destination pubkeys are added, with which the token vouts in a tx can be recreated and picked by Token cc validation code. 
+if we can easy find token eval code vins and calculate their value on vin txns, but differentiate cryptocondition vouts are not so easy because they are hashed.
+So we need a way to select token vouts from other vouts in the same tx. For this, destination pubkeys are added in token opreturn. With this pubkeys the token vouts can be recreated and picked out by Token cc contract validation code. 
 More info is here [[Token vouts validation in token transactions]]
 
 ### Validating originator pubkey
 Some attack could try to create a token and put a false originator pubkey in its params. Users who trust in token pubkey issuer might get into deceiption.
 To prevent this Tokens cc contract validation code has 2 checks:
 
-it checks token vouts with the originator pubkey in tokenbase params to pick up only the vouts sent to the token issuer. This allows to follow a common way of selecting token vouts with pubkeys. 
+it checks token vouts with the originator pubkey in tokenbase params to pick up only the vouts sent to the token issuer. This allows to follow a common way of selecting token vouts with pubkeys. For example, So this would allow not to select vouts with other eval code as token vouts, should such vouts be added to the creation tx for some reasons by applications.
 
 it also checks tokenbase normal vins that at least some of token value is sent from originator's pubkey normal inputs (it would mean that the originator pubkey  really created the tokenbase tx)
 
@@ -45,5 +45,7 @@ So it might not actually tokens sent to a contract while it expects tokens.
 To prevent this, for a validated tx the contract should check its vin with cpTokens->ismyvin() function. If vintx has token vins, it is a correct token because such vin would be validated by Tokens cc contract validation func.
 But if the contract did not do this it still would not be a big problem because it would not be possible to get value as tokens from these vouts.
 
+### Issues with migrated tokens in assets chains
+Info about token migration and issues related witj this is here [[]]
 
 
