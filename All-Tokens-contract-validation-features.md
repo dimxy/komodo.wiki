@@ -18,7 +18,7 @@ With this token architecture there might be several security risks for tokens wh
 
 The validation code must provide token value balanced, preventing stealing or injecting.
 
-### Token value injection or leakage by an attacker.
+### Token value injection or leakage by an attacker
 As token cc validation is triggered when tx vin has the token eval code, an attacker might try to create a fake tx with right token vouts and opret, but with no token vins, bypassing the cc token validation.
 As we do not prevent creation of such txns we should identify and skip them.
 To identify such txns, we check each tx added to chain and all token txns which this tx is spending (vin tx). This check ensures that this tx and its each token vintx are correct token txns, that is its token value is balanced. 
