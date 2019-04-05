@@ -10,7 +10,7 @@
 
 [[Developing my first cryptocondition contract 'Heir сс' what I have learnt]]
 
-[[Issues of token migration in asset chains]]
+[[Token migration issues]]
 
 ***
 
