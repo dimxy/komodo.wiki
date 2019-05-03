@@ -5,9 +5,10 @@ Now I'd like to share my experience with other newbie developers to help them ge
 
 I will also try to explain some internal properties of cryptoconditons because I believe most developers like me want to know internals :-)
 
-For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  It is also good to know a bit about script concept and especially OP_RETURN opcode as it plays important role in adding business logic to custom consensus contracts.
+It is supposed you a c++ developer.
+For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  It is also good to know about script concept and especially OP_RETURN opcode as it plays important role in adding business logic to custom consensus contracts.
 
-It might be not very simple for newbie developer to understand what cryptoconditions allow to. 
+It might be not very simple for newbie developer to understand what cryptoconditions are and what they allow. 
 I think this very simple Heir cc contract which has commonly understandable purpose of inheritance will be a good demonstation of power and features of cryptoconditions.
 
 Let's learn a bit about what I needed to develop.
@@ -15,6 +16,9 @@ The idea of the Heir cc contract was inheritance of crypto funds: if funds owner
 Okay, let's move on.
 
 To understand cc contract basic structure I studied well-known simple Faucet cc contract which actually allows to lock some amount of funds on a crypto condition address and draw funds by small portions. The Faucet cc does not allow to do this fast as it requires to do some PoW for successful funds drawing.
+
+What could we know from the first experience with a cc contract?
+First, it implements some business logic: in faucet cc contract this logic is about storing funds on some address and set a 'faucet' to take them back  (maybe like in an advanced moneybox which would not allow spend funds at once)
 
 
 ## Some terminology
