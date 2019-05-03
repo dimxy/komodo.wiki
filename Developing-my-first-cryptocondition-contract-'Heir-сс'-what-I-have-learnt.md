@@ -1,4 +1,11 @@
-When I joined Komodo team as a cryptocondition contract developer I was assigned my first task: to develop a simple cryptocondion contract 'Heir' allowing to inherit coins or tokens.
+When I joined Komodo team as a cryptocondition contract developer I was assigned my first task: to develop a simple cryptocondion contract 'Heir CC'. 
+My acquaintence with crypto conditions (now rebranded as custom consensus) began with reading James Lee's book "Mastering Cryptoconditions". I spent a weekend on reading it and got the common idea what cc contracts are. 
+But the whole scale of cc features and opportunities uncovered to me later when I implemented the validation code for the Heir cc.
+Now I'd like to 
+
+The idea of the Heir cc contract was possibility of inheritance of crypto funds: if funds owner was inactive for some specified time heir might use this fund.
+
+
 
 ### Test chain mining issue
 On a test chain consisting from two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node.
