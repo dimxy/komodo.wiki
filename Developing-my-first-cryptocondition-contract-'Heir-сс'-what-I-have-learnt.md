@@ -31,6 +31,8 @@ What is a cryptocondition and why it is important
 Cryptocondition is basically a c-library which allows to evaluate logical expressions stored in transaction script on electronic signatures and hashes.
 In wide sense, cryptocondition is a technology which allows to build and evaluate logical constructions based on cryptography.
 
+The simplest cryptocondition is evaluating of electronic signature in transaction scriptsig and allowing to spend funds. You might ask but this is actually a function of any blockchain
+
 
 
 ### CC contract structure
