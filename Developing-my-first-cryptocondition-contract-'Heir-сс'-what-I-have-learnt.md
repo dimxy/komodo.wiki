@@ -37,7 +37,7 @@ A unique 8-bit eval code is attached to each cc contract. It is used by komodo c
 
 ### CC contract transaction structure
 
-
+![](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v2.png)
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
