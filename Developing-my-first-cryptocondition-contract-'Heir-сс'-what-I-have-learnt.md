@@ -26,6 +26,14 @@ First, it implements some business logic: in faucet cc contract this logic is ab
 
 The next, business logic is attached to Komodo transaction. As a usual transaction simple moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn
 
+### Contract architecture
+My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
+
+### Contract validation code
+For validation of Heir cc contract tx I implemented a small object-oriented 'chain of responsibility' framework.
+It allows to develop a small vin or vout validator programs independently on the tx structure and set up binding of the validators to tx vin/vout and vintx vout structure. It also provides re-use of validators.
+
+
 ## Some terminology
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
 * cryptocondition, cc - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
@@ -40,14 +48,14 @@ On a test chain consisting from two nodes do not mine on both nodes - the chain 
 
 ### Try not to do more than one AddNormalInputs call in one tx creation code
 FillSell function calls AddNormalInputs two times at once: at the first time it adds txfee, at the second time it adds some coins to pay for tokens. 
-I had only 2 uxtos in my wallet: for 10,000 and 9 ,0000,000 sat. Seems my large uxto has been added during the first call and I receive 'filltx not enough utxos' message after the second call. I think it is better to combine these calls into a single call
+I had only 2 uxtos in my wallet: for 10,000 and 9 ,0000,000 sat. Seems my large uxto has been added during the first call and I receive 'filltx not enough utxos' message after the second call. I think it is always better to combine these calls into a single call.
 
-### Contract architecture
-My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
-
-### Contract validation code
-For validation of Heir cc contract tx I implemented a small object-oriented 'chain of responsibility' framework.
-It allows to develop a small vin or vout validator programs independently on the tx structure and set up binding of the validators to tx vin/vout and vintx vout structure. It also provides re-use of validators.
-
+### nodes in your test chain are not syncing
+You deployed a new or updated developed cc contract in Komodo daemon and see a node could not sync with other nodes in your network (`komodo-cli ac_name=YOURCHAIN getpeerinfo` shows synced blocks less than synced heaeds). It might be seen errors in console log.
+Most commonly it is the cc contract validation code problem. Your might have changed the validation rules and old transactions might become invalid. It is easy to get into this if you try to resync a node from scratch. In this case old transactions should undergo the validation.
+Use validation code logging and gdb debug to investigate which is the failing rule.
+If you really do not want to validate old transactions you might set up the chain height at which a rule begin to action with the code like this:
+if (strcmp(ASSETCHAINS_SYMBOL, "YOURCHAIN") == 0 && chainActive.Height() <= 501)
+    return true;
 
 _to be continued..._
