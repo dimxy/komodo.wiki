@@ -56,7 +56,7 @@ We now know that in Komodo there might be advanced transactions having cryptocon
 
 We might call a cc contract as a data and business logic layer of an application. Where data layer is transactions related to a cc contract and business logic is the cc contract's code.
 Presentation layer is a web or any other GUI application which connects to a cc contract with rpc functions.
-Or, it might be a server application that interacts to cc contract (that is an oracle).
+Or, it might be a server application that interacts to cc contract (that is, an oracle).
 
 When a transaction is created in the framework of a cc contract it sends some value from address to address (pubkey) on its cc outputs plus some data in opreturn output.
 
