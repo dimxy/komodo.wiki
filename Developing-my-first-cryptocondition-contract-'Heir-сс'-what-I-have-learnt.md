@@ -16,21 +16,22 @@ Let's learn a bit about what I needed to develop.
 The idea of the Heir cc contract was inheritance of crypto funds: if funds owner was inactive for some specified time the fund's heir might use those funds.
 Okay, let's move on.
 
-##CC contract in simple terms
+###CC contract concept
 
-To understand cc contract basic structure I studied well-known simple Faucet cc contract which actually allows to lock some amount of funds on a crypto condition address and draw funds by small portions. The Faucet cc does not allow to do this fast as it requires to do some PoW for successful funds drawing.
+To understand cc contract idea and structure I studied well-known simple Faucet cc contract which actually allows to lock some amount of funds on a crypto condition address and draw funds by small portions. The Faucet cc does not allow to do this fast as it requires to do some PoW for successful funds drawing.
 
 What did I know from the first experience with a cc contract?
 
 First, it implements some business logic: in faucet cc contract this logic is about storing funds on some address and set a 'faucet' to take them back (maybe like in some advanced moneybox which would not allow spend all the funds at once). For Heir cc the business logic is inheritance of the blockchain funds.
 
 The next, contract's business logic is attached to Komodo transactions. In some sense transactions are a data source. As a usual blockchain transaction simply moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn and it is a transaction output which is never spendable and where contract's data is stored. Usually this is the last output in a transaction.
-When a cc contract begins its job an initial transaction is created and later additional transaction are added which are attached to the initial transaction by spending its outputs
+When a cc contract begins its job an initial transaction is created and later additional transactions are added which are attached to the initial transaction by spending its outputs. Later more transactions might be added which spend outputs of newly added transactions.
 
-The next important thing in cc contract is cryptoconditions.
+The next important thing in a cc contract is cryptoconditions.
 What is a cryptocondition and why it is important?
 
-A cryptocondition in Komodo is basically a logical expression executed on electronic signatures and hashes of transactions and stored in transaction script, plus a supporting c-library which allows to evaluate and check such expressions. 
+### Cryptoconditions in simple terms
+A cryptocondition in Komodo is basically a logical expression executed on electronic signatures and hashes of spending transactions and stored in transactions' scripts, plus a supporting c-library which allows to evaluate and check such expressions. 
 In wider sense, cryptoconditions is a technology which allows to build and evaluate complex logical expression based on results of cryptographic functions.
 
 Cryptocondition consists from two parts: a condition stored in the transaction (which to be spent) output's scriptPubKey and fulfillment which is in the spending transaction input's scriptSig. 
@@ -48,17 +49,23 @@ Cryptoconditions allows to do more. For example, another often used cryptocondit
 Cryptocondition might be a tree of subconditions which allows to build complex cryptoconditions.
 I might say that cryptoconditions is very advanced development of basic bitcoin script security features like publi hash.
 
-We now know that in Komodo there might be advanced transactions having cryptocondition inputs and outputs. Later we will know that such transactions are attached to cc contract by a eval code stored in cryptoconditions inputs and outputs.
+We now know that in Komodo there might be advanced transactions having cryptocondition inputs and outputs. Later we will know that such transactions are attached to some cc contract by a eval code stored in tx cryptocondition inputs and outputs.
 
 
 ### CC contract features
 
-Yet another often used cc contract feature is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between contract users. So anyone might spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). But the spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker cc validation code may prohibit spending from such output.
+We might call a cc contract as a data and business logic layer of an application. Where data layer is transactions related to a cc contract and business logic is the cc contract's code.
+Presentation layer is a web or any other GUI application which connects to a cc contract with rpc functions.
+Or, it might be a server application that interacts to cc contract (that is an oracle).
+
+When a transaction is created in the framework of a cc contract it sends some value from address to address (pubkey) on its cc outputs plus some data in opreturn output.
+
+Yet another often used cc contract feature is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between cc contract users. Anyone might try to spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). But the spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker cc validation code may prohibit spending from such cc output.
 (Note that validation code might validate spending from any cc contract address, not only from the global cc address).
 
 ### CC contract structure
 
-A cc contract is actually a c/c++ source file. The one part of is an rpc (remote procedure call) implementation code that either creates the contract's transactions or gets info about contract state. So when you deploy your contract (actually add it to the Komodo source code) your rpc calls are added to komodo-cli client command line.
+A cc contract is actually a c/c++ source file. The one part of is an rpc (remote procedure call) implementation code that either creates the contract's transactions or gets info about contract state (from existing transactions). So when you deploy your contract (actually adding its code to the Komodo source code) your rpc calls are added to komodo-cli client command line.
 
 Basically all contracts have two methods xxxlist and xxxinfo <initialtxid>.
 xxxlist lists all initial transactions providing a key (inital txid) to an instance of cc contract data and xxxinfo outputs some info about a contract instance.
