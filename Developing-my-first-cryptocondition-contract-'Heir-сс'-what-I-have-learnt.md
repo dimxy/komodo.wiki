@@ -50,17 +50,18 @@ It allows to develop a small vin or vout validator programs independently on the
 ## Some terminology
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
 * cryptocondition, cc - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
-* cc inputs
-* cc outputs
-* normal inputs
-* normal outputs
+* cc inputs - tx inputs spending value from cc outputs 
+* cc outputs - tx outputs with cryptoconditions inside
+* normal inputs - inputs spending value from normal tx outputs (not cryptocondition outputs)
+* normal outputs - not cryptocondition outputs but usual tx outputs like pubkey or pubkeyhash
 * 'opret', 'opreturn' - a special output item in transaction, usually the last one, which is prepended by OP_RETURN script opcode and therefore is never able to spend. We put user and contract data into it.
+* tx, txn - transaction
 * txid - transaction id, a hash of a transaction
 * 'unspendable' address - the global cc contract address, for which its public and private key are commonly known. It is used for conditionally sharing funds between contract users. As its private key is not a secret theoretically, anyone can request spending value from this address, but cc contract validation code might and usually does apply various business logic conditions and checks about who can spend the funds from the and what he or she should provide to be able to do this (usually the spending transaction and/or its previous transactions are checked)
 * vin - input or array of inputs in transaction structure (tx.vin)
 * vout - output or array of outputs in transaction structure (tx.vout)
 
-## Various issues I got into while developng my first cc contract
+## Various issues I got into while developing my first cc contract
 ### Test chain mining issue
 On a test chain consisting from two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node for two-node test chains.
 
