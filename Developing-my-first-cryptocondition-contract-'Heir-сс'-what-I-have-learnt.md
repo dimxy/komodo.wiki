@@ -3,6 +3,8 @@ My acquaintence with crypto conditions (now rebranded as custom consensus) began
 But the whole scale of cc features and opportunities uncovered to me later when I implemented the validation code for my Heir cc.
 Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they can do and how to develop them.
 
+I will also try to explain some internal properties of cryptoconditons because I believe most developers like me want to know internals :-)
+
 For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  It is also good to know a bit about script concept and especially OP_RETURN opcode as it plays important role in adding business logic to custom consensus contracts.
 
 It might be not very simple for newbie developer to understand what cryptoconditions allow to. 
@@ -15,9 +17,9 @@ Okay, let's move on.
 To understand cc contract basic structure I studied well-known simple Faucet cc contract which actually allows to lock some amount of funds on a crypto condition address and draw funds by small portions. The Faucet cc does not allow to do this fast as it requires to do some PoW for successful funds drawing.
 
 
-## Used terminology
+## Some terminology
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
-* cryptocondition, cc - in simple terms actually a c library which implements 
+* cryptocondition, cc - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
 * 'unspendable' address - the global cc contract address, for which its public and private key are commonly known. It is used for conditionally sharing funds between contract users. As its private key is not a secret theoretically, anyone can request spending value from this address, but cc contract validation code might and usually does apply various business logic conditions and checks about who can spend the funds from the and what he or she should provide to be able to do this (usually the spending transaction and/or its previous transactions are checked)
 
 
@@ -26,7 +28,7 @@ Here is some terms and keywords which are used in the cc documentation, develope
 On a test chain consisting from two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node for two-node test chains.
 
 
-### Issue with two AddNormalInputs call in one tx creation code
+### Try not to do more than one AddNormalInputs call in one tx creation code
 FillSell function calls AddNormalInputs two times at once: at the first time it adds txfee, at the second time it adds some coins to pay for tokens. 
 I had only 2 uxtos in my wallet: for 10,000 and 9 ,0000,000 sat. Seems my large uxto has been added during the first call and I receive 'filltx not enough utxos' message after the second call. I think it is better to combine these calls into a single call
 
