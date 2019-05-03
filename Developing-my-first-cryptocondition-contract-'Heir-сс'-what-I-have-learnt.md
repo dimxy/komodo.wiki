@@ -1,14 +1,19 @@
 When I joined Komodo team as a cryptocondition contract developer I was assigned my first task: to develop a simple cryptocondion contract 'Heir CC'. 
 My acquaintence with crypto conditions (now rebranded as custom consensus) began with reading James Lee's book "Mastering Cryptoconditions". I spent a weekend on reading it and got the common idea what cc contracts are. 
-But the whole scale of cc features and opportunities uncovered to me later when I implemented the validation code for the Heir cc.
-Now I'd like to 
+But the whole scale of cc features and opportunities uncovered to me later when I implemented the validation code for my Heir cc.
+Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they do and how to develop them.
 
-The idea of the Heir cc contract was possibility of inheritance of crypto funds: if funds owner was inactive for some specified time heir might use this fund.
+For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  
 
+Let's learn a bit about what I needed to develop.
+The idea of the Heir cc contract was inheritance of crypto funds: if funds owner was inactive for some specified time the fund's heir might use those funds.
+Okay, let's move on.
+
+To understand cc contract basic structure I studied well-known simple Faucet cc contract which actually allows to lock some amount of funds on a crypto condition address and draw funds by small portions. The Faucet cc does not allow to do this fast as it requires to do some PoW for successful funds drawing.
 
 
 ### Test chain mining issue
-On a test chain consisting from two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node.
+On a test chain consisting from two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node for two-node test chains.
 
 
 ### Issue with two AddNormalInputs call in one tx creation code
