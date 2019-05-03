@@ -1,7 +1,7 @@
 When I joined Komodo team as a cryptocondition contract developer I was assigned my first task: to develop a simple cryptocondion contract 'Heir CC'. 
 My acquaintence with crypto conditions (now rebranded as custom consensus) began with reading James Lee's book "Mastering Cryptoconditions". I spent a weekend on reading it and got the common idea what cc contracts are. 
 But the whole scale of cc features and opportunities uncovered to me later when I implemented the validation code for my Heir cc.
-Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they do and how to develop them.
+Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they can do and how to develop them.
 
 For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  It is also good to know a bit about script concept and especially OP_RETURN opcode as it plays important role in adding business logic to custom consensus contracts.
 
@@ -15,6 +15,13 @@ Okay, let's move on.
 To understand cc contract basic structure I studied well-known simple Faucet cc contract which actually allows to lock some amount of funds on a crypto condition address and draw funds by small portions. The Faucet cc does not allow to do this fast as it requires to do some PoW for successful funds drawing.
 
 
+## Used terminology
+Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
+* cryptocondition, cc - in simple terms actually a c library which implements 
+* 'unspendable' address - the global cc contract address, for which its public and private key are commonly known. It is used for conditionally sharing funds between contract users. As its private key is not a secret theoretically, anyone can request spending value from this address, but cc contract validation code might and usually does apply various business logic conditions and checks about who can spend the funds from the and what he or she should provide to be able to do this (usually the spending transaction and/or its previous transactions are checked)
+
+
+## Various issues I got into while developng my first cc contract
 ### Test chain mining issue
 On a test chain consisting from two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node for two-node test chains.
 
