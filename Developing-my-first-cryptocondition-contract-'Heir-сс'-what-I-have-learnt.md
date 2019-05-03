@@ -22,24 +22,39 @@ To understand cc contract basic structure I studied well-known simple Faucet cc 
 
 What did I know from the first experience with a cc contract?
 
-First, it implements some business logic: in faucet cc contract this logic is about storing funds on some address and set a 'faucet' to take them back  (maybe like in an advanced moneybox which would not allow spend funds at once). For Heir cc it is going to be inheritance of the funds.
+First, it implements some business logic: in faucet cc contract this logic is about storing funds on some address and set a 'faucet' to take them back (maybe like in some advanced moneybox which would not allow spend all the funds at once). For Heir cc the business logic is inheritance of the blockchain funds.
 
-The next, contract's business logic is attached to Komodo transaction. As a usual transaction simply moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn and it is a transaction output which is never spendable and where contract's data is stored. Usually this is the last output in a transaction.
+The next, contract's business logic is attached to Komodo transactions. In some sense transactions are a data source. As a usual blockchain transaction simply moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn and it is a transaction output which is never spendable and where contract's data is stored. Usually this is the last output in a transaction.
+When a cc contract begins its job an initial transaction is created and later additional transaction are added which are attached to the initial transaction by spending its outputs
 
-What is a cryptocondition and why it is important.
+The next important thing in cc contract is cryptoconditions.
+What is a cryptocondition and why it is important?
 
-Cryptocondition is basically a c-library which allows to evaluate logical expressions stored in transaction script on electronic signatures and hashes.
-In wide sense, cryptocondition is a technology which allows to build and evaluate logical constructions based on cryptography.
+A cryptocondition in Komodo is basically a logical expression executed on electronic signatures and hashes of transactions and stored in transaction script, plus a supporting c-library which allows to evaluate and check such expressions. 
+In wider sense, cryptoconditions is a technology which allows to build and evaluate complex logical expression based on results of cryptographic functions.
 
-Cryptocondition consists from two parts: a condition stored in the transaction (which to be spent) output's scriptPubKey and fulfillment which is in the spending transaction input's scriptSig. So when a spending tx is validated its fulfillment is evaluated 
+Cryptocondition consists from two parts: a condition stored in the transaction (which to be spent) output's scriptPubKey and fulfillment which is in the spending transaction input's scriptSig. 
+The condition contains instructions and data to check cryptocondition (like pubkey).
+The fulfillment has instructions and data how to evaluate cryptocondition (for example, an instruction to check spending transaction signature, signature value to be checked and the pubkey to verify the signature). 
+When a tx which spends some tx cc output is validated its input's fulfillment is evaluated and the result is checked with the condition in the output of the tx which is to be spent.
 
+The simplest cryptocondition is evaluating a electronic signature of spending transaction scriptsig and by that allowing to spend funds from some other transaction cc output. 
+You might ask why we need this because this is already a function of any blockchain. Yes, but there is the difference: when a transaction cryptocondition output is spent the cc contract code might enforce additional logic to validate this spending.
 
-The simplest cryptocondition is evaluating of electronic signature in some transaction scriptsig and by that allowing to spend funds from some cc output. You might ask why we need this because this is already a function of any blockchain. Yes, but there is the difference: when a tx cryptocondition output is spent the cc contract validation code might enforce additional logic to this.
 Anyway, such a simple cryptocondition is only a basic feature.
-Cryptoconditions allows to do more. For example, another often used cryptocondition is a threshold of N which evaluates to true if a spending tx is signed with one of N possible keys. Also, application validation is possible for this too. In heir cc description further in this doc we will see what validation would allow.
-Another often used cc contract feature is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between contract users. So anyone might spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). But the spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker cc validation code may prohibit spending from such output.
-(Note that validation code might validate spending from any cc contract address, not only from the global cc address).
 
+Cryptoconditions allows to do more. For example, another often used cryptocondition is a threshold of N which evaluates to true if a spending tx is signed with one of N possible keys. Also, application validation is possible for this too. In heir cc description further in this doc we will see what validation would allow.
+
+Cryptocondition might be a tree of subconditions which allows to build complex cryptoconditions.
+I might say that cryptoconditions is very advanced development of basic bitcoin script security features like publi hash.
+
+We now know that in Komodo there might be advanced transactions having cryptocondition inputs and outputs. Later we will know that such transactions are attached to cc contract by a eval code stored in cryptoconditions inputs and outputs.
+
+
+### CC contract features
+
+Yet another often used cc contract feature is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between contract users. So anyone might spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). But the spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker cc validation code may prohibit spending from such output.
+(Note that validation code might validate spending from any cc contract address, not only from the global cc address).
 
 ### CC contract structure
 
@@ -50,11 +65,13 @@ xxxlist lists all initial transactions providing a key (inital txid) to an insta
 
 The other essential part of a cc contract is validation code. It will be uncovered later.
 
-A unique 8-bit eval code is attached to each cc contract. It is used by komodo core transaction validation code to route the transaction to a contract validation code, if a currently validated transaction is relevant to this contract.
+A unique 8-bit eval code is attached to each cc contract. It is used by komodo core transaction validation code to route transactions to a cc contract validation code, if a currently validated transaction is relevant to this contract.
+This eval code is actually a simple cryptocondition which is a byte value and is present in any transaction relevant to a cc contract.
+
 
 ### CC contract transaction structure
 
-![](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v4.png)
+![](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v5.png)
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
