@@ -6,7 +6,7 @@ Now I'd like to share my experience with other newbie developers to help them ge
 
 I will also try to explain some internal properties of cryptoconditons because I believe most developers like me want to know internals :-)
 
-It is supposed you a c++ developer.
+It is supposed you are a c++ developer.
 For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  It is also good to know about script concept and especially OP_RETURN opcode as it plays important role in adding business logic to custom consensus contracts.
 
 It might be not very simple for newbie developer to understand what cryptoconditions are and what they allow. 
@@ -16,7 +16,7 @@ Let's learn a bit about what I needed to develop.
 The idea of the Heir cc contract was inheritance of crypto funds: if funds owner was inactive for some specified time the fund's heir might use those funds.
 Okay, let's move on.
 
-##CC contracts in simple terms
+##CC contract in simple terms
 
 To understand cc contract basic structure I studied well-known simple Faucet cc contract which actually allows to lock some amount of funds on a crypto condition address and draw funds by small portions. The Faucet cc does not allow to do this fast as it requires to do some PoW for successful funds drawing.
 
@@ -26,8 +26,18 @@ First, it implements some business logic: in faucet cc contract this logic is ab
 
 The next, contract's business logic is attached to Komodo transaction. As a usual transaction simple moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn and it is a transaction output which is never spendable and where contract's data is stored. Usually this is the last output in a transaction.
 
-A cc contract is actually a c/c++ source file. The most part of is an rpc (remote procedure call) implementation code that either creates the contract's transactions or gets info about contracts. So when you deploy your contract (actually add it to the Komodo source code) your rpc calls are added to komodo-cli client command line.
-Basically all contracts have two methods xxxlist which lists all initial transactions and xxxinfo <initialtxid>
+A cc contract is actually a c/c++ source file. The one part of is an rpc (remote procedure call) implementation code that either creates the contract's transactions or gets info about contract state. So when you deploy your contract (actually add it to the Komodo source code) your rpc calls are added to komodo-cli client command line.
+
+Basically all contracts have two methods xxxlist and xxxinfo <initialtxid>.
+xxxlist lists all initial transactions providing a key (inital txid) to an instance of cc contract data and xxxinfo outputs some info about a contract instance.
+
+The other essential part of a cc contract is validation code. It will be uncovered later.
+
+A unique 8-bit eval code is attached to each cc contract. It is used by komodo core transaction validation code to route the transaction to a contract validation code, if a currently validated transaction is relevant to this contract.
+
+### CC contract transaction structure
+
+
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
@@ -40,10 +50,15 @@ It allows to develop a small vin or vout validator programs independently on the
 ## Some terminology
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
 * cryptocondition, cc - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
+* cc inputs
+* cc outputs
+* normal inputs
+* normal outputs
 * 'opret', 'opreturn' - a special output item in transaction, usually the last one, which is prepended by OP_RETURN script opcode and therefore is never able to spend. We put user and contract data into it.
 * txid - transaction id, a hash of a transaction
 * 'unspendable' address - the global cc contract address, for which its public and private key are commonly known. It is used for conditionally sharing funds between contract users. As its private key is not a secret theoretically, anyone can request spending value from this address, but cc contract validation code might and usually does apply various business logic conditions and checks about who can spend the funds from the and what he or she should provide to be able to do this (usually the spending transaction and/or its previous transactions are checked)
-
+* vin - input or array of inputs in transaction structure (tx.vin)
+* vout - output or array of outputs in transaction structure (tx.vout)
 
 ## Various issues I got into while developng my first cc contract
 ### Test chain mining issue
