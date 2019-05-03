@@ -33,7 +33,8 @@ In wide sense, cryptocondition is a technology which allows to build and evaluat
 
 The simplest cryptocondition is evaluating of electronic signature in some transaction scriptsig and by that allowing to spend funds from some cc output. You might ask why we need this because this is already a function of any blockchain. Yes, but there is the difference: when a tx cryptocondition output is spent the cc contract validation code might enforce additional logic to this.
 Anyway, such a simple cryptocondition is only a basic feature.
-Cryptoconditions allows to do more. For example, another often used cryptocondition is a threshold=N which evaluates to true if apending tx is signed with one of N possible keys. Also, application validation is possible.
+Cryptoconditions allows to do more. For example, another often used cryptocondition is a threshold=N which evaluates to true if apending tx is signed with one of N possible keys. Also, application validation is possible for this too. In heir cc description further in this doc we will see what validation would allow.
+Another often used cc contract feature is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. So anyone
 
 
 ### CC contract structure
