@@ -24,7 +24,16 @@ What did I know from the first experience with a cc contract?
 
 First, it implements some business logic: in faucet cc contract this logic is about storing funds on some address and set a 'faucet' to take them back  (maybe like in an advanced moneybox which would not allow spend funds at once). For Heir cc it is going to be inheritance of the funds.
 
-The next, contract's business logic is attached to Komodo transaction. As a usual transaction simple moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn and it is a transaction output which is never spendable and where contract's data is stored. Usually this is the last output in a transaction.
+The next, contract's business logic is attached to Komodo transaction. As a usual transaction simply moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn and it is a transaction output which is never spendable and where contract's data is stored. Usually this is the last output in a transaction.
+
+What is a cryptocondition and why it is important
+
+Cryptocondition is basically a c-library which allows to evaluate logical expressions stored in transaction script on electronic signatures and hashes.
+In wide sense, cryptocondition is a technology which allows to build and evaluate logical constructions based on cryptography.
+
+
+
+### CC contract structure
 
 A cc contract is actually a c/c++ source file. The one part of is an rpc (remote procedure call) implementation code that either creates the contract's transactions or gets info about contract state. So when you deploy your contract (actually add it to the Komodo source code) your rpc calls are added to komodo-cli client command line.
 
