@@ -26,15 +26,18 @@ First, it implements some business logic: in faucet cc contract this logic is ab
 
 The next, contract's business logic is attached to Komodo transaction. As a usual transaction simply moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn and it is a transaction output which is never spendable and where contract's data is stored. Usually this is the last output in a transaction.
 
-What is a cryptocondition and why it is important
+What is a cryptocondition and why it is important.
 
 Cryptocondition is basically a c-library which allows to evaluate logical expressions stored in transaction script on electronic signatures and hashes.
 In wide sense, cryptocondition is a technology which allows to build and evaluate logical constructions based on cryptography.
 
+Cryptocondition consists from two parts: a condition stored in the transaction output and fulfillment which is in the spending tx vin.
+
 The simplest cryptocondition is evaluating of electronic signature in some transaction scriptsig and by that allowing to spend funds from some cc output. You might ask why we need this because this is already a function of any blockchain. Yes, but there is the difference: when a tx cryptocondition output is spent the cc contract validation code might enforce additional logic to this.
 Anyway, such a simple cryptocondition is only a basic feature.
-Cryptoconditions allows to do more. For example, another often used cryptocondition is a threshold=N which evaluates to true if apending tx is signed with one of N possible keys. Also, application validation is possible for this too. In heir cc description further in this doc we will see what validation would allow.
-Another often used cc contract feature is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. So anyone
+Cryptoconditions allows to do more. For example, another often used cryptocondition is a threshold of N which evaluates to true if spending tx is signed with one of N possible keys. Also, application validation is possible for this too. In heir cc description further in this doc we will see what validation would allow.
+Another often used cc contract feature is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between contract users. So anyone might spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). But the spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker cc validation code may prohibit spending from such output.
+(Note that validation code might validate spending from any cc contract address, not only from the global cc address).
 
 
 ### CC contract structure
