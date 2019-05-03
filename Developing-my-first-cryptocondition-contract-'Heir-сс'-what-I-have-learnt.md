@@ -24,7 +24,10 @@ What did I know from the first experience with a cc contract?
 
 First, it implements some business logic: in faucet cc contract this logic is about storing funds on some address and set a 'faucet' to take them back  (maybe like in an advanced moneybox which would not allow spend funds at once). For Heir cc it is going to be inheritance of the funds.
 
-The next, business logic is attached to Komodo transaction. As a usual transaction simple moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn
+The next, contract's business logic is attached to Komodo transaction. As a usual transaction simple moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn and it is a transaction output which is never spendable and where contract's data is stored. Usually this is the last output in a transaction.
+
+A cc contract is actually a c/c++ source file. The most part of is an rpc (remote procedure call) implementation code that either creates the contract's transactions or gets info about contracts. So when you deploy your contract (actually add it to the Komodo source code) your rpc calls are added to komodo-cli client command line.
+Basically all contracts have two methods xxxlist which lists all initial transactions and xxxinfo <initialtxid>
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
@@ -38,6 +41,7 @@ It allows to develop a small vin or vout validator programs independently on the
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
 * cryptocondition, cc - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
 * 'opret', 'opreturn' - a special output item in transaction, usually the last one, which is prepended by OP_RETURN script opcode and therefore is never able to spend. We put user and contract data into it.
+* txid - transaction id, a hash of a transaction
 * 'unspendable' address - the global cc contract address, for which its public and private key are commonly known. It is used for conditionally sharing funds between contract users. As its private key is not a secret theoretically, anyone can request spending value from this address, but cc contract validation code might and usually does apply various business logic conditions and checks about who can spend the funds from the and what he or she should provide to be able to do this (usually the spending transaction and/or its previous transactions are checked)
 
 
