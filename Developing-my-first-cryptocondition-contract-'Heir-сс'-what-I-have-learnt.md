@@ -16,15 +16,20 @@ Let's learn a bit about what I needed to develop.
 The idea of the Heir cc contract was inheritance of crypto funds: if funds owner was inactive for some specified time the fund's heir might use those funds.
 Okay, let's move on.
 
+##CC contracts in simple terms
+
 To understand cc contract basic structure I studied well-known simple Faucet cc contract which actually allows to lock some amount of funds on a crypto condition address and draw funds by small portions. The Faucet cc does not allow to do this fast as it requires to do some PoW for successful funds drawing.
 
-What could we know from the first experience with a cc contract?
-First, it implements some business logic: in faucet cc contract this logic is about storing funds on some address and set a 'faucet' to take them back  (maybe like in an advanced moneybox which would not allow spend funds at once)
+What did I know from the first experience with a cc contract?
 
+First, it implements some business logic: in faucet cc contract this logic is about storing funds on some address and set a 'faucet' to take them back  (maybe like in an advanced moneybox which would not allow spend funds at once). For Heir cc it is going to be inheritance of the funds.
+
+The next, business logic is attached to Komodo transaction. As a usual transaction simple moves coin value from one address to another we need some place for application data to put into it. This place is so-called opreturn
 
 ## Some terminology
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
 * cryptocondition, cc - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
+* 'opret', 'opreturn' - a special output item in transaction, usually the last one, which is prepended by OP_RETURN script opcode and therefore is never able to spend. We put user and contract data into it.
 * 'unspendable' address - the global cc contract address, for which its public and private key are commonly known. It is used for conditionally sharing funds between contract users. As its private key is not a secret theoretically, anyone can request spending value from this address, but cc contract validation code might and usually does apply various business logic conditions and checks about who can spend the funds from the and what he or she should provide to be able to do this (usually the spending transaction and/or its previous transactions are checked)
 
 
