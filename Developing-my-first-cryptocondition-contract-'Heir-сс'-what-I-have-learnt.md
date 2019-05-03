@@ -3,7 +3,10 @@ My acquaintence with crypto conditions (now rebranded as custom consensus) began
 But the whole scale of cc features and opportunities uncovered to me later when I implemented the validation code for my Heir cc.
 Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they do and how to develop them.
 
-For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  
+For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  It is also good to know a bit about script concept and especially OP_RETURN opcode as it plays important role in adding business logic to custom consensus contracts.
+
+It might be not very simple for newbie developer to understand what cryptoconditions allow to. 
+I think this very simple Heir cc contract which has commonly understandable purpose of inheritance will be a good demonstation of power and features of cryptoconditions.
 
 Let's learn a bit about what I needed to develop.
 The idea of the Heir cc contract was inheritance of crypto funds: if funds owner was inactive for some specified time the fund's heir might use those funds.
