@@ -148,7 +148,6 @@ Here is some terms and keywords which are used in the cc documentation, develope
 ### Test chain mining issue
 On a test chain consisting of two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node for two-node test chains.
 
-
 ### Try not to do more than one AddNormalInputs call in one tx creation code
 FillSell function calls AddNormalInputs two times at once: at the first time it adds txfee, at the second time it adds some coins to pay for tokens. 
 I had only 2 uxtos in my wallet: for 10,000 and 9 ,0000,000 sat. Seems my large uxto has been added during the first call and I receive 'filltx not enough utxos' message after the second call. I think it is always better to combine these calls into a single call.
