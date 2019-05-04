@@ -66,7 +66,16 @@ A spending tx must pass through the cc contract validation code which enforces v
 
 So a cc contract has two parts: set of rpc functions for creation of cc contract transactions and validation code which is triggered when a cc transaction is added to the chain.
 Note that cc contract validation code is activated only for transactions which has at least one cc input with the contract's eval code cryptocondition inside.
-It is alos important to understand that as cc contract's initial transaction might not have cc input at all, it never gets into the validation code. So it would be mined in the blockchain. If you still need to validate it you have to step back when validating the spending tx and also validate the initial tx. Plus, you cannot remove the initial tx from the chain if it turned out to be incorrect, so you just need to ignore it
+It is alos important to understand that as cc contract's initial transaction might not have cc input at all, it never gets into the validation code. So it would be mined in the blockchain. If you still need to validate it you have to step back when validating the spending tx and also validate the initial tx. Plus, you cannot remove the initial tx from the chain if it turned out to be incorrect, so you just need to ignore it.
+The main purpose of validation code is to prevent inappropriate structure and spending of cc contract transaction,  especially if someone tries to create a tx bypassing the contract's rpc functions.
+
+That being said, for a cc contract development you would need:
+* allocate a new eval code for your contract
+* assign global cc and normal addresses for the new contract
+* define needed transactions, their structure (cc outputs) and opreturn format
+* implement contract's rpc functions for creation of these transactions and to return contract's data and/or state
+* implement standard rpc functions for getting list of all contract's initial transactions and getting user's and global cc addresses
+* implement contract's validation code
 
 ### CC contract architecture
 
