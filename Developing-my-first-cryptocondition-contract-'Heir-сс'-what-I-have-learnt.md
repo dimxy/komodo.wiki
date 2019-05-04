@@ -72,10 +72,10 @@ The main purpose of validation code is to prevent inappropriate structure and sp
 That being said, for a cc contract development you would need:
 * allocate a new eval code for your contract
 * assign global cc and normal addresses for the new contract
-* define needed transactions, their structure (cc outputs) and opreturn format
-* implement contract's rpc functions for creation of these transactions and to return contract's data and/or state
-* implement standard rpc functions for getting list of all contract's initial transactions and getting user's and global cc addresses
-* implement contract's validation code
+* define the contract's transactions, their structure (inputs and outputs) and opreturn format
+* implement the contract's rpc functions for creation of these transactions and to return contract's data and/or state
+* implement standard rpc functions for getting list of all the contract's initial transactions and getting user's and global cc addresses
+* implement the contract's validation code
 
 ### CC contract architecture
 
@@ -113,13 +113,14 @@ vout.1: txfee for CC addr used as a marker
 vout.2: normal change
 vout.n-1: opreturn 'F' ownerpk heirpk inactivitytime heirname
 
-Here is some explanation of the notation
-'vins.*' means any number of inputs
-'normal' means usual, not cc inputs 
-'vout.0' means output with order number 0
-'vout.n-1' means the last vout in list (usually it is opreturn vout with contract data)
-So ower
-Note 'F' 
+Here is some explanation of the notation:
+* 'vins.*' means any number of inputs
+* 'normal' means usual and not cc inputs or outputs
+* 'vout.0' means an output with order number 0
+* 'vout.n-1' means the last vout in list (usually it is opreturn vout with contract data)
+
+So by a fund transaction owner creates a contract instance and deposits some fund. 
+Note 'F' letter (from 'fund') in the opreturn structure. By convention first byte of any opreturn is eval code (omitted in te description here) and second byte is the transaction functional id.
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
