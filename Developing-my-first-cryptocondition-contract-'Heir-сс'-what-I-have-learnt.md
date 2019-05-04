@@ -34,7 +34,7 @@ What is a cryptocondition and why it is important?
 A cryptocondition in Komodo is basically a logical expression executed on electronic signatures and hashes of spending transactions and stored in transactions' scripts, plus a supporting c-library which allows to evaluate and check such expressions. 
 In wider sense, cryptoconditions is a technology which allows to build and evaluate complex logical expression based on results of cryptographic functions.
 
-Cryptocondition consists from two parts: a condition stored in the transaction (which to be spent) output's scriptPubKey and cryptocondition fulfillment which is in the spending transaction input's scriptSig. 
+A cryptocondition consists of two parts: a condition stored in the transaction (which to be spent) output's scriptPubKey and cryptocondition fulfillment which is in the spending transaction input's scriptSig. 
 The condition contains instructions and data to check cryptocondition (like pubkey).
 The fulfillment has instructions and data how to evaluate cryptocondition (for example, an instruction to check spending transaction signature, signature value to be checked and the pubkey to verify the signature). 
 When a tx which spends some tx cc output is validated its input's cc fulfillment is evaluated and the result is checked with the condition in the output of the tx which is to be spent.
@@ -55,15 +55,20 @@ We now know that in Komodo there might be advanced transactions having cryptocon
 ### CC contract features
 
 We might call a cc contract as a data and business logic layer of an application. Where data layer is transactions related to a cc contract and business logic is the cc contract's code.
-Presentation layer is a web or any other GUI application which connects to a cc contract with rpc functions.
-Or, it might be a server application that interacts to cc contract (that is, an oracle).
+A presentation layer could be a web or any other GUI application which connects to a cc contract.
+Or, it might be a server application that interacts to cc contract (that is, an oracle). For interaction cc contract has a set of rpc functions.
 
-When a transaction is created in the framework of a cc contract it sends some value from address to address (pubkey) on its cc outputs plus some data in opreturn output.
+When a transaction is created in the framework of a cc contract it sends some value from a cc address to another cc address (pubkey) on cc outputs plus some data in opreturn output. An initial cc contract transaction usually sends value from normal inputs to cc outputs.
 
-Yet another often used cc contract property is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between cc contract users. Anyone might try to spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). But the spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker cc validation code may prohibit spending from such cc output.
+Yet another often used cc contract property is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between cc contract users. Anyone might try to spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). 
+A spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker for future finding this transaction with a special API function, the cc validation code might capture and prohibit spending from such cc output.
 (Note that validation code might validate spending from any cc contract address, not only from the global cc address).
 
-### CC contract structure
+So a cc contract has two parts: set of rpc functions for creation of cc contract transactions and validation code which is triggered when a cc transaction is added to the chain.
+Note that cc contract validation code is activated only for transactions which has at least one cc input with the contract's eval code cryptocondition inside.
+It is alos important to understand that as cc contract's initial transaction might not have cc input at all, it never gets into the validation code. So it would be mined in the blockchain. If you still need to validate it you have to step back when validating the spending tx and also validate the initial tx. Plus, you cannot remove the initial tx from the chain if it turned out to be incorrect, so you just need to ignore it
+
+### CC contract architecture
 
 A cc contract is actually a c/c++ source file. The one part of is an rpc (remote procedure call) implementation code that either creates the contract's transactions or gets info about contract state (from existing transactions). So when you deploy your contract (actually adding its code to the Komodo source code) your rpc calls are added to komodo-cli client command line.
 
@@ -112,7 +117,7 @@ Here is some terms and keywords which are used in the cc documentation, develope
 
 ## Various issues I got into while developing my first cc contract
 ### Test chain mining issue
-On a test chain consisting from two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node for two-node test chains.
+On a test chain consisting of two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node for two-node test chains.
 
 
 ### Try not to do more than one AddNormalInputs call in one tx creation code
