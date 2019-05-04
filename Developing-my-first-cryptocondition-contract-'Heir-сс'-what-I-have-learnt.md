@@ -97,9 +97,12 @@ We can see on the diagram that cc transaction has one or more vins with cryptoco
 
 ### CC SDK
 
-Although officially not called yet as sdk there is a set of functions for cc contract development. Most of it is in CCtx.cpp, CCutils.cc, cc.cpp, eval.cpp source files.
+Although officially not called yet as SDK there is a set of functions for cc contract development. Most of it is in CCtx.cpp, CCutils.cc, cc.cpp, eval.cpp source files.
+I will describe most used functions in the next section.
 
 ## Heir cc development
+
+
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
