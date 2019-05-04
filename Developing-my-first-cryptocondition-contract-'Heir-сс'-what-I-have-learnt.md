@@ -34,10 +34,10 @@ What is a cryptocondition and why it is important?
 A cryptocondition in Komodo is basically a logical expression executed on electronic signatures and hashes of spending transactions and stored in transactions' scripts, plus a supporting c-library which allows to evaluate and check such expressions. 
 In wider sense, cryptoconditions is a technology which allows to build and evaluate complex logical expression based on results of cryptographic functions.
 
-Cryptocondition consists from two parts: a condition stored in the transaction (which to be spent) output's scriptPubKey and fulfillment which is in the spending transaction input's scriptSig. 
+Cryptocondition consists from two parts: a condition stored in the transaction (which to be spent) output's scriptPubKey and cryptocondition fulfillment which is in the spending transaction input's scriptSig. 
 The condition contains instructions and data to check cryptocondition (like pubkey).
 The fulfillment has instructions and data how to evaluate cryptocondition (for example, an instruction to check spending transaction signature, signature value to be checked and the pubkey to verify the signature). 
-When a tx which spends some tx cc output is validated its input's fulfillment is evaluated and the result is checked with the condition in the output of the tx which is to be spent.
+When a tx which spends some tx cc output is validated its input's cc fulfillment is evaluated and the result is checked with the condition in the output of the tx which is to be spent.
 
 The simplest cryptocondition is evaluating a electronic signature of spending transaction scriptsig and by that allowing to spend funds from some other transaction cc output. 
 You might ask why we need this because this is already a function of any blockchain. Yes, but there is the difference: when a transaction cryptocondition output is spent the cc contract code might enforce additional logic to validate this spending.
@@ -60,7 +60,7 @@ Or, it might be a server application that interacts to cc contract (that is, an 
 
 When a transaction is created in the framework of a cc contract it sends some value from address to address (pubkey) on its cc outputs plus some data in opreturn output.
 
-Yet another often used cc contract feature is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between cc contract users. Anyone might try to spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). But the spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker cc validation code may prohibit spending from such cc output.
+Yet another often used cc contract property is cc global address. Each cc contract is assigned its own global publicly known address for which its private key is also available to all. This address might be used for sharing funds between cc contract users. Anyone might try to spend funds from such global cc contract address (it is also called 'unspendable' address in cc codebase which probably means 'unspendable without validation'). But the spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker cc validation code may prohibit spending from such cc output.
 (Note that validation code might validate spending from any cc contract address, not only from the global cc address).
 
 ### CC contract structure
@@ -81,6 +81,12 @@ This eval code is actually a simple cryptocondition which is a byte value and is
 
 We can see on the diagram that cc transaction has one or more vins with cryptocondition fulfillment and one or more vouts with cryptoconditions. The tx has alo opreturn vout with contract data.
 
+### CC SDK
+
+Although officially not called yet as sdk there is a set of functions for cc contract development. Most of it is in CCtx.cpp, CCutils.cc, cc.cpp, eval.cpp source files.
+
+## Heir cc development
+
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
 
@@ -91,9 +97,10 @@ It allows to develop a small vin or vout validator programs independently on the
 
 ## Some terminology
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
-* cryptocondition, cc - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
-* cc inputs - tx inputs spending value from cc outputs 
-* cc outputs - tx outputs with cryptoconditions inside
+* cryptocondition - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
+* cc contract - custom consensus contract (rebranded cryptocondition contract)
+* cc input - tx cryptocondition input spending value from cc output
+* cc output - tx output with cryptocondition encoded
 * normal inputs - inputs spending value from normal tx outputs (not cryptocondition outputs)
 * normal outputs - not cryptocondition outputs but usual tx outputs like pubkey or pubkeyhash
 * 'opret', 'opreturn' - a special output item in transaction, usually the last one, which is prepended by OP_RETURN script opcode and therefore is never able to spend. We put user and contract data into it.
