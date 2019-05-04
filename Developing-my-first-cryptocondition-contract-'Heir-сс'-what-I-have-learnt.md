@@ -64,9 +64,9 @@ Yet another often used cc contract property is cc global address. Each cc contra
 A spending tx must pass through the cc contract validation code which enforces various rules for spending from this address. For instance, if a tx sent some amount to the global address to use it as a marker for future finding this transaction with a special API function, the cc validation code might capture and prohibit spending from such cc output.
 (Note that validation code might validate spending from any cc contract address, not only from the global cc address).
 
-So a cc contract has two parts: set of rpc functions for creation of cc contract transactions and validation code which is triggered when a cc transaction is added to the chain.
-Note that cc contract validation code is activated only for transactions which has at least one cc input with the contract's eval code cryptocondition inside.
-It is alos important to understand that as cc contract's initial transaction might not have cc input at all, it never gets into the validation code. So it would be mined in the blockchain. If you still need to validate it you have to step back when validating the spending tx and also validate the initial tx. Plus, you cannot remove the initial tx from the chain if it turned out to be incorrect, so you just need to ignore it.
+So a cc contract code has two parts: a set of rpc functions for creation of cc contract transactions and validation code which is triggered when a cc transaction is added to the chain.
+Note that cc contract validation code is activated only for the transactions which have at least one cc input with the contract's eval code cryptocondition inside the scriptSig.
+It is also important to understand that as cc contract's initial transaction might not have cc input at all, it never gets into the validation code. So it would be mined in the blockchain. If you still need to validate it you have to step back when validating the spending tx and also validate the initial tx. Plus, you cannot remove the initial tx from the chain if it turned out to be incorrect, so you just need to ignore it.
 The main purpose of validation code is to prevent inappropriate structure and spending of cc contract transaction,  especially if someone tries to create a tx bypassing the contract's rpc functions.
 
 That being said, for a cc contract development you would need:
@@ -98,11 +98,28 @@ We can see on the diagram that cc transaction has one or more vins with cryptoco
 ### CC SDK
 
 Although officially not called yet as SDK there is a set of functions for cc contract development. Most of it is in CCtx.cpp, CCutils.cc, cc.cpp, eval.cpp source files.
-I will describe most used functions in the next section.
+I will describe most used functions in the following section where I decompose Heir cc development.
 
 ## Heir cc development
 
+Let's define Heir cc transaction structure.
+Actually we need three transactions: an initial tx with which a user would create fund for inheritance, a tx for additional funding and a tx for spending funds by the owner or heir.
+I'll try to describe these tx structure with the semi-formal notation used in James Lee 'Mastering cryptocondition' book which allows to specify vins or vouts position in a tx and their description.
 
+fund coins transaction (initial):
+vins.*: normal inputs
+vout.0: funding CC 1of2 addr for the owner and heir
+vout.1: txfee for CC addr used as a marker
+vout.2: normal change
+vout.n-1: opreturn 'F' ownerpk heirpk inactivitytime heirname
+
+Here is some explanation of the notation
+'vins.*' means any number of inputs
+'normal' means usual, not cc inputs 
+'vout.0' means output with order number 0
+'vout.n-1' means the last vout in list (usually it is opreturn vout with contract data)
+So ower
+Note 'F' 
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
