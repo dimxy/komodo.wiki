@@ -4,7 +4,7 @@ But the whole scale of cc contracts features and opportunities were uncovered to
 
 Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they can do and how to develop them.
 
-I will also try to explain some internal properties of cryptoconditons because I believe most developers like me want to know internals :-)
+I will also try to explain some internal properties of cryptoconditons because I believe most developers like me want to know how everything is organized internally :-)
 
 It is supposed you are a c++ developer.
 For reading this article it is recommended that you have basic knowledge about bitcoin or Komodo blockchain, transaction structure and UXTO principle.  It is also good to know about script concept and especially OP_RETURN opcode as it plays important role in adding business logic to custom consensus contracts.
@@ -75,10 +75,11 @@ The other essential part of a cc contract is validation code. It will be uncover
 A unique 8-bit eval code is attached to each cc contract. It is used by komodo core transaction validation code to route transactions to a cc contract validation code, if a currently validated transaction is relevant to this contract.
 This eval code is actually a simple cryptocondition which is a byte value and is present in any transaction relevant to a cc contract.
 
+### CC transaction structure
 
-### CC contract transaction structure
+![](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v6.png)
 
-![](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v5.png)
+We can see on the diagram that cc transaction has one or more vins with cryptocondition fulfillment and one or more vouts with cryptoconditions. The tx has alo opreturn vout with contract data.
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
