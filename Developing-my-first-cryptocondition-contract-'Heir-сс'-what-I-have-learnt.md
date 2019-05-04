@@ -1,5 +1,5 @@
-When I joined Komodo team as a cryptocondition contract developer I was assigned my first task: to develop a simple cryptocondion contract 'Heir CC'. 
-My acquaintence with crypto conditions (now rebranded as custom consensus) began with reading James Lee's book "Mastering Cryptoconditions". I spent a weekend on reading it and got the common idea what cc contracts are. 
+When I joined Komodo team as a cryptocondition (now rebranded as custom consensus) contract developer I was assigned my first task: to develop a simple cryptocondion contract 'Heir CC'. 
+My acquaintence with crypto conditions began with reading James Lee's book "Mastering Cryptoconditions". I spent a weekend on reading it and got the common idea what cc contracts are. 
 But the whole scale of cc contracts features and opportunities were uncovered to me later when I implemented the validation code for my Heir cc.
 
 Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they can do and how to develop them.
