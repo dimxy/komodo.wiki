@@ -245,7 +245,17 @@ For adding normal inputs to the mutable transaction there is a corresponding fun
     CPubKey myPubkey = pubkey2pk(Mypubkey());   
     if (AddNormalinputs(mtx, myPubkey, amount+2*txfee , 60) > 0) { 
 ```
-The parameters passed to the AddNormalinputs are the tx itself, my pubkey, total value for the funding, marker and miners fee for which the function will add the required number of uxto from the user's wallet. The last parameter is uxto limit. 
+The parameters passed to the AddNormalinputs are the tx itself, my pubkey, total value for the funding, marker and miners fee for which the function will add the required number of uxto from the user's wallet. The last parameter is the limit of uxto to add. 
+
+Now let's add outputs to the transaction. Accordingly to our specification We need the two outputs: for the funding deposit and marker
+```
+        mtx.vout.push_back( MakeCC1of2vout(amount, myPubkey, heirPubkey) );        
+        mtx.vout.push_back( MakeCC1vout(EVAL_HEIR, txfee, cp->GetUnspendable()) );		
+```
+In this example we used two cc sdk functions for creating cryptocondition vouts. 
+MakeCC1of2vout creates a vout with a threshold=2 cryptocondition allowing to spend funds from this vout with either myPubkey (which would be the pubkey of the funds owner) or heir pubkey
+MakeCC1vout creates a vout with a simple cryptocondition which sends a txfee to cc Heir contract global address (returned by cp->GetUnspendable() call). 
+As we want to use this vout for retrieving heir cc contract plans we want this vout never to be spent. The cc heir validation code should  
 
 ```
 }
