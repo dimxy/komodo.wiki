@@ -314,8 +314,8 @@ Code example for finding the marked transaction:
 ```
     std::vector<std::pair<CAddressIndexKey, CAmount> > addressIndex;
     struct CCcontract_info *cp, C;
-    cp = CCinit(&C, EVAL_TOKENS);
-    SetCCtxids(addressIndex, cp->normaladdr,false);                      // find by old normal addr marker
+    cp = CCinit(&C, <some eval code>);
+    SetCCtxids(addressIndex, cp->normaladdr,false);                      
     for (std::vector<std::pair<CAddressIndexKey, CAmount> >::const_iterator it = addressIndex.begin(); it != addressIndex.end(); it++) 	{
         if( GetTransaction(it->first.txhash, vintx, hashBlock, false) ) {
             // check tx and add its txid to a list
@@ -323,7 +323,7 @@ Code example for finding the marked transaction:
     }
 ```
 You may find more examples how to find marked transactions in any cc contract standard list function.
-Note for SetCCtxids function to work komodod txindex parameter should be set to 1 (which is by default)
+Note for SetCCtxids() function to work, the komodod txindex parameter should be set to 1 (which is by default).
 
 ### Txidaddress pattern
 Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
