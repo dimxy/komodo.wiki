@@ -308,14 +308,13 @@ Earlier I wrote about the marker pattern. Here I'd like collect other useful pat
 Baton pattern allows to organize a single-linked list in a blockchain. Starting from the first tx in a list we may iterate the other transactions in the list and retrieve the values stored in their opreturns.
 
 ### Marker pattern
-Marker pattern is used to mark all similar transactions by sending some small value to a common fixed address (most commonly used is the cc global address).
+Marker pattern is used to mark all similar transactions by sending some small value to a common fixed address (most commonly it is a cc contract global address).
 Actually you can create either normal marker or cc marker for future finding the transactions.
 If you create a normal marker you cannot control that someone can spend the value from it (as cc global address private key is not a secret). As such marker could be spent you should use cc sdk function Settxids() function to retrieve all transaction with markers in the cc contract list function.
 
-
-As we want to use this vout for retrieving all the heir cc contract plans we want this vout never to be spent. The cc heir validation code should take care of it and discover and disable such tries.
-If you decide to use a cc marker you may disable its spending in the validation code. 
-In this case for retrieving transaction list you may use another cc sdk function SetCCunspents which returns a list of transactions with unspent outputs for some address. Plus, for this case, if you allow a controlled spending from it by for example with a burning tx you may have such burned tx hidden from the list of initial transactions.
+We may use another tecnique for marker and use an unspendable cc marker by using some value to a cc output into some known address. In this case for retrieving transaction list you may use another cc sdk function SetCCunspents which returns a list of transactions with unspent outputs for the appointed address.
+If you decide to use an unspendable cc marker you should disable its spending in the validation code otherwise as in some predefined way. If, for example, you allow spending from it by a burning tx you would have such burned markers hidden from the list of initial transactions.
+The cc contract validation code should disable unauthorised tries to spend such markers.
 An issue with the cc marker case which needs to be considered is if the cc global address is used for storing not only the marker value but other funds you would need to provide that the marker value . 
 
 Code example for finding the transactions marked with normal marker:
@@ -323,9 +322,11 @@ Code example for finding the transactions marked with normal marker:
     std::vector<std::pair<CAddressIndexKey, CAmount> > addressIndex;
     struct CCcontract_info *cp, C;
     cp = CCinit(&C, <some eval code>);
-    SetCCtxids(addressIndex, cp->normaladdr,false);                      
+    SetCCtxids(addressIndex, cp->normaladdr, false);                      
     for (std::vector<std::pair<CAddressIndexKey, CAmount> >::const_iterator it = addressIndex.begin(); it != addressIndex.end(); it++) 	{
-        if( GetTransaction(it->first.txhash, vintx, hashBlock, false) ) {
+        CTransaction vintx;
+        uint256 blockHash;
+        if( GetTransaction(it->first.txhash, vintx, blockHash, false) ) {
             // check tx and add its txid to a list
         }
     }
@@ -333,13 +334,28 @@ Code example for finding the transactions marked with normal marker:
 You may find more examples how to find marked transactions in any cc contract standard list function.
 Note for SetCCtxids() function to work, the komodod txindex parameter should be set to 1 (which is by default).
 
+Code example for finding trsactions markerd with an unspendable cc marker
+```
+    std::vector<std::pair<CAddressIndexKey, CAmount> > addressIndex;
+    struct CCcontract_info *cp, C;
+    cp = CCinit(&C, <some eval code>);
+    SetCCunspents(addressIndexCCMarker, cp->unspendableCCaddr,true);    // find by burnable validated cc addr marker
+    for (std::vector<std::pair<CAddressUnspentKey, CAddressUnspentValue> >::const_iterator it = addressIndexCCMarker.begin(); it != addressIndexCCMarker.end(); it++) {
+        CTransaction vintx;
+        uint256 blockHash;
+        if( GetTransaction(it->first.txhash, vintx, hashBlock, false) ) {
+            // check tx and add its txid to a list
+        }
+    }
+```
+
 ### Txidaddress pattern
 Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
 ```
 ```
 
 
-## Various issues I got into while developing my first cc contract
+## Various tip and trick in cc contract development
 ### Test chain mining issue
 On a test chain consisting of two nodes do not mine on both nodes - the chain might get out of sync. It is recommended to have only one miner node for two-node test chains.
 
@@ -355,5 +371,9 @@ If you really do not want to validate old transactions you might set up the chai
 if (strcmp(ASSETCHAINS_SYMBOL, "YOURCHAIN") == 0 && chainActive.Height() <= 501)
     return true;
 Use hidden `reconsiderblock` komodo-cli command to restart syncing from the block with the transaction which failed validation.
+
+### Deadlocks in validation code
+If komodod hangs in cc contract validation code you should know that some blockchain functions use locks and might cause deadlocks. You should check with this functions and use non-locking versions.
+An example of such function is GetTransaction(). Instead you should use myGetTransaction() or eval->GetConfirmed()
 
 _to be continued..._
