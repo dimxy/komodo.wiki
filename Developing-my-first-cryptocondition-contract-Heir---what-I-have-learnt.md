@@ -269,7 +269,7 @@ Finishing creation of the transaction by calling FinalizeCCTx with passing to it
 Also, if AddNormalinputs cannot find owner funds set error object.
 ```
         std::string rawhextx = FinalizeCCTx(0, cp, mtx, myPubkey, txfee,
-            CScript() << myPubkey << heirPubkey << inactivityTimeSec << heirName);
+            CScript() << E_MARSHAL(ss << (uint8_t)EVAL_HEIR << (uint8_t)'F' << myPubkey << heirPubkey << inactivityTimeSec << heirName));
         return rawhextx;
     }
     CCerror = "not enough coins for requested amount and txfee";
@@ -277,8 +277,9 @@ Also, if AddNormalinputs cannot find owner funds set error object.
 }
 ```
 Note that we do not need to add the normal change output here because this job is done by FinalizeCCTx.
+FinalizeCCTx also builds the transaction input scriptSigs (both normal and cryptocondition), adds signatures and returns signed transaction in hex.
 
-## Some terminology
+## Some used terminology
 
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
 * cryptocondition - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
