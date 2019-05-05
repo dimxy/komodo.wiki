@@ -1,6 +1,6 @@
-When I joined Komodo team as a cryptocondition (now rebranded as custom consensus) contract developer I was assigned my first task: to develop a simple cryptocondion contract 'Heir CC'. 
+When I joined Komodo team as a cryptocondition (now rebranded as custom consensus) contract developer I was assigned my first task: to develop a 'Heir cryptocondition contract'. 
 My acquaintence with crypto conditions began with reading James Lee's book "Mastering Cryptoconditions". I spent a weekend on reading it and got the common idea what cc contracts are. 
-But the whole scale of cc contracts features and opportunities were uncovered to me later when I implemented the validation code for my Heir cc.
+But the whole scale of cc contract features and opportunities were uncovered to me later when I implemented the validation code for my Heir cc contract.
 
 Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they can do and how to develop them.
 
@@ -106,7 +106,7 @@ I will describe most used functions in the following section where I decompose H
 In this section I describe development of a simplified version of my Heir cc contract.
 As I stated above we need to add new contract's eval code and global addresses, define heir cc contract transactions, implement the rpc interface and validation code.
 Adding new eval code and addresses is trivial and you might find in the 'Mastering Cryptocondions' JL's book.
-Let's start with defining Heir cc transaction structure.
+Let's continue with defining Heir cc contract transaction structure.
 
 ### Heir cc transactions
 
