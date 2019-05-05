@@ -208,12 +208,14 @@ Next convert params from UniValue to the basic c++ types. We also need to add ch
 ```
     CAmount amount = atof(params[0].get_str().c_str()) * COIN;  // convert to satoshis
     std::string name = params[1].get_str();
-    pubkey = ParseHex(params[2].get_str().c_str());
-    inactivitytime = atoll(params[3].get_str().c_str());
+    std::vector<uint8_t> vheirpubkey = ParseHex(params[2].get_str().c_str());
+    CPubKey heirpk = pubkey2pk(vheirpubkey);
+    int64_t inactivitytime = atoll(params[3].get_str().c_str());
 ```
+Note how to parse hex representation of the pubkey param and convert it to CPubKey object.
 And now time to call the heir cc contract code and return the created tx in hex, ready to send to the chain:
 ```
-   return HeirFund(amount, name, pubkey2pk(pubkey), inactivitytime);
+   return HeirFund(amount, name, heirpk, inactivitytime);
 }
 ```
 The params UniValue object is a special type for rpc calls and actually an array of Univalue objects.
