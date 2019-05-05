@@ -179,5 +179,6 @@ Use validation code logging and gdb debug to investigate which is the failing ru
 If you really do not want to validate old transactions you might set up the chain height at which a rule begin to action with the code like this:
 if (strcmp(ASSETCHAINS_SYMBOL, "YOURCHAIN") == 0 && chainActive.Height() <= 501)
     return true;
+Use hidden `reconsiderblock` komodo-cli command to restart syncing from the block with the transaction which failed validation.
 
 _to be continued..._
