@@ -97,7 +97,7 @@ We can see on the diagram that cc transaction has one or more cryptocondition in
 A cc input with cryptocondition contain the txid of a previous transaction which cc output is spent and a cryptocondition fulfillment which is evaluated when this tx is added to the blockchain. The previous tx cc output has the corresponding cryptocondition which value should match to the evaluated input cryptocondition fulfillment while validation occurs.
 The tx has also opreturn output with some contract data.
 
-### CC SDK
+### CC contract SDK
 
 Although officially not called yet as SDK there is a set of functions for cc contract development. Most of it is in CCtx.cpp, CCutils.cc, cc.cpp, eval.cpp source files.
 I will describe most used functions in the following section where I decompose Heir cc contract development process.
@@ -131,9 +131,9 @@ So by a funding transaction an owner creates a contract instance (a funding plan
 
 The main funding goes to vout.0. As we suppose that either the funds owner or heir might be able to spend the funds we use an advanced cryptocondition feature threshold of 2 (marked here as '1of2') which means that cryptocondition is fulfilled if a spending tx is signed by one of the two specified keys.
 
-Some fee is sent to vout.1 for use of it as a marker. Marker will be used to list all contract instances by a special sdk function. 
-
-Note that we would need to provide funding not only for the funding but for marker and some fee for miners. Usually we use a constant value of 10000 satoshis (0.0001 coin) for such fees.
+Some fee is sent to vout.1 for use of it as a marker. Marker will be used to list all created contract initial transactions by a special sdk function. 
+There is a normal change to return back to the owner's pubkey the extra value.
+Note that we would need to provide inputs not only for the funding but for the marker value and some fee for miners. Usually we use a constant value of 10000 satoshis (0.0001 coin) for such fees.
 
 Note 'F' letter (from 'fund') in the opreturn structure. By convention the first byte of any opreturn is eval code (omitted in the description above) and the second byte is transaction functional id.
 In the opreturn also stored owner and heir pubkeys, inactivity time (in secinds) and the descriptive name of this funding plan (contract instance). Inactivity time means that if no new funding was added or spent by the owner during this time then the heir is able to spend the funds.
@@ -149,7 +149,7 @@ Specification of the rest two transactions':
 
 This transaction add more funds on the vout with 1of2 cryptocondition from normal coin inputs.
 In the opreturn the txid of the initial transaction is added to bind this tx to this contract instance (funding plan).
-There is an additional flag HasHeirSpendingBegun, it is turned to true when the heir begins to spend the funding and therefore no need to wait again for the owner inactivity time. If this flag is still false the contract would not allow heir to spend funds until the inactivity time has passed. The cryptocondition itself does not allow to check this this so it is going to be the job for the Heir cc contract validation code. 
+There is an additional flag HasHeirSpendingBegun, which is turned to true when the Heir first time spends the inherited funding and therefore no need to wait ever again for the owner inactivity time. If this flag is still `false` the contract validation would not allow the Heir to spend funds unless the inactivity time has passed. The cryptocondition features  does not allow to check timing so it is going to be the job for the Heir cc contract validation code to check this. 
 
 Note also the functional id 'A' which marks this tx as 'add' funding transaction.
 
@@ -205,10 +205,10 @@ and check the rpc params' required number:
     // output help message if asked or params count is incorrect:
     if (fHelp || params.size() != 4 )
         throw runtime_error("heirfund funds heirname heirpubkey inactivitytime\n");
-    CCerror.clear(); // clear error object
+    CCerror.clear(); // clear global error object
 ```
 The UniValue object is a special type for passing data in rpc calls. Univalue params is actually an array of Univalue objects. We still need to convert them into usual c/c++ language types and pass to the contract implementation.
-Next convert the params from UniValue type to the basic c++ types. We also need to add checking the param values are correct 
+Next convert the params from UniValue type to the basic c++ types. 
 ```
     CAmount amount = atof(params[0].get_str().c_str()) * COIN;  // convert to satoshis
     std::string name = params[1].get_str();
@@ -216,12 +216,13 @@ Next convert the params from UniValue type to the basic c++ types. We also need 
     CPubKey heirpk = pubkey2pk(vheirpubkey);
     int64_t inactivitytime = atoll(params[3].get_str().c_str());
 ```
+We also need to add checking the converted param values are correct (what I ommitted in the sample), for example not negative or do not exceed some limit.
 Note how to parse hex representation of the pubkey param and convert it to CPubKey object.
 
 And now time to call the heir cc contract code and pass the returned created tx in hexademical representation to the caller, ready to be sent to the chain:
 ```
    UniValue result = HeirFund(amount, name, heirpk, inactivitytime);
-   RETURN_IF_ERROR(CCerror);  // macro to throw runtime_error if CCerror is set
+   RETURN_IF_ERROR(CCerror);  // use a macro to throw runtime_error if CCerror is set in HeirFund()
    return result;
 }
 ```
@@ -264,8 +265,8 @@ MakeCC1vout creates a vout with a simple cryptocondition which sends a txfee to 
 You will always need some kind of marker for any cc contract at least for the initial transaction, otherwise you might lose contract's data in blockchain.
 We may call this as **marker pattern** in cc development. See more about the marker pattern later in the CC contract patterns section.
 
-Finishing creation of the transaction 
-and reporting error if the owner does have funds.
+Finishing creation of the transaction by calling FinalizeCCTx with passing to it the mtx object, the owner pubkey, txfee amount and just created opreturn object with the contract data.
+If AddNormalinputs cannot find owner funds set error object.
 ```
         std::string rawhextx = FinalizeCCTx(0, cp, mtx, myPubkey, txfee,
             CScript() << myPubkey << heirPubkey << inactivityTimeSec << heirName);
@@ -275,6 +276,7 @@ and reporting error if the owner does have funds.
     return std::string("");
 }
 ```
+Note that we do not need to add the normal change output in this case because this job is done by FinalizeCCTx.
 
 ### Contract architecture (todo...)
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
