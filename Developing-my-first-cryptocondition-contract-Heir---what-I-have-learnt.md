@@ -278,13 +278,6 @@ Also, if AddNormalinputs cannot find owner funds set error object.
 ```
 Note that we do not need to add the normal change output here because this job is done by FinalizeCCTx.
 
-### Contract architecture (todo...)
-My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
-
-### Contract validation code (todo...)
-For validation of Heir cc contract tx I implemented a small object-oriented 'chain of responsibility' framework.
-It allows to develop a small vin or vout validator programs independently on the tx structure and set up binding of the validators to tx vin/vout and vintx vout structure. It also provides re-use of validators.
-
 ## Some terminology
 
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
@@ -378,5 +371,13 @@ Use hidden `reconsiderblock` komodo-cli command to restart syncing from the bloc
 ### Deadlocks in validation code
 If komodod hangs in cc contract validation code you should know that some blockchain functions use locks and might cause deadlocks. You should check with this functions and use non-locking versions.
 An example of such function is GetTransaction(). Instead you should use myGetTransaction() or eval->GetConfirmed()
+
+## TODO
+### Contract architecture expansion
+My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
+
+### Contract validation code description
+For validation of Heir cc contract tx I implemented a small object-oriented 'chain of responsibility' framework.
+It allows to develop a small vin or vout validator programs independently on the tx structure and set up binding of the validators to tx vin/vout and vintx vout structure. It also provides re-use of validators.
 
 _to be continued..._
