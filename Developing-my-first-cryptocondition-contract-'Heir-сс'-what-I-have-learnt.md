@@ -104,16 +104,22 @@ I will describe most used functions in the following section where I decompose H
 
 ## Heir cc development
 
-Let's define Heir cc transaction structure.
+As I stated above we need to add new contract's eval code and global addresses, define heir cc contract transactions, implement the rpc interface and validation code.
+Adding new eval code and addresses is trivial and you might find in the 'Mastering Cryptocondions' JL's book.
+Let's start with defining Heir cc transaction structure.
+
+### Heir cc transactions
+
 Actually we need three transactions: an initial tx with which a user would create fund for inheritance, a tx for additional funding and a tx for spending funds by the owner or heir.
 I'll try to describe these tx structure with the semi-formal notation used in James Lee 'Mastering cryptocondition' book which allows to specify vins or vouts position in a tx and their description.
 
 fund coins transaction (initial):
-vins.*: normal inputs
-vout.0: funding CC 1of2 addr for the owner and heir
-vout.1: txfee for CC addr used as a marker
-vout.2: normal change
-vout.n-1: opreturn 'F' ownerpk heirpk inactivitytime heirname
+
+* vins.*: normal inputs
+* vout.0: funding CC 1of2 addr for the owner and heir
+* vout.1: txfee for CC addr used as a marker
+* vout.2: normal change
+* vout.n-1: opreturn 'F' ownerpk heirpk inactivitytime heirname
 
 Here is some explanation of the notation:
 * 'vins.*' means any number of inputs
@@ -126,15 +132,28 @@ Note 'F' letter (from 'fund') in the opreturn structure. By convention the first
 In the opreturn also stored owner and heir pubkeys, inactivity time (in secinds) and the descriptive name of this funding plan (contract instance). Inactivity time means that if no new funding was added or spent by the owner during this time then the heir is able to spend the funds.
 Main funding goes to vout.0. As we suppose either the funds owner or heir might be able to spend the funds we use an advanced cryptocondition feature threshold of 2 (marked here as '1of2') which means that cryptocondition is fulfilled if  spending tx is signed by one of the two specified keys.
 
-
 Specification of the rest two transactions':
 
 add coins transaction:
 
-vins.*: normal inputs
-vout.0: funding CC 1of2 addr for the owner and heir
-vout.1: normal change
-vout.n-1: opreturn 'A' fundingtx
+* vins.*: normal inputs
+* vout.0: funding CC 1of2 addr for the owner and heir
+* vout.1: normal change
+* vout.n-1: opreturn 'A' fundingtxid HasHeirSpendingBegun
+
+This transaction add more funds on the vout with 1of2 cryptocondition
+In the opreturn the txid of the initial transaction is added to bind this tx to this contract instance (funding plan).
+There is an additional flag HasHeirSpendingBegun, it is turned to true when the heir begins to spend the funding and therefore no need to wait again for the owner inactivity time.
+Note also the functional id 'A' which marks this 'add' funding transaction
+
+claim coins transaction:
+
+* vin.0: normal input txfee
+* vin.1+: input from CC 1of2 addr
+* vout.0: normal output to owner or heir address
+* vout.1: change to CC 1of2 addr
+* vout.2: change to user's addr from txfee input if any
+* vout.n-1: opreturn 'C' ownerpk heirpk inactivitytime fundingtx
 
 
 
