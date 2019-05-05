@@ -188,19 +188,35 @@ An rpc function implementation is actually two-level.
 The first level is short rpc function itself like `heirfund`. Its body is added in an rpc source file in rpc/ subdirectory. It is short and just check rpc parameters and forward the call to actual implementation.
 I created it in the rpc/wallet.cpp file although seems it is better to create a new rpc source file.
 
-`UniValue heirfund(const UniValue& params, bool fHelp)`
-`{`
-`   //check that the wallet and heir cc contract are available:`
-`   if (!EnsureWalletIsAvailable(fHelp))`
-`       return NullUniValue;`
-`   if (ensure_CCrequirements(EVAL_HEIR) < 0)`
-`       throw runtime_error("to use CC contracts, you need to launch daemon with valid -pubkey= for an address in your wallet\n");`
-`   // output help message if asked or params count is incorrect:`
-`   if (fHelp || params.size() != 5 )`
-`      throw runtime_error("heirfund txfee funds heirname heirpubkey inactivitytime\n");`
+First rpc-level implementation
+```
+UniValue heirfund(const UniValue& params, bool fHelp)
+{
+```
+Check that the wallet and heir cc contract are available
+and check the rpc params number:
+```
+   if (!EnsureWalletIsAvailable(fHelp))
+       return NullUniValue;
+   if (ensure_CCrequirements(EVAL_HEIR) < 0)
+       throw runtime_error("to use CC contracts, you need to launch daemon with valid -pubkey= for an address in your wallet\n");
+   // output help message if asked or params count is incorrect:
+   if (fHelp || params.size() != 4 )
+      throw runtime_error("heirfund funds heirname heirpubkey inactivitytime\n");
+```
+Next chech the params and convert them from UniValue to the basic c++ types
+```
+   // ...
+```
+And now time to call the heir cc contract code and return the created tx in hex, ready to send to the chain:
+   return HeirFund(amount, name, pubkey2pk(pubkey), inactivitytime);
+}
+```
+The params UniValue object is a special type for rpc calls and actually an array of Univalue objects.
+We still need to convert them into usual c-language types and pass to the contract implementation
 
 The second level is located in the heir cc contract source file src/heir.cpp.
-
+Here is the implementation of
 
 
 
