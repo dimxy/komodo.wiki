@@ -175,17 +175,29 @@ where 'amount' is coins going to the initial tx vout.1, 'name' is some descripti
 Now let's write some code for this rpc.
 
 To add new command to komodo-cli we need to change source file src/server.cpp: add a new element to vRPCCommands array:
+
 	{ "heir",       "heirfund",   &heirfund,      true },
+
 where "heir" is a common name for all heir contract rpcs
 "heirfund" is the name of the new command and &heirfund is the address of rpc interface function,
 true means that the command description will be shown in the help command output ('false' is to hide it)
 
+It is also necessary to add `heirfund` rpc function definition into the rpc/server.h source file.
+
+An rpc function implementation is actually two-level.
+The first level is short rpc function itself like `heirfund`. Its body is added in an rpc source file in rpc/ subdirectory. It is short and just check rpc parameters and forward the call to actual implementation.
+I created it in the rpc/wallet.cpp file although seems it is better to create a new rpc source file.
+
+The second level is located in the heir cc conract source file src/heir.cpp.
 
 
-### Contract architecture (todo)
+
+
+
+### Contract architecture (todo...)
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
 
-### Contract validation code (todo)
+### Contract validation code (todo...)
 For validation of Heir cc contract tx I implemented a small object-oriented 'chain of responsibility' framework.
 It allows to develop a small vin or vout validator programs independently on the tx structure and set up binding of the validators to tx vin/vout and vintx vout structure. It also provides re-use of validators.
 
