@@ -347,8 +347,6 @@ For CCunspents function to work komodod init parameters `addressindex` and `spen
 
 ### Txidaddress pattern
 Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
-```
-```
 
 
 ## Various tip and trick in cc contract development
