@@ -121,8 +121,24 @@ Here is some explanation of the notation:
 * 'vout.0' means an output with order number 0
 * 'vout.n-1' means the last vout in list (usually it is opreturn vout with contract data)
 
-So by a fund transaction owner creates a contract instance and deposits some fund. 
-Note 'F' letter (from 'fund') in the opreturn structure. By convention first byte of any opreturn is eval code (omitted in te description here) and second byte is the transaction functional id.
+So by a funding transaction an owner creates a contract instance (a funding plan) and deposits some fund. 
+Note 'F' letter (from 'fund') in the opreturn structure. By convention the first byte of any opreturn is eval code (omitted in the description above) and the second byte is transaction functional id.
+In the opreturn also stored owner and heir pubkeys, inactivity time (in secinds) and the descriptive name of this funding plan (contract instance). Inactivity time means that if no new funding was added or spent by the owner during this time then the heir is able to spend the funds.
+Main funding goes to vout.0. As we suppose either the funds owner or heir might be able to spend the funds we use an advanced cryptocondition feature threshold of 2 (marked here as '1of2') which means that cryptocondition is fulfilled if  spending tx is signed by one of the two specified keys.
+
+
+Specification of the rest two transactions':
+
+add coins transaction:
+
+vins.*: normal inputs
+vout.0: funding CC 1of2 addr for the owner and heir
+vout.1: normal change
+vout.n-1: opreturn 'A' fundingtx
+
+
+
+
 
 ### Contract architecture
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
