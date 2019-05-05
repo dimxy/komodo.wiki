@@ -91,7 +91,7 @@ This eval code is actually a simple cryptocondition which is a byte value and is
 ### CC transaction structure
 Here on the diagram is a cc contract transaction structure sample.
 
-![](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v6.png)
+![cc tx structure](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v6.png)
 
 We can see on the diagram that cc transaction has one or more cryptocondition inputs (or vins) and one or more cryptocondition outputs (or vouts). 
 A cc input with cryptocondition contain the txid of a previous transaction which cc output is spent and a cryptocondition fulfillment which is evaluated when this tx is added to the blockchain. The previous tx cc output has the corresponding cryptocondition which value should match to the evaluated input cryptocondition fulfillment while validation occurs.
@@ -291,6 +291,21 @@ Here is some terms and keywords which are used in the cc documentation, develope
 * 'unspendable' address - the global cc contract address, for which its public and private key are commonly known. It is used for conditionally sharing funds between contract users. As its private key is not a secret theoretically, anyone can request spending value from this address, but cc contract validation code might and usually does apply various business logic conditions and checks about who can spend the funds from the and what he or she should provide to be able to do this (usually the spending transaction and/or its previous transactions are checked)
 * vin - input or array of inputs in transaction structure (tx.vin)
 * vout - output or array of outputs in transaction structure (tx.vout)
+
+## CC contract patterns
+
+Earlier I wrote about the marker pattern. Here I'd like collect other useful patterns (including the marker pattern too) which could be used in the development of custom consensus contracts.
+
+### Baton pattern
+Baton pattern allows to organize a single-linked list in a blockchain. Starting from the first tx in a list we may iterate other transactions and retrieve the values stored in their opreturns.
+
+### Marker pattern
+Marker 
+
+### Txidaddress pattern
+Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
+
+
 
 ## Various issues I got into while developing my first cc contract
 ### Test chain mining issue
