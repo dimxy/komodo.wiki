@@ -47,10 +47,9 @@ Anyway, such a simple cryptocondition is only a basic feature.
 Cryptoconditions allows to do more. For example, another often used cryptocondition is a threshold of N which evaluates to true if a spending tx is signed with one of N possible keys. Also, application validation is possible for this too. In heir cc description further in this doc we will see what validation would allow.
 
 Cryptocondition might be a tree of subconditions which allows to build complex cryptoconditions.
-I might say that cryptoconditions is very advanced development of basic bitcoin script security features like publi hash.
+I might say that cryptoconditions technology is very advanced development of basic bitcoin script security features like pubkey or pubkey hash scripts.
 
 We now know that in Komodo there might be advanced transactions having cryptocondition inputs and outputs. Later we will know that such transactions are attached to some cc contract by a eval code stored in tx cryptocondition inputs and outputs.
-
 
 ### CC contract features
 
@@ -90,10 +89,13 @@ A unique 8-bit eval code is attached to each cc contract. It is used by komodo c
 This eval code is actually a simple cryptocondition which is a byte value and is present in any transaction relevant to a cc contract.
 
 ### CC transaction structure
+Here on the diagram is a cc contract transaction structure sample.
 
 ![](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v6.png)
 
-We can see on the diagram that cc transaction has one or more vins with cryptocondition fulfillment and one or more vouts with cryptoconditions. The tx has alo opreturn vout with contract data.
+We can see on the diagram that cc transaction has one or more cryptocondition inputs and one or more outputs with cryptoconditions. 
+A cc input with cryptocondition contain the txid of a previous transaction which cc output is spent and cryptocondition fulfillment which is evaluated when this tx is added to the blockchain. The previous tx cc output has corresponding cryptocondition which value should match to the evaluated input cryptocondition fulfillment.
+The tx has also opreturn output with some contract data.
 
 ### CC SDK
 
@@ -131,6 +133,7 @@ It allows to develop a small vin or vout validator programs independently on the
 
 
 ## Some terminology
+
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
 * cryptocondition - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
 * cc contract - custom consensus contract (rebranded cryptocondition contract)
