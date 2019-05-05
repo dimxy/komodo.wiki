@@ -149,8 +149,9 @@ add coins transaction:
 
 This transaction add more funds on the vout with 1of2 cryptocondition from normal coin inputs.
 In the opreturn the txid of the initial transaction is added to bind this tx to this contract instance (funding plan).
-There is an additional flag HasHeirSpendingBegun, it is turned to true when the heir begins to spend the funding and therefore no need to wait again for the owner inactivity time.
-Note also the functional id 'A' which marks this 'add' funding transaction
+There is an additional flag HasHeirSpendingBegun, it is turned to true when the heir begins to spend the funding and therefore no need to wait again for the owner inactivity time. If this flag is still false the contract would not allow heir to spend funds until the inactivity time has passed. The cryptocondition itself does not allow to check this this so it is going to be the job for the Heir cc contract validation code. 
+
+Note also the functional id 'A' which marks this tx as 'add' funding transaction.
 
 claim coins transaction:
 
@@ -163,6 +164,13 @@ claim coins transaction:
 
 This tx allows to spend funds by either the funds owner or heir. 
 Note the functional id 'C' in the opreturn. The other opreturn data are the same as in the 'add' ('A') transaction.
+
+### Heir cc contract rpc implementation
+Now let's develop rpc functions  to create the transactions describe in the previous section.
+
+To make a rpc call we would need its name and parameters. For our initial tx I chose the name of heirfund and the parameter go straight from the tx structure:
+```heirfund amount name heirpubkey inactivitytime```
+where 'amount' is coins going to the initial tx vout.1, 'name' is some description, 'heirpubkey' is heir pubkey and 'inactivitytime' is in seconds.
 
 
 
