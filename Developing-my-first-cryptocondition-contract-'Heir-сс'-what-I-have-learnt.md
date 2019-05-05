@@ -332,14 +332,14 @@ Code example for finding the transactions marked with normal marker:
     }
 ```
 You may find more examples how to find marked transactions in any cc contract standard list function.
-Note for SetCCtxids() function to work, the komodod txindex parameter should be set to 1 (which is by default).
+Note for SetCCtxids() function to work, the komodod `txindex` init parameter should be set to 1 (which is by default).
 
-Code example for finding trsactions markerd with an unspendable cc marker
+Code example for finding transactions marked with an unspendable cc marker:
 ```
     std::vector<std::pair<CAddressIndexKey, CAmount> > addressIndex;
     struct CCcontract_info *cp, C;
     cp = CCinit(&C, <some eval code>);
-    SetCCunspents(addressIndexCCMarker, cp->unspendableCCaddr,true);    // find by burnable validated cc addr marker
+    SetCCunspents(addressIndexCCMarker, cp->unspendableCCaddr, true);    
     for (std::vector<std::pair<CAddressUnspentKey, CAddressUnspentValue> >::const_iterator it = addressIndexCCMarker.begin(); it != addressIndexCCMarker.end(); it++) {
         CTransaction vintx;
         uint256 blockHash;
@@ -348,6 +348,7 @@ Code example for finding trsactions markerd with an unspendable cc marker
         }
     }
 ```
+For CCunspents function to work komodod init parameters `addressindex` and `spentindex` should be both set to '1'
 
 ### Txidaddress pattern
 Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
