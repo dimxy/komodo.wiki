@@ -88,7 +88,7 @@ The other essential part of a cc contract is validation code. It will be uncover
 A unique 8-bit eval code is attached to each cc contract. It is used by komodo core transaction validation code to route transactions to a cc contract validation code, if a currently validated transaction is relevant to this contract.
 This eval code is actually a simple cryptocondition which is a byte value and is present in any transaction relevant to a cc contract.
 
-### CC transaction structure
+### CC contract transaction structure
 Here on the diagram is a cc contract transaction structure sample.
 
 ![cc tx structure](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v6.png)
