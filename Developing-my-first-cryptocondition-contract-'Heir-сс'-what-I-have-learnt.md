@@ -205,6 +205,7 @@ and check the rpc params' required number:
     // output help message if asked or params count is incorrect:
     if (fHelp || params.size() != 4 )
         throw runtime_error("heirfund funds heirname heirpubkey inactivitytime\n");
+    CCerror.clear(); // clear error object
 ```
 The UniValue object is a special type for passing data in rpc calls. Univalue params is actually an array of Univalue objects. We still need to convert them into usual c/c++ language types and pass to the contract implementation.
 Next convert the params from UniValue type to the basic c++ types. We also need to add checking the param values are correct 
@@ -219,13 +220,15 @@ Note how to parse hex representation of the pubkey param and convert it to CPubK
 
 And now time to call the heir cc contract code and pass the returned created tx in hexademical representation to the caller, ready to be sent to the chain:
 ```
-   return HeirFund(amount, name, heirpk, inactivitytime);
+   UniValue result = HeirFund(amount, name, heirpk, inactivitytime);
+   RETURN_IF_ERROR(CCerror);  // macro to throw runtime_error if CCerror is set
+   return result;
 }
 ```
 
-The second level is located in the heir cc contract source file src/heir.cpp.
-Here is the structure of the heirfund rpc implementation.
-First, we need to create a mutable version of transaction object.
+The second implementation level is located in the heir cc contract source file src/heir.cpp.
+Here is the skeleton of the heirfund rpc implementation.
+First, we need to create a mutable version of a transaction object.
 ```
 UniValue HeirFund(int64_t amount, std::string heirName, CPubKey heirPubkey, int64_t inactivityTimeSec)
 {
@@ -240,15 +243,15 @@ Declare and initialize an CCcontract_info object with heir cc contract variables
 Next we need to add inputs to transaction enough to make deposit of the amount to the heir fund, marker and miners
 Let's use a constant fee = 10000 sat.
 We need the pubkey from the komodod -pubkey param.
-For adding normal inputs to the mutable transaction there is a corresponding function in the cc SDK. Its is 
+For adding normal inputs to the mutable transaction there is a corresponding function in the cc SDK. 
 ```
     const int64_t txfee = 10000;
     CPubKey myPubkey = pubkey2pk(Mypubkey());   
     if (AddNormalinputs(mtx, myPubkey, amount+2*txfee , 60) > 0) { 
 ```
-The parameters passed to the AddNormalinputs are the tx itself, my pubkey, total value for the funding, marker and miners fee for which the function will add the required number of uxto from the user's wallet. The last parameter is the limit of uxto to add. 
+The parameters passed to the AddNormalinputs() are the tx itself, my pubkey, total value for the funding amount, marker and miners fee, for which the function will add the necessary number of uxto from the user's wallet. The last parameter is the limit of uxto to add. 
 
-Now let's add outputs to the transaction. Accordingly to our specification We need the two outputs: for the funding deposit and marker
+Now let's add outputs to the transaction. Accordingly to our specification we need the two outputs: for the funding deposit and marker
 ```
         mtx.vout.push_back( MakeCC1of2vout(amount, myPubkey, heirPubkey) );
         mtx.vout.push_back( MakeCC1vout(EVAL_HEIR, txfee, cp->GetUnspendable()) );
