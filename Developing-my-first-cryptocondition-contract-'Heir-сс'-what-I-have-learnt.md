@@ -206,7 +206,8 @@ and check the rpc params' required number:
     if (fHelp || params.size() != 4 )
         throw runtime_error("heirfund funds heirname heirpubkey inactivitytime\n");
 ```
-Next convert params from UniValue to the basic c++ types. We also need to add checking the param values are correct 
+The UniValue object is a special type for passing data in rpc calls. Univalue params is actually an array of Univalue objects. We still need to convert them into usual c/c++ language types and pass to the contract implementation.
+Next convert the params from UniValue type to the basic c++ types. We also need to add checking the param values are correct 
 ```
     CAmount amount = atof(params[0].get_str().c_str()) * COIN;  // convert to satoshis
     std::string name = params[1].get_str();
@@ -216,13 +217,11 @@ Next convert params from UniValue to the basic c++ types. We also need to add ch
 ```
 Note how to parse hex representation of the pubkey param and convert it to CPubKey object.
 
-And now time to call the heir cc contract code and return the created tx in hex, ready to send to the chain:
+And now time to call the heir cc contract code and pass the returned created tx in hexademical representation to the caller, ready to be sent to the chain:
 ```
    return HeirFund(amount, name, heirpk, inactivitytime);
 }
 ```
-The params UniValue object is a special type for rpc calls and actually an array of Univalue objects.
-We still need to convert them into usual c/c++ language types and pass to the contract implementation
 
 The second level is located in the heir cc contract source file src/heir.cpp.
 Here is the structure of the heirfund rpc implementation.
