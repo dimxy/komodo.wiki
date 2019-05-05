@@ -306,14 +306,29 @@ Here is some terms and keywords which are used in the cc documentation, develope
 Earlier I wrote about the marker pattern. Here I'd like collect other useful patterns (including the marker pattern too) which could be used in the development of custom consensus contracts.
 
 ### Baton pattern
-Baton pattern allows to organize a single-linked list in a blockchain. Starting from the first tx in a list we may iterate other transactions and retrieve the values stored in their opreturns.
+Baton pattern allows to organize a single-linked list in a blockchain. Starting from the first tx in a list we may iterate the other transactions in the list and retrieve the values stored in their opreturns.
 
 ### Marker pattern
-Marker pattern is used to mark all similar transactions by sending some small value to a common fixed address (most commonly used is the cc global address)
+Marker pattern is used to mark all similar transactions by sending some small value to a common fixed address (most commonly used is the cc global address).
+Code example for finding the marked transaction:
+```
+    std::vector<std::pair<CAddressIndexKey, CAmount> > addressIndex;
+    struct CCcontract_info *cp, C;
+    cp = CCinit(&C, EVAL_TOKENS);
+    SetCCtxids(addressIndex, cp->normaladdr,false);                      // find by old normal addr marker
+    for (std::vector<std::pair<CAddressIndexKey, CAmount> >::const_iterator it = addressIndex.begin(); it != addressIndex.end(); it++) 	{
+        if( GetTransaction(it->first.txhash, vintx, hashBlock, false) ) {
+            // check tx and add its txid to a list
+        }
+    }
+```
+You may find more examples how to find marked transactions in any cc contract standard list function.
+Note for SetCCtxids function to work komodod txindex parameter should be set to 1 (which is by default)
 
 ### Txidaddress pattern
 Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
-
+```
+```
 
 
 ## Various issues I got into while developing my first cc contract
