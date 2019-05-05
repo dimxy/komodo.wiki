@@ -194,7 +194,7 @@ UniValue heirfund(const UniValue& params, bool fHelp)
 {
 ```
 Check that the wallet and heir cc contract are available
-and check the rpc params number:
+and check the rpc params' required number:
 ```
     if (!EnsureWalletIsAvailable(fHelp))
         return NullUniValue;
@@ -213,19 +213,43 @@ Next convert params from UniValue to the basic c++ types. We also need to add ch
     int64_t inactivitytime = atoll(params[3].get_str().c_str());
 ```
 Note how to parse hex representation of the pubkey param and convert it to CPubKey object.
+
 And now time to call the heir cc contract code and return the created tx in hex, ready to send to the chain:
 ```
    return HeirFund(amount, name, heirpk, inactivitytime);
 }
 ```
 The params UniValue object is a special type for rpc calls and actually an array of Univalue objects.
-We still need to convert them into usual c-language types and pass to the contract implementation
+We still need to convert them into usual c/c++ language types and pass to the contract implementation
 
 The second level is located in the heir cc contract source file src/heir.cpp.
-Here is the implementation of
+Here is the structure of the heirfund rpc implementation.
+First, we need to create a mutable version of transaction object.
+```
+UniValue HeirFund(int64_t amount, std::string heirName, CPubKey heirPubkey, int64_t inactivityTimeSec)
+{
+    CMutableTransaction mtx = CreateNewContextualCMutableTransaction(Params().GetConsensus(), komodo_nextheight());
+```
 
+Declare and initialize an CCcontract_info object with heir cc contract variables like cc global address, global private key etc.
+```
+    struct CCcontract_info *cp, C;
+    cp = CCinit(&C, EVAL_HEIR);
+```
+Next we need to add inputs to transaction enough to make deposit of the amount to the heir fund, marker and miners
+Let's use a constant fee = 10000 sat.
+We need the pubkey from the komodod -pubkey param.
+For adding normal inputs to the mutable transaction there is a corresponding function in the cc SDK. Its is 
+```
+    const int64_t txfee = 10000;
+    CPubKey myPubkey = pubkey2pk(Mypubkey());   
+    if (AddNormalinputs(mtx, myPubkey, amount+2*txfee , 60) > 0) { 
+```
+The parameters passed to the AddNormalinputs are the tx itself, my pubkey, total value for the funding, marker and miners fee for which the function will add the required number of uxto from the user's wallet. The last parameter is uxto limit. 
 
-
+```
+}
+```
 
 ### Contract architecture (todo...)
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
