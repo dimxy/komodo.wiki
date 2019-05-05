@@ -100,10 +100,10 @@ The tx has also opreturn output with some contract data.
 ### CC SDK
 
 Although officially not called yet as SDK there is a set of functions for cc contract development. Most of it is in CCtx.cpp, CCutils.cc, cc.cpp, eval.cpp source files.
-I will describe most used functions in the following section where I decompose Heir cc development.
+I will describe most used functions in the following section where I decompose Heir cc contract development process.
 
-## Heir cc development
-
+## Heir cc contract development
+In this section I describe development of a simplified version of my Heir cc contract.
 As I stated above we need to add new contract's eval code and global addresses, define heir cc contract transactions, implement the rpc interface and validation code.
 Adding new eval code and addresses is trivial and you might find in the 'Mastering Cryptocondions' JL's book.
 Let's start with defining Heir cc transaction structure.
@@ -260,14 +260,9 @@ In this example we used two cc sdk functions for creating cryptocondition vouts.
 
 MakeCC1of2vout creates a vout with a threshold=2 cryptocondition allowing to spend funds from this vout with either myPubkey (which would be the pubkey of the funds owner) or heir pubkey
 
-MakeCC1vout creates a vout with a simple cryptocondition which sends a txfee to cc Heir contract global address (returned by cp->GetUnspendable() call). As we want to use this vout for retrieving heir cc contract plans we want this vout never to be spent. The cc heir validation code should take care of it and discover and disable such tries.
-You will always need some kind of marker at least in an cc contract initial transaction, otherwise you might lose it in blockchain. We may call it a **marker pattern** in cc development. Actually you can create either normal marker or cc marker (like here) for future finding the transactions.
-If you create a normal marker you cannot control that someone my spend value from it (as cc global address private key is not a secret). As it might be spent you should use cc sdk function Settxids() function to retrieve all transaction with markers in the cc contract list function.
-
-If you decide to use a cc marker you may disable its spending in the validation code. 
-In this case for retrieving transaction list you may use another cc sdk function SetCCunspents which returns a list of transactions with unspent outputs for some address. Plus, for this case, if you allow a controlled spending from it by for example with a burning tx you may have such burned tx hidden from the list of initial transactions.
-An issue with the cc marker case which needs to be considered is if the cc global address is used for storing not only the marker value but other funds you would need to provide that the marker value . 
-
+MakeCC1vout creates a vout with a simple cryptocondition which sends a txfee to cc Heir contract global address (returned by cp->GetUnspendable() function call). We need this output to be able to find all the created heir funding plans. 
+You will always need some kind of marker for any cc contract at least for the initial transaction, otherwise you might lose contract's data in blockchain.
+We may call this as **marker pattern** in cc development. See more about the marker pattern later in the CC contract patterns section.
 
 Finishing creation of the transaction 
 and reporting error if the owner does have funds.
@@ -297,8 +292,9 @@ Here is some terms and keywords which are used in the cc documentation, develope
 * cc output - tx output with cryptocondition encoded
 * normal inputs - inputs spending value from normal tx outputs (not cryptocondition outputs)
 * normal outputs - not cryptocondition outputs but usual tx outputs like pubkey or pubkeyhash
-* 'opret', 'opreturn' - a special output item in transaction, usually the last one, which is prepended by OP_RETURN script opcode and therefore is never able to spend. We put user and contract data into it.
-* tx, txn - transaction
+* opreturn, opret - a special output item in transaction, usually the last one, which is prepended by OP_RETURN script opcode and therefore is never able to spend. We put user and contract data into it.
+* plan - an instance of cc contract data, that is, a set of all the relevant transactions, usually beginning from an initial tx whose txid serves a whole plan's id. Any cc contract has a list function to return a list of all the created plans.
+* tx, txn - short of `transaction`
 * txid - transaction id, a hash of a transaction
 * 'unspendable' address - the global cc contract address, for which its public and private key are commonly known. It is used for conditionally sharing funds between contract users. As its private key is not a secret theoretically, anyone can request spending value from this address, but cc contract validation code might and usually does apply various business logic conditions and checks about who can spend the funds from the and what he or she should provide to be able to do this (usually the spending transaction and/or its previous transactions are checked)
 * vin - input or array of inputs in transaction structure (tx.vin)
@@ -313,7 +309,16 @@ Baton pattern allows to organize a single-linked list in a blockchain. Starting 
 
 ### Marker pattern
 Marker pattern is used to mark all similar transactions by sending some small value to a common fixed address (most commonly used is the cc global address).
-Code example for finding the marked transaction:
+Actually you can create either normal marker or cc marker for future finding the transactions.
+If you create a normal marker you cannot control that someone can spend the value from it (as cc global address private key is not a secret). As such marker could be spent you should use cc sdk function Settxids() function to retrieve all transaction with markers in the cc contract list function.
+
+
+As we want to use this vout for retrieving all the heir cc contract plans we want this vout never to be spent. The cc heir validation code should take care of it and discover and disable such tries.
+If you decide to use a cc marker you may disable its spending in the validation code. 
+In this case for retrieving transaction list you may use another cc sdk function SetCCunspents which returns a list of transactions with unspent outputs for some address. Plus, for this case, if you allow a controlled spending from it by for example with a burning tx you may have such burned tx hidden from the list of initial transactions.
+An issue with the cc marker case which needs to be considered is if the cc global address is used for storing not only the marker value but other funds you would need to provide that the marker value . 
+
+Code example for finding the transactions marked with normal marker:
 ```
     std::vector<std::pair<CAddressIndexKey, CAmount> > addressIndex;
     struct CCcontract_info *cp, C;
