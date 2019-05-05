@@ -113,7 +113,7 @@ Let's start with defining Heir cc transaction structure.
 Actually we need three transactions: an initial tx with which a user would create fund for inheritance, a tx for additional funding and a tx for spending funds by the owner or heir.
 I'll try to describe these tx structure with the semi-formal notation used in James Lee 'Mastering cryptocondition' book which allows to specify vins or vouts position in a tx and their description.
 
-fund coins transaction (initial):
+#### fund coins transaction (initial):
 
 * vins.*: normal inputs
 * vout.0: funding CC 1of2 addr for the owner and heir
@@ -140,7 +140,7 @@ In the opreturn also stored owner and heir pubkeys, inactivity time (in secinds)
 
 Specification of the rest two transactions':
 
-add coins transaction:
+#### add coins transaction:
 
 * vins.*: normal inputs
 * vout.0: funding CC 1of2 addr for the owner and heir
@@ -153,7 +153,7 @@ There is an additional flag HasHeirSpendingBegun, it is turned to true when the 
 
 Note also the functional id 'A' which marks this tx as 'add' funding transaction.
 
-claim coins transaction:
+#### claim coins transaction:
 
 * vin.0: normal input txfee
 * vin.1+: input from CC 1of2 addr
@@ -162,7 +162,9 @@ claim coins transaction:
 * vout.2: change to user's addr from txfee input if any
 * vout.n-1: opreturn 'C' fundingtx HasHeirSpendingBegun
 
-This tx allows to spend funds by either the funds owner or heir. 
+This tx allows to spend funds by either the funds owner or heir. It nas a normal input to add value for txfee for miners, a cc input foor spending the claimed value from 1of2 fund address.
+As to outputs, the claimed value is sent to claimer's normal address, unspent change is returned to 1of2 address.
+There is also the normal change.
 Note the functional id 'C' in the opreturn. The other opreturn data are the same as in the 'add' ('A') transaction.
 
 ### Heir cc contract rpc implementation
@@ -262,10 +264,18 @@ If you create a normal marker you cannot control that someone my spend value fro
 
 If you decide to use a cc marker you may disable its spending in the validation code. 
 In this case for retrieving transaction list you may use another cc sdk function SetCCunspents which returns a list of transactions with unspent outputs for some address. Plus, for this case, if you allow a controlled spending from it by for example with a burning tx you may have such burned tx hidden from the list of initial transactions.
-The issue with the cc marker
+An issue with the cc marker case which needs to be considered is if the cc global address is used for storing not only the marker value but other funds you would need to provide that the marker value . 
 
 
+Finishing creation of the transaction 
+and reporting error if the owner does have funds.
 ```
+        std::string rawhextx = FinalizeCCTx(0, cp, mtx, myPubkey, txfee,
+            CScript() << myPubkey << heirPubkey << inactivityTimeSec << heirName);
+        return rawhextx;
+    }
+    CCerror = "not enough coins for requested amount and txfee";
+    return std::string("");
 }
 ```
 
@@ -300,7 +310,7 @@ Earlier I wrote about the marker pattern. Here I'd like collect other useful pat
 Baton pattern allows to organize a single-linked list in a blockchain. Starting from the first tx in a list we may iterate other transactions and retrieve the values stored in their opreturns.
 
 ### Marker pattern
-Marker 
+Marker pattern is used to mark all similar transactions by sending some small value to a common fixed address (most commonly used is the cc global address)
 
 ### Txidaddress pattern
 Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
