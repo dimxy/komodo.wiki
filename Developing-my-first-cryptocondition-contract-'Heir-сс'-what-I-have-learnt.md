@@ -253,9 +253,14 @@ Now let's add outputs to the transaction. Accordingly to our specification We ne
         mtx.vout.push_back( MakeCC1vout(EVAL_HEIR, txfee, cp->GetUnspendable()) );		
 ```
 In this example we used two cc sdk functions for creating cryptocondition vouts. 
+
 MakeCC1of2vout creates a vout with a threshold=2 cryptocondition allowing to spend funds from this vout with either myPubkey (which would be the pubkey of the funds owner) or heir pubkey
-MakeCC1vout creates a vout with a simple cryptocondition which sends a txfee to cc Heir contract global address (returned by cp->GetUnspendable() call). 
-As we want to use this vout for retrieving heir cc contract plans we want this vout never to be spent. The cc heir validation code should  
+
+MakeCC1vout creates a vout with a simple cryptocondition which sends a txfee to cc Heir contract global address (returned by cp->GetUnspendable() call). As we want to use this vout for retrieving heir cc contract plans we want this vout never to be spent. The cc heir validation code should take care of it and discover and disable such tries.
+You will always need some kind of marker at least in an cc contract initial transaction, otherwise you might lose it in blockchain. We may call it a **marker pattern** in cc development. Actually you can create either normal marker or cc marker (like here) for future finding the transactions.
+If you create a normal marker you cannot control that someone my spend value from it (as cc global address private key is not a secret). As it might be spent you should use cc sdk function Settxids() function to retrieve all transaction with markers in the cc contract list function.
+
+
 
 ```
 }
