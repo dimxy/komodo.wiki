@@ -265,8 +265,8 @@ MakeCC1vout creates a vout with a simple cryptocondition which sends a txfee to 
 You will always need some kind of marker for any cc contract at least for the initial transaction, otherwise you might lose contract's data in blockchain.
 We may call this as **marker pattern** in cc development. See more about the marker pattern later in the CC contract patterns section.
 
-Finishing creation of the transaction by calling FinalizeCCTx with passing to it the mtx object, the owner pubkey, txfee amount and just created opreturn object with the contract data.
-If AddNormalinputs cannot find owner funds set error object.
+Finishing creation of the transaction by calling FinalizeCCTx with passing to it the mtx object, the owner pubkey, txfee amount. Also just created opreturn object with the contract data is passed. It is created by serializing the needed variables to the CScript object.
+Also, if AddNormalinputs cannot find owner funds set error object.
 ```
         std::string rawhextx = FinalizeCCTx(0, cp, mtx, myPubkey, txfee,
             CScript() << myPubkey << heirPubkey << inactivityTimeSec << heirName);
@@ -276,7 +276,7 @@ If AddNormalinputs cannot find owner funds set error object.
     return std::string("");
 }
 ```
-Note that we do not need to add the normal change output in this case because this job is done by FinalizeCCTx.
+Note that we do not need to add the normal change output here because this job is done by FinalizeCCTx.
 
 ### Contract architecture (todo...)
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
