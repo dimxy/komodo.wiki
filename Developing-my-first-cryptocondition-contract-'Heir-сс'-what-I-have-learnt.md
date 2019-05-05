@@ -121,16 +121,22 @@ fund coins transaction (initial):
 * vout.2: normal change
 * vout.n-1: opreturn 'F' ownerpk heirpk inactivitytime heirname
 
-Here is some explanation of the notation:
+Here is some explanation of the used notation:
 * 'vins.*' means any number of inputs
 * 'normal' means usual and not cc inputs or outputs
 * 'vout.0' means an output with order number 0
 * 'vout.n-1' means the last vout in list (usually it is opreturn vout with contract data)
 
-So by a funding transaction an owner creates a contract instance (a funding plan) and deposits some fund. 
+So by a funding transaction an owner creates a contract instance (a funding plan) and deposits some fund for future spending. The funding is added from normal coin inputs. 
+
+The main funding goes to vout.0. As we suppose that either the funds owner or heir might be able to spend the funds we use an advanced cryptocondition feature threshold of 2 (marked here as '1of2') which means that cryptocondition is fulfilled if a spending tx is signed by one of the two specified keys.
+
+Some fee is sent to vout.1 for use of it as a marker. Marker will be used to list all contract instances by a special sdk function. 
+
+Note that we would need to provide funding not only for the funding but for marker and some fee for miners. Usually we use a constant value of 10000 satoshis (0.0001 coin) for such fees.
+
 Note 'F' letter (from 'fund') in the opreturn structure. By convention the first byte of any opreturn is eval code (omitted in the description above) and the second byte is transaction functional id.
 In the opreturn also stored owner and heir pubkeys, inactivity time (in secinds) and the descriptive name of this funding plan (contract instance). Inactivity time means that if no new funding was added or spent by the owner during this time then the heir is able to spend the funds.
-Main funding goes to vout.0. As we suppose either the funds owner or heir might be able to spend the funds we use an advanced cryptocondition feature threshold of 2 (marked here as '1of2') which means that cryptocondition is fulfilled if  spending tx is signed by one of the two specified keys.
 
 Specification of the rest two transactions':
 
@@ -141,7 +147,7 @@ add coins transaction:
 * vout.1: normal change
 * vout.n-1: opreturn 'A' fundingtxid HasHeirSpendingBegun
 
-This transaction add more funds on the vout with 1of2 cryptocondition
+This transaction add more funds on the vout with 1of2 cryptocondition from normal coin inputs.
 In the opreturn the txid of the initial transaction is added to bind this tx to this contract instance (funding plan).
 There is an additional flag HasHeirSpendingBegun, it is turned to true when the heir begins to spend the funding and therefore no need to wait again for the owner inactivity time.
 Note also the functional id 'A' which marks this 'add' funding transaction
@@ -153,19 +159,19 @@ claim coins transaction:
 * vout.0: normal output to owner or heir address
 * vout.1: change to CC 1of2 addr
 * vout.2: change to user's addr from txfee input if any
-* vout.n-1: opreturn 'C' ownerpk heirpk inactivitytime fundingtx
+* vout.n-1: opreturn 'C' fundingtx HasHeirSpendingBegun
+
+This tx allows to spend funds by either the funds owner or heir. 
+Note the functional id 'C' in the opreturn. The other opreturn data are the same as in the 'add' ('A') transaction.
 
 
 
-
-
-### Contract architecture
+### Contract architecture (todo)
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
 
-### Contract validation code
+### Contract validation code (todo)
 For validation of Heir cc contract tx I implemented a small object-oriented 'chain of responsibility' framework.
 It allows to develop a small vin or vout validator programs independently on the tx structure and set up binding of the validators to tx vin/vout and vintx vout structure. It also provides re-use of validators.
-
 
 ## Some terminology
 
