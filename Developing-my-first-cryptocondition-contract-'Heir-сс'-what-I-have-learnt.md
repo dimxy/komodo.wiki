@@ -196,19 +196,23 @@ UniValue heirfund(const UniValue& params, bool fHelp)
 Check that the wallet and heir cc contract are available
 and check the rpc params number:
 ```
-   if (!EnsureWalletIsAvailable(fHelp))
-       return NullUniValue;
-   if (ensure_CCrequirements(EVAL_HEIR) < 0)
-       throw runtime_error("to use CC contracts, you need to launch daemon with valid -pubkey= for an address in your wallet\n");
-   // output help message if asked or params count is incorrect:
-   if (fHelp || params.size() != 4 )
-      throw runtime_error("heirfund funds heirname heirpubkey inactivitytime\n");
+    if (!EnsureWalletIsAvailable(fHelp))
+        return NullUniValue;
+    if (ensure_CCrequirements(EVAL_HEIR) < 0)
+        throw runtime_error("to use CC contracts, you need to launch daemon with valid -pubkey= for an address in your wallet\n");
+    // output help message if asked or params count is incorrect:
+    if (fHelp || params.size() != 4 )
+        throw runtime_error("heirfund funds heirname heirpubkey inactivitytime\n");
 ```
-Next chech the params and convert them from UniValue to the basic c++ types
+Next convert params from UniValue to the basic c++ types. We also need to add checking the param values are correct 
 ```
-   // ...
+    CAmount amount = atof(params[0].get_str().c_str()) * COIN;  // convert to satoshis
+    std::string name = params[1].get_str();
+    pubkey = ParseHex(params[2].get_str().c_str());
+    inactivitytime = atoll(params[3].get_str().c_str());
 ```
 And now time to call the heir cc contract code and return the created tx in hex, ready to send to the chain:
+```
    return HeirFund(amount, name, pubkey2pk(pubkey), inactivitytime);
 }
 ```
