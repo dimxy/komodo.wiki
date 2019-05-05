@@ -93,8 +93,8 @@ Here on the diagram is a cc contract transaction structure sample.
 
 ![](https://github.com/dimxy/images/blob/master/cc-tx-structure-for-guide-v6.png)
 
-We can see on the diagram that cc transaction has one or more cryptocondition inputs and one or more outputs with cryptoconditions. 
-A cc input with cryptocondition contain the txid of a previous transaction which cc output is spent and cryptocondition fulfillment which is evaluated when this tx is added to the blockchain. The previous tx cc output has corresponding cryptocondition which value should match to the evaluated input cryptocondition fulfillment.
+We can see on the diagram that cc transaction has one or more cryptocondition inputs (or vins) and one or more cryptocondition outputs (or vouts). 
+A cc input with cryptocondition contain the txid of a previous transaction which cc output is spent and a cryptocondition fulfillment which is evaluated when this tx is added to the blockchain. The previous tx cc output has the corresponding cryptocondition which value should match to the evaluated input cryptocondition fulfillment while validation occurs.
 The tx has also opreturn output with some contract data.
 
 ### CC SDK
