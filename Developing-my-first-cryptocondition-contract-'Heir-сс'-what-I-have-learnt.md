@@ -172,6 +172,14 @@ To make a rpc call we would need its name and parameters. For our initial tx I c
 ```heirfund amount name heirpubkey inactivitytime```
 where 'amount' is coins going to the initial tx vout.1, 'name' is some description, 'heirpubkey' is heir pubkey and 'inactivitytime' is in seconds.
 
+Now let's write some code for this rpc.
+
+To add new command to komodo-cli we need to change source file src/server.cpp: add a new element to vRPCCommands array:
+	{ "heir",       "heirfund",   &heirfund,      true },
+where "heir" is a common name for all heir contract rpcs
+"heirfund" is the name of the new command and &heirfund is the address of rpc interface function,
+true means that the command description will be shown in the help command output ('false' is to hide it)
+
 
 
 ### Contract architecture (todo)
