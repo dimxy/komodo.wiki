@@ -385,7 +385,7 @@ first get the address 1 of 2 cryptocondition where the fund was deposited
 and add inputs for this address
 ```
     int64_t inputs;
-    if( (inputs = Add1of2Inputs(mtx, coinaddr, amount, 64)) < amount )   {
+    if( (inputs = Add1of2Inputs(mtx, fundingtxid, coinaddr, amount, 64)) < amount )   {
         CCerror = "not enough funds claimed";
         return "";
     }
@@ -402,9 +402,9 @@ add normal change if any, add opreturn data and sign the transaction
 }         
 ```
 
-Add1of2Inputs function implementation
+#### Simplified Add1of2Inputs function implementation
 ```
-int64_t Add1of2Inputs(CMutableTransaction &mtx, char *coinaddr, int64_t amount, int64_t maxinputs)
+int64_t Add1of2Inputs(CMutableTransaction &mtx, uint256 fundingtxid, char *coinaddr, int64_t amount, int64_t maxinputs)
 {
 ```
 go through uxtos and add them to the transaction vins:
@@ -417,9 +417,21 @@ go through uxtos and add them to the transaction vins:
          std::vector<uint8_t> vopret;
          if (GetTransaction(it->first.txhash, tx, hashBlock, false) && tx.vout.size() > 0 && GetOpreturn(tx.back().scriptPubKey, vopret) && vopret.size() > 2)
          {
-                
+              uint8_t evalCode, funcId, hasHeirSpendingBegun;
+              uint256 txid;
+              if( it->first.txhash == fundingtxid ||   // if it is the initial 
+                  E_UNMARSHAL(vopret, { ss >> evalCode; ss >> funcId; ss >> txid >> hasHeirSpendingBegun; }) && // unserialize opreturn
+                  fundingtxid == txid  ) // it is a tx from this funding plan
+              {
+          
+                  totalinputs += nValue;     
+              }
          } 
     }
+```
+Return added amount:
+```
+    return 
 }
 ```
 ## Some used terminology
