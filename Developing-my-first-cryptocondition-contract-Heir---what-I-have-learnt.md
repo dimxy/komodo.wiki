@@ -399,7 +399,7 @@ Now add an normal output to send claimed funds to and cc change output for fund 
 add normal change if any, add opreturn data and sign the transaction
 ```
      return FinalizeCCTx(0, cp, mtx, myPubkey, txfee, CScript() << E_MARSHAL(ss << (uint8_t)EVAL_HEIR << (uint8_t)'C' << fundingtxid << (myPubkey == heirPubkey) ? (uint8_t)1 : hasHeirSpendingBegun));
-         
+}         
 ```
 
 Add1of2Inputs function implementation
@@ -407,7 +407,7 @@ Add1of2Inputs function implementation
 int64_t Add1of2Inputs(CMutableTransaction &mtx, char *coinaddr, int64_t amount, int64_t maxinputs)
 {
 ```
-add outputs for the claimed amount
+go through uxtos and add them to the transaction vins:
 ```
     std::vector<std::pair<CAddressUnspentKey, CAddressUnspentValue>> unspentOutputs;
     SetCCunspents(unspentOutputs, coinaddr, true);  // get a vector of uxtos for the address in coinaddr[]
@@ -421,7 +421,7 @@ add outputs for the claimed amount
          } 
     }
 }
-
+```
 ## Some used terminology
 
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
