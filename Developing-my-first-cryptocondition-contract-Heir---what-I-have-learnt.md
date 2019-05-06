@@ -170,6 +170,7 @@ Note the functional id 'C' in the opreturn. The other opreturn data are the same
 ### Heir cc contract rpc implementation
 Now let's develop rpc functions  to create the transactions describe in the previous section.
 
+#### heirfund rpc implementation
 To make a rpc call we would need its name and parameters. For our initial tx I chose the name of heirfund and the parameter go straight from the tx structure:
 ```heirfund amount name heirpubkey inactivitytime```
 where 'amount' is coins going to the initial tx vout.1, 'name' is some description, 'heirpubkey' is heir pubkey and 'inactivitytime' is in seconds.
@@ -278,6 +279,14 @@ Also, if AddNormalinputs cannot find owner funds set error object.
 ```
 Note that we do not need to add the normal change output here because this job is done by FinalizeCCTx.
 FinalizeCCTx also builds the transaction input scriptSigs (both normal and cryptocondition), adds signatures and returns signed transaction in hex.
+
+The returned transaction is ready to be sent to the blockchain with sendrawtransaction rpc.
+
+Now let's develop an rpc for claiming the funds
+
+#### heirclaim implementation
+
+
 
 ## Some used terminology
 
