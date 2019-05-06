@@ -171,8 +171,10 @@ Note the functional id 'C' in the opreturn. The other opreturn data are the same
 Now let's develop rpc functions  to create the transactions describe in the previous section.
 
 #### heirfund rpc implementation
-To make a rpc call we would need its name and parameters. For our initial tx I chose the name of heirfund and the parameter go straight from the tx structure:
-```komodo-cli -ac_name=YOURCHAIN heirfund amount name heirpubkey inactivitytime```
+To make a rpc call we would need its name and parameters. For rpc to create an initial tx I chose the name of 'heirfund' and its parameters are derived from the defined tx structure:
+```
+komodo-cli -ac_name=YOURCHAIN heirfund amount name heirpubkey inactivitytime
+```
 where 'amount' is coins going to the initial tx vout.1, 'name' is some description, 'heirpubkey' is heir pubkey and 'inactivitytime' is in seconds.
 
 Now let's write some code for this rpc.
@@ -181,20 +183,21 @@ To add a new command to komodo-cli we need to change source file src/server.cpp:
 
 `	{ "heir",       "heirfund",   &heirfund,      true },`
 
-where "heir" is a common name for all heir contract rpcs
-"heirfund" is the name of the new command and &heirfund is the address of rpc interface function,
+where "heir" is a common name for all heir contract rpc calls
+"heirfund" is the name of the new command and '&heirfund' is the address of rpc interface function,
 true means that the command description will be shown in the help command output ('false' is to hide it)
 
 It is also necessary to add `heirfund` rpc function definition into the rpc/server.h source file. All rpc functions have pretty much the same declaration `UniValue heirfund(const UniValue& params, bool fHelp)`.
 
 An rpc function implementation is actually two-level.
-The first level is short rpc function itself like `heirfund`. Its body is added in an rpc source file in rpc/ subdirectory. It is short and just check rpc parameters and forward the call to actual implementation.
-I created it in the rpc/wallet.cpp file although seems it is better to create a new rpc source file.
+The first level is short rpc function itself like `heirfund`. Its body is added in an rpc source file in rpc/ subdirectory. It is short and just checks rpc parameters and needed environment and forward the call to the transacion creation code.
+I created rpc-level code in the wallet/rpcwallet.cpp file although it is much better to create a new rpc source file for this functions.
 
 First rpc-level implementation
 ```
 UniValue heirfund(const UniValue& params, bool fHelp)
 {
+    CCerror.clear(); // clear global error object
 ```
 Check that the wallet and heir cc contract are available
 and check the rpc params' required number:
@@ -206,12 +209,11 @@ and check the rpc params' required number:
     // output help message if asked or params count is incorrect:
     if (fHelp || params.size() != 4 )
         throw runtime_error("heirfund funds heirname heirpubkey inactivitytime\n");
-    CCerror.clear(); // clear global error object
 ```
 The UniValue object is a special type for passing data in rpc calls. Univalue params is actually an array of Univalue objects. We still need to convert them into usual c/c++ language types and pass to the contract implementation.
 Next convert the params from UniValue type to the basic c++ types. 
 ```
-    CAmount amount = atof(params[0].get_str().c_str()) * COIN;  // convert to satoshis
+    CAmount amount = atof(params[0].get_str().c_str()) * COIN;  // Note conversion to satoshis by multiplication on 10E8
     std::string name = params[1].get_str();
     std::vector<uint8_t> vheirpubkey = ParseHex(params[2].get_str().c_str());
     CPubKey heirpk = pubkey2pk(vheirpubkey);
@@ -222,9 +224,9 @@ Note how to parse hex representation of the pubkey param and convert it to CPubK
 
 And now time to call the heir cc contract code and pass the returned created tx in hexademical representation to the caller, ready to be sent to the chain:
 ```
-   UniValue result = HeirFund(amount, name, heirpk, inactivitytime);
-   RETURN_IF_ERROR(CCerror);  // use a macro to throw runtime_error if CCerror is set in HeirFund()
-   return result;
+    UniValue result = HeirFund(amount, name, heirpk, inactivitytime);
+    RETURN_IF_ERROR(CCerror);  // use a macro to throw runtime_error if CCerror is set in HeirFund()
+    return result;
 }
 ```
 
@@ -232,7 +234,7 @@ The second implementation level is located in the heir cc contract source file s
 Here is the skeleton of the heirfund rpc implementation.
 First, we need to create a mutable version of a transaction object.
 ```
-UniValue HeirFund(int64_t amount, std::string heirName, CPubKey heirPubkey, int64_t inactivityTimeSec)
+std::string HeirFund(int64_t amount, std::string heirName, CPubKey heirPubkey, int64_t inactivityTimeSec)
 {
     CMutableTransaction mtx = CreateNewContextualCMutableTransaction(Params().GetConsensus(), komodo_nextheight());
 ```
@@ -288,7 +290,9 @@ Now let's develop an rpc for claiming the funds.
 
 Again, this implementation will be two-level, with the first level to check the required environment and converting the parameters and the second level to create claiming transaction.
 the heirclaim rpc call will be very simple:
-`komodo-cli -ac_name=YOURCHAIN heirclaim fundingtxid amount`
+```
+komodo-cli -ac_name=YOURCHAIN heirclaim fundingtxid amount
+```
 
 
 Add a new command to komodo-cli by adding a new element in to vRPCCommands array in the source file src/server.cpp::
@@ -301,38 +305,69 @@ Add the heirclaim declaration in rpc/server.h header file.
 ```
 UniValue heirclaim(const UniValue& params, bool fHelp)
 {
-	UniValue result;
-	uint256 fundingtxid;
-	int64_t txfee;
-	int64_t inactivitytime;
-	std::string hex;
-	std::vector<unsigned char> pubkey;
-	std::string name;
+    CCerror.clear(); // clear global error object
+```
+check that wallet is available. 
+if asked for help or param size incorrect return help message.
+Aslo check cc contract requirements are satisfied
+```
+    if (!EnsureWalletIsAvailable(fHelp))
+        return NullUniValue;
+    if (fHelp || params.size() != 2)
+	throw runtime_error("heirclaim txfee funds fundingtxid\n");
+    if (ensure_CCrequirements(EVAL_HEIR) < 0)
+	throw runtime_error("to use CC contracts, you need to launch daemon with valid -pubkey= for an address in your wallet\n");
+```
+Lock the wallet
+```
+    LOCK2(cs_main, pwalletMain->cs_wallet);
+```
+convert the parameters from UniValue to c++ types and call tx creation function
+```
+    fundingtxid = Parseuint256((char*)params[0].get_str().c_str());
+    CAmount amount = atof(params[1].get_str().c_str()) * COIN;  // Note conversion to satoshis by multiplication on 10E8
 
-	if (!EnsureWalletIsAvailable(fHelp))
-	    return NullUniValue;
-
-	if (fHelp || params.size() != 3)
-		throw runtime_error("heirclaim txfee funds fundingtxid\n");
-	if (ensure_CCrequirements(EVAL_HEIR) < 0)
-		throw runtime_error("to use CC contracts, you need to launch daemon with valid -pubkey= for an address in your wallet\n");
-
-	const CKeyStore& keystore = *pwalletMain;
-	LOCK2(cs_main, pwalletMain->cs_wallet);
-
-	txfee = atoll(params[0].get_str().c_str());
-	if (txfee < 0) {
-		result.push_back(Pair("result", "error"));
-		result.push_back(Pair("error", "incorrect txfee"));
-		return result;
-	}
-
-	fundingtxid = Parseuint256((char*)params[2].get_str().c_str());
-
-	result = HeirClaimCaller(fundingtxid, txfee, params[1].get_str());
-	return result;
+    UniValue result = HeirClaimCaller(fundingtxid, amount);
+    RETURN_IF_ERROR(CCerror);  // use a macro to throw runtime_error if CCerror is set in HeirFund()
+    return result;
 }
 ```
+
+Now implement the tx creation code (second level).
+Start with creating a mutable transaction object:
+```
+std::string HeirClaim(uint256 fundingtxid, int64_t amount)
+{
+    CMutableTransaction mtx = CreateNewContextualCMutableTransaction(Params().GetConsensus(), komodo_nextheight());
+```
+Next, init the cc contract object:
+```
+    struct CCcontract_info *cp, C;
+    cp = CCinit(&C, EVAL_HEIR);
+```
+Now we need to find the latest owner transaction to calculate the owner's inactivity time:
+Use a helper FindLatestOwnerTx function which returns the lastest txid, heir public key and the hasHeirSpendingBegun flag value:
+```
+    uint8_t hasHeirSpendingBegun;
+    CPubKey heirPubkey;
+    uint256 latesttxid = FindLatestOwnerTx(fundingtxid, heirPubkey, hasHeirSpendingBegun);
+    if( latesttxid.IsNull() )   {
+        CCerror = "no funding tx found";
+        return "";
+    }
+```
+Now check if inactivity time has reached from the last owner transaction. Use cc sdk function which returns time in seconds from the block with the txid in the params:
+```
+    int32_t numblocks; // not used
+    bool isAllowedToHeir = (hasHeirSpendingBegun || CCduration(numBlocks, latesttxid) > inactivityTimeSec) ? true : false;
+    CPubKey myPubkey = pubkey2pk(Mypubkey());
+
+    if( myPubkey == heirPubKey && !isAllowedToHeir )    {
+        CCerror = "spending funds is not allowed for heir yet";
+        return "";
+    }
+```
+
 
 ## Some used terminology
 
@@ -403,7 +438,6 @@ For CCunspents function to work komodod init parameters `addressindex` and `spen
 
 ### Txidaddress pattern
 Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
-
 
 ## Various tip and trick in cc contract development
 ### Test chain mining issue
