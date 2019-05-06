@@ -367,7 +367,7 @@ Now check if inactivity time has reached from the last owner transaction. Use cc
         return "";
     }
 ```
-Let's create claim transaction.
+Let's create the claim transaction inputs and outputs.
 add normal inputs for txfee:
 ```
     if (AddNormalinputs(mtx, myPubkey, txfee, 3) <= txfee)    {
