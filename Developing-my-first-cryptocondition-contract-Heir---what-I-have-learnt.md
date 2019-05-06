@@ -172,7 +172,7 @@ Now let's develop rpc functions  to create the transactions describe in the prev
 
 #### heirfund rpc implementation
 To make a rpc call we would need its name and parameters. For our initial tx I chose the name of heirfund and the parameter go straight from the tx structure:
-```heirfund amount name heirpubkey inactivitytime```
+```komodo-cli -ac_name=YOURCHAIN heirfund amount name heirpubkey inactivitytime```
 where 'amount' is coins going to the initial tx vout.1, 'name' is some description, 'heirpubkey' is heir pubkey and 'inactivitytime' is in seconds.
 
 Now let's write some code for this rpc.
@@ -287,14 +287,52 @@ Now let's develop an rpc for claiming the funds.
 #### heirclaim implementation
 
 Again, this implementation will be two-level, with the first level to check the required environment and converting the parameters and the second level to create claiming transaction.
+the heirclaim rpc call will be very simple:
+`komodo-cli -ac_name=YOURCHAIN heirclaim fundingtxid amount`
+
 
 Add a new command to komodo-cli by adding a new element in to vRPCCommands array in the source file src/server.cpp::
 
 `	{ "heir",       "heirclaim",   &heirclaim,      true },`
 
 Add a heirclaim rpc call implementation (in rpc/wallet.cpp)
-
 Add the heirclaim declaration in rpc/server.h header file.
+
+```
+UniValue heirclaim(const UniValue& params, bool fHelp)
+{
+	UniValue result;
+	uint256 fundingtxid;
+	int64_t txfee;
+	int64_t inactivitytime;
+	std::string hex;
+	std::vector<unsigned char> pubkey;
+	std::string name;
+
+	if (!EnsureWalletIsAvailable(fHelp))
+	    return NullUniValue;
+
+	if (fHelp || params.size() != 3)
+		throw runtime_error("heirclaim txfee funds fundingtxid\n");
+	if (ensure_CCrequirements(EVAL_HEIR) < 0)
+		throw runtime_error("to use CC contracts, you need to launch daemon with valid -pubkey= for an address in your wallet\n");
+
+	const CKeyStore& keystore = *pwalletMain;
+	LOCK2(cs_main, pwalletMain->cs_wallet);
+
+	txfee = atoll(params[0].get_str().c_str());
+	if (txfee < 0) {
+		result.push_back(Pair("result", "error"));
+		result.push_back(Pair("error", "incorrect txfee"));
+		return result;
+	}
+
+	fundingtxid = Parseuint256((char*)params[2].get_str().c_str());
+
+	result = HeirClaimCaller(fundingtxid, txfee, params[1].get_str());
+	return result;
+}
+```
 
 ## Some used terminology
 
