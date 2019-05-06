@@ -442,6 +442,9 @@ Return the added total inputs amount:
 TODO...
 
 
+#### Simplified validation function implementation
+TODO...
+
 ## Some used terminology
 
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
@@ -534,7 +537,7 @@ If komodod hangs in cc contract validation code you should know that some blockc
 An example of such function is GetTransaction(). Instead you should use myGetTransaction() or eval->GetConfirmed()
 
 ## TODO
-### Contract architecture expansion
+### Contract architecture extending for token support
 My contract should work both with coins and tokens. The program logic for inheritance coins and tokens was very the same, so I used templates for contract functions which were extended in specific points to deal either with coins or tokens (like to make opreturn and cc vouts)
 
 ### Contract validation code description
