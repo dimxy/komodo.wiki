@@ -367,8 +367,8 @@ Now check if inactivity time has reached from the last owner transaction. Use cc
         return "";
     }
 ```
-Let's create claim transaction:
-add normal inputs for txfee
+Let's create claim transaction.
+add normal inputs for txfee:
 ```
     if (AddNormalinputs(mtx, myPubkey, txfee, 3) <= txfee)    {
         CCerror = "not enough normal inputs for txfee";
@@ -376,16 +376,16 @@ add normal inputs for txfee
     }
 
 ```
-adding cc inputs for the requested amount
-first get the address 1 of 2 cryptocondition where the fund was deposited
+Add cc inputs for the requested amount.
+first get the address 1 of 2 cryptocondition where the fund was deposited:
 ```
     char coinaddr[65];
     GetCCaddress1of2(cp, coinaddr, ownerPubkey, heirPubkey);
 ```
-and add inputs for this address
+and add inputs for this address with an additional custom function:
 ```
     int64_t inputs;
-    if( (inputs = Add1of2Inputs(mtx, fundingtxid, coinaddr, amount, 64)) < amount )   {
+    if( (inputs = Add1of2AddressInputs(mtx, fundingtxid, coinaddr, amount, 64)) < amount )   {
         CCerror = "not enough funds claimed";
         return "";
     }
@@ -402,10 +402,12 @@ add normal change if any, add opreturn data and sign the transaction
 }         
 ```
 
-#### Simplified Add1of2Inputs function implementation
+#### Simplified Add1of2AddressInputs function implementation
 ```
-int64_t Add1of2Inputs(CMutableTransaction &mtx, uint256 fundingtxid, char *coinaddr, int64_t amount, int64_t maxinputs)
+int64_t Add1of2AddressInputs(CMutableTransaction &mtx, uint256 fundingtxid, char *coinaddr, int64_t amount, int32_t maxinputs)
 {
+    int64_t totalinputs = 0L;
+    int32_t count = 0;
 ```
 go through uxtos and add them to the transaction vins:
 ```
@@ -423,15 +425,17 @@ go through uxtos and add them to the transaction vins:
                   E_UNMARSHAL(vopret, { ss >> evalCode; ss >> funcId; ss >> txid >> hasHeirSpendingBegun; }) && // unserialize opreturn
                   fundingtxid == txid  ) // it is a tx from this funding plan
               {
-          
-                  totalinputs += nValue;     
+                  mtx.vin.push_back(CTxIn(txid, voutIndex, CScript()));
+                  totalinputs += it->second.satoshis;    
+                  if( totalinputs >= amount || ++count > maxinputs )
+                      break;
               }
          } 
     }
 ```
-Return added amount:
+Return the added total inputs amount:
 ```
-    return 
+    return totalinputs;
 }
 ```
 ## Some used terminology
