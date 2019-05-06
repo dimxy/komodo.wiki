@@ -2,7 +2,7 @@ When I joined Komodo team as a cryptocondition (now rebranded as custom consensu
 My acquaintence with crypto conditions began with reading James Lee's book "Mastering Cryptoconditions". I spent a weekend on reading it and got the common idea what cc contracts are. 
 But the whole scale of cc contract features and opportunities were uncovered to me later when I implemented the validation code for my Heir cc contract.
 
-Now I'd like to share my experience with other newbie developers to help them get the matter of what custom consensus contracts are, what they can do and how to develop them.
+Now I'd like to share my experience with developers who want to create very efficient and powerful custom consensus contracts to help them get the matter of what custom consensus contracts are, what they can do and how to develop them.
 
 I will also try to explain some internal properties of cryptoconditons because I believe most developers like me want to know how everything is organized internally :-)
 
@@ -281,6 +281,7 @@ Also, if AddNormalinputs cannot find owner funds set error object.
 ```
 Note that we do not need to add the normal change output here because this job is done by FinalizeCCTx.
 FinalizeCCTx also builds the transaction input scriptSigs (both normal and cryptocondition), adds signatures and returns signed transaction in hex.
+Also note E_MARSHAL function which serializes variables of various types to a byte array which in turn is serialized to CScript object which is stored in scriptPubKey transaction field. There is also the mirror E_UNMARSHAL function.
 
 The returned transaction is ready to be sent to the blockchain with sendrawtransaction rpc.
 
@@ -383,11 +384,23 @@ first get the address 1 of 2 cryptocondition where the fund was deposited
 ```
 and add inputs for this address
 ```
-    if( Add1of2Inputs(mtx, coinaddr, amount, 64) < amount )   {
+    int64_t inputs;
+    if( (inputs = Add1of2Inputs(mtx, coinaddr, amount, 64)) < amount )   {
         CCerror = "not enough funds claimed";
         return "";
     }
-
+```
+Now add an normal output to send claimed funds to and cc change output for fund remainder:
+```
+    mtx.vout.push_back(CTxOut(amount, CScript() << ParseHex(HexStr(myPubkey)) << OP_CHECKSIG));  
+    if (inputs > amount)
+        mtx.vout.push_back(MakeCC1of2vout(inputs - amount, ownerPubkey, heirPubkey));  
+```
+add normal change if any, add opreturn data and sign the transaction
+```
+     return FinalizeCCTx(0, cp, mtx, myPubkey, txfee, CScript() << E_MARSHAL(ss << (uint8_t)EVAL_HEIR << (uint8_t)'C' << fundingtxid << (myPubkey == heirPubkey) ? (uint8_t)1 : hasHeirSpendingBegun));
+         
+```
 
 Add1of2Inputs function implementation
 ```
