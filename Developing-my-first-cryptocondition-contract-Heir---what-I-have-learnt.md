@@ -438,6 +438,10 @@ Return the added total inputs amount:
     return totalinputs;
 }
 ```
+#### Simplified FindLatestOwnerTx implementation
+TODO...
+
+
 ## Some used terminology
 
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
