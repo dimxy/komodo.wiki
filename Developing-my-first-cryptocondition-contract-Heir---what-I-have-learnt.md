@@ -349,8 +349,8 @@ Now we need to find the latest owner transaction to calculate the owner's inacti
 Use a helper FindLatestOwnerTx function which returns the lastest txid, heir public key and the hasHeirSpendingBegun flag value:
 ```
     uint8_t hasHeirSpendingBegun;
-    CPubKey heirPubkey;
-    uint256 latesttxid = FindLatestOwnerTx(fundingtxid, heirPubkey, hasHeirSpendingBegun);
+    CPubKey ownerPubkey, heirPubkey;
+    uint256 latesttxid = FindLatestOwnerTx(fundingtxid, ownerPubkey, heirPubkey, hasHeirSpendingBegun);
     if( latesttxid.IsNull() )   {
         CCerror = "no funding tx found";
         return "";
@@ -360,14 +360,54 @@ Now check if inactivity time has reached from the last owner transaction. Use cc
 ```
     int32_t numblocks; // not used
     bool isAllowedToHeir = (hasHeirSpendingBegun || CCduration(numBlocks, latesttxid) > inactivityTimeSec) ? true : false;
-    CPubKey myPubkey = pubkey2pk(Mypubkey());
-
+    CPubKey myPubkey = pubkey2pk(Mypubkey());  // pubkey2pk sdk function convert pubkey from byte array to high-level CPubKey object
     if( myPubkey == heirPubKey && !isAllowedToHeir )    {
         CCerror = "spending funds is not allowed for heir yet";
         return "";
     }
 ```
+Let's create claim transaction:
+add normal inputs for txfee
+```
+    if (AddNormalinputs(mtx, myPubkey, txfee, 3) <= txfee)    {
+        CCerror = "not enough normal inputs for txfee";
+        return "";
+    }
 
+```
+adding cc inputs for the requested amount
+first get the address 1 of 2 cryptocondition where the fund was deposited
+```
+    char coinaddr[65];
+    GetCCaddress1of2(cp, coinaddr, ownerPubkey, heirPubkey);
+```
+and add inputs for this address
+```
+    if( Add1of2Inputs(mtx, coinaddr, amount, 64) < amount )   {
+        CCerror = "not enough funds claimed";
+        return "";
+    }
+
+
+Add1of2Inputs function implementation
+```
+int64_t Add1of2Inputs(CMutableTransaction &mtx, char *coinaddr, int64_t amount, int64_t maxinputs)
+{
+```
+add outputs for the claimed amount
+```
+    std::vector<std::pair<CAddressUnspentKey, CAddressUnspentValue>> unspentOutputs;
+    SetCCunspents(unspentOutputs, coinaddr, true);  // get a vector of uxtos for the address in coinaddr[]
+    for (std::vector<std::pair<CAddressUnspentKey, CAddressUnspentValue>>::const_iterator it = unspentOutputs.begin(); it != unspentOutputs.end(); it++) {
+         CTransaction tx;
+         uint256 hashBlock;
+         std::vector<uint8_t> vopret;
+         if (GetTransaction(it->first.txhash, tx, hashBlock, false) && tx.vout.size() > 0 && GetOpreturn(tx.back().scriptPubKey, vopret) && vopret.size() > 2)
+         {
+                
+         } 
+    }
+}
 
 ## Some used terminology
 
