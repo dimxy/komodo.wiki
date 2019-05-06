@@ -445,7 +445,7 @@ TODO...
 ## Some used terminology
 
 Here is some terms and keywords which are used in the cc documentation, developers chats and cc contracts code 
-* cryptocondition - in simple terms actually code implemented as c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Most often used cryptocondition is of course check that some message is signed by some key.
+* cryptocondition - in simple terms an encoded expression and supporting c-library which allows to check several types of logical conditions based on electronic signatures and hashes. Frequently used cryptocondition is checking that some transaction is signed by one of several possible keys.
 * cc contract - custom consensus contract (rebranded cryptocondition contract)
 * cc input - tx cryptocondition input spending value from cc output
 * cc output - tx output with cryptocondition encoded
