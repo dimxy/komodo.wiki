@@ -177,7 +177,7 @@ where 'amount' is coins going to the initial tx vout.1, 'name' is some descripti
 
 Now let's write some code for this rpc.
 
-To add new command to komodo-cli we need to change source file src/server.cpp: add a new element to vRPCCommands array:
+To add a new command to komodo-cli we need to change source file src/server.cpp: add a new element to vRPCCommands array:
 
 `	{ "heir",       "heirfund",   &heirfund,      true },`
 
@@ -185,7 +185,7 @@ where "heir" is a common name for all heir contract rpcs
 "heirfund" is the name of the new command and &heirfund is the address of rpc interface function,
 true means that the command description will be shown in the help command output ('false' is to hide it)
 
-It is also necessary to add `heirfund` rpc function definition into the rpc/server.h source file.
+It is also necessary to add `heirfund` rpc function definition into the rpc/server.h source file. All rpc functions have pretty much the same declaration `UniValue heirfund(const UniValue& params, bool fHelp)`.
 
 An rpc function implementation is actually two-level.
 The first level is short rpc function itself like `heirfund`. Its body is added in an rpc source file in rpc/ subdirectory. It is short and just check rpc parameters and forward the call to actual implementation.
@@ -282,11 +282,19 @@ FinalizeCCTx also builds the transaction input scriptSigs (both normal and crypt
 
 The returned transaction is ready to be sent to the blockchain with sendrawtransaction rpc.
 
-Now let's develop an rpc for claiming the funds
+Now let's develop an rpc for claiming the funds.
 
 #### heirclaim implementation
 
+Again, this implementation will be two-level, with the first level to check the required environment and converting the parameters and the second level to create claiming transaction.
 
+Add a new command to komodo-cli by adding a new element in to vRPCCommands array in the source file src/server.cpp::
+
+`	{ "heir",       "heirclaim",   &heirclaim,      true },`
+
+Add a heirclaim rpc call implementation (in rpc/wallet.cpp)
+
+Add the heirclaim declaration in rpc/server.h header file.
 
 ## Some used terminology
 
