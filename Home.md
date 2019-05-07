@@ -12,7 +12,7 @@
 
 ***
 
-[[Developing my first cryptocondition contract 'Heir сс' what I have learnt]]
+[[Developing my first cryptocondition contract Heir]]
 
 ***
 
