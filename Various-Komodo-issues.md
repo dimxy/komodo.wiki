@@ -13,7 +13,7 @@ On start komodod tried to add wallet txes and got that error.
 In my case it was because I added key chain params (namely ac_import=pubkey) not when chain first run but at some height
 so magic value changed with adding new params, but the magic number is used in the first coinbase tx (h=1) to calc reward. So I temporary removed new param and restared the node from h=0 and resync was okay
 
-### Error 'Failed merkle block->MoM' returned on migrate_creatimporttransaction when migrating coins
+### Error 'Failed merkle block->MoM' returned on migrate_createimporttransaction when migrating coins
 This error could be also returned from getassetchainproof rpc
 The problems was that I did not update to the last version in April when notary elections were going on.
 So my komodod had several outdated notary pubkeys, therefore it could not validate some incoming back notarisations and did not save them in database. As result when I try to obtain the proof for a txn (for which there was no the bn in db) the program searched till the next saved back notarisation which did not included mom for the txn's block and failed (actually merkle root calced changed because of incorrect nIndex passed into func getting merkle root for the MoM branch, the nIndex calced from the txn's block till bn's height, it was bigger that bn's MoMdepth. And that was a unexpected side way to find out that the txn's block was not in bn's MoM)
