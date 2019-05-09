@@ -513,7 +513,6 @@ Code example for finding transactions marked with an unspendable cc marker:
 For CCunspents function to work komodod init parameters `addressindex` and `spentindex` should be both set to '1'
 
 ### Txidaddress pattern
-Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists.
 Txidaddress pattern might be used when you need to send some value to an address which never could be spent. For this there is a function to get an address for which no private key ever exists
 In payments CC we use this for a spendable address, by using:
 CTxOut MakeCC1of2vout(uint8_t evalcode,CAmount nValue,CPubKey pk1,CPubKey pk2, std::vector<std::vector<unsigned char>>* vData)
