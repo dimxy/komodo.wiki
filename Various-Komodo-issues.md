@@ -27,3 +27,7 @@ For example tokentransfer rpc has the call to IsFullyValid(). Once it returned t
 But the other call returned 'invalid pubkey' for the same params. Strange!
 
 
+### Error in curl 'JSON value is not an integer as expected' when calling some rpc methods
+Some rpc methods (like getbalance) accept not simply string params but integer or boolean params.
+For this to work client.cpp src has a conversion table when param index to convert is specified. The methods that do not use this expect only string params.
+This might be confusing for curl users as in some cases you need to pass numbers as unquoted values, for other methods you would need to pass numbers as quoted strings.
