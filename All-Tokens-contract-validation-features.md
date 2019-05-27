@@ -5,7 +5,7 @@ Tokens are not mined like coins but issued by asset owners and may be transferre
 
 So what is technically a Komodo blockchain token?
 
-Komodo token is actually value calculated from a number of token uxtos. A token uxto has some value and the token eval code (EVAL_TOKENS) cryptocondition in the scriptPubKey. A token is also identified with a tokenid which is the txid of the first token transaction (tokenbase). For every other token tx (that is not tokenbase) the tokenid is stored in the tx opreturn vout. Such opreturn vout is present in every token tx.
+Komodo token is actually value calculated from a number of token utxos. A token utxo has some value and the token eval code (EVAL_TOKENS) cryptocondition in the scriptPubKey. A token is also identified with a tokenid which is the txid of the first token transaction (tokenbase). For every other token tx (that is not tokenbase) the tokenid is stored in the tx opreturn vout. Such opreturn vout is present in every token tx.
 
 Tokenbase tx also has basic token parameters (name, description and issuer pubkey).
 
