@@ -31,3 +31,9 @@ But the other call returned 'invalid pubkey' for the same params. Strange!
 Some rpc methods (like getbalance) accept not simply string params but integer or boolean params.
 For this to work client.cpp src has a conversion table when param index to convert is specified. The methods that do not use this expect only string params.
 This might be confusing for curl users as in some cases you need to pass numbers as unquoted values, for other methods you would need to pass numbers as quoted strings.
+
+### Sync is not going in test chains
+On two three node test chains where only one node is mining (as it is advised on such small chains) I often see the situation when I put a tx on non-mining node and it stucks there in mempool for a long time and doesn not get into the mining node.
+getpeerinfo shows synced_blocked=-1 on the mining node.
+Sometimes reboot helps.
+But to kick the sync it helps to send any tx on the mining node. Then it begins to mine and other nodes become to be able to send tx from their mempools
