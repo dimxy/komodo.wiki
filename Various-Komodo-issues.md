@@ -38,3 +38,12 @@ On two three node test chains where only one node is mining (as it is advised on
 getpeerinfo shows synced_blocked=-1 on the mining node.
 Sometimes reboot helps.
 But to kick the sync it helps to send any tx on the mining node. Then it begins to mine and other nodes become to be able to send tx from their mempools
+
+### Transaction seems lost after a successful call of rpc sendrawtransaction
+It was in marmara cc project.
+On the second node I did marmarareceive
+On the first node I did marmaraissue with the param txid of the marmarareceive call
+The latter tx seemed disappeared as getrawtransaction output no info about such tx
+One time I did not check that marmarareceive tx is in mempool so my first suspision was the marmaraissue tx disappearance was related to the fact that marmarareceive tx was in mempool at that moment and somehow marmaraissue tx was not mined successfully because of that.
+Anyway, I added checking that marmarareceive tx should not be in mempool. But I have no prove it happened from that. But I noticed once when a marmaraissue tx again disappeared I restarted komodod after sendrawtransaction call. So it seems the marmaraissue tx just lost from the node mempool when the daemon was reloaded.
+
