@@ -41,9 +41,7 @@ But to kick the sync it helps to send any tx on the mining node. Then it begins 
 
 ### Transaction seems lost after a successful call of rpc sendrawtransaction
 It was in marmara cc project.
-On the second node I did marmarareceive
-On the first node I did marmaraissue with the param txid of the marmarareceive call
-The latter tx seemed disappeared as getrawtransaction output no info about such tx
-One time I did not check that marmarareceive tx is in mempool so my first suspision was the marmaraissue tx disappearance was related to the fact that marmarareceive tx was in mempool at that moment and somehow marmaraissue tx was not mined successfully because of that.
-Anyway, I added checking that marmarareceive tx should not be in mempool. But I have no prove it happened from that. But I noticed once when a marmaraissue tx again disappeared I restarted komodod after sendrawtransaction call. So it seems the marmaraissue tx just lost from the node mempool when the daemon was reloaded.
+On the second node I did marmarareceive. Then on the first node I did marmaraissue with the param txid of the marmarareceive call and the sendrawtransaction returned good txid. But the marmaraissue tx seemed disappeared as getrawtransaction output no info about it further.
+First I thought that problem mempool related: for some time I did not check in marmaraissue that marmarareceive tx was not in mempool so my first suspision was the marmaraissue tx disappearance was related to the fact that marmarareceive tx was in mempool at that moment and somehow marmaraissue tx was not mined successfully because of that.
+Anyway, I added checking that marmarareceive tx should not be in mempool. But I have no prove it happened from that. But I noticed once when a marmaraissue tx again disappeared I restarted komodod after sendrawtransaction call. So it seems the marmaraissue tx simply lost from the node mempool when the daemon was reloaded.
 
