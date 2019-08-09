@@ -1,4 +1,4 @@
-### This is my notes and suggestions for Komodo platform cryptocondition contracts
+### My unofficial notes and docs for my development for Komodo platform 
 
 ***
 
@@ -26,3 +26,6 @@
 
 [[Various Komodo issues]]
 
+***
+
+[[Marmara module notes]]
