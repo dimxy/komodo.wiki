@@ -72,7 +72,7 @@ Run marmaralock64 command with coins amount you want to reserve for stake. You d
 ./komodo-cli -ac_name=MARMARA1 marmaralock64 6.4 1
 ```
 This will generate 64 addresses for each segid with one utxo of 0.01 coin on each.
-The command also returns a big transaction in hexademical encoding. List to its output and accurately copy hex value into clipboard. Send the transaction to the chain with sendrawtransaction command:
+The command also returns a big transaction in hexademical encoding. Scroll its output and accurately copy hex value into clipboard. Send the transaction to the chain with sendrawtransaction command:
 
 ```
 ./komodo-cli -ac_name=MARMARA1 sendrawtransaction 'tx-in-hex'
@@ -101,4 +101,4 @@ Important notes:
 * For Marmara chains for the initial stage, while user's number is low, you need to split some activated coins on 64 segids. A 'segid' is some function like hash derived from the coin address value and is used in staking.
 * This splitting is done with marmara rpc call marmaralock64
 * The splitting is done only on PoS nodes in the Marmara chain
-* If all 64 segids in a Marmara PoS chain are not covered with activated utxos the chain might be working unstable (loong delays in block generation)
+* If all 64 segids in a Marmara PoS chain are not covered with activated utxos the chain might be working unstable (long delays in block generation).
