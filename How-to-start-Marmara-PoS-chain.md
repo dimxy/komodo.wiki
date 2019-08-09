@@ -1,5 +1,3 @@
-# FAQ, notes and comments for Marmara Antara module (formely cryptocondition contract)
-
 ### How to start a new Marmara PoS chain
 
 The way of starting Marmara proof-of-stake basic two-node chain is similar to running conventional Komodo PoS chains (described here: https://developers.komodoplatform.com/basic-docs/antara/antara-setup/antara-customizations.html#ac-staked)
