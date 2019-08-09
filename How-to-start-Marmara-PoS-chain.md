@@ -11,8 +11,9 @@ Run only the first node with Marmara staking parameters (-ac_marmara=1 -ac_stake
 ```
 ./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -bind='first-node-port' -port='first-node-port' -addressindex=1 -spentindex=1 -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 &
 ```
+(parameter '-debug=marmara-1' allows to trace marmara error, info and debug of level 1 log messages, you may remove or change it)
 
-Create a new key for the first node:
+Create a new pubkey for the first node:
 ```
 ./komodo-cli -ac_name=MARMARA1 getnewaddress
 ```
