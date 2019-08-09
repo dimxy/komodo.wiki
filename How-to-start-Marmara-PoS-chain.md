@@ -38,9 +38,13 @@ For the second node also obtain a pubkey with getnewaddress and validateaddress 
 
 ```
 ./komodo-cli -ac_name=MARMARA1 getnewaddress
+```
 output: 'new-address'
+```
 ./komodo-cli -ac_name=MARMARA1 validateaddress 'new-address'
+```
 output: address values including 'pubkey'
+```
 ./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 -pubkey='pubkey' &
 ```
 
