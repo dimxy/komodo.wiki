@@ -30,7 +30,7 @@ Find the pubkey in the output and restart the first node with 'pubkey':
 Run the second node also with no -gen parameter:
 
 ```
-./komodod -ac_name=MARMARAXY1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 &
+./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 &
 ```
 
 For the second node also obtain a pubkey with getnewaddress and validateaddress komodo-cli commands and re-run the second node with -pubkey='second-node-pubkey'.
@@ -40,7 +40,7 @@ For the second node also obtain a pubkey with getnewaddress and validateaddress 
 output: 'new-address'
 ./komodo-cli -ac_name=MARMARA1 validateaddress 'new-address'
 output: address values including 'pubkey'
-./komodod -ac_name=MARMARAXY1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 -pubkey='pubkey' &
+./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 -pubkey='pubkey' &
 ```
 
 **Now both of the nodes are running but not generating coins. Run generation of some coins on the first node**
@@ -81,7 +81,7 @@ The first node komodod command:
 
 The second node komodod command:
 ```
-./komodod -ac_name=MARMARAXY1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 -pubkey='pubkey' -gen -genproclimit=$(nproc) &
+./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 -pubkey='pubkey' -gen -genproclimit=$(nproc) &
 ```
 
 Now your PoS Marmara chain is running and operational.
