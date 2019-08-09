@@ -8,7 +8,8 @@ But as Marmara chains have customized staking features starting of a Marmara cha
 The first chain node will be the PoS node and the second node will be the PoW node.
 Run only the first node with Marmara staking parameters (-ac_marmara=1 -ac_staked=75) and with no '-gen' parameter, example:
 
-```./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -bind='first-node-port' -port='first-node-port' -addressindex=1 -spentindex=1 -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 &
+```
+./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -bind='first-node-port' -port='first-node-port' -addressindex=1 -spentindex=1 -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 &
 ```
 
 Create a new key for the first node:
