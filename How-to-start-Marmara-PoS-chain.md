@@ -92,3 +92,11 @@ The second node komodod command:
 
 
 Now your PoS Marmara chain is running and operational.
+
+***
+Important notes:
+
+* For Marmara chains for the initial stage, while user's number is low, you need to split some activated coins on 64 segids. A 'segid' is some function like hash derived from the coin address value and is used in staking.
+* This splitting is done with marmara rpc call marmaralock64
+* The splitting is done only on PoS nodes in the Marmara chain
+* If all 64 segids in a Marmara PoS chain are not covered with activated utxos the chain might be working unstable (loong delays in block generation)
