@@ -28,6 +28,6 @@
 
 ***
 
-Marmara module unofficail docs, notes and FAQ:
+# Marmara module unofficial docs, notes and FAQ:
 
 [[Marmara module notes]]
