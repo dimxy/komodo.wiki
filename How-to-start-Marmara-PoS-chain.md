@@ -89,4 +89,5 @@ The second node komodod command:
 ./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 -pubkey='pubkey' -gen -genproclimit=$(nproc) &
 ```
 
+
 Now your PoS Marmara chain is running and operational.
