@@ -75,7 +75,8 @@ The command also returns a big transaction in hexademical encoding. List to its 
 ```
 ./komodo-cli -ac_name=MARMARA1 sendrawtransaction 'tx-in-hex'
 ```
-Run again `./komodo-cli -ac_name=MARMARA1 setgenerate true 1` and wait until the tx is mined by checking that mempool is empty with `./komodo-cli -ac_name=MARMARA1 getrawmempool`
+Run again `./komodo-cli -ac_name=MARMARA1 setgenerate true 1` and wait until the tx is mined by checking that the mempool is empty with `./komodo-cli -ac_name=MARMARA1 getrawmempool`.
+Ensure the activated addresses have been generated correctly with the command `./komodo-cli -ac_name=MARMARA1 marmaralistactivatedaddresses`. You should see 64 addresses with the split amount on them.
 
 Stop both the nodes and restart them with the parameters for PoS and PoW
 
