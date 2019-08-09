@@ -48,7 +48,9 @@ output: address values including 'pubkey'
 ./komodod -ac_name=MARMARA1 -ac_supply=100000 -ac_cc=2 -addnode='first-node-ip' -port='first-node-port' -addressindex=1 -spentindex=1  -ac_marmara=1 -ac_staked=75 -ac_reward=100000000 -debug=marmara-1 -pubkey='pubkey' &
 ```
 
-**Now both of the nodes are running but not generating coins. Run generation of some coins on the first node**
+Now both of the nodes are running but not generating coins. 
+
+**Run generation of some normal coins on the first node**
 
 Run setgenerate on the first node, wait for 2-3 blocks to generate and stop it:
 
@@ -64,7 +66,7 @@ Ensure listaddressgroupings returns an address with some coins
 
 **Create activated coins and split them on 64 segids for staking to work**
 
-Run marmaralock64 command with coins amount you want to reserve for stake. You do not need to have big amount even for production network as this is needed only for initial chain running while number of users is small and not all segids are covered by user addresses.
+Run marmaralock64 command with coins amount you want to reserve for stake. You do not need to have big amount even for production network as this is needed only for initial chain running stage, while number of users is small and not all segids are covered by user addresses.
 
 ```
 ./komodo-cli -ac_name=MARMARA1 marmaralock64 6.4 1
