@@ -51,3 +51,16 @@ Hm, I received this issue many times with no reload. Discovered that total vin =
 Also in the log there were messages 'ht.111 PoW diff violation PoSperc.74 vs goalperc.75'
 The problem was in that my Marmara_PoScheck() function incorrectly reported that PoS block was invalid (it incorrectly checked staked tx addresses using an incorrect pubkey).
 So PoS blocks were recognized as not PoS but PoW, but for PoW blocks difficulty is bigger and these blocks were not correct PoW block, so there were errors
+
+### Big number GMP library issue with mpz_set_si/mpz_get_si on Windows
+On Windows GMP mpz_get_si returned a truncated value (after setting 64bit value with mpz_set_si 71000000000LL)
+On Linux it worked okay.
+The problem was with this GMP repo we use to build komodo https://github.com/joshuayabut/libgmp (seems it is unofficial):
+it uses this signature:
+void mpz_set_si (mpz_ptr dest, signed long int val);
+This 'signed long int' type has different sizes of linux (8 bytes) and windows 64bit (4 bytes) platforms (https://en.cppreference.com/w/cpp/language/types)
+We developer a patch for this issue which uses internaly mpz_set_ui which uses 'unsigned long long int', it is always 8 byte size.
+Interesting that in official doc mpz_set_ui still uses 8/4 byte 'unsigned long int', so our patch would not work if we change repo to official repo.
+Seems it is better to use this solution:
+On forums it is suggested to use basic mpz_import /export functions to make custom types mpz_set/get
+https://stackoverflow.com/questions/6598265/convert-uint64-to-gmp-mpir-number
