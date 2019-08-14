@@ -60,7 +60,11 @@ it uses this signature:
 void mpz_set_si (mpz_ptr dest, signed long int val);
 This 'signed long int' type has different sizes of linux (8 bytes) and windows 64bit (4 bytes) platforms (https://en.cppreference.com/w/cpp/language/types)
 We developer a patch for this issue which uses internaly mpz_set_ui which uses 'unsigned long long int', it is always 8 byte size.
-Interesting that in official doc mpz_set_ui still uses 8/4 byte 'unsigned long int', so our patch would not work if we change repo to official repo.
+Interesting, that in official doc mpz_set_ui still uses 8/4 byte 'unsigned long int', so our patch would not work if we change the repo to official GMP repo.
 Seems it is better to use this solution:
 On forums it is suggested to use basic mpz_import /export functions to make custom types mpz_set/get
 https://stackoverflow.com/questions/6598265/convert-uint64-to-gmp-mpir-number
+
+### Even staking utxo distribution on segids
+It is recommended to have even amount on all the 64 segids.
+Also no segid should have amount greater that amounts on the rest segids (in this case such segid would be winner all the time)
