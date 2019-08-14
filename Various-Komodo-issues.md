@@ -67,4 +67,4 @@ https://stackoverflow.com/questions/6598265/convert-uint64-to-gmp-mpir-number
 
 ### Even staking utxo distribution on segids
 It is recommended to have even amount on all the 64 segids.
-Also no segid should have amount greater that amounts on the rest segids (in this case such segid would be winner all the time)
+Also no segid should have amount greater that amounts on the rest segids (in this case such segid would be the winner all the time)
