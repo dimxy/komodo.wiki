@@ -52,6 +52,10 @@ Also in the log there were messages 'ht.111 PoW diff violation PoSperc.74 vs goa
 The problem was in that my Marmara_PoScheck() function incorrectly reported that PoS block was invalid (it incorrectly checked staked tx addresses using an incorrect pubkey).
 So PoS blocks were recognized as not PoS but PoW, but for PoW blocks difficulty is bigger and these blocks were not correct PoW block, so there were errors
 
+### Another case with Marmara PoS chain, could not replicate, invalid block at ht=101
+There were messages 'ht.101 PoW diff violation PoSperc.74 vs goalperc.75'
+Invesigation show that komodo_segid in komodo_PoWtarget always returned value -1. This, in turn, was because of incorrect check of stake tx vout size (before some block it was required to be 2 later the requirement was changed to 1. So validation of the stake txns in early blocks was not okay). Set validation to allow both 1 or 2 values.
+
 ### Big number GMP library issue with mpz_set_si/mpz_get_si on Windows
 On Windows GMP mpz_get_si returned a truncated value (after setting 64bit value with mpz_set_si 71000000000LL)
 On Linux it worked okay.
