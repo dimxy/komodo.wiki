@@ -78,7 +78,11 @@ Also no segid should have amount greater that amounts on the rest segids (in thi
 
 ### One more issue with PoS block validation in marmara
 Again got into situation with 'invalid block' on validation node:
-Now checked that all 100 komodo_segid returned correct segids
-but winner was 0 and eligible also returned as 0 in komodo_stake(1,...)
-The problem was in MarmaraGetStakeMultiplier function that returned a different multiplier value for block validation (because I erroneusly compared mypubkey with the pk in the opret, which of course should not have been done)
-As the consequence of that, staling utxos values changed and winner could not be determined.
+I checked that all 100 komodo_segid returned correct segids (so it was not the cause)
+But winner still was 0 and the 'eligible' also returned as 0 in komodo_stake(1,...) call.
+The problem was in MarmaraGetStakeMultiplier function that returned a different multiplier value for block validation (because I erroneously compared mypubkey with the pk in the opret, which of course should not have been done)
+As the consequence of that, the staking utxos values changed and the winner could not be determined.
+
+### PoS node got into fast cycling in creation of a new block, but no block generation
+The problem was solved when lock-in-loop opret was parsed correctly. Before that 1x multiplier was returned instead of 100x.
+How this incorrect multiplier value did influence on the problem, I really don't know. Probably multiplied value is stored somewhere
