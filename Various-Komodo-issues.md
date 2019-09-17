@@ -33,13 +33,13 @@ Some rpc methods (like getbalance) accept not simply string params but integer o
 For this to work client.cpp src has a conversion table when param index to convert is specified. The methods that do not use this expect only string params.
 This might be confusing for curl users as in some cases you need to pass numbers as unquoted values, for other methods you would need to pass numbers as quoted strings.
 
-### Sync is not going in test chains
-On two three node test chains where only one node is mining (as it is advised on such small chains) I often see the situation when I put a tx on non-mining node and it stucks there in mempool for a long time and doesn not get into the mining node.
-getpeerinfo shows synced_blocked=-1 on the mining node.
-Sometimes reboot helps.
-But to kick the sync it helps to send any tx on the mining node. Then it begins to mine and other nodes become to be able to send tx from their mempools
+### Sync is not going on on test chains
+On two-three node test chains where only one node is mining (as it is advised to set up on such small chains) I often see the situation when I send a tx on non-mining node and it stucks in this node's mempool for a long time and does not get into the mining node.
+getpeerinfo shows 'synced_blocks=-1' on the mining node, that is, the sync is really not going.
+Sometimes the reboot of the mining node then the others helps.
+If the sync is still not going, to kick it, I send a tx like sendtoaddress on the mining node. Then the mining node begins to mine and other nodes become to sync blocks and able to propagate txns from their mempools.
 
-### Transaction seems lost from mempol after a successful call of rpc sendrawtransaction
+### Transaction seems lost from mempool after a successful call of rpc sendrawtransaction
 It was in marmara cc project.
 On the second node I did marmarareceive. Then on the first node I did marmaraissue with the param txid of the marmarareceive call and the sendrawtransaction returned good txid. But the marmaraissue tx seemed disappeared as getrawtransaction output no info about it further.
 The first node was staking (with staking customization for marmara though), the second node was PoW
