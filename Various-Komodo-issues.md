@@ -75,3 +75,10 @@ https://stackoverflow.com/questions/6598265/convert-uint64-to-gmp-mpir-number
 ### Evenly staking utxo distribution on segids
 It is recommended to have even amount on all the 64 segids.
 Also no segid should have amount greater that amounts on the rest segids (in this case such segid would be the winner all the time)
+
+### One more issue with PoS block validation in marmara
+Again got into situation with 'invalid block' on validation node:
+Now checked that all 100 komodo_segid returned correct segids
+but winner was 0 and eligible also returned as 0 in komodo_stake(1,...)
+The problem was in MarmaraGetStakeMultiplier function that returned a different multiplier value for block validation (because I erroneusly compared mypubkey with the pk in the opret, which of course should not have been done)
+As the consequence of that, staling utxos values changed and winner could not be determined.
