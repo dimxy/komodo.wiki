@@ -57,6 +57,7 @@ There were messages 'ht.101 PoW diff violation PoSperc.74 vs goalperc.75'
 Invesigation showed that komodo_segid in komodo_PoWtarget always returned value -1. This, in turn, was because of incorrect check of stake tx vout size (before some block height it was required to be 2, but later the requirement was changed to 1. So validation of the stake txns in early blocks was not okay. Set validation to allow both 1 or 2 values.
 **Correction:** there is a function komodo_segids that looks 100 blocks back and retrieves segids for them by using komodo_segid function which in turn does quick check of stake tx. 
 Make sure that komodo_segids works identically on both block creation and validation (especially if you change stake tx structure). If komodo_segids does not work identically on creation and validation you might receive different difficulty calculation and block will be considered invalid on validation.
+If you changed stake tx structure you need to define at what height it was and check old and new structure also in komodo_segid
 
 ### Big number GMP library issue with mpz_set_si/mpz_get_si on Windows
 On Windows GMP mpz_get_si returned a truncated value (after setting 64bit value with mpz_set_si 71000000000LL)
