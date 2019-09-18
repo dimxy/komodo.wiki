@@ -7,11 +7,11 @@ tx inputs not found tx=1681b0f9c04ad1850c09676131559ba5d6519ae4b5757c90decc3ed11
 ERROR: AcceptToMemoryPool: tx inputs not found
 ...
 'prev' is the coinbase tx. The research showed that its block (which hash was not output in gettransactions rpc but it was present in the wtx object) was not in the chain. Seems I sent the tx like 982ca8a3fea28d2c19f145ff7796450df4ffabb6faa95ab2d29d6dd9ec7f14a4 and it was saved in the wallet. But later the chain was reorged and its block was disconnected.
-On start komodod tried to add wallet txes and got that error.
+On start komodod tried to add the wallet txns to the chain mempool and received that error.
 
 ### Error 'Coinbase pays too much' when node starts to resync (at height=1)
-In my case it was because I added key chain params (namely ac_import=pubkey) not when chain first run but at some height
-so magic value changed with adding new params, but the magic number is used in the first coinbase tx (h=1) to calc reward. So I temporary removed new param and restared the node from h=0 and resync was okay
+In my case it was because I added key chain params (namely ac_import=pubkey) not when the chain first run but at some height
+so magic value changed with adding new params, but the magic number is used in the first coinbase tx (h=1) to calc reward. So I temporary removed the new param and restared the node from h=0 and the resync became okay
 
 ### Error 'Failed merkle block->MoM' returned on migrate_createimporttransaction when migrating coins
 This error could be also returned from getassetchainproof rpc
