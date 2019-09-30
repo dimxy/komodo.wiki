@@ -83,6 +83,6 @@ But winner still was 0 and the 'eligible' also returned as 0 in komodo_stake(1,.
 The problem was in MarmaraGetStakeMultiplier function that returned a different multiplier value for block validation (because I erroneously compared mypubkey with the pk in the opret, which of course should not have been done)
 As the consequence of that, the staking utxos values changed and the winner could not be determined.
 
-### PoS node got into fast cycling in creation of a new block, but no block generation
-The problem was solved when lock-in-loop opret was parsed correctly. Before that 1x multiplier was returned instead of 100x.
-How this incorrect multiplier value did influence on the problem, I really don't know. Probably multiplied value is stored somewhere
+### PoS node got into fast cycling of creation of a new block, but with no block generation
+The problem was solved when marmara specific opret (with locked-in-loop coins description) became parsed correctly. Before that 1x multiplier was returned instead of 100x.
+How this incorrect multiplier value did influence on the problem, I really don't know. Probably multiplied value is stored somewhere...
