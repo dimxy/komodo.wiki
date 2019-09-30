@@ -84,5 +84,5 @@ The problem was in MarmaraGetStakeMultiplier function that returned a different 
 As the consequence of that, the staking utxos values changed and the winner could not be determined.
 
 ### PoS node got into fast cycling of creation of a new block, but with no block generation
-The problem was solved when marmara specific opret (with locked-in-loop coins description) became parsed correctly. Before that 1x multiplier was returned instead of 100x.
-How this incorrect multiplier value did influence on the problem, I really don't know. Probably multiplied value is stored somewhere...
+The problem was cleared when marmara specific opret (with locked-in-loop coins description) became parsed correctly. Before that 1x multiplier was returned instead of 100x.
+How this incorrect multiplier value did influence on the problem, I really don't know. Probably the multiplied value was used somewhere.
