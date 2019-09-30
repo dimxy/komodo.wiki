@@ -24,7 +24,7 @@
 
 ***
 
-[[Various Komodo issues]]
+[[Various Komodo development issues]]
 
 ***
 
