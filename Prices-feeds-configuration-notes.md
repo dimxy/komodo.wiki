@@ -68,5 +68,5 @@ On each call the function should retrieve a single value and place it in the '*v
 The function receives string with the resulting json, symbol to retrieve and custom data from the configuration (it might be a hint how to find the value).
 The function should return 1 if success and 0 if it could not extract the value.
 
-### Referencies
+### References
 [RFC901] [JavaScript Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901)
