@@ -60,14 +60,20 @@ Each array element is an object with several parameters.
 The complete parameter list:
 
 parameter | mandatory | type | description | example 
---- | --- | --- | --- | --- 
+--- | --- | --- | --------------------------------- | ------------------------------------------------- 
 "name" | mandatory | string | name of configuration item | `"name":"stocks"` 
 "url" | mandatory | string | url of feed web service. The url might contain '%s', in such case there should be a "substitutes" property | with no '%s': `"url":"https://api.iextrading.com/1.0/tops/last?symbols=AAPL,ADBE"`, with %s: `"url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD"`
 "substitutes" | optional | array of strings | list of strings to substitute in "url" value to make requests. It is supposed that each request returns a single value. If no "substitutes" array in the config, then a poll could return many values | `"substitutes":["XAU","XPT"]`
 "base" | optional | string | base symbol to form currency pair like "USD_BTC" | `"base":"BTC"`
 "customlib" | optional | string | name of custom parser library | `"customlib":"libmyparser.so"`
-"results" | optional | object or array | contains parameters to parse returned json. "results" is object if "substitutes" is present (so ut applied to each poll result to get|
-results members
+"results" | optional | object or array | contains parameters to parse returned json. The "results" is either **object** if "substitutes" is present (so it is applied to each poll result to get one value) or **array** (so it allows to get several values from the json) |
+
+"results" array members:
+
+name | mandatory | type | description | example
+--- | --- | --- | --------------------------------- | -------------------------------------------------
+"valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"
+"averagepaths" | optional | array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
 
 
 ### Prices custom parser library specification
