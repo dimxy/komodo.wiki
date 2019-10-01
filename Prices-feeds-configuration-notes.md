@@ -55,6 +55,15 @@ The parameters that differentiate this custom parser feed configuration are "cus
 
 ### All -ac_feed parameters list
 
+The complete parameter list is in the table:
+
+|Parameter Name|type|Description|Example|
+
+|---|---|---|---|
+
+|"name"|string|name of configuration item|"name":"stocks"|
+
+
 ### Custom prices parser library specification
 
 Custom prices parser is a shared library that should be placed with its source code in src/cc/priceslibs directory.
