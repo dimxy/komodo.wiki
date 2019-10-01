@@ -1,20 +1,22 @@
 # Prices feeds configuration
 
-### What is 'Prices' module
-'Prices' module implements the concept of untrusted oracle that allows to retrieve price values for currencies and stocks from publicly available sources and store them in blockchain. Prices module validates the received data rejecting possibly cheating price values.
+### What is 'Prices' module?
+'Prices' module implements the concept of untrusted oracle that allows to retrieve price and rate values for currencies and stocks from publicly available sources and store them in blockchain. Prices module validates the received data using historical data, rejecting possibly cheating prices values.
 
-Prices module might poll several data sources, called feeds, simultanously and stores their returned values along with corresponding symbols.
+Prices module might poll several data sources, called feeds, simultanously and stores their returned values along with corresponding prices symbols.
 
-Later the stored prices values history could be retrieved with 'prices' rpc call as json array.
+The stored prices values history could be retrieved with 'prices' rpc call as json array.
 
 This note explains how to add prices feeds to the komodod daemon on startup.
 
 ### Prices module result processing features
 
-Prices module supports http/https data sources that return result data as json object.
-Prices module has a internal parser that support extracting values from the resulting json using RFC 6901 'Json Pointer' addressing. The internal parser can extract the specified value by json pointer or calculate average value for the specified paths in the resulting json.
+The Prices module supports http/https data sources that return result data as json object.
+The Prices module has a internal parser that support extracting values from the resulting json using RFC 6901 'Json Pointer' addressing. The internal parser can extract the specified value by json pointer or calculate average value for the specified paths in the resulting json.
 
-Prices module also allows to add a custom shared object library that could retrieve values if the internal parser features are not sufficient. The libary should implement a specific function that will be provided with the resulting json and configuration parameters for data retrieving.
+The Prices module also allows to add a custom shared object library that could retrieve values if the internal parser features are not sufficient. The library should implement a specific function that will be provided with the resulting json and configuration parameters for data retrieving.
+
+The Prices module contains a preconfigured feed that always retrieves values for USD_BTC, EUR_BTC and GBP_BTC quotes.
 
 ### Feeds configuration description
 The feed configuration is a string that is passed as -ac_feeds parameter to the komodod daemon on each startup. To make Prices module work there also should be also -ac_cbopret and -ac_cclib=prices parameters.
@@ -50,3 +52,18 @@ There is also optional "base" parameter which will be added to the price symbol 
 ```
 
 The parameters that differentiate this custom parser feed configuration are "customlib" parameter which contains the name of a custom parser shared lib and "customdata" which are arbitraty data that will be passed to the custom library function.
+
+### All -ac_feed parameters list
+
+### Custom prices parser library specification
+
+Custom prices parser is a shared library that should be placed with its source code in src/cc/priceslibs directory.
+The custom library should implement the single C-language function with declaration specified in pricesfeeds.h:
+```cpp
+extern "C" {
+    int pricesJsonParser(const char *sjson /*in*/, const char *symbol /*in*/, const char *customdata, uint32_t multiplier /*in*/, uint32_t *value /*out*/);
+}
+```
+On each call the function should retrieve a single value and place it in the '*value' variable.
+The function receives string with the resulting json, symbol to retrieve and custom data from the configuration (it might be a hint how to find the value).
+The function should return 1 if success and 0 if it could not extract the value.
