@@ -73,7 +73,7 @@ parameter | type | description | example
 "results" array item members:
 
 name | type | description | example
---- | --- | --- | ---
+--- | --- | ----------------------- | ---
 "symbol" | optional, string | symbol name which value is retrieved | `"symbol":"USD_BTC"`
 "valuepath" | optional, string | json pointer to value | `"valuepath":"/BTC/price"`
 "averagepaths" | optional, array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
