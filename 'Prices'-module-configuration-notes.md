@@ -60,7 +60,7 @@ Each array element is an object with several parameters.
 The complete parameter list:
 
 parameter | mandatory | type | description | example 
---- | --- | --- | --------------------------------- | ------------------------------------------------- 
+--- | --- | --- | ------------------------------------------------- | -------------------------------------------------- 
 "name" | mandatory | string | name of configuration item | `"name":"stocks"` 
 "url" | mandatory | string | url of feed web service. The url might contain '%s', in such case there should be a "substitutes" property | with no '%s': `"url":"https://api.iextrading.com/1.0/tops/last?symbols=AAPL,ADBE"`, with %s: `"url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD"`
 "substitutes" | optional | array of strings | list of strings to substitute in "url" value to make requests. It is supposed that each request returns a single value. If no "substitutes" array in the config, then a poll could return many values | `"substitutes":["XAU","XPT"]`
@@ -71,7 +71,7 @@ parameter | mandatory | type | description | example
 "results" array item members:
 
 name | mandatory | type | description | example
---- | --- | --- | --------------------------------- | -------------------------------------------------
+--- | --- | --- | ------------------------------------------------- | -------------------------------------------------
 "symbol" | optional | string | symbol name which value is retrieved | `"symbol":"USD_BTC"`
 "valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"
 "averagepaths" | optional | array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
@@ -85,7 +85,7 @@ Notes:
 "results" members, if it is object:
 
 name | mandatory | type | description | example
---- | --- | --- | --------------------------------- | -------------------------------------------------
+--- | --- | --- | ------------------------------------------------- | -------------------------------------------------
 "valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"
 "averagepaths" | optional | array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
 "customdata" | optional | string | arbitrary data passed to custom lib function | "customlib":"/price" 
