@@ -62,7 +62,7 @@ The complete parameter list:
 parameter | type | description | example 
 --- | --- | --- | --- 
 "name" | mandatory, string | name of configuration item | `"name":"stocks"` 
-"url" | mandatory, string | url of feed web service. The url might contain '%s', in such case there should be a "substitutes" property | with no '%s': "url":"https://api.iextrading.com/1.0/tops/last?symbols=AAPL,ADBE", with %s: "url":"https://api.binance.com/api/v1/ticker/price?symbol=%sBTC"
+"url" | mandatory, string | url of feed web service. The url might contain '%s', in such case there should be a "substitutes" property | with no '%s': `"url":"https://api.iextrading.com/1.0/"`, with %s: `"url":"https://api.binance.com/api/?symbol=%sBTC"`
 "substitutes" | optional, array of strings | list of strings to substitute in "url" value to make requests. It is supposed that each request returns a single value. If no "substitutes" array in the config, then a poll could return many values | `"substitutes":["XAU","XPT"]`
 "base" | optional, string | base symbol to form currency pair like "USD_BTC" | `"base":"BTC"`
 "customlib" | optional, string | name of custom parser library | `"customlib":"libmyparser.so"`
