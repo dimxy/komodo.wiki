@@ -49,4 +49,4 @@ There is also optional "base" parameter which will be added to the price symbol 
 -ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "base":"USD", "customlib":"libpricessampleparser.so", "results":{"customdata":"/0/spreadProfilePrices/0/ask"}, "multiplier":10000, "interval":120 }]'
 ```
 
-The parameters that differentiate this feeds configuration with custom parser are "customlib" that contains the name of a custom parser shared lib and custom data which are arbitraty data that will be passed to the custom library function.
+The parameters that differentiate this custom parser feed configuration are "customlib" parameter which contains the name of a custom parser shared lib and "customdata" which are arbitraty data that will be passed to the custom library function.
