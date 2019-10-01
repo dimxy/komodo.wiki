@@ -41,7 +41,7 @@ There are also "multiplier" parameters, a number that the value will be multipli
 ```
 
 The example configuration has a single feed config that allows to receive XAU_USD and XPT_USD symbols from forex-data-feed.swissquote.com web service server. The result data is processed by the internal parser.
-The configuration contains "name" under which this configuration will be stored inside the komodod and "url" which is the address which will be polled. Note that the url has '%s' symbols that mean that on their place will be placed symbols from "substitutes" array, so the poll will be executed two times. Processing of the returned json is described in the "results" object, in this case it denotes that the resulting value is the average value retrieved with json pointers ```"/*/spreadProfilePrices/*/ask"``` and ```"/*/spreadProfilePrices/*/bid"```. Note '*' in the pointers that means that this is an array of values in the resulting json and all its elements will be used for the average calculation. 
+The configuration contains "name" under which this configuration will be stored inside the komodod and "url" which is the address which will be polled. Note that the url has '%s' symbols that mean that on their place will be placed symbols from "substitutes" array, so the poll will be executed two times. Processing of the returned json is described in the "results" object, in this case it denotes that the resulting value is the average value retrieved with json pointers `"/*/spreadProfilePrices/*/ask"` and `"/*/spreadProfilePrices/*/bid"`. Note '*' in the pointers that means that this is an array of values in the resulting json and all its elements will be used for the average calculation. 
 
 There is also optional "base" parameter which will be added to the price symbol as "XAU_USD" and "XPT_USD". The "base" could be empty if substitutes strings are complete symbols. If "substitutes" parameters are used in configuration, the "result" parameter is an object and it is applied to resulting json object from each poll which is executed for each substitute.
 
@@ -53,20 +53,19 @@ There is also optional "base" parameter which will be added to the price symbol 
 
 The parameters that differentiate this custom parser feed configuration are "customlib" parameter which contains the name of a custom parser shared lib and "customdata" which are arbitraty data that will be passed to the custom library function.
 
-### All -ac_feed parameters list
+### List of all -ac_feed parameters
 
-The complete parameter list is in the table:
+The parameter -ac_feed is a quoted string with json array inside it.
+Each array element is an object with several parameters.
+The complete parameter list:
 
-|Parameter Name|type|Description|Example|
-
-|---|---|---|---|
-
-|"name"|string|name of configuration item|"name":"stocks"|
+* "name", mandatory, string, name of configuration item, example: `"name":"stocks"`
+* "url", mandatory, string, url of feed web services. The url might contain '%s', in such case there should be a 
 
 
-### Custom prices parser library specification
+### Prices custom parser library specification
 
-Custom prices parser is a shared library that should be placed with its source code in src/cc/priceslibs directory.
+Custom result parser is a shared library that should be placed with its source code with building instructions in src/cc/priceslibs directory.
 The custom library should implement the single C-language function with declaration specified in pricesfeeds.h:
 ```cpp
 extern "C" {
@@ -75,7 +74,7 @@ extern "C" {
 ```
 On each call the function should retrieve a single value and place it in the '*value' variable.
 
-The function receives the parameters: string with the resulting json, symbol to retrieve, custom data from the configuration (it might be a hint how to find the value) and multiplier used to normalize the value.
+The function receives the parameters: string with the returned json, symbol to retrieve, custom data from the configuration (it might be a hint how to find the value in the json) and multiplier used to normalize the value.
 
 The function should return 1 if success and 0 if it could not extract the value.
 
