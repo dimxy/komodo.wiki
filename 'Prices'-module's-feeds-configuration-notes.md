@@ -68,12 +68,31 @@ parameter | mandatory | type | description | example
 "customlib" | optional | string | name of custom parser library | `"customlib":"libmyparser.so"`
 "results" | optional | object or array | contains parameters to parse returned json. The "results" is either **object** if "substitutes" is present (so it is applied to each poll result to get one value) or **array** (so it allows to get several values from the json) |
 
-"results" array members:
+"results" array item members:
+
+name | mandatory | type | description | example
+--- | --- | --- | --------------------------------- | -------------------------------------------------
+"symbol" | optional | string | symbol name which value is retrieved | `"symbol":"USD_BTC"`
+"valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"
+"averagepaths" | optional | array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
+"customdata" | optional | string | arbitrary data passed to custom lib function | "customlib":"/price" 
+
+Notes:
+* "results" must be array of objects if "substitutes" parameter is NOT used (otherwise it should be just object)
+* If no customlib is used then "symbol" should be set
+* If no customlib is used then either "valuepath" or "averagepaths" should be set
+
+"results" members, if it is object:
 
 name | mandatory | type | description | example
 --- | --- | --- | --------------------------------- | -------------------------------------------------
 "valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"
 "averagepaths" | optional | array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
+"customdata" | optional | string | arbitrary data passed to custom lib function | "customlib":"/price" 
+
+Notes:
+* "results" must be object if "substitutes" parameter is used
+* If no customlib is used then either "valuepath" or "averagepaths" should be set in each array item
 
 
 ### Prices custom parser library specification
