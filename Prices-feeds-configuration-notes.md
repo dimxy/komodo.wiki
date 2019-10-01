@@ -58,8 +58,9 @@ The parameters that differentiate this custom parser feed configuration are "cus
 The parameter -ac_feed is a quoted string with json array inside it.
 Each array element is an object with several parameters.
 The complete parameter list:
-
-* "name", mandatory, string, name of configuration item, example: `"name":"stocks"`
+| parameter | is mandatory | type | description | example |
+| --- | --- | --- | --- | --- |
+| "name" | mandatory | string | name of configuration item | example: `"name":"stocks"` |
 * "url", mandatory, string, url of feed web services. The url might contain '%s', in such case there should be a 
 
 
