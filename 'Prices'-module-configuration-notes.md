@@ -109,7 +109,7 @@ extern "C" {
 ```
 On each call the function should retrieve a single value and place it in the '*value' variable.
 
-The function receives the parameters: string with the returned json, symbol to retrieve, custom data from the configuration (it might be a hint how to find the value in the json) and multiplier used to normalize the value.
+The function receives the parameters: string with the json returned by web service, the symbol to retrieve, custom data from the configuration (the custom data might contain a hint how to find the value in the json) and multiplier used to normalize the price value.
 
 The function should return 1 if success and 0 if it could not extract the value.
 
