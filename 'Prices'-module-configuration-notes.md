@@ -55,9 +55,9 @@ The parameters that differentiate this custom parser feed configuration are "cus
 
 ### List of all -ac_feed parameters
 
-The parameter -ac_feed is a quoted string with json array inside it.
+The parameter -ac_feed is a quoted string with a json array inside it.
 Each array element is an object with several parameters.
-The complete parameter list:
+The complete parameter list of a feed configuration object:
 
 parameter | type | description | example 
 --- | --- | --- | --- 
@@ -66,11 +66,11 @@ parameter | type | description | example
 "substitutes" | optional, array of strings | list of strings to substitute in "url" value to make requests. It is supposed that each request returns a single value. If no "substitutes" array in the config, then a poll could return many values | `"substitutes":["XAU","XPT"]`
 "base" | optional, string | base symbol to form currency pair like "USD_BTC" | `"base":"BTC"`
 "customlib" | optional, string | name of custom parser library | `"customlib": "libmyparser.so"`
-"results" | mandatory, object or array | contains parameters to parse returned json. The "results" is either **object** if "substitutes" is present (so it is applied to each poll result to get one value) or **array** (so it allows to get several values from the json) |
+"results" | mandatory, object or array | contains parameters to parse returned json. The "results" is either **object** if "substitutes" is present (so it is applied to each poll result to get one value) or **array** (so it allows to get several values from the json). See the members in the next tables |
 "multiplier" | optional, number | integer multiplier to normalize the value to integer | for forex prices `"multiplier":10000`, for crypto `"multiplier":100000000`
 "interval" | optional, number | poll interval in sec, should be more or equal 120 | `"interval":120`
 
-"results" array item members:
+**"results" array item members:**
 
 name | type | description | example
 --- | --- | --- | ---
@@ -84,7 +84,7 @@ Notes:
 * If no customlib is used then "symbol" should be set
 * If no customlib is used then either "valuepath" or "averagepaths" should be set
 
-"results" members, if it is object:
+**"results" object members:**
 
 name | type | description | example
 --- | --- | --- | ---
@@ -93,6 +93,7 @@ name | type | description | example
 "customdata" | optional, string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
 
 Notes:
+* no "symbol" parameter is used as the symbol is constructed from "substitutes" item and optional "base" property
 * "results" must be object if "substitutes" parameter is used
 * If no customlib is used then either "valuepath" or "averagepaths" should be set in each array item
 
