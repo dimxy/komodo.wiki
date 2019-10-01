@@ -76,7 +76,7 @@ name | type | description | example
 --- | --- | --- | ---
 "symbol" | optional, string | symbol name which value is retrieved | `"symbol":"USD_BTC"`
 "valuepath" | optional, string | json pointer to value | `"valuepath":"/BTC/price"`
-"averagepaths" | optional, array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
+"averagepaths" | optional, array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepaths":["/prices/*/bid", /prices/*/ask"]`
 "customdata" | optional, string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
 
 Notes:
@@ -89,7 +89,7 @@ Notes:
 name | type | description | example
 --- | --- | --- | ---
 "valuepath" | optional, string | json pointer to value | `"valuepath":"/BTC/price"`
-"averagepaths" | optional, array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
+"averagepaths" | optional, array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepaths":["/prices/*/bid", /prices/*/ask"]`
 "customdata" | optional, string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
 
 Notes:
