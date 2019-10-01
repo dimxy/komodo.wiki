@@ -58,10 +58,12 @@ The parameters that differentiate this custom parser feed configuration are "cus
 The parameter -ac_feed is a quoted string with json array inside it.
 Each array element is an object with several parameters.
 The complete parameter list:
-| parameter | is mandatory | type | description | example |
-| --- | --- | --- | --- | --- |
-| "name" | mandatory | string | name of configuration item | example: `"name":"stocks"` |
-* "url", mandatory, string, url of feed web services. The url might contain '%s', in such case there should be a 
+
+parameter | is mandatory | type | description | example 
+--- | --- | --- | --- | --- 
+"name" | mandatory | string | name of configuration item | `"name":"stocks"` 
+"url" | mandatory | string | url of feed web service. The url might contain '%s', in such case there should be a 'substitutes' property | with no '%s': "url":"https://api.iextrading.com/1.0/tops/last?symbols=AAPL,ADBE"
+with %s: `"url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD"`
 
 
 ### Prices custom parser library specification
