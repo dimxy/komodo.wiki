@@ -28,6 +28,12 @@
 
 ***
 
-### Marmara module unofficial docs, notes and FAQ:
+### 'Marmara' Antara module unofficial docs, notes and FAQ:
 
 [[Marmara module notes]]
+
+***
+
+### 'Prices' Antara module unofficial docs:
+
+[[Prices Feeds configuration notes]]
