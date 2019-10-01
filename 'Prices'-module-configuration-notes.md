@@ -113,5 +113,11 @@ The function receives the parameters: string with the returned json, symbol to r
 
 The function should return 1 if success and 0 if it could not extract the value.
 
+### Setting -ac_cbopret parameter and providing compatibility
+
+-ac_cbopret parameter should be set into 1 in normal cases when a new chain started with the Prices module.
+To provide compatibilty with the old chain where the previous Prices module versions are working, which did not support -ac_feed parameter, -ac_cbopret should be set either to 7 or 15 depending on whether -ac_prices only or both -ac_prices and -ac_stock are set on this chain.
+Also -ac_feed should have exactly the same symbols in the feed configuration as the old chain currently has.
+
 ### References
 [RFC901] [JavaScript Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901)
