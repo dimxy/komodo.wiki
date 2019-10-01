@@ -21,8 +21,13 @@ The feed configuration is a string that is passed as -ac_feeds parameter to the 
 
 An example of the -ac_feeds parameter:
 
--ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "base":"USD", "results":{"averagevaluepaths":["/*/spreadProfilePrices/*/ask","/*/spreadProfilePrices/*/bid"] }, "multiplier":"10000", "interval":"60" }]'
+-ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "base":"USD", "results":{"averagevaluepaths":["/*/spreadProfilePrices/*/ask","/*/spreadProfilePrices/*/bid"] }, "multiplier":10000, "interval":120 }]'
 
 The ac_feeds is a quoted string that contains json array of feed configuration objects.
-The example configuration allows to receive XAU_USD and XPT_USD symbols from forex-data-feed.swissquote.com web service server. The result data is processed by the internal parser.
-The configuration contains parameters "name" under which it will be stored inside the komodod, "url" is the address which will be polled. Note that the url has '%s' symbols that mean that on their place will be placed symbols from "substitutes" array. 
+The example configuration has only single feed that allows to receive XAU_USD and XPT_USD symbols from forex-data-feed.swissquote.com web service server. The result data is processed by the internal parser.
+The configuration contains some parameters, like "name" under which this configuration will be stored inside the komodod, "url" is the address which will be polled. Note that the url has '%s' symbols that mean that on their place will be placed symbols from "substitutes" array. The returned json processing is described in the "results" object , in this case it is specified that the resulting value is the average value retrieved with json pointers "/*/spreadProfilePrices/*/ask" and "/*/spreadProfilePrices/*/bid". Note '*' in the pointers that means that this is an array in the json and all the elements will be used for the average. There is also optional "base" parameter which will be added to the price symbol as "XAU_USD" and "XPT_USD". The base could be empty if substitutes strings are complete symbols.
+There are also "multiplier" parameters, a number that the value will be multiplied by to normalize it and "interval" which is a time in seconds between polls. 
+
+
+An example of -ac_feed with custom library:
+
