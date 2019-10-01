@@ -36,4 +36,4 @@
 
 ### 'Prices' Antara module unofficial docs:
 
-[[Prices feeds configuration notes]]
+[['Prices' module configuration notes]]
