@@ -71,11 +71,11 @@ parameter | mandatory | type | description | example
 "results" array item members:
 
 name | mandatory | type | description | example
---- | --- | --- | ------------------------------------------------- | -------------------------------------------------
+--- | --- | --- | ----------------------------------------------------------------------- | -------------------------------------------------
 "symbol" | optional | string | symbol name which value is retrieved | `"symbol":"USD_BTC"`
-"valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"
+"valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"`
 "averagepaths" | optional | array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
-"customdata" | optional | string | arbitrary data passed to custom lib function | "customlib":"/price" 
+"customdata" | optional | string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
 
 Notes:
 * "results" must be array of objects if "substitutes" parameter is NOT used (otherwise it should be just object)
@@ -86,9 +86,9 @@ Notes:
 
 name | mandatory | type | description | example
 --- | --- | --- | ------------------------------------------------- | -------------------------------------------------
-"valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"
+"valuepath" | optional | string | json pointer to value | `"valuepath":"/BTC/price"`
 "averagepaths" | optional | array of strings | list of json pointers to several values. If present, the average value is calculated. In position of array index in the json pointer could be '*' which means to use all the array elements | `"averagepath":["/prices/*/bid", /prices/*/ask"]`
-"customdata" | optional | string | arbitrary data passed to custom lib function | "customlib":"/price" 
+"customdata" | optional | string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
 
 Notes:
 * "results" must be object if "substitutes" parameter is used
