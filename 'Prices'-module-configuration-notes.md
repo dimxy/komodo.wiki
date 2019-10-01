@@ -11,15 +11,16 @@ This note explains how to add prices feeds to the komodod daemon on startup.
 
 ### Prices module result processing features
 
-The Prices module supports http/https data sources that return result data as json object.
-The Prices module has a internal parser that support extracting values from the resulting json using RFC 6901 'Json Pointer' addressing. The internal parser can extract the specified value by json pointer or calculate average value for the specified paths in the resulting json.
+The Prices module supports http/https data sources that return result data as a json object.
+The Prices module has an internal parser that supports extracting values from the resulting json using RFC 6901 'Json Pointer' addressing. The internal parser can extract the value specified by json pointer itself or calculate average value for specified value paths.
 
-The Prices module also allows to add a custom shared object library that could retrieve values if the internal parser features are not sufficient. The library should implement a specific function that will be provided with the resulting json and configuration parameters for data retrieving.
+The Prices module also allows to add a custom shared object library that could retrieve values if the internal parser features are not sufficient. The library should implement a specific parsing function that will be provided with the returned json and configuration parameters for data retrieving and should return the value.
 
 The Prices module contains a preconfigured feed that always retrieves values for USD_BTC, EUR_BTC and GBP_BTC quotes.
 
 ### Feeds configuration description
-The feed configuration is a string that is passed as -ac_feeds parameter to the komodod daemon on each startup. To make Prices module work there also should be also -ac_cbopret and -ac_cclib=prices parameters.
+
+The feed configuration is a string that is passed as -ac_feeds parameter to the komodod daemon on each startup. To make the Prices module work there also should be also -ac_cbopret and -ac_cclib=prices parameters.
 
 **An example of the -ac_feeds parameter:**
 
@@ -32,7 +33,6 @@ The example configuration has a single feed config that allows to receive ADBE a
 The configuration contains some parameters, like "name" under which this configuration will be stored inside the komodod, "url" is the address which will be polled, "results" array that describes how to extract prices values from the resulting json. Each element of "results" has "symbol" property which is the name of the symbols and json pointer in "valuepath" property that points to the value in the resulting json.
 
 There are also "multiplier" parameters, a number that the value will be multiplied by to normalize it and "interval" which is a time in seconds between polls (120 sec is minimum). 
-
 
 **An example of the -ac_feeds parameter with substitutes:**
 
