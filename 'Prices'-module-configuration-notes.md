@@ -93,7 +93,7 @@ name | type | description | example
 "customdata" | optional, string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
 
 Notes:
-* no "symbol" parameter is used as the symbol is constructed from "substitutes" item and optional "base" property
+* no "symbol" parameter is used in object "results" as the symbol name is constructed from "substitutes" item and optional "base" property
 * "results" must be object if "substitutes" parameter is used
 * If no customlib is used then either "valuepath" or "averagepaths" should be set in each array item
 
