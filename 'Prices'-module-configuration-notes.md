@@ -121,5 +121,10 @@ See the custom parser lib example PricesResultParserSample.cpp in src/cc/pricesl
 To provide compatibilty with the old chain where the previous Prices module versions are working, which did not support -ac_feed parameter, -ac_cbopret should be set either to 7 or 15 depending on whether -ac_prices only or both -ac_prices and -ac_stock are set on this chain.
 Also -ac_feed should have exactly the same symbols in the feed configuration as the old chain currently has.
 
+### Initializing feed configuration from the source code
+
+It is also possible to create feeds configuration in the source code.
+The configuration object is feedconfig in src/cc/pricesfeeds.cpp source. Use an existing config item with name="basic" as an example.
+
 ### References
 [RFC901] [JavaScript Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901)
