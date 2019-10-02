@@ -1,15 +1,15 @@
-# Prices feeds configuration
+# Prices module feeds configuration
 
 ### What is 'Prices' module?
-'Prices' module implements the concept of untrusted oracle that allows to retrieve price and rate values for currencies and stocks from publicly available sources and store them in blockchain. Prices module validates the received data using historical data, rejecting possibly cheating prices values.
+The Prices module implements the concept of untrusted oracle that allows to retrieve price or rate values for currencies and stocks from publicly available sources and store them in blockchain. The Prices module validates the received values using historical data, rejecting possibly cheating prices values.
 
-Prices module might poll several data sources, called feeds, simultanously and stores their returned values along with corresponding prices symbols.
+The Prices module might simultaneously poll several different data sources, called feeds, and store their returned values along with corresponding prices or rates symbols.
 
-The stored prices values history could be retrieved with 'prices' rpc call as json array.
+The stored price and rate values history could be retrieved with 'prices' rpc call as a json array.
 
-This note explains how to add prices feeds to the komodod daemon on startup.
+This note explains how to add prices feeds to the komodod daemon on its startup.
 
-### Prices module result processing features
+### Prices module result data processing features
 
 The Prices module supports http/https data sources that return result data as a json object.
 The Prices module has an internal parser that supports extracting values from the resulting json using RFC 6901 'Json Pointer' addressing. The internal parser can extract the value specified by json pointer itself or calculate average value for specified value paths.
@@ -20,7 +20,7 @@ The Prices module contains a preconfigured feed that always retrieves values for
 
 ### Feeds configuration description
 
-The feed configuration is a string that is passed as -ac_feeds parameter to the komodod daemon on each startup. To make the Prices module work there also should be also -ac_cbopret and -ac_cclib=prices parameters.
+The feed configuration is a string that is passed as -ac_feeds parameter to the komodod daemon on each startup. To make the Prices module work there should be also -ac_cbopret, -ac_cclib=prices and -ac_cc=n (where n >=2) komodod parameters.
 
 **Example of the -ac_feeds parameter:**
 
