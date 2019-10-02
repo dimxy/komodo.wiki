@@ -22,30 +22,30 @@ The Prices module contains a preconfigured feed that always retrieves values for
 
 The feed configuration is a string that is passed as -ac_feeds parameter to the komodod daemon on each startup. To make the Prices module work there also should be also -ac_cbopret and -ac_cclib=prices parameters.
 
-**An example of the -ac_feeds parameter:**
+**Example of the -ac_feeds parameter:**
 
 ```
-ac_feeds='[{"name":"stocks", "url":"https://api.iextrading.com/1.0/tops/last?symbols=AAPL,ADBE",  "results":[{"symbol":"AAPL","valuepath":"/0/price"}, {"symbol":"ADBE","valuepath":"/1/price"}], "multiplier":1000000, "interval":120 }, {other feed config...}]'
+ac_feeds='[{"name":"stocks", "url":"https://api.iextrading.com/1.0/tops/last?symbols=AAPL,ADBE", "results":[{"symbol":"AAPL","valuepath":"/0/price"}, {"symbol":"ADBE","valuepath":"/1/price"}], "multiplier":1000000, "interval":120 }, {other feed config...}]'
 ```
 The ac_feeds is a quoted string that contains json array of feed configuration objects.
 The example configuration has a single feed config that allows to receive ADBE and ADBE stocks symbols from api.iextrading.com web service server. The result data is processed by the internal parser.
 
-The configuration contains some parameters, like "name" under which this configuration will be stored inside the komodod, "url" is the address which will be polled, "results" array that describes how to extract prices values from the resulting json. Each element of "results" has "symbol" property which is the name of the symbols and json pointer in "valuepath" property that points to the value in the resulting json.
+The configuration contains several parameters, like "name":"stocks" under which this configuration item will be stored in the configuration object, "url" is the address which will be polled, "results" array that describes how to extract prices values from the resulting json. Each element of "results" has "symbol" property which is the name of the symbols and json pointer in "valuepath" property that points to the value in the resulting json.
 
 There are also "multiplier" parameters, a number that the value will be multiplied by to normalize it and "interval" which is a time in seconds between polls (120 sec is minimum). 
 
-**An example of the -ac_feeds parameter with substitutes:**
+**Example of the -ac_feeds parameter with substitutes:**
 
 ```
 -ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "base":"USD", "results":{"averagevaluepaths":["/*/spreadProfilePrices/*/ask","/*/spreadProfilePrices/*/bid"] }, "multiplier":10000, "interval":120 }]'
 ```
 
 The example configuration has a single feed config that allows to receive XAU_USD and XPT_USD symbols from forex-data-feed.swissquote.com web service server. The result data is processed by the internal parser.
-The configuration contains "name" under which this configuration will be stored inside the komodod and "url" which is the address which will be polled. Note that the url has '%s' symbols that mean that on their place will be placed symbols from "substitutes" array, so the poll will be executed two times. Processing of the returned json is described in the "results" object, in this case it denotes that the resulting value is the average value retrieved with json pointers `"/*/spreadProfilePrices/*/ask"` and `"/*/spreadProfilePrices/*/bid"`. Note '*' in the pointers that means that this is an array of values in the resulting json and all its elements will be used for the average calculation. 
+The configuration contains "name" under which this configuration item will be stored in the configuration object and "url" which is the address that will be polled. Note that the url has '%s' symbols that mean that on their place will be placed symbols from the "substitutes" array, so the poll will be executed two times. Processing of the returned json is described in the "results" object, in this case it denotes that the price value is the average value retrieved with json pointers `"/*/spreadProfilePrices/*/ask"` and `"/*/spreadProfilePrices/*/bid"`. Note '*' in the pointers that means that this is an array of values in the resulting json and all the array's elements will be used for the average value calculation. 
 
-There is also optional "base" parameter which will be added to the price symbol as "XAU_USD" and "XPT_USD". The "base" could be empty if substitutes strings are complete symbols. If "substitutes" parameters are used in configuration, the "result" parameter is an object and it is applied to resulting json object from each poll which is executed for each substitute.
+There is also optional "base" parameter which will be added to the price symbol to form pair like "XAU_USD" and "XPT_USD". The "base" could be empty if substitutes strings are complete symbols. If "substitutes" parameters are used in configuration, the "result" parameter is an object and it is applied to resulting json object from each poll which is executed for each substitute.
 
-**An example of -ac_feed with custom library:**
+**Example of the -ac_feeds configuration with custom library:**
 
 ```
 -ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "base":"USD", "customlib":"libpricessampleparser.so", "results":{"customdata":"/0/spreadProfilePrices/0/ask"}, "multiplier":10000, "interval":120 }]'
@@ -62,7 +62,7 @@ The complete parameter list of a feed configuration object:
 parameter | type | description | example 
 --- | --- | --- | --- 
 "name" | mandatory, string | name of configuration item | `"name":"stocks"` 
-"url" | mandatory, string | url of feed web service. The url might contain '%s', in such case there should be a "substitutes" property | with no '%s': `"url": "https://api.trade.com/1.0/"`, with %s: `"url": "https://api.fin.com/api/?symbol=%sBTC"`
+"url" | mandatory, string | url of feed web service. The url might contain '%s', in such case there should be a "substitutes" property | with no '%s': `"url": "https://api.trade.com/1.0/"`, with '%s': `"url": "https://api.fin.com/api/?symbol=%sBTC"`
 "substitutes" | optional, array of strings | list of strings to substitute '%s' symbols in "url" parameter to create requests. It is supposed that each request returns a single value. If no "substitutes" array in the config, then a poll could return many values | `"substitutes":["XAU","XPT"]`
 "base" | optional, string | base symbol to form currency pair like "USD_BTC" | `"base":"BTC"`
 "customlib" | optional, string | name of custom parser library | `"customlib": "libmyparser.so"`
