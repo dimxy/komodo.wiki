@@ -37,18 +37,18 @@ There are also "multiplier" parameters, a number that the value will be multipli
 **Example of the -ac_feeds parameter with substitutes:**
 
 ```
--ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "base":"USD", "results":{"averagevaluepaths":["/*/spreadProfilePrices/*/ask","/*/spreadProfilePrices/*/bid"] }, "multiplier":10000, "interval":120 }]'
+-ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "quote":"USD", "results":{"averagevaluepaths":["/*/spreadProfilePrices/*/ask","/*/spreadProfilePrices/*/bid"] }, "multiplier":10000, "interval":120 }]'
 ```
 
 The example configuration has a single feed config that allows to receive XAU_USD and XPT_USD symbols from forex-data-feed.swissquote.com web service server. The result data is processed by the internal parser.
 The configuration contains "name" under which this configuration item will be stored in the configuration object and "url" which is the address that will be polled. Note that the url has '%s' symbols that mean that on their place will be placed symbols from the "substitutes" array, so the poll will be executed two times. Processing of the returned json is described in the "results" object, in this case it denotes that the price value is the average value retrieved with json pointers `"/*/spreadProfilePrices/*/ask"` and `"/*/spreadProfilePrices/*/bid"`. Note '*' in the pointers that means that this is an array of values in the resulting json and all the array's elements will be used for the average value calculation. 
 
-There is also optional "base" parameter which will be added to the price symbol to form pair like "XAU_USD" and "XPT_USD". The "base" could be empty if substitutes strings are complete symbols. If "substitutes" parameters are used in configuration, the "result" parameter is an object and it is applied to resulting json object from each poll which is executed for each substitute.
+There is also optional "quote" parameter which will be added to the price symbol to form value pair like "XAU_USD" and "XPT_USD". The "quote" could be empty if substitutes strings are complete symbols. If "substitutes" parameters are used in configuration, the "result" parameter is an object and it is applied to resulting json object from each poll which is executed for each substitute.
 
 **Example of the -ac_feeds configuration with custom library:**
 
 ```
--ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "base":"USD", "customlib":"libpricessampleparser.so", "results":{"customdata":"/0/spreadProfilePrices/0/ask"}, "multiplier":10000, "interval":120 }]'
+-ac_feeds='[{"name":"metals", "url":"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/%s/USD", "substitutes":["XAU","XPT"], "quote":"USD", "customlib":"libpricessampleparser.so", "results":{"customdata":"/0/spreadProfilePrices/0/ask"}, "multiplier":10000, "interval":120 }]'
 ```
 
 The parameters that differentiate this custom parser feed configuration are "customlib" parameter which contains the name of a custom parser shared lib and "customdata" which are arbitraty data that will be passed to the custom library function.
@@ -64,7 +64,7 @@ parameter | type | description | example
 "name" | mandatory, string | name of configuration item | `"name":"stocks"` 
 "url" | mandatory, string | url of feed web service. The url might contain '%s', in such case there should be a "substitutes" property | with no '%s': `"url": "https://api.trade.com/1.0/"`, with '%s': `"url": "https://api.fin.com/api/?symbol=%sBTC"`
 "substitutes" | optional, array of strings | list of strings to substitute '%s' symbols in "url" parameter to create requests. It is supposed that each request returns a single value. If no "substitutes" array in the config, then a poll could return many values | `"substitutes":["XAU","XPT"]`
-"base" | optional, string | base symbol to form currency pair like "USD_BTC" | `"base":"BTC"`
+"quote" | optional, string | quote symbol to form currency pair like "USD_BTC" | `"quote":"BTC"`
 "customlib" | optional, string | name of custom parser library | `"customlib": "libmyparser.so"`
 "results" | mandatory, object or array | contains parameters to parse returned json. The "results" is either **object** if "substitutes" is present (so it is applied to each poll result to get one value) or **array** (so it allows to get several values from the json). See the members in the next tables |
 "multiplier" | optional, number | integer multiplier to normalize the value to integer | for forex prices `"multiplier":10000`, for crypto `"multiplier":100000000`
@@ -94,7 +94,7 @@ name | type | description | example
 
 Notes:
 * "results" must be the object if "substitutes" parameter is used
-* no "symbol" parameter is used in the "results" object as the symbol name is constructed from the "substitutes" item and optional "base" property
+* no "symbol" parameter is used in the "results" object as the symbol name is constructed from the "substitutes" item and optional "quote" property
 * If no customlib is used then either "valuepath" or "averagepaths" property should be set in each array item
 
 
