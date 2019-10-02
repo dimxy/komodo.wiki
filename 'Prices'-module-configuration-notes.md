@@ -80,9 +80,9 @@ name | type | description | example
 "customdata" | optional, string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
 
 Notes:
-* "results" must be array of objects if "substitutes" parameter is NOT used (otherwise it should be just object)
-* If no customlib is used then "symbol" should be set
-* If no customlib is used then either "valuepath" or "averagepaths" should be set
+* "results" must be array of objects if "substitutes" parameter is NOT used (otherwise it should be only the object, not an array)
+* If no customlib is used then "symbol" property should be set
+* If no customlib is used then either "valuepath" or "averagepaths" property should be set
 
 **"results" object members:**
 
@@ -93,14 +93,14 @@ name | type | description | example
 "customdata" | optional, string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
 
 Notes:
-* no "symbol" parameter is used in object "results" as the symbol name is constructed from "substitutes" item and optional "base" property
-* "results" must be object if "substitutes" parameter is used
-* If no customlib is used then either "valuepath" or "averagepaths" should be set in each array item
+* "results" must be the object if "substitutes" parameter is used
+* no "symbol" parameter is used in the "results" object as the symbol name is constructed from the "substitutes" item and optional "base" property
+* If no customlib is used then either "valuepath" or "averagepaths" property should be set in each array item
 
 
 ### Prices custom parser library specification
 
-Custom result parser is a shared library that should be placed with its source code with building instructions in src/cc/priceslibs directory.
+Custom result json parser is a shared library that should be placed with its source code with building instructions in src/cc/priceslibs directory.
 The custom library should implement the single C-language function with declaration specified in pricesfeeds.h:
 ```cpp
 extern "C" {
@@ -109,9 +109,11 @@ extern "C" {
 ```
 On each call the function should retrieve a single value and place it in the '*value' variable.
 
-The function receives the parameters: string with the json returned by web service, the symbol to retrieve, custom data from the configuration (the custom data might contain a hint how to find the value in the json) and multiplier used to normalize the price value.
+The function receives the following parameters: string with the json returned by web service, the symbol to retrieve, custom data from the configuration (the custom data might contain a hint how to find the value in the json) and multiplier used to normalize the price value.
 
 The function should return 1 if success and 0 if it could not extract the value.
+
+See the custom parser lib example PricesResultParserSample.cpp in src/cc/priceslibs directory in komodod sources.
 
 ### Setting -ac_cbopret parameter and providing compatibility
 
