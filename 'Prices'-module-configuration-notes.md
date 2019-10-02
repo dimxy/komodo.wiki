@@ -16,7 +16,7 @@ The Prices module has an internal parser that supports extracting values from th
 
 The Prices module also allows to add a custom shared object library that could retrieve values if the internal parser features are not sufficient. The library should implement a specific parsing function that will be provided with the returned json and configuration parameters for data retrieving and should return the value.
 
-The Prices module contains a preconfigured feed that always retrieves values for USD_BTC, EUR_BTC and GBP_BTC quotes.
+The Prices module contains a preconfigured feed that always retrieves values for BTC_USD, BTC_EUR and BTC_GBP quotes.
 
 ### Feeds configuration description
 
