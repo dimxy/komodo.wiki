@@ -86,3 +86,6 @@ As the consequence of that, the staking utxos values changed and the winner coul
 ### PoS node got into fast cycling of creation of a new block, but with no block generation
 The problem was cleared when marmara specific opret (with locked-in-loop coins description) became to be parsed correctly. Before that 1x multiplier was returned instead of 100x.
 How this incorrect multiplier value did influence on the problem, I really don't know. Probably the multiplied value was used somewhere.
+
+### Cryptocondition cc_conditionFromJSON returns NULL for cc previously serialized with cc_conditionToJSON
+Actually a failed function was internally called secp256k1_ec_pubkey_parse which could not parse some pubkey generated from CCtxidaddr function. Only a few pubkeys from several generated in such a way pubkeys caused this issue. My understanding that sometimes CCtxidaddr generates invalid pubkeys and to solve this we need to tweak the generated pubkey if it could not pass the validation.
