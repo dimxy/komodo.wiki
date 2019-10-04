@@ -32,7 +32,7 @@ The example configuration has a single feed config that allows to receive ADBE a
 
 The configuration contains several parameters, like "name":"stocks" under which this configuration item will be stored in the configuration object, "url" is the address which will be polled, "results" array that describes how to extract prices values from the resulting json. Each element of "results" has "symbol" property which is the name of the symbols and json pointer in "valuepath" property that points to the value in the resulting json.
 
-There are also "multiplier" parameters, a number that the value will be multiplied by to normalize it and "interval" which is a time in seconds between polls (120 sec is minimum). 
+There are also "multiplier" parameters, a number that the value will be multiplied by to convert it from value with decimal point to integer (like forex prices that returned like "345.5678" should be converted to "3455678") and "interval" which is a time in seconds between polls (120 sec is minimum). 
 
 **Example of the -ac_feeds parameter with substitutes:**
 
@@ -67,8 +67,8 @@ parameter | type | description | example
 "quote" | optional, string | quote symbol to form currency pair like "USD_BTC" | `"quote":"BTC"`
 "customlib" | optional, string | name of custom parser library | `"customlib": "libmyparser.so"`
 "results" | mandatory, object or array | contains parameters to parse returned json. The "results" is either **object** if "substitutes" is present (so it is applied to each poll result to get one value) or **array** (so it allows to get several values from the json). See the members in the next tables |
-"multiplier" | optional, number | integer multiplier to normalize the value to integer | for forex prices `"multiplier":10000`, for crypto `"multiplier":100000000`
-"interval" | optional, number | poll interval in sec, should be more or equal 120 | `"interval":120`
+"multiplier" | optional, number | integer multiplier to convert the value to integer, default = 1 | for forex prices `"multiplier":10000`, for crypto `"multiplier":100000000`
+"interval" | optional, number | poll interval in sec, should be more or equal 120 (default) | `"interval":120`
 
 **"results" array item members:**
 
@@ -109,7 +109,7 @@ extern "C" {
 ```
 On each call the function should retrieve a single value and place it in the '*value' variable.
 
-The function receives the following parameters: string with the json returned by web service, the symbol to retrieve, custom data from the configuration (the custom data might contain a hint how to find the value in the json) and multiplier used to normalize the price value.
+The function receives the following parameters: string with the json returned by web service, the symbol to retrieve, custom data from the configuration (the custom data might contain a hint how to find the value in the json) and multiplier used to convert the price value to integer.
 
 The function should return 1 if success and 0 if it could not extract the value.
 
