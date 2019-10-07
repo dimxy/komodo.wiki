@@ -123,9 +123,15 @@ make[1]: Leaving directory '/home/komodo/depends/work/build/x86_64-w64-mingw32/z
 funcs.mk:257: recipe for target '/home/komodo/depends/work/build/x86_64-w64-mingw32/zeromq/4.3.1-032d3192597/./.stamp_built' failed
 make: *** [/home/komodo/depends/work/build/x86_64-w64-mingw32/zeromq/4.3.1-032d3192597/./.stamp_built] Error 2
 ```
+
 **Solution:**
+
 just built latest win jl777/komodo -b jl777 without problems. Probably you've tried to build in the same folder where built for linux b4 or don't have some deps installed (first scenario is more probable according to your log)
-The install docs were missing the step
-```sudo update-alternatives --config x86_64-w64-mingw32-gcc
-sudo update-alternatives --config x86_64-w64-mingw32-g++```
-and select the POSIX version from the options after each command
+The install docs were missing the step:
+```
+sudo update-alternatives --config x86_64-w64-mingw32-gcc
+sudo update-alternatives --config x86_64-w64-mingw32-g++
+```
+- and select the POSIX version from the options after each command.
+
+
