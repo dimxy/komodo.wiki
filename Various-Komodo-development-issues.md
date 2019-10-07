@@ -133,6 +133,6 @@ The install docs were missing the step:
 sudo update-alternatives --config x86_64-w64-mingw32-gcc
 sudo update-alternatives --config x86_64-w64-mingw32-g++
 ```
-- and select the POSIX version from the options after each command.
+and select the POSIX version from the options after each command.
 
 
