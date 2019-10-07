@@ -126,7 +126,8 @@ make: *** [/home/komodo/depends/work/build/x86_64-w64-mingw32/zeromq/4.3.1-032d3
 
 **Solution:**
 
-just built latest win jl777/komodo -b jl777 without problems. Probably you've tried to build in the same folder where built for linux b4 or don't have some deps installed (first scenario is more probable according to your log)
+just built latest win jl777/komodo -b jl777 without problems. Probably you've tried to build in the same folder where built for linux b4 or don't have some deps installed (first scenario is more probable according to your log).
+
 The install docs were missing the step:
 ```
 sudo update-alternatives --config x86_64-w64-mingw32-gcc
