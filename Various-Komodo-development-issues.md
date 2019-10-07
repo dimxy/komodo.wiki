@@ -89,3 +89,43 @@ How this incorrect multiplier value did influence on the problem, I really don't
 
 ### Cryptocondition cc_conditionFromJSON returns NULL for cc previously serialized with cc_conditionToJSON
 Actually a failed function was internally called secp256k1_ec_pubkey_parse which could not parse some pubkey generated from CCtxidaddr function. Only a few pubkeys from several generated in such a way pubkeys caused this issue. My understanding that sometimes CCtxidaddr generates invalid pubkeys and to solve this we need to tweak the generated pubkey if it could not pass the validation.
+
+### Error when building komodod for Windows:
+```
+/bin/bash ./libtool  --tag=CXX   --mode=compile x86_64-w64-mingw32-g++ -std=gnu++11 -DHAVE_CONFIG_H -I. -I./src        -DFD_SETSIZE=16384 -DZMQ_STATIC -D_REENTRANT -D_THREAD_SAFE    -pedantic -Werror -Wall -Wno-long-long -g -O2 -Wno-atomic-alignment -Wno-tautological-constant-compare -MT src/src_libzmq_la-mailbox_safe.lo -MD -MP -MF src/.deps/src_libzmq_la-mailbox_safe.Tpo -c -o src/src_libzmq_la-mailbox_safe.lo `test -f 'src/mailbox_safe.cpp' || echo './'`src/mailbox_safe.cpp
+libtool: compile:  x86_64-w64-mingw32-g++ -std=gnu++11 -DHAVE_CONFIG_H -I. -I./src -DFD_SETSIZE=16384 -DZMQ_STATIC -D_REENTRANT -D_THREAD_SAFE -pedantic -Werror -Wall -Wno-long-long -g -O2 -Wno-atomic-alignment -Wno-tautological-constant-compare -MT src/src_libzmq_la-mailbox_safe.lo -MD -MP -MF src/.deps/src_libzmq_la-mailbox_safe.Tpo -c src/mailbox_safe.cpp -o src/src_libzmq_la-mailbox_safe.o
+In file included from src/mailbox_safe.hpp:43:0,
+                 from src/mailbox_safe.cpp:31:
+src/condition_variable.hpp:140:10: error: ‘condition_variable_any’ in namespace ‘std’ does not name a type
+     std::condition_variable_any _cv;
+          ^
+src/condition_variable.hpp: In member function ‘int zmq::condition_variable_t::wait(zmq::mutex_t*, int)’:
+src/condition_variable.hpp:122:13: error: ‘_cv’ was not declared in this scope
+             _cv.wait (
+             ^
+src/condition_variable.hpp:124:20: error: ‘_cv’ was not declared in this scope
+         } else if (_cv.wait_for (*mutex_, std::chrono::milliseconds (timeout_))
+                    ^
+src/condition_variable.hpp:125:28: error: ‘std::cv_status’ has not been declared
+                    == std::cv_status::timeout) {
+                            ^
+src/condition_variable.hpp: In member function ‘void zmq::condition_variable_t::broadcast()’:
+src/condition_variable.hpp:136:9: error: ‘_cv’ was not declared in this scope
+         _cv.notify_all ();
+         ^
+At global scope:
+cc1plus: error: unrecognized command line option ‘-Wno-tautological-constant-compare’ [-Werror]
+cc1plus: error: unrecognized command line option ‘-Wno-atomic-alignment’ [-Werror]
+cc1plus: all warnings being treated as errors
+Makefile:4213: recipe for target 'src/src_libzmq_la-mailbox_safe.lo' failed
+make[1]: *** [src/src_libzmq_la-mailbox_safe.lo] Error 1
+make[1]: Leaving directory '/home/komodo/depends/work/build/x86_64-w64-mingw32/zeromq/4.3.1-032d3192597'
+funcs.mk:257: recipe for target '/home/komodo/depends/work/build/x86_64-w64-mingw32/zeromq/4.3.1-032d3192597/./.stamp_built' failed
+make: *** [/home/komodo/depends/work/build/x86_64-w64-mingw32/zeromq/4.3.1-032d3192597/./.stamp_built] Error 2
+```
+**Solution:**
+just built latest win jl777/komodo -b jl777 without problems. Probably you've tried to build in the same folder where built for linux b4 or don't have some deps installed (first scenario is more probable according to your log)
+The install docs were missing the step
+```sudo update-alternatives --config x86_64-w64-mingw32-gcc
+sudo update-alternatives --config x86_64-w64-mingw32-g++```
+and select the POSIX version from the options after each command
