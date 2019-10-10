@@ -139,6 +139,6 @@ and select the POSIX version from the options after each command.
 
 ### Oraclefeed causes 'couldnt find enough oracle inputs, limit 1 per utxo messages' on komodod
 Could be several problems:
-* oracle subscription run out of funds on mypk orcl cc address -> add new subscriptions
-* oraclefeed sends several data samples txns within one block, more than subscriptions number (actually all the utxos on mypk oracle cc address are already spent in mempool by the previous oraclefeed data txns until they are mined) -> add more subscriptions to accomodate all oraclefeed data samples (for one block). It is actual for large blocktime in asset chains
+* oracle subscriptions have run out of funds on mypk oracle cc address (cant AddOracleInputs) -> add new subscriptions with more funding
+* oraclefeed sends several data samples txns within one block, more than subscriptions number (actually all the utxos on mypk oracle cc address are already spent in mempool by the previous oraclefeed data txns until they are mined) -> add more subscriptions to accomodate all oraclefeed data samples sent within one block. It is actual for large blocktimes of asset chains
 
