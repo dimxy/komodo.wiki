@@ -35,11 +35,11 @@ Some rpc methods (like getbalance) accept not simply string params but integer o
 For this to work client.cpp src has a conversion table when param index to convert is specified. The methods that do not use this expect only string params.
 This might be confusing for curl users as in some cases you need to pass numbers as unquoted values, for other methods you would need to pass numbers as quoted strings.
 
-### Sync is not going on on test chains
-On two-three node test chains where only one node is mining (as it is advised to set up on such small chains) I often see the situation when I send a tx on non-mining node and it stucks in this node's mempool for a long time and does not get into the mining node.
+### Sync is not going on on test on-demand chains
+On two-three node test chains where only one node is mining (as it is advised to set up on such small chains) and ac_supply=100000 by default I often see the situation when I send a tx on non-mining node and it stucks in this node's mempool for a long time and does not propagate into the mining node (getrawmempool empty).
 getpeerinfo shows 'synced_blocks=-1' on the mining node, that is, the sync is really not going.
 Sometimes the reboot of the mining node then the others helps.
-If the sync is still not going, to kick it, I send a tx like sendtoaddress on the mining node. Then the mining node begins to mine and other nodes become to sync blocks and able to propagate txns from their mempools.
+If the sync is still not going, to kick it, I send any tx like sendtoaddress on the mining node. Then the mining node begins to mine and other nodes become to sync blocks and able to propagate txns from their mempools.
 
 ### Transaction seems lost from mempool after a successful call of rpc sendrawtransaction
 It was in marmara cc project.
