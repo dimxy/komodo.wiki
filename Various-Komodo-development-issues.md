@@ -146,3 +146,8 @@ Could be several problems:
 * oracle subscriptions have run out of funds on mypk oracle cc address (cant AddOracleInputs) -> add new subscriptions with more funding
 * oraclefeed sends several data samples txns within one block, more than subscriptions number (actually all the utxos on mypk oracle cc address are already spent in mempool by the previous oraclefeed data txns until they are mined) -> add more subscriptions to accomodate all oraclefeed data samples sent within one block. It is actual for large blocktimes of asset chains
 
+### Recommendation to rebuild configure and libtool scripts
+Sometimes after chainging options in Makefile.am it is better to rebuld autoconf script files configure, libtool and config.site with `touch configure.ac` and `make clean`
+Otherwise old options are somehow kept in those files after changing Makefile.am
+
+
