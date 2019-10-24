@@ -151,12 +151,16 @@ Sometimes after chainging options in Makefile.am it is better to rebuld autoconf
 Otherwise old options are somehow kept in those files after changing Makefile.am
 
 ### Building NSPV shared library for MINGW
-Whe I tried to build nspv as a shared library for MINGW got into a libtool error:
+When I tried to build nspv as a shared library for MINGW got into a libtool error:
 ```
 Warning: This system cannot link to static lib archive /home/ubuntu/repo/test-dll/depends/x86_64-w64-mingw32/share/../lib/libevent.la.
 I have the capability to make that library automatically link in when
 you link to this library.  But I can only do this if you have a
 shared version of the library, which you do not appear to have.
 ```
+So seems the point is that libtool can't link installed libs like libsodium (?)
 It was only for MINGW (when building for Linux it was okay). I looked into libtool script and seems found some issues regarding MINGW around that warning message in the script.
-Found a workaround: instead of using `libshared_la_LIBADD = -levent` that causes libtool to search for the libsodium shared library, I just passed an option `-Wl,-levent` right to the linker in `libshared_la_CFLAGS =` param.
+Found a workaround (or is this by design as maybe libtool can link only uninstalled libs, that is, in .libs subdirectory?): instead of using `libshared_la_LIBADD = -levent` that causes libtool to search for the libsodium shared library, I just passed an option `-Wl,-levent` right to the linker in `libshared_la_CFLAGS =` param.
+
+### Another issue with linking nspv shared library to libbtc as static library - static lib should be noinst
+I noticed that static libaries, to which a shared library is linking, should be _noinst _in Makefile.am (set as `noinst_NTLIBRARIES=` but not `lib_LTLIBRARIES=` param)
