@@ -150,4 +150,13 @@ Could be several problems:
 Sometimes after chainging options in Makefile.am it is better to rebuld autoconf script files configure, libtool and config.site with `touch configure.ac` and `make clean`
 Otherwise old options are somehow kept in those files after changing Makefile.am
 
-
+### Building NSPV shared library for MINGW
+Whe I tried to build nspv as a shared library for MINGW got into a libtool error:
+```
+Warning: This system cannot link to static lib archive /home/ubuntu/repo/test-dll/depends/x86_64-w64-mingw32/share/../lib/libevent.la.
+I have the capability to make that library automatically link in when
+you link to this library.  But I can only do this if you have a
+shared version of the library, which you do not appear to have.
+```
+It was only for MINGW (when building for Linux it was okay). I looked into libtool script and seems found some issues regarding MINGW around that warning message in the script.
+Found a workaround: instead of using `libshared_la_LIBADD = -levent` that causes libtool to search for the libsodium shared library, I just passed an option `-Wl,-levent` right to the linker in `libshared_la_CFLAGS =` param.
