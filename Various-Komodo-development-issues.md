@@ -163,4 +163,4 @@ It was only for MINGW (when building for Linux it was okay). I looked into libto
 Found a workaround (or is this by design as maybe libtool can link only uninstalled libs, that is, in .libs subdirectory?): instead of using `libshared_la_LIBADD = -levent` that causes libtool to search for the libsodium shared library, I just passed an option `-Wl,-levent` right to the linker in `libshared_la_CFLAGS =` param.
 
 ### Another issue with linking nspv shared library to libbtc as static library - static lib should be noinst
-I noticed that static libaries, to which a shared library is linking, should be _noinst _in Makefile.am (set as `noinst_NTLIBRARIES=` but not `lib_LTLIBRARIES=` param)
+I noticed that static libaries, to which a shared library is linking, should be _noinst _in Makefile.am (set as `noinst_LTLIBRARIES=` but not `lib_LTLIBRARIES=` param)
