@@ -7,7 +7,7 @@ A FSM CC module has state enum and state transition map defined in the initial o
 State transition are driven by events.
 FSM module should support internal and external events
 
-## rpc descriptions
+## RPC descriptions
 ### fsmdefine
 fsmdefine - define a finite state machine.
 Parameters:
