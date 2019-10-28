@@ -64,11 +64,11 @@ fsm-json-definition structure:
 Internal event condition-expression is a logical expression which, if evaludates to true, indicates that event has occured.  
 Condition-expression supports operations on blockchain artefacts and constants.  
 Supported operators (in priority order):  
-   () - grouping operator  
-   +, -, /, * - arithmetic operators on numeric operands  
-   >, >=, <, <= - comparison operators on numeric operands  
-   =, != - equality operators on any operands  
-   &, |, ! - logical operators
+   `()` grouping operator  
+   `+, -, /, *` arithmetic operators on numeric operands  
+   `>, >=, <, <=` comparison operators on numeric operands  
+   `=, !=` equality operators on any operands  
+   `&, |, !` logical operators
 
 ### FSM CC supported blockchain artefacts
 FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions
