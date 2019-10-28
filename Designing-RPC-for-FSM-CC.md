@@ -1,10 +1,24 @@
 # RPCs for FSM CC module designing
+version 0.0.1
 
 ## Initial requirements
 'FSM' states for Finite State Machine.  
 It is supposed that the FSM module has FSM descriptions defined with fsmdefine rpc which serve as templates for FSM instances created with fsmcreate.  
 A FSM CC module has state enum and state transition map defined in the opreturn of the initial transaction.  
-State transition are driven by events. FSM module should support internal and external events
+State transition are driven by events. FSM module should support internal and external events.
+The FSM model is derived from UML2 language standard State Diagram.
+
+## Limitations
+The first FSM CC version does not support guard conditions yet (defined by UML state diagram).
+
+## Concepts
+The concepts of FSM CC:
+* State - state in which FSM instance could be. In one moment FSM could be only in one state. A state has an id and a name. FSM can transition from one state to another state if some event occured. 
+* Event - a external or internal event which, when occured, causes FSM transition from one state to another.
+* Internal event - event that occures inside the chain, an internal event has a attached event condition which, when fulfilled, indicates that the internal event has occured.
+* Event Condition - a condition associated with an internal event, represents a supported expression on some blockchain artefact
+* External event - event that occures externally to the chain and delivered to the chain as oracle data
+* Transition map - a map which defines for each event possible state transitions from the current state to another state
 
 ## RPC descriptions
 ### fsmdefine
@@ -30,4 +44,19 @@ Parameters:
 fsminstanceinfo fsminstanceid
 
 ### fsm-json-definition
+fsm-json-definition is a json object which defines a FSM states, events and the transition map.
+fsm-json-definition structure:
+```jsonc
+{
+   {"states": [{"id":"<id>", "name":"<name>"},...]},
+   {"events": [
+       {"id":"<id>", "name":"<name>", "event-condition":"<condition-expression>"},
+       ...
+   ]},
+   {"transitions": [
+       {"event":"<id>"
+   ]}
+}
 
+### FSM CC supported blockchain artefacts
+FSM CC blockchain artefacts are named concepts from the blockchain which can be used in state and event conditions
