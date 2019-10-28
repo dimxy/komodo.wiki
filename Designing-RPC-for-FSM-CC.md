@@ -3,7 +3,7 @@
 ## Initial requirements
 'FSM' states for Finite State Machine.  
 It is supposed that the FSM module has FSM descriptions defined with fsmdefine rpc which serve as templates for FSM instances created with fsmcreate.  
-A FSM CC module has state enum and state transition map defined in the initial opreturn transaction.  
+A FSM CC module has state enum and state transition map defined in the opreturn of the initial transaction.  
 State transition are driven by events. FSM module should support internal and external events
 
 ## RPC descriptions
