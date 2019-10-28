@@ -37,3 +37,7 @@
 ### 'Prices' Antara module unofficial docs:
 
 [['Prices' module configuration notes]]
+
+### Finite State Machine Antara (CC) module notes
+
+[[Designing RPC for FSM CC]]]
