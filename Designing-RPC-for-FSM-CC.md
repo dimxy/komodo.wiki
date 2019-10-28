@@ -12,9 +12,21 @@ FSM module should support internal and external events
 fsmdefine - define a finite state machine.
 Parameters:
 fsmdefine name 'json-description'
-returns a fsm definition transaction, its txid serves as fsmdefinitionid in call to fsmcreate
+returns a fsm definition transaction which txid serves as fsmdefinitionid in call to fsmcreate
 
 ### fsmcreate
 fsmcreate - create and run a fsm instance
-Parameters
+Parameters:
 fsmcreate fsmdefinitionid
+returns fsminstance creation transaction which txid is a fsminstanceid 
+
+### fsmcreatetransition
+fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance)
+Parameters:
+fsmcreatetransition fsminstanceid
+
+### fsminstanceinfo
+fsminstanceinfo - returns info about fsminstance, its current state
+Parameters:
+fsminstanceinfo fsminstanceid
+
