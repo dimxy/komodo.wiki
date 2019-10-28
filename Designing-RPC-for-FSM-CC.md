@@ -61,8 +61,8 @@ fsm-json-definition structure:
 ```
 
 ### Internal event condition expression
-Internal event condition-expression is a logical expression which, if evaludates to true, indicates that event has occured.  
-Condition-expression supports operations on blockchain artefacts and constants.  
+Internal event condition-expression is a logical expression which, if evaluates to true, indicates that event has occured.  
+Condition-expression supports operations on blockchain artefacts, internal function return values and constants.  
 Supported operators (in priority order):  
    `()` grouping operator  
    `+, -, /, *` arithmetic operators on numeric operands  
@@ -70,5 +70,28 @@ Supported operators (in priority order):
    `=, !=` equality operators on any operands  
    `&, |, !` logical operators
 
-### FSM CC supported blockchain artefacts
-FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions
+Operands could be following:
+   * variable artefacts which values defined with fsminstance parameters
+   * variable artefacts which values obtained from the blockchain (preset variables, like 'CurrentHeight')
+   * constant artefacts defined inside condition-expressions themselves
+   * supported functions with expressions as parameters
+   * other expressions
+
+### FSM CC blockchain artefacts
+FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions. Each concept represents a type in expressions.
+The following artefacts are supported:
+   * "address"
+   * "height"
+   * "time"
+   * "txOut"
+
+### FSM CC condition-expression functions
+FSM CC functions which may be used in condition expressions:
+   * "IsTxOutSpent(txOut)"
+   * "TxOutAddress(txOut)"
+   * "TxOutTime(txOut)"
+   * "TxOutHeight(txOut)
+
+### FSM CC preset variables
+   * "CurrentHeight"
+   * ""
