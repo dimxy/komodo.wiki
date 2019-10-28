@@ -10,7 +10,7 @@ State transition are driven by events. FSM module should support internal and ex
 ### fsmdefine
 fsmdefine - define a finite state machine.  
 Parameters:
-fsmdefine name 'json-description'  
+fsmdefine name 'fsm-json-definition'  
 returns a fsm definition transaction which txid serves as fsmdefinitionid in call to fsmcreate
 
 ### fsmcreate
@@ -25,7 +25,9 @@ Parameters:
 fsmcreatetransition fsminstanceid
 
 ### fsminstanceinfo
-fsminstanceinfo - returns info about fsminstance, its current state.  
+fsminstanceinfo - returns info about fsminstance (current state).  
 Parameters:
 fsminstanceinfo fsminstanceid
+
+### fsm-json-definition
 
