@@ -74,7 +74,7 @@ Operands could be following:
    * variable artefacts which values defined with fsminstance parameters
    * variable artefacts which values obtained from the blockchain (preset variables, like 'CurrentHeight')
    * constant artefacts defined inside condition-expressions themselves
-   * supported functions with expressions as parameters
+   * functions with artefacts as parameters
    * other expressions
 
 ### FSM CC blockchain artefacts
@@ -94,4 +94,4 @@ FSM CC functions which may be used in condition expressions:
 
 ### FSM CC preset variables
    * "CurrentHeight"
-   * ""
+   * "CurrentTime"
