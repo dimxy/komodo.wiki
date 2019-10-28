@@ -40,4 +40,4 @@
 
 ### Finite State Machine Antara (CC) module notes
 
-[[Designing RPC for FSM CC]]]
+[[Designing RPC for FSM CC]]
