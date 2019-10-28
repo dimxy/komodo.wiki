@@ -48,15 +48,26 @@ fsm-json-definition is a json object which defines a FSM states, events and the 
 fsm-json-definition structure:
 ```jsonc
 {
-   {"states": [{"id":"<id>", "name":"<name>"},...]},
+   {"states": [{"id":"<state-id>", "name":"<name>"},...]},
    {"events": [
-       {"id":"<id>", "name":"<name>", "event-condition":"<condition-expression>"},
+       {"id":"<event-id>", "name":"<name>", "event-condition":"<condition-expression>"},
        ...
    ]},
    {"transitions": [
-       {"event":"<id>"
+       {"event":"<event-id>", "source-state":"<state-id>", "next-state":"<state-id>" },
+       ...
    ]}
 }
 
+### Internal event condition expression
+Internal event condition-expression is a logical expression which, if evaludates to true, indicates that event has occured.
+Condition-expression supports operations on blockchain artefacts and constants.
+Supported operators (in priority order):
+   () - grouping operator  
+   +, -, /, * - arithmetic operators on numeric operands  
+   >, >=, <, <= - comparison operators on numeric operands  
+   =, != - equality operators on any operands  
+   &, |, ! - logical operators
+
 ### FSM CC supported blockchain artefacts
-FSM CC blockchain artefacts are named concepts from the blockchain which can be used in state and event conditions
+FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions
