@@ -58,6 +58,7 @@ fsm-json-definition structure:
        ...
    ]}
 }
+```
 
 ### Internal event condition expression
 Internal event condition-expression is a logical expression which, if evaludates to true, indicates that event has occured.
