@@ -61,9 +61,9 @@ fsm-json-definition structure:
 ```
 
 ### Internal event condition expression
-Internal event condition-expression is a logical expression which, if evaludates to true, indicates that event has occured.
-Condition-expression supports operations on blockchain artefacts and constants.
-Supported operators (in priority order):
+Internal event condition-expression is a logical expression which, if evaludates to true, indicates that event has occured.  
+Condition-expression supports operations on blockchain artefacts and constants.  
+Supported operators (in priority order):  
    () - grouping operator  
    +, -, /, * - arithmetic operators on numeric operands  
    >, >=, <, <= - comparison operators on numeric operands  
