@@ -30,7 +30,8 @@ returns a fsm definition transaction which txid serves as fsmdefinitionid in cal
 ### fsmcreate
 fsmcreate - create and run a fsm instance  
 Parameters:
-fsmcreate fsmdefinitionid 
+fsmcreate fsmdefinitionid 'json-parameters'
+
 returns fsminstance creation transaction which txid is a fsminstanceid 
 
 ### fsmcreatetransition
@@ -90,7 +91,8 @@ FSM CC functions which may be used in condition expressions:
    * "IsTxOutSpent(txOut)"
    * "TxOutAddress(txOut)"
    * "TxOutTime(txOut)"
-   * "TxOutHeight(txOut)
+   * "TxOutHeight(txOut)"
+   * "AddressLatestTxOut(address)"
 
 ### FSM CC preset variables
    * "CurrentHeight"
@@ -98,3 +100,10 @@ FSM CC functions which may be used in condition expressions:
 
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside the new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method would create a FSM instance and the validation code would provide check if the FSM is in correct state.
+
+For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM:
+States:
+state0 = 'funds locked for Heir'
+state1 = 'funds unlocked for Heir'
+Internal Event = 'Unlock funds'
+Event Expression = GetAddressLatestTxOut('fundsaddress') 
