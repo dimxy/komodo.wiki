@@ -29,20 +29,20 @@ fsmdefine name 'fsm-json-definition'
 
 ### fsmcreate
 fsmcreate - create and run a fsm instance  
-Parameters:
+Parameters:  
 fsmcreate fsmdefinitionid 'json-parameters'
 * 'json-parameters' is a json object with parameters for the FSM instance (like "fundsaddress"="RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec")
 * returns fsminstance creation transaction which txid is a fsminstanceid 
 
 ### fsmcreatetransition
 fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance)  
-Parameters:
+Parameters:  
 fsmcreatetransition fsminstanceid
 * returns a state transition tx 
 
 ### fsminstanceinfo
 fsminstanceinfo - returns info about fsminstance (current state).  
-Parameters:
+Parameters:  
 fsminstanceinfo fsminstanceid
 * returns info about FSM instance including current state
 
@@ -82,14 +82,14 @@ Operands could be following:
 
 ### FSM CC blockchain artefacts
 FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions. Each concept represents a type in expressions.
-The following artefacts are supported:
+The following artefacts are supported:  
    * "address"
    * "height"
    * "time"
    * "txOut"
 
 ### FSM CC condition-expression functions
-FSM CC functions which may be used in condition expressions:
+FSM CC functions which may be used in condition expressions:  
    * "IsTxOutSpent(txOut)"
    * "TxOutAddress(txOut)"
    * "TxOutTime(txOut)"
@@ -97,6 +97,7 @@ FSM CC functions which may be used in condition expressions:
    * "AddressLatestTxOut(address)"
 
 ### FSM CC preset variables
+Variables with preset values abailable inside the condition-expressions:
    * "CurrentHeight"
    * "CurrentTime"
 
@@ -104,8 +105,10 @@ FSM CC functions which may be used in condition expressions:
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside the new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method would create a FSM instance and the validation code would provide check if the FSM is in correct state.
 
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM:
-States:
-state0 = 'funds locked for Heir'
-state1 = 'funds unlocked for Heir'
-Internal Event = 'Unlock funds'
-Event Expression = GetAddressLatestTxOut('fundsaddress') 
+States:  
+* state0 = 'funds locked for Heir'
+* state1 = 'funds unlocked for Heir'
+Events:  
+* Internal Event = 'Unlock funds'
+* Event Expression = GetAddressLatestTxOut('fundsaddress') 
+
