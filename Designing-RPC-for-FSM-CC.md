@@ -108,8 +108,9 @@ For example, for Heir CC module, which allows to the heir to spend funds locked 
 States:  
 * state0 = 'funds locked for Heir'
 * state1 = 'funds unlocked for Heir'  
+
 Events:  
 * Internal Event = 'Unlock funds'  
-Event 'Unlock funds' expression:  
+event expression:  
 `LastBlockTime - TxOutTime( AddressLatestTxOut('fundsaddress') ) > OwnerInactivityTime`
 
