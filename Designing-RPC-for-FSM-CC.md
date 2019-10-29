@@ -24,7 +24,7 @@ The concepts of FSM CC:
 ### fsmdefine
 fsmdefine - define a finite state machine.  
 Parameters:
-fsmdefine name 'fsm-json-definition'  
+fsmdefine name 'fsm-json-definition'
 * returns a fsm definition transaction which txid serves as fsmdefinitionid in call to fsmcreate
 
 ### fsmcreate
