@@ -95,3 +95,6 @@ FSM CC functions which may be used in condition expressions:
 ### FSM CC preset variables
    * "CurrentHeight"
    * "CurrentTime"
+
+## How to create new CC modules based on FSM CC
+For developing a CC module which could base on FSM, instead of implementing each time a state machine inside the new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method would create a FSM instance and the validation code would provide check if the FSM is in correct state.
