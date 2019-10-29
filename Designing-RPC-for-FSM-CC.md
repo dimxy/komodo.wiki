@@ -25,26 +25,28 @@ The concepts of FSM CC:
 fsmdefine - define a finite state machine.  
 Parameters:
 fsmdefine name 'fsm-json-definition'  
-returns a fsm definition transaction which txid serves as fsmdefinitionid in call to fsmcreate
+* returns a fsm definition transaction which txid serves as fsmdefinitionid in call to fsmcreate
 
 ### fsmcreate
 fsmcreate - create and run a fsm instance  
 Parameters:
 fsmcreate fsmdefinitionid 'json-parameters'
-
-returns fsminstance creation transaction which txid is a fsminstanceid 
+* 'json-parameters' is a json object with parameters for the FSM instance (like "fundsaddress"="RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec")
+* returns fsminstance creation transaction which txid is a fsminstanceid 
 
 ### fsmcreatetransition
 fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance)  
 Parameters:
 fsmcreatetransition fsminstanceid
+* returns a state transition tx 
 
 ### fsminstanceinfo
 fsminstanceinfo - returns info about fsminstance (current state).  
 Parameters:
 fsminstanceinfo fsminstanceid
+* returns info about FSM instance including current state
 
-### fsm-json-definition
+### fsm-json-definition 
 fsm-json-definition is a json object which defines a FSM states, events and the transition map.
 fsm-json-definition structure:
 ```jsonc
