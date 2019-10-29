@@ -102,7 +102,7 @@ Variables with preset values abailable inside the condition-expressions:
    * "CurrentTime"
 
 ## How to create new CC modules based on FSM CC
-For developing a CC module which could base on FSM, instead of implementing each time a state machine inside the new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method would create a FSM instance and the validation code would provide check if the FSM is in correct state.
+For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
 
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM:
 States:  
@@ -110,5 +110,5 @@ States:
 * state1 = 'funds unlocked for Heir'
 Events:  
 * Internal Event = 'Unlock funds'
-* Event Expression = GetAddressLatestTxOut('fundsaddress') 
+* Event Expression = `LastBlockTime - TxOutTime( AddressLatestTxOut('fundsaddress') ) > OwnerInactivityTime`
 
