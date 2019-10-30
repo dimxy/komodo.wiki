@@ -31,7 +31,7 @@ fsmdefine name 'fsm-json-definition'
 fsmcreate - create and run a fsm instance  
 Parameters:  
 fsmcreate fsmdefinitionid 'json-parameters'
-* 'json-parameters' is a json object with parameters for the FSM instance (like "fundsaddress"="RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec")
+* 'json-parameters' is a json object with parameters for the FSM instance (like {"fundsaddress":"RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec"})
 * returns fsminstance creation transaction which txid is a fsminstanceid 
 
 ### fsmcreatetransition
