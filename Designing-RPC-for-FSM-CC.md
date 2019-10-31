@@ -122,8 +122,8 @@ For example, for Heir CC module, which allows to the heir to spend funds locked 
 ![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.1.png)
 
 States:  
-* state0 = 'funds locked for Heir'
-* state1 = 'funds unlocked for Heir'  
+* state0 = 'funds created'
+* state1 = 'funds allowed to spend for HeirPK'  
 
 Events:  
 * Internal Event = 'Unlock funds'  
