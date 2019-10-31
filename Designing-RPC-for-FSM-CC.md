@@ -24,38 +24,43 @@ The concepts of FSM CC:
 ### fsmdefine
 fsmdefine - define a finite state machine.  
 Call:  
-fsmdefine name 'fsm-json-definition'  
+    fsmdefine name 'fsm-json-definition'  
 Parameters:  
 * name - name of FSM definition
-* 'fsm-json-definition' json object with the definition for FSM, more info see [here](https://github.com/dimxy/komodo/wiki/Designing-RPC-for-FSM-CC/_edit#parameter-fsm-json-definition-decomposition)
+* 'fsm-json-definition' json object with the definition for FSM, more info see [here](https://github.com/dimxy/komodo/wiki/Designing-RPC-for-FSM-CC/_edit#parameter-fsm-json-definition-decomposition)  
 Returns:  
 * a fsm definition transaction which txid will be fsmdefinitionid in the call to fsmcreate rpc
 
 ### fsmcreate
 fsmcreate - create and run a fsm instance  
 Call:  
-fsmcreate fsmdefinitionid singleton=yes|no 'json-parameters'  
+    fsmcreate fsmdefinitionid singleton=yes|no 'json-parameters'  
+
 Parameters:  
 * singleton=yes|no is to allow or not more than one instance creation
 * 'json-parameters' is a json object with parameters for the FSM instance (like {"fundsaddress":"RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec"})
+
 Returns:
 * fsminstance creation transaction which txid is a fsminstanceid 
 
 ### fsmcreatetransition
 fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance)  
 Call:  
-fsmcreatetransition fsminstanceid  
+    fsmcreatetransition fsminstanceid  
+
 Parameters:  
 * fsminstanceid txid of tx created by fsmcreate rpc
+
 Returns:
 * a state transition tx 
 
 ### fsminstanceinfo
 fsminstanceinfo - returns info about fsminstance (current state).  
 Call:  
-fsminstanceinfo fsminstanceid  
+    fsminstanceinfo fsminstanceid  
 Parameters:
-* fsminstanceid txid of tx created by fsmcreate rpc
+* fsminstanceid txid of tx created by fsmcreate rpc  
+
 Returns:
 * returns info about FSM instance including current state
 
