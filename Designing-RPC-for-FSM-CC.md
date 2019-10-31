@@ -31,7 +31,7 @@ fsmdefine name 'fsm-json-definition'
 fsmcreate - create and run a fsm instance  
 Parameters:  
 fsmcreate fsmdefinitionid singleton=yes|no 'json-parameters'
-* singleton=yes|no allow or not more than one intance
+* singleton=yes|no is to allow or not more than one instance creation
 * 'json-parameters' is a json object with parameters for the FSM instance (like {"fundsaddress":"RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec"})
 * returns fsminstance creation transaction which txid is a fsminstanceid 
 
@@ -41,7 +41,13 @@ Parameters:
 fsmcreatetransition fsminstanceid
 * returns a state transition tx 
 
-### fsm-json-definition 
+### fsminstanceinfo
+fsminstanceinfo - returns info about fsminstance (current state).  
+Parameters:  
+fsminstanceinfo fsminstanceid
+* returns info about FSM instance including current state
+
+### Parameter 'fsm-json-definition' decomposition
 fsm-json-definition is a json object which defines a FSM states, events and the transition map.
 fsm-json-definition structure:
 ```jsonc
@@ -58,7 +64,7 @@ fsm-json-definition structure:
 }
 ```
 
-### Internal event condition expression
+### Condition-expressions in internal events
 Internal event condition-expression is a logical expression which, if evaluates to true, indicates that event has occured.  
 Condition-expression supports operations on blockchain artefacts, internal function return values and constants.  
 Supported operators (in priority order):  
@@ -95,12 +101,6 @@ FSM CC functions which may be used in condition expressions:
 Variables with preset values available inside condition-expressions:
    * "CurrentHeight"
    * "CurrentTime"
-
-### fsminstanceinfo
-fsminstanceinfo - returns info about fsminstance (current state).  
-Parameters:  
-fsminstanceinfo fsminstanceid
-* returns info about FSM instance including current state
 
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
