@@ -107,6 +107,8 @@ For developing a CC module which could base on FSM, instead of implementing each
 
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM definition:  
 
+![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.1.png)
+
 States:  
 * state0 = 'funds locked for Heir'
 * state1 = 'funds unlocked for Heir'  
