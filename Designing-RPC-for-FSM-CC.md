@@ -30,7 +30,8 @@ fsmdefine name 'fsm-json-definition'
 ### fsmcreate
 fsmcreate - create and run a fsm instance  
 Parameters:  
-fsmcreate fsmdefinitionid 'json-parameters'
+fsmcreate fsmdefinitionid singleton=yes|no 'json-parameters'
+* singleton=yes|no allow or not more than one intance
 * 'json-parameters' is a json object with parameters for the FSM instance (like {"fundsaddress":"RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec"})
 * returns fsminstance creation transaction which txid is a fsminstanceid 
 
@@ -39,12 +40,6 @@ fsmcreatetransition - create a state transition transaction (for a dapp evaluati
 Parameters:  
 fsmcreatetransition fsminstanceid
 * returns a state transition tx 
-
-### fsminstanceinfo
-fsminstanceinfo - returns info about fsminstance (current state).  
-Parameters:  
-fsminstanceinfo fsminstanceid
-* returns info about FSM instance including current state
 
 ### fsm-json-definition 
 fsm-json-definition is a json object which defines a FSM states, events and the transition map.
@@ -97,9 +92,15 @@ FSM CC functions which may be used in condition expressions:
    * "AddressLatestTxOut(address)"
 
 ### FSM CC preset variables
-Variables with preset values abailable inside the condition-expressions:
+Variables with preset values available inside condition-expressions:
    * "CurrentHeight"
    * "CurrentTime"
+
+### fsminstanceinfo
+fsminstanceinfo - returns info about fsminstance (current state).  
+Parameters:  
+fsminstanceinfo fsminstanceid
+* returns info about FSM instance including current state
 
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
