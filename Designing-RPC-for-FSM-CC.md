@@ -4,9 +4,9 @@ version 0.0.1
 ## Initial requirements
 'FSM' states for Finite State Machine.  
 It is supposed that the FSM module has FSM descriptions defined with fsmdefine rpc which serve as templates for FSM instances created with fsmcreate.  
-A FSM CC module has state enum and state transition map defined in the opreturn of the initial transaction.  
-State transition are driven by events. FSM module should support internal and external events.
-The FSM model is derived from UML2 language standard State Diagram.
+A FSM CC module has state enum and state transition map defined in the opreturn data of the FSM definition initial transaction.  
+State transitions are driven by events. FSM module should support both internal and external events.
+The model of FSM CC is derived from UML2 specification for State Diagram.
 
 ## Limitations
 The first FSM CC version does not support guard conditions yet (defined by UML state diagram).
@@ -15,10 +15,10 @@ The first FSM CC version does not support guard conditions yet (defined by UML s
 The concepts of FSM CC:
 * State - state in which FSM instance could be. In one moment FSM could be only in one state. A state has an id and a name. FSM can transition from one state to another state if some event occured. 
 * Event - a external or internal event which, when occured, causes FSM transition from one state to another.
-* Internal event - event that occures inside the chain, an internal event has a attached event condition which, when fulfilled, indicates that the internal event has occured.
-* Event Condition - a condition associated with an internal event, represents a supported expression on some blockchain artefact
-* External event - event that occures externally to the chain and delivered to the chain as oracle data
-* Transition map - a map which defines for each event possible state transitions from the current state to another state
+* Internal Event - a event that occurs inside the chain, an internal event has an attached event condition which, when fulfilled, indicates that the internal event has occured.
+* Event Condition - a condition associated with an internal event, a event condition is a logical expression on some blockchain artefacts
+* External Event - event that occurs externally to the chain and delivered to the chain as oracle data
+* Transition map - a map which for a event defines the transition from the current state to another state
 
 ## RPC descriptions
 ### fsmdefine
