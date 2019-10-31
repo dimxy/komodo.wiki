@@ -22,42 +22,42 @@ The concepts of FSM CC:
 
 ## RPC descriptions
 ### fsmdefine
-fsmdefine - define a finite state machine.<br>
-+ Call:<br>
-    - fsmdefine name 'fsm-json-definition'<br>
-+ Parameters:<br>
+fsmdefine - define a finite state machine.
++ Call:
+    - `fsmdefine name 'fsm-json-definition'`
++ Parameters:
     - name - name of FSM definition
-    - 'fsm-json-definition' json object with the definition for FSM, more info see [here](https://github.com/dimxy/komodo/wiki/Designing-RPC-for-FSM-CC/_edit#parameter-fsm-json-definition-decomposition)<br>
-+ Returns:<br>
+    - 'fsm-json-definition' - a json object with the definition for FSM, more info see [here](https://github.com/dimxy/komodo/wiki/Designing-RPC-for-FSM-CC/_edit#parameter-fsm-json-definition-decomposition)
++ Returns:
     - a fsm definition transaction which txid will be fsmdefinitionid in the call to fsmcreate rpc
 
 ### fsmcreate
 fsmcreate - create and run a fsm instance  
 + Call:
-    - fsmcreate fsmdefinitionid singleton=yes|no 'json-parameters'
+    - `fsmcreate fsmdefinitionid singleton=yes|no 'json-parameters'`
 + Parameters:
-    - singleton=yes|no is to allow or not more than one instance creation
-    - 'json-parameters' is a json object with parameters for the FSM instance (like {"fundsaddress":"RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec"})
+    - singleton=yes|no - to allow or not more than one instance creation
+    - 'json-parameters' - a json object with parameters for the FSM instance (like {"fundsaddress":"RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec"})
 + Returns:
     - fsminstance creation transaction which txid is a fsminstanceid 
 
 ### fsmcreatetransition
 fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance)  
 + Call:  
-    - fsmcreatetransition fsminstanceid<br>
+    - `fsmcreatetransition fsminstanceid`
 + Parameters:  
-    - fsminstanceid txid of tx created by fsmcreate rpc
+    - fsminstanceid - txid of tx created by fsmcreate rpc
 + Returns:
     - a state transition tx 
 
 ### fsminstanceinfo
 fsminstanceinfo - returns info about fsminstance (current state).  
-+ Call:  
-    - fsminstanceinfo fsminstanceid  
++ Call:
+    - `fsminstanceinfo fsminstanceid`
 + Parameters:
-    - fsminstanceid txid of tx created by fsmcreate rpc  
+    - fsminstanceid - txid of tx created by fsmcreate rpc  
 + Returns:
-    - returns info about FSM instance including current state
+    - returns info about FSM instance including current state and preceding events
 
 ### Parameter 'fsm-json-definition' decomposition
 fsm-json-definition is a json object which defines a FSM states, events and the transition map.
