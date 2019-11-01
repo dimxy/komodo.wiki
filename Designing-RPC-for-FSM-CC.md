@@ -27,7 +27,7 @@ fsmdefine - define a finite state machine.
     - `fsmdefine name 'fsm-json-definition'`
 + Parameters:
     - name - name of FSM definition
-    - 'fsm-json-definition' - a json object with the definition for FSM, more info see [here](https://github.com/dimxy/komodo/wiki/Designing-RPC-for-FSM-CC#parameter-fsm-json-definition-decomposition)
+    - 'fsm-json-definition' - a json object with the definition for FSM, more info see [here](#parameter-fsm-json-definition-decomposition)
 + Returns:
     - a fsm definition transaction which txid will be fsmdefinitionid in the call to fsmcreate rpc
 
