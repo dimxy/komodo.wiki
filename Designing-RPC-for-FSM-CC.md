@@ -122,11 +122,11 @@ For example, for Heir CC module, which allows to the heir to spend funds locked 
 ![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.1.png)
 
 States:  
-* state0 = 'funds created'
-* state1 = 'funds allowed to spend for HeirPK'  
+* state1 = 'Funds created'
+* state2 = 'Funds allowed to spend for HeirPK'  
 
 Events:  
-* Internal Event = 'Unlock funds'  
+* Internal Event = 'Unlock funds if OwnerPK inactive on Funds-1of2-Address for Timeout'  
 event expression:  
-`LastBlockTime - TxOutTime( AddressLatestTxOut('fundsaddress') ) > OwnerInactivityTime`
+`LastBlockTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
