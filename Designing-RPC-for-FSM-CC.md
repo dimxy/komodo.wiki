@@ -42,7 +42,9 @@ fsmcreate - create and run a fsm instance
     - fsminstance creation transaction which txid is a fsminstanceid 
 
 ### fsmcreatetransition
-fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance)  
+fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance). The fsmcreatetransition rpc determines the current FSM state and searches if a event has occured which should move the FSM to the next state. (TODO: what to do if several events has occured?) 
+If a event has occured the method returns the transition transaction.
+The FSM validation code will also check the event to allow the transaction to be added to the chain.
 + Call:  
     - `fsmcreatetransition fsminstanceid`
 + Parameters:  
@@ -93,27 +95,30 @@ Operands could be following:
    * functions with artefacts as parameters
    * other expressions
 
+If any errors occur in an logical expression the result of the expression should evaluate to `false`.
+
 ### FSM CC blockchain artefacts
 FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions. Each concept represents a type in expressions.
-The following artefacts are supported:  
+The following logical expression types derived from the blockchain artefacts are supported:  
    * "address"
-   * "height"
-   * "time"
-   * "txOut"
+   * "height" - block height
+   * "time" - unix time in seconds
+   * "txOut" - a pair of txid and vout number
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
-   * "IsTxOutSpent(txOut)" - bool, returns true if txOut is spent
-   * "TxOutAddress(txOut)" - returns address for txOut
-   * "TxOutTime(txOut)" - returns time in seconds for the block where txOut is mined
-   * "TxOutHeight(txOut)" - returns block height where txOut is mined
-   * "AddressLatestTxOut(address)" - returns the latest txOut for the address
+   * `IsTxOutSpent(txOut)` - bool, returns true if txOut is spent
+   * `TxOutAddress(txOut)` - returns address for txOut
+   * `TxOutTime(txOut)` - returns time in seconds for the block where txOut is mined
+   * `TxOutHeight(txOut)` - returns block height where txOut is mined
+   * `AddressLatestTxOut(address)` - returns the latest txOut for the address
+   * `IsCCVout(txOut)` - returns true if txOut is cryptocondition vout
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
-   * "CurrentHeight" - chain's current height
-   * "CurrentTime" - time of the latest block in seconds, since 1971-01-01 (unix time)
-   * "BlockTime" - block generation interval in seconds
+   * `CurrentHeight` - chain's current height
+   * `CurrentTime` - time of the latest block in seconds, since 1971-01-01 (unix time)
+   * `BlockTime` - block generation interval in seconds
 
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
@@ -129,5 +134,5 @@ States:
 Events:  
 * Internal Event = 'Unlock funds if OwnerPK inactive on Funds-1of2-Address for Timeout'  
 event expression:  
-`LastBlockTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
+`CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
