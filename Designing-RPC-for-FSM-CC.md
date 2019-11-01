@@ -100,22 +100,22 @@ If any errors occur in an logical expression the result of the expression should
 ### FSM CC blockchain artefacts
 FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions. Each concept represents a type in expressions.
 The following logical expression types derived from the blockchain artefacts are supported:  
-   * "address"
-   * "height" - block height
-   * "time" - unix time in seconds
+   * "address" 
+   * "height" - block height (numeric)
+   * "time" - unix time in seconds (numeric)
    * "txid" - transaction id
-   * "txOut" - a pair of txid and vout number
-   * "pubKeySet" - a set of pubkeys to verify transaction signatures
+   * "TxOut" - a pair of txid and vout number
+   * "PubKeySet" - a set of pubkeys to verify transaction signatures
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
-   * `IsTxOutSpent(txOut)` - bool, returns true if txOut is spent
-   * `TxOutAddress(txOut)` - returns address for txOut
-   * `TxOutTime(txOut)` - returns time in seconds for the block where txOut is mined
-   * `TxOutHeight(txOut)` - returns block height where txOut is mined
+   * `IsTxOutSpent(TxOut)` - bool, returns true if txOut is spent
+   * `TxOutAddress(TxOut)` - returns address for txOut
+   * `TxOutTime(TxOut)` - returns time in seconds for the block where txOut is mined
+   * `TxOutHeight(TxOut)` - returns block height where txOut is mined
    * `AddressLatestTxOut(address)` - returns the latest txOut for the address
-   * `IsCCVout(txOut)` - returns true if txOut is cryptocondition vout
-   * `IsMuSigValid(txid, pubKeySet, M)` - checks multiple signatures on a transaction with txid, uses pubKeySet parameter for verification, returns true if at least M signatures are valid 
+   * `IsCCVout(TxOut)` - returns true if txOut is cryptocondition vout
+   * `IsMuSigValid(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
    * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
 
 ### FSM CC preset variables
@@ -155,9 +155,13 @@ The attestors public keys are passed at the Cashier FSM instance creation and ma
 
 Parameters:
 * Pubkey - depositor pubkey
-* Pool Address
+* PoolAddress - a chain address where deposits are sent from several Cashier FSM instances
+* M - min number of valid signatures for multi-signature transaction validation
+* N - attestors-pubkeys size
+* attestors-pubkeys - PubKeySet of public keys which attested
 
 States:
 * Initial state - The Pubkey just sends coins to its cc address
-* 'Deposit done' - The Pubkey transfer 
-
+* 'Deposit Done' - The Pubkey transferred coins from its cc address to the PoolAddress 
+* 'Pubkey Cashout Allowed' - withdrawing coins is allowed for PubKey for the attested balance from the PoolAddress
+* 'Pubkey Refund Allowed' - withdrawing the deposited amount of coins allowed if Timeout has passed
