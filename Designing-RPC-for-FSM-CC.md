@@ -103,7 +103,9 @@ The following logical expression types derived from the blockchain artefacts are
    * "address"
    * "height" - block height
    * "time" - unix time in seconds
+   * "txid" - transaction id
    * "txOut" - a pair of txid and vout number
+   * "pubKeySet" - a set of pubkeys to verify transaction signatures
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
@@ -113,6 +115,9 @@ FSM CC functions which may be used in condition expressions:
    * `TxOutHeight(txOut)` - returns block height where txOut is mined
    * `AddressLatestTxOut(address)` - returns the latest txOut for the address
    * `IsCCVout(txOut)` - returns true if txOut is cryptocondition vout
+   * `IsMuSigValid(txid, pubKeySet, M)` - checks multiple signatures on a transaction with txid, uses pubKeySet parameter for verification, returns true if at least M signatures are valid 
+   * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (with ExactAmounts evaluating to true)
+
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
@@ -123,6 +128,7 @@ Variables with preset values available inside condition-expressions:
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
 
+### Example: Heir CC
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM definition:  
 
 ![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.1.png)
@@ -136,3 +142,7 @@ Events:
 event expression:  
 `CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
+### Example: Cashier FSM
+Cashier FSM allows a pubkey to make a deposit of coins into a pool address (where several pubkeys could make deposits) and then it allows to make cashout of coins within the limit of the attested balance.
+Balance is attested by at least M from N of attestors public keys.
+The attestors public keys are passed at the Cashier FSM instance creation and may be changed after.
