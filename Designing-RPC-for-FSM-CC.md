@@ -1,4 +1,4 @@
-# RPCs for FSM CC module designing
+# Designing RPC specification for FSM CC module
 version 0.0.1
 
 ## Initial requirements
