@@ -42,8 +42,9 @@ fsmcreate - create and run a fsm instance
     - fsminstance creation transaction which txid is a fsminstanceid 
 
 ### fsmcreatetransition
-fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance). The fsmcreatetransition rpc determines the current FSM state and searches if a event has occured which should move the FSM to the next state. (TODO: what to do if several events has occured?) 
-If a event has occured the method returns the transition transaction.
+fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance). The fsmcreatetransition rpc determines the current FSM state and searches if a event has occured which should move the FSM to the next state.<br>
+(TODO: what to do, if several events have occured for this moment when fsmcreatetransition is called? set priority?)<br>
+If such a event has occured the method returns the transition transaction.
 The FSM validation code will also check the event to allow the transaction to be added to the chain.
 + Call:  
     - `fsmcreatetransition fsminstanceid`
