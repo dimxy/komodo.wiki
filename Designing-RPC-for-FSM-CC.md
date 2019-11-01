@@ -116,8 +116,7 @@ FSM CC functions which may be used in condition expressions:
    * `AddressLatestTxOut(address)` - returns the latest txOut for the address
    * `IsCCVout(txOut)` - returns true if txOut is cryptocondition vout
    * `IsMuSigValid(txid, pubKeySet, M)` - checks multiple signatures on a transaction with txid, uses pubKeySet parameter for verification, returns true if at least M signatures are valid 
-   * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (with ExactAmounts evaluating to true)
-
+   * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
@@ -133,9 +132,15 @@ For example, for Heir CC module, which allows to the heir to spend funds locked 
 
 ![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.1.png)
 
+Parameters:
+* OwnerPK
+* HeirPK
+* Funds-1of2-address
+* Timeout - OwnerPK inactivity timeout on Funds-1of2-address
+
 States:  
-* state1 = 'Funds created'
-* state2 = 'Funds allowed to spend for HeirPK'  
+* 'Fund created'
+* 'Fund allowed to spend for HeirPK'  
 
 Events:  
 * Internal Event = 'Unlock funds if OwnerPK inactive on Funds-1of2-Address for Timeout'  
@@ -146,3 +151,13 @@ event expression:
 Cashier FSM allows a pubkey to make a deposit of coins into a pool address (where several pubkeys could make deposits) and then it allows to make cashout of coins within the limit of the attested balance.
 Balance is attested by at least M from N of attestors public keys.
 The attestors public keys are passed at the Cashier FSM instance creation and may be changed after.
+![](https://github.com/dimxy/images/blob/master/fsm-chips-cashier.png)
+
+Parameters:
+* Pubkey - depositor pubkey
+* Pool Address
+
+States:
+* Initial state - The Pubkey just sends coins to its cc address
+* 'Deposit done' - The Pubkey transfer 
+
