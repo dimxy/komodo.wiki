@@ -103,16 +103,17 @@ The following artefacts are supported:
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
-   * "IsTxOutSpent(txOut)"
-   * "TxOutAddress(txOut)"
-   * "TxOutTime(txOut)"
-   * "TxOutHeight(txOut)"
-   * "AddressLatestTxOut(address)"
+   * "IsTxOutSpent(txOut)" - bool, returns true if txOut is spent
+   * "TxOutAddress(txOut)" - returns address for txOut
+   * "TxOutTime(txOut)" - returns time in seconds for the block where txOut is mined
+   * "TxOutHeight(txOut)" - returns block height where txOut is mined
+   * "AddressLatestTxOut(address)" - returns the latest txOut for the address
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
-   * "CurrentHeight"
-   * "CurrentTime"
+   * "CurrentHeight" - chain's current height
+   * "CurrentTime" - time in seconds from 1971-01-01 of the latest block
+   * "BlockTime" - block time in seconds
 
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
