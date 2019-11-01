@@ -164,3 +164,7 @@ Found a workaround (or is this by design as maybe libtool can link only uninstal
 
 ### Another issue with linking nspv shared library to libbtc as static library - static lib should be noinst
 I noticed that static libaries, to which a shared library is linking, should be _noinst _in Makefile.am (set as `noinst_LTLIBRARIES=` but not `lib_LTLIBRARIES=` param)
+
+### libsodium download error when building komodod
+occurs on older branches because libsodium-1.0.15 moved into releases/old directory on the web source
+update to the lastest branch with updated libsodium.mk or fix download path
