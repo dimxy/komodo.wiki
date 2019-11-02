@@ -107,6 +107,8 @@ The following logical expression types derived from the blockchain artefacts are
    * "txid" - transaction id
    * "TxOut" - a pair of txid and vout number
    * "PubKeySet" - a set of pubkeys to verify transaction signatures
+   * "JSONObject" - a json object which values are addressable with a JSON Pointer expression
+   * "SignedJSONMessage" - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
