@@ -159,10 +159,16 @@ Parameters:
 * PoolAddress - a chain address where deposits are sent from several Cashier FSM instances
 * M - min number of valid signatures for multi-signature transaction validation
 * N - attestors-pubkeys size
-* attestors-pubkeys - PubKeySet of public keys which attested
+* attestors-pubkeys - PubKeySet with attestors public keys who attest the cashout balance
 
 States:
 * Initial state - The Pubkey just sends coins to its cc address
 * 'Deposit Done' - The Pubkey transferred coins from its cc address to the PoolAddress 
 * 'Pubkey Cashout Allowed' - withdrawing coins is allowed for PubKey for the attested balance from the PoolAddress
 * 'Pubkey Refund Allowed' - withdrawing the deposited amount of coins allowed if Timeout has passed
+
+Events:
+* Timeout - if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
+    - condition-expression is `StateTimeout > Timeout`
+* 
+
