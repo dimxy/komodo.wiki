@@ -124,6 +124,7 @@ Variables with preset values available inside condition-expressions:
    * `CurrentHeight` - chain's current height
    * `CurrentTime` - time of the latest block in seconds, since 1971-01-01 (unix time)
    * `BlockTime` - block generation interval in seconds
+   * `StateTimeout` - time in seconds since the transition into the current state
 
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
@@ -169,7 +170,7 @@ States:
 * 'Pubkey Refund Allowed' - withdrawing the deposited amount of coins allowed if Timeout has passed
 
 Events:
-* Timeout - if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
+* 'Timeout' - if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
     - condition-expression is `StateTimeout > Timeout`
-* 
+* 'Pubkey Requests Cashout' - if  
 
