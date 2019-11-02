@@ -3,10 +3,10 @@ version 0.0.1
 
 ## Initial requirements
 'FSM' states for Finite State Machine.  
-It is supposed that the FSM module has FSM descriptions defined with fsmdefine rpc which serve as templates for FSM instances created with fsmcreate.  
-A FSM CC module has state enum and state transition map defined in the opreturn data of the FSM definition initial transaction.  
-State transitions are driven by events. FSM module should support both internal and external events.
-The model of FSM CC is derived from UML2 specification for State Diagram.
+The FSM CC module provides creation of FSM definitions with the fsmdefine rpc which definitions serve as templates for FSM instances created with the fsmcreate rpc.  
+A FSM definition has state enumeration and state transition map defined in the opreturn data of the FSM definition initial transaction.  
+The state transitions are driven by events. FSM module support both internal and external events. Internal events occur when something happens inside the chain, external events are delivered into the chain by oracles.
+The model of FSM CC module is partially derived from UML2 specification for the State Diagram.
 
 ## Limitations
 The first FSM CC version does not support guard conditions yet (defined by UML state diagram).
@@ -149,6 +149,7 @@ event expression:
 `CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
 ### Example: Cashier FSM
+
 Cashier FSM allows a pubkey to make a deposit of coins into a pool address (where several pubkeys could make deposits) and then it allows to make cashout of coins within the limit of the attested balance.
 Balance is attested by at least M from N of attestors public keys.
 The attestors public keys are passed at the Cashier FSM instance creation and may be changed after.
