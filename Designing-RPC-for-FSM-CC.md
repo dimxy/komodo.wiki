@@ -124,7 +124,7 @@ FSM CC functions which may be used in condition expressions:
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
    * `CurrentHeight` - chain's current height
-   * `CurrentTime` - time of the latest block in seconds, since 1971-01-01 (unix time)
+   * `CurrentTime` - time of the latest block in seconds, since 1970-01-01 (unix time)
    * `BlockTime` - block generation interval in seconds
    * `StateTimeout` - time in seconds since the transition into the current state
 
@@ -168,11 +168,18 @@ Parameters:
 States:
 * Initial state - The Pubkey just sends coins to its cc address
 * 'Deposit Done' - The Pubkey transferred coins from its cc address to the PoolAddress 
-* 'Pubkey Cashout Allowed' - withdrawing coins is allowed for PubKey for the attested balance from the PoolAddress
-* 'Pubkey Refund Allowed' - withdrawing the deposited amount of coins allowed if Timeout has passed
+* 'Pubkey Cashout Allowed' - withdraw from the PoolAddress is allowed for PubKey within the attested balance 
+* 'Pubkey Refund Allowed' - withdraw from the PoolAddress of the previously deposited amount is allowed for the Pubkey
 
 Events:
-* 'Timeout' - if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
-    - condition-expression is `StateTimeout > Timeout`
-* 'Pubkey Requests Cashout' - if  
+* 'Timeout' 
+    - source state: 'Deposit Done'
+    - next state: 'Pubkey Refund Allowed'
+    - description: if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
+    - condition-expression: `StateTimeout > Timeout`
+* 'Pubkey Requests Cashout'
+    - source state: 'Deposit Done'
+    - next state: 'Pubkey Cashout Allowed'    
+    - description: if a message with the attested balance exist then transition to 'Pubkey Cashout Allowed'
+    - condition expression: ``
 
