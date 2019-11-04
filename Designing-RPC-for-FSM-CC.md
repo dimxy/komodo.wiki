@@ -182,6 +182,10 @@ Events:
     - next state: 'Pubkey Cashout Allowed'    
     - description: if a message with the attested balance exists then transition to 'Pubkey Cashout Allowed'
     - condition expression:<br>
-```
-JSigned = GetJSON(FindMarkerTransaction('B')), if(!CheckJSONSignature() ; 'false' ; JSONValue(JSONPayload(jSigned), '/balance') > 0)```
-
+`jSigned = GetJSON(FindMarkerTransaction('B')), if(!CheckJSONSignature(jSigned) ; 'false' ; JSONValue(JSONPayload(jSigned), '/balance') > 0)`
+* 'Pubkey Withdraws from PoolAddress'
+    - source state: 'Pubkey Cashout Allowed'
+    - next state: 'Pubkey Cashout Allowed'    
+    - description: 'Withdrawn Amount' < 'Attested '
+    - condition expression:<br>
+`jSigned = GetJSON(FindMarkerTransaction('B')),  if(!CheckJSONSignature() ; 'false' ; JSONValue(JSONPayload(jSigned), '/balance') > 0)`
