@@ -2,9 +2,9 @@
 version 0.0.2
 
 ## Initial requirements
-'FSM' states for Finite State Machine.  
-The FSM CC module provides creation of FSM definitions with the fsmdefine rpc which definitions serve as templates for FSM instances created with the fsmcreate rpc.  
-A FSM definition has state enumeration and state transition map defined in the opreturn data of the FSM definition initial transaction.  
+The requirement is to develop a FSM CC (Antara) module. 'FSM' states for Finite State Machine. The idea behind the FSM CC module is a belief that many kinds of logic of CC modules might be implemented as state machines, so if we develop a FSM CC module which could execute various finite states machines defined by their configuration we could have implementation for many possible CC applications as a single FSM CC.<br><br>
+The FSM CC module provides creation of FSM definitions with the fsmdefine rpc which definitions serve as templates for FSM instances created with the fsmcreate rpc.<br>
+A FSM definition has state enumeration and state transition map defined in the opreturn data of the FSM definition initial transaction.<br>
 The state transitions are driven by events. FSM module support both internal and external events. Internal events occur when something happens inside the chain, external events are delivered into the chain by oracles.
 The model of FSM CC module is partially derived from UML2 specification for the State Diagram.
 
