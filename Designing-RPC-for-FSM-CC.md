@@ -182,5 +182,6 @@ Events:
     - next state: 'Pubkey Cashout Allowed'    
     - description: if a message with the attested balance exists then transition to 'Pubkey Cashout Allowed'
     - condition expression:<br>
-`JSigned = GetJSON(FindMarkerTransaction('B')), if(!CheckJSONSignature() ; 'false' ; JSONValue(JSONPayload(jSigned), '/balance') > 0)`
+```
+JSigned = GetJSON(FindMarkerTransaction('B')), if(!CheckJSONSignature() ; 'false' ; JSONValue(JSONPayload(jSigned), '/balance') > 0)```
 
