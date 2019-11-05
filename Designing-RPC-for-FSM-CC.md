@@ -9,16 +9,18 @@ The state transitions are driven by events. FSM module support both internal and
 The model of FSM CC module is partially derived from UML2 specification for the State Diagram.
 
 ## Limitations
-The first FSM CC version does not support guard conditions yet (defined by UML state diagram).
+The first FSM CC version does not support state actions yet (defined by UML state diagram).
 
 ## Concepts
 The concepts of FSM CC:
 * State - state in which FSM instance could be. In one moment FSM could be only in one state. A state has an id and a name. FSM can transition from one state to another state if some event occured. 
 * Event - a external or internal event which, when occured, causes FSM transition from one state to another.
 * Internal Event - a event that occurs inside the chain, an internal event has an attached event condition which, when fulfilled, indicates that the internal event has occured.
-* Event Condition - a condition associated with an internal event, a event condition is a logical expression on some blockchain artefacts
 * External Event - event that occurs externally to the chain and delivered to the chain as oracle data
-* Transition map - a map which for a event defines the transition from the current state to another state
+* Transition - transition from one state to another
+* Transition map - a map which defines a transition for a event 
+* Guard Condition - a condition associated with transition, a event condition is a logical expression on some blockchain artefacts
+* Transtion Action - action which is executed after transition, action is performed on blockchain artefacts
 
 ## RPC descriptions
 ### fsmdefine
@@ -200,11 +202,12 @@ Transition Map:
     - trigger event: 'Pubkey  Requests Refund'
     - guard expression: 'Deposited Amount > 0'<br>
 `MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0; 'true'; 'false')`
-    - action: TransferCoins(Pubkey, MyDeposit)
+    - transition action: transfer coins of deposited amount back to Pubkey which deposited it<br>
+`TransferCoins(Pubkey, MyDeposit)`
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - trigger event: 'Pubkey Requests Cashout'     
     - guard expression: 'Attested balance' > 0<br>
 `SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage, AttestorPubkeys, M), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
-    - action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
+    - transition action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 `TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)`
 
