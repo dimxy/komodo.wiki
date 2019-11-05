@@ -100,16 +100,17 @@ If any errors occur in a logical expression the result of the expression should 
 
 ### FSM CC blockchain artefacts
 FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions. Each concept represents a type in expressions.
-The following logical expression types derived from the blockchain artefacts are supported:  
-   * "address" 
-   * "height" - block height (numeric)
-   * "time" - unix time in seconds (numeric)
-   * "txid" - transaction id
-   * "TxOut" - a pair of txid and vout number
-   * "Pubkey" - public key
-   * "PubKeySet" - a set of pubkeys to verify transaction signatures
-   * "JSON" - a json object which values are addressable with a JSON Pointer expression
-   * "SignedJSON" - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
+The following logical expression basic types, which derived from the blockchain artefacts, are supported:  
+   * 'amount' - numeric amount
+   * 'address' - blockchain address type
+   * 'height' - block height (numeric)
+   * 'time' - unix time in seconds (numeric)
+   * 'txid' - transaction id
+   * 'TxOut' - a pair of txid and vout number
+   * 'Pubkey' - public key
+   * 'PubKeySet' - a set of pubkeys to verify transaction signatures
+   * 'JSON' - a json object which values are addressable with a JSON Pointer expression
+   * 'SignedJSON' - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
@@ -152,12 +153,16 @@ Parameters:
 
 States:  
 * 'Fund created'
-* 'Fund allowed to spend for HeirPK'  
+* 'Fund allowed to spend for HeirPK'
 
 Events:  
 * Internal Event = 'Unlock funds if OwnerPK inactive on Funds-1of2-Address for Timeout'  
-event expression:  
+
+Transition map:
+* 'Fund created' -> 'Fund allowed to spend for HeirPK'
+   - guard expression: allowed if current time more than time from the last transaction<br>
 `CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
+
 
 ### Example 2: Cashier FSM
 
@@ -167,15 +172,15 @@ The attestors public keys are passed at the Cashier FSM instance creation and ma
 ![](https://github.com/dimxy/images/blob/master/fsm-chips-cashier-v1.2.1.png)
 
 Parameters:
-* Pubkey - depositor pubkey
-* PoolAddress - a chain address where deposits are sent from several Cashier FSM instances
+* 'Pubkey' - depositor pubkey
+* 'PoolAddress' - a chain address where deposits are sent from several Cashier FSM instances
 * M - min number of valid signatures for multi-signature transaction validation
 * N - attestors-pubkeys size
-* attestors-pubkeys - PubKeySet with attestors public keys who attest the cashout balance
+* 'AttestorPubkeys' - _PubKeySet_ with attestors public keys who attest the cashout balance
 
 States:
-* Initial state - The Pubkey just sends coins to its cc address
-* 'Deposit Done' - The Pubkey transferred coins from its cc address to the PoolAddress 
+* Initial state - Pubkey is sending coins to its cc address
+* 'Deposit Done' - Pubkey transferred coins from its cc address to the PoolAddress 
 * 'Pubkey Cashout Allowed' - withdraw from the PoolAddress is allowed for PubKey within the attested balance 
 * 'Pubkey Refund Allowed' - withdraw from the PoolAddress of the previously deposited amount is allowed for the Pubkey
 
@@ -199,7 +204,7 @@ Transition Map:
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - trigger event: 'Pubkey Requests Cashout'     
     - guard expression: 'Attested balance' > 0<br>
-`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
+`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage, AttestorPubkeys, M), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
     - action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 `TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)`
 
