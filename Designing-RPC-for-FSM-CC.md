@@ -102,6 +102,7 @@ Supported operators (in priority order):
    `>, >=, <, <=` comparison operators on numeric operands  
    `=, !=` equality operators on any operands  
    `&, |, !` logical operators
+   * `if(expr, true-expr, false-expr)` operator which, if 'expr' evaluates to true, runs 'true-expr', else runs 'false-expr'. Returns the value of the evaluated expression
    `;` expression separator in multi-expression
 
 Operands could be following:
@@ -131,7 +132,6 @@ The following Expression basic types, which derived from the blockchain artefact
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
-   * `if(expr, true-expr, false-expr)` function which if expr evaluates to true runs 'true-expr' else runs 'false-expr'. Returns the value of the evaluated expression
    * `AddressLatestTxOut(address)` - returns the latest txOut for the address
    * `TransferCoins(sourceAddress, destAddress, amount)` - transfers amount of coins on a source address to destination address
    * `TxOutIsSpent(TxOut)` - returns true if txOut is spent
@@ -178,7 +178,8 @@ States:
 
 Events:  
 * Internal Event: 'Unlock Funds if OwnerPK Inactive for Timeout'  
-   - Time-Event Expression: `CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
+   - Time-Event Expression:<br>
+`CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
 Transition map:
 * 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
