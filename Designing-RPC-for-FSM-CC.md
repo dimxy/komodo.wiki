@@ -14,9 +14,9 @@ The first FSM CC version does not support state actions yet (defined by UML stat
 ## Concepts
 The concepts of FSM CC:
 * State - state in which FSM instance could be. In one moment FSM could be only in one state. A state has an id and a name. FSM can transition from one state to another state if some event occured. 
-* Event - a external or internal event which, when occured, causes FSM transition from one state to another.
+* Event - a external or internal event which, when occured, causes FSM transition from one state to another. One Event may occur in different moments of time (that is event instances ) 
 * Internal Event - a event that occurs inside the chain, an internal event has an attached event condition which, when fulfilled, indicates that the internal event has occured.
-* External Event - event that occurs externally to the chain and delivered to the chain as oracle data
+* External Event - a event that occurs externally to the chain and delivered to the chain as oracle data
 * Transition - transition from one state to another
 * Transition map - a map which defines a transition for a event 
 * Guard Condition - a condition associated with transition, a event condition is a logical expression on some blockchain artefacts
@@ -82,7 +82,16 @@ fsm-json-definition structure:
 ```
 Note: `(opt)` means 'optional'
 
-### Guard Condition, Time-Event Expressions and Action Expressions in Transitions
+### How Internal Events are Implemented
+According to UML2 standard there are following types of events possible:
+* Time Events - which occur at the specified moment or after a duration. To specify this Time-Event Expressions are used (see below)
+* Change Events - occur when some chain value changed. A Change Event is defined with a logical expression
+* Message Events - occur when someone requests something from a receiver by sending a message. A Message Event is implemented as a transaction sending small value to FSM global address and contains the encoded event type in the opreturn output. UML requires that events are consumed by a State Machine and become not available after this. For FSM CC module this is actual for Message Events so a message event's spendable vout is spent by event processing dapp.
+
+### External Events description
+TODO: External Events description
+
+### Guard Condition, Time-Event Expressions and Action Expressions
 Guard Condition is a logical Expression which, if evaluates to true, indicates that transition can be done.  
 Time-Event Expression is a logical Expression which, if evaluates to true, indicates time event has occured.  
 Action Expression is executed in a transition from a state to state, for which the action is defined, and allows to make actions on blockchain artefacts.
