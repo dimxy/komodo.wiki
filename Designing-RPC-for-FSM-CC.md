@@ -81,9 +81,9 @@ fsm-json-definition structure:
 }
 ```
 
-### Condition-expressions in internal events
-Internal event condition-expression is a logical expression which, if evaluates to true, indicates that event has occured.  
-Condition-expression supports operations on blockchain artefacts, internal function return values and constants.  
+### Guard Condition-expressions in transitions
+Guard condition-expression is a logical expression which, if evaluates to true, indicates that transition can be done.  
+Condition-expressions support operations on blockchain artefacts (basic types), functions' return values and constants.  
 Supported operators (in priority order):  
    `()` grouping operator  
    `+, -, /, *` arithmetic operators on numeric operands  
@@ -103,7 +103,8 @@ If any errors occur in a logical expression the result of the expression should 
 ### FSM CC blockchain artefacts
 FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions. Each concept represents a type in expressions.
 The following logical expression basic types, which derived from the blockchain artefacts, are supported:  
-   * 'amount' - numeric amount
+   * 'string' - string value
+   * 'amount' - amount (numeric)
    * 'address' - blockchain address type
    * 'height' - block height (numeric)
    * 'time' - unix time in seconds (numeric)
@@ -116,6 +117,7 @@ The following logical expression basic types, which derived from the blockchain 
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
+   * `if(expr, true-expr, false-expr)` function which if expr evaluates to true runs 'true-expr' else runs 'false-expr'. Returns the value of the evaluated expression
    * `IsTxOutSpent(TxOut)` - bool, returns true if txOut is spent
    * `TxOutAddress(TxOut)` - returns address for txOut
    * `TxOutTime(TxOut)` - returns time in seconds for the block where txOut is mined
@@ -124,12 +126,16 @@ FSM CC functions which may be used in condition expressions:
    * `IsCCVout(TxOut)` - returns true if txOut is cryptocondition vout
    * `IsMuSigValid(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
    * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
-   * `CheckJSONSignature(JSON)` - checks signatures on json object (according to RFC7515)
    * `TransferCoins(sourceAddress, destAddress, amount)`
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address with transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
    * `ChangePubkeySet(PubkeySet, replacingPubkeySet)` - changes the pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
+JSON Functions:
+   * `CheckJSONSignature(SignedJSON)` - checks signatures on signed json object (according to RFC7515)
+   * `JSONPayload(jsigned)` - returns JSON object inside the signed json object
+   * `JSONValue(json, jsonPointer)` - returns value from a json object denoted with json pointer
+
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
