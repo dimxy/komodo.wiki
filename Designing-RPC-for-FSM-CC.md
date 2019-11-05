@@ -92,11 +92,11 @@ Supported operators (in priority order):
 Operands could be following:
    * variable artefacts which values defined with fsminstance parameters
    * variable artefacts which values obtained from the blockchain (preset variables, like 'CurrentHeight')
-   * constant artefacts defined inside condition-expressions themselves
+   * constant artefacts 
    * functions with artefacts as parameters
-   * other expressions
+   * expressions
 
-If any errors occur in an logical expression the result of the expression should evaluate to `false`.
+If any errors occur in a logical expression the result of the expression should evaluate to `false`.
 
 ### FSM CC blockchain artefacts
 FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions. Each concept represents a type in expressions.
@@ -131,7 +131,7 @@ Variables with preset values available inside condition-expressions:
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
 
-### Example: Heir CC
+### Example 1: Heir CC
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM definition:  
 
 ![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.1-no-params.png)
@@ -151,7 +151,7 @@ Events:
 event expression:  
 `CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
-### Example: Cashier FSM
+### Example 2: Cashier FSM
 
 Cashier FSM allows a pubkey to make a deposit of coins into a pool address (where several pubkeys could make deposits) and then it allows to make cashout of coins within the limit of the attested balance.
 Balance is attested by at least M from N of attestors public keys.
@@ -173,19 +173,23 @@ States:
 
 Events:
 * 'Timeout' 
-    - source state: 'Deposit Done'
-    - next state: 'Pubkey Refund Allowed'
     - description: if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
-    - condition-expression: `StateTimeout > Timeout`
+* 'Pubkey Requests Refund'
+    - description: Pubkey requests refund the deposited amount back to the Pubkey
 * 'Pubkey Requests Cashout'
-    - source state: 'Deposit Done'
-    - next state: 'Pubkey Cashout Allowed'    
     - description: if a message with the attested balance exists then transition to 'Pubkey Cashout Allowed'
-    - condition expression:<br>
-`jSigned = GetJSON(FindMarkerTransaction('B')), if(!CheckJSONSignature(jSigned) ; 'false' ; JSONValue(JSONPayload(jSigned), '/balance') > 0)`
-* 'Pubkey Withdraws from PoolAddress'
-    - source state: 'Pubkey Cashout Allowed'
-    - next state: 'Pubkey Cashout Allowed'    
-    - description: 'Withdrawn Amount' < 'Attested '
-    - condition expression:<br>
-`jSigned = GetJSON(FindMarkerTransaction('B')),  if(!CheckJSONSignature() ; 'false' ; JSONValue(JSONPayload(jSigned), '/balance') > 0)`
+
+Transition Map:
+* 'Deposit Done' -> 'Pubkey Refund Allowed'
+    - trigger event: 'Timeout'
+    - guard expression: `StateTimeout > Timeout`
+* 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
+    - trigger event: 'Pubkey  Requests Refund'
+    - guard expression: 'Deposited Balance > 0'<br>
+`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyBalance > 0; 'true'; 'false')`
+    - action: TransferCoins(Pubkey, MyBalance)
+* 'Deposit Done' -> 'Pubkey Cashout Done'
+    - trigger event: 'Pubkey Requests Cashout'     
+    - guard expression: <br>
+`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyBalance > 0; 'true'; 'false')`
+
