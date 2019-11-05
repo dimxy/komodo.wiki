@@ -71,20 +71,22 @@ fsm-json-definition structure:
 {
    {"states": [{"id":"<state-id>", "name":"<name>"},...]},
    {"events": [
-       {"id":"<event-id>", "name":"<name>"},
+       {"id":"<event-id>", "name":"<name>", "time-event-expression(opt)"},
        ...
    ]},
    {"transitions": [
-       {"event":"<event-id>", "source-state":"<state-id>", "next-state":"<state-id>", "guard-condition":"<guard-condition>", "action":"<action-expression>" },
+       {"event":"<event-id>", "source-state":"<state-id>", "next-state":"<state-id>", "guard-condition(opt)":"<guard-condition>", "action":"<action-expression>" },
        ...
    ]}
 }
 ```
+Note: `(opt)` means 'optional'
 
-### Guard Condition and Action Expressions in Transitions
-Guard Condition is a logical expression which, if evaluates to true, indicates that transition can be done.  
-Action expression is executed in a transition from a state to state, for which the action is defined, and allows to make some actions on blockchain artefacts.
-Expressions support operations on blockchain artefacts (basic types), functions' return values and constants.  
+### Guard Condition, Time-Event Expressions and Action Expressions in Transitions
+Guard Condition is a logical Expression which, if evaluates to true, indicates that transition can be done.  
+Time-Event Expression is a logical Expression which, if evaluates to true, indicates time event has occured.  
+Action Expression is executed in a transition from a state to state, for which the action is defined, and allows to make actions on blockchain artefacts.
+Expressions support some operations on blockchain artefacts, variables, function return values and constants.  
 Supported operators (in priority order):  
    `()` grouping operator  
    `+, -, /, *` arithmetic operators on numeric operands  
@@ -167,12 +169,12 @@ States:
 
 Events:  
 * Internal Event: 'Unlock Funds if OwnerPK Inactive for Timeout'  
+   - Time-Event Expression: `CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
 Transition map:
 * 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
    - Event: 'Unlock funds if OwnerPK inactive for Timeout'
    - Guard Condition: allowed if current time more than time from the last transaction<br>
-`CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
 
 ### Example 2: Cashier FSM
@@ -197,7 +199,9 @@ States:
 
 Events:
 * 'Timeout' 
-    - description: if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
+    - description: if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund 
+    - Time-Event Expression: `StateTimeout > Timeout`
+Allowed'
 * 'Pubkey Requests Refund'
     - description: Pubkey requests refund the deposited amount back to the Pubkey
 * 'Pubkey Requests Cashout'
@@ -206,7 +210,6 @@ Events:
 Transition Map:
 * 'Deposit Done' -> 'Pubkey Refund Allowed'
     - Event: 'Timeout'
-    - Guard Condition: `StateTimeout > Timeout`
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
     - Event: 'Pubkey Requests Refund'
     - Guard Condition: 'Deposited Amount > 0'<br>
