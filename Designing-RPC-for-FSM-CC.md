@@ -86,7 +86,7 @@ Note: `(opt)` means 'optional'
 According to UML2 standard there are following types of events possible:
 * Time Events - which occur at the specified moment or after a duration. To specify this Time-Event Expressions are used (see below)
 * Change Events - occur when some chain value changed. A Change Event is defined with a logical expression
-* Message Events - occur when someone requests something from a receiver by sending a message. A Message Event is implemented as a transaction sending small value to FSM global address and contains the encoded event type in the opreturn output. UML requires that events are consumed by a State Machine and become not available after this. For FSM CC module this is actual for Message Events so a message event's spendable vout is spent by event processing dapp.
+* Message Events - occur when someone requests something from a receiver by sending a message. A Message Event is implemented as a transaction sending small value to FSM global address and contains the encoded event type in the opreturn output. UML requires that events should be consumed by the State Machine and become not available after this. For the FSM CC module this is actual for Message Events so a message event's spendable vout is spent by event processing dapp.
 
 ### External Events description
 TODO: External Events description
