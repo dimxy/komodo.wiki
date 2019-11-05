@@ -91,6 +91,7 @@ Supported operators (in priority order):
    `>, >=, <, <=` comparison operators on numeric operands  
    `=, !=` equality operators on any operands  
    `&, |, !` logical operators
+   `;` expression separator in multi-expression
 
 Operands could be following:
    * parameters in fsmdefine which values defined with fsminstance parameters
@@ -207,7 +208,7 @@ Transition Map:
     - Event: 'Timeout'
     - Guard Condition: `StateTimeout > Timeout`
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
-    - Event: 'Pubkey  Requests Refund'
+    - Event: 'Pubkey Requests Refund'
     - Guard Condition: 'Deposited Amount > 0'<br>
 `MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0; 'true'; 'false')`
     - Transition Action: transfer coins of deposited amount back to Pubkey which deposited it<br>
@@ -215,7 +216,7 @@ Transition Map:
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - Event: 'Pubkey Requests Cashout'     
     - Guard Expression: 'Attested balance' > 0<br>
-`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
+`SignedMessage = GetJSON(FindMarkerTransaction('B')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid && MyAttestedBalance > 0, 'true', 'false')`
     - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 `TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)`
 
