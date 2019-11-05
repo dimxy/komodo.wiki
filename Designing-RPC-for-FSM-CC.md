@@ -126,6 +126,7 @@ FSM CC functions which may be used in condition expressions:
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address with transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
+   * `ChangePubkeySet(PubkeySet, newPubkey)` -
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
