@@ -198,7 +198,7 @@ Parameters:
 * 'PoolAddress' - a chain address where deposits are sent from several Cashier FSM instances
 * M - min number of valid signatures for multi-signature transaction validation
 * N - attestors-pubkeys size
-* 'AttestorPubkeys' - _PubKeySet_ with attestors public keys who attest the cashout balance
+* 'AttestorPubkeys' - PubKeySet with attestors' public keys which sign the json message with the cashout balance
 
 States:
 * 'Initial State' - Pubkey is sending coins to its cc address
@@ -222,13 +222,13 @@ Transition Map:
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
     - Event: 'Pubkey Requests Refund'
     - Guard Condition: 'Deposited Amount > 0'<br>
-`MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0; 'true'; 'false')`
+`MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0, 'true', 'false')`
     - Transition Action: transfer coins of deposited amount back to Pubkey which deposited it<br>
 `TransferCoins(Pubkey, MyDeposit)`
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - Event: 'Pubkey Requests Cashout'     
     - Guard Expression: 'Attested balance' > 0<br>
-`SignedMessage = GetJSON(FindMarkerTransaction('B')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid && MyAttestedBalance > 0, 'true', 'false')`
+`SignedMessage = GetJSON(FindMarkerTransaction('B')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')`
     - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 `TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)`
 
