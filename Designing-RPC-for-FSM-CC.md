@@ -96,8 +96,9 @@ Expression are used in the following clauses:
 * Guard Condition is a logical Expression which, if evaluates to true, indicates that transition can be done.  
 * Time-Event Expression is a logical Expression which, if evaluates to true, indicates time event has occured.  
 * Action Expression is executed in a transition from a state to state, for which the action is defined, and allows to make actions on blockchain artefacts.
-Expressions support some operations on blockchain artefacts, variables, function return values and constants.<br> 
-Supported operators (in priority order):  
+Expressions support some operations on blockchain artefacts, variables, function return values and constants.<br>
+
+Supported operators (in priority order):
 * `()` grouping operator  
 * `+, -, /, *` arithmetic operators on numeric operands  
 * `>, >=, <, <=` comparison operators on numeric operands  
@@ -107,12 +108,12 @@ Supported operators (in priority order):
 * `;` expression separator in multi-expression.
 
 Operands could be following:
-   * parameters in fsmdefine which values defined with fsminstance parameters
-   * artefacts which values obtained from the blockchain (preset variables, like 'CurrentHeight')
+   * variables in `fsmdefine` rpc which values are assigned with `fsminstance` parameters
+   * preset variables which values obtained from the blockchain (like 'CurrentHeight')
    * variables defined in expressions
    * constants defined in expressions
-   * supported functions 
-   * expressions
+   * return values of supported function calls
+   * other expressions.
 
 If any errors occur in a logical expression the result of the expression should evaluate to `false`.
 
