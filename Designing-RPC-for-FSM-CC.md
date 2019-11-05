@@ -121,7 +121,11 @@ FSM CC functions which may be used in condition expressions:
    * `IsCCVout(TxOut)` - returns true if txOut is cryptocondition vout
    * `IsMuSigValid(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
    * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
-   * CheckJSONSignature(JSON) - checks signatures on json object (according to RFC7515)
+   * `CheckJSONSignature(JSON)` - checks signatures on json object (according to RFC7515)
+   * `TransferCoins(sourceAddress, destAddress, amount)`
+   * `NormalAddress(Pubkey)` - returns normal address for pubkey
+   * `CCAddress(Pubkey)` - cc address for pubkey
+   * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address with transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
@@ -129,6 +133,7 @@ Variables with preset values available inside condition-expressions:
    * `CurrentTime` - time of the latest block in seconds, since 1970-01-01 (unix time)
    * `BlockTime` - block generation interval in seconds
    * `StateTimeout` - time in seconds since the transition into the current state
+   * `FSMCCAddress` - FSM global CC address
 
 ## How to create new CC modules based on FSM CC
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
@@ -187,13 +192,13 @@ Transition Map:
     - guard expression: `StateTimeout > Timeout`
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
     - trigger event: 'Pubkey  Requests Refund'
-    - guard expression: 'Deposited Balance > 0'<br>
-`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyDeposit = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyBalance > 0; 'true'; 'false')`
+    - guard expression: 'Deposited Amount > 0'<br>
+`MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0; 'true'; 'false')`
     - action: TransferCoins(Pubkey, MyDeposit)
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - trigger event: 'Pubkey Requests Cashout'     
     - guard expression: 'Attested balance' > 0<br>
 `SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
-    - action: transfer to Pubkey the amount of Attested Balance from PoolAddress<br>
-`TransferCoins(Pubkey, MyAttestedBalance)`
+    - action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
+`TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)`
 
