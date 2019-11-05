@@ -24,7 +24,7 @@ The concepts of FSM CC:
 
 ## RPC descriptions
 ### fsmdefine
-fsmdefine - define a finite state machine.
+`fsmdefine` - creates a finite state machine definition. A FSM defintion is a template based on which, with values for the defined parameters, a FSM instance could be created and run.
 + Call:
     - `fsmdefine name 'fsm-json-definition'`
 + Parameters:
@@ -34,7 +34,7 @@ fsmdefine - define a finite state machine.
     - a fsm definition transaction which txid will be fsmdefinitionid in the call to fsmcreate rpc
 
 ### fsmcreate
-fsmcreate - create and run a fsm instance  
+`fsmcreate` - creates and run a fsm instance based on a fsm definition.
 + Call:
     - `fsmcreate fsmdefinitionid singleton=yes|no 'json-parameters'`
 + Parameters:
@@ -71,19 +71,20 @@ fsm-json-definition structure:
 {
    {"states": [{"id":"<state-id>", "name":"<name>"},...]},
    {"events": [
-       {"id":"<event-id>", "name":"<name>", "event-condition":"<condition-expression>"},
+       {"id":"<event-id>", "name":"<name>"},
        ...
    ]},
    {"transitions": [
-       {"event":"<event-id>", "source-state":"<state-id>", "next-state":"<state-id>" },
+       {"event":"<event-id>", "source-state":"<state-id>", "next-state":"<state-id>", "guard-condition":"<guard-condition>", "action":"<action-expression>" },
        ...
    ]}
 }
 ```
 
-### Guard Condition-expressions in transitions
-Guard condition-expression is a logical expression which, if evaluates to true, indicates that transition can be done.  
-Condition-expressions support operations on blockchain artefacts (basic types), functions' return values and constants.  
+### Guard Condition and Action Expressions in Transitions
+Guard Condition is a logical expression which, if evaluates to true, indicates that transition can be done.  
+Action expression is executed in transition from a state to state and allows to make some actions on blockchain artefacts.
+Expressions support operations on blockchain artefacts (basic types), functions' return values and constants.  
 Supported operators (in priority order):  
    `()` grouping operator  
    `+, -, /, *` arithmetic operators on numeric operands  
@@ -100,9 +101,9 @@ Operands could be following:
 
 If any errors occur in a logical expression the result of the expression should evaluate to `false`.
 
-### FSM CC blockchain artefacts
-FSM CC blockchain artefacts are named concepts from the blockchain which can be used in event condition expressions. Each concept represents a type in expressions.
-The following logical expression basic types, which derived from the blockchain artefacts, are supported:  
+### Blockchain Artefacts used in Expressions
+Blockchain Artefacts are named concepts from the blockchain which can be used in Expressions. Each such concept represents a basic type in Expressions.
+The following Expression basic types, which derived from the blockchain artefacts, are supported:  
    * 'string' - string value
    * 'amount' - amount (numeric)
    * 'address' - blockchain address type
