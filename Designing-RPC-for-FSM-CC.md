@@ -83,7 +83,7 @@ fsm-json-definition structure:
 
 ### Guard Condition and Action Expressions in Transitions
 Guard Condition is a logical expression which, if evaluates to true, indicates that transition can be done.  
-Action expression is executed in transition from a state to state and allows to make some actions on blockchain artefacts.
+Action expression is executed in a transition from a state to state, for which the action is defined, and allows to make some actions on blockchain artefacts.
 Expressions support operations on blockchain artefacts (basic types), functions' return values and constants.  
 Supported operators (in priority order):  
    `()` grouping operator  
@@ -93,10 +93,11 @@ Supported operators (in priority order):
    `&, |, !` logical operators
 
 Operands could be following:
-   * variable artefacts which values defined with fsminstance parameters
-   * variable artefacts which values obtained from the blockchain (preset variables, like 'CurrentHeight')
-   * constant artefacts 
-   * functions with artefacts as parameters
+   * parameters in fsmdefine which values defined with fsminstance parameters
+   * artefacts which values obtained from the blockchain (preset variables, like 'CurrentHeight')
+   * variables defined in expressions
+   * constants defined in expressions
+   * supported functions 
    * expressions
 
 If any errors occur in a logical expression the result of the expression should evaluate to `false`.
@@ -119,18 +120,18 @@ The following Expression basic types, which derived from the blockchain artefact
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
    * `if(expr, true-expr, false-expr)` function which if expr evaluates to true runs 'true-expr' else runs 'false-expr'. Returns the value of the evaluated expression
-   * `IsTxOutSpent(TxOut)` - bool, returns true if txOut is spent
+   * `AddressLatestTxOut(address)` - returns the latest txOut for the address
+   * `TxOutIsSpent(TxOut)` - bool, returns true if txOut is spent
    * `TxOutAddress(TxOut)` - returns address for txOut
    * `TxOutTime(TxOut)` - returns time in seconds for the block where txOut is mined
    * `TxOutHeight(TxOut)` - returns block height where txOut is mined
-   * `AddressLatestTxOut(address)` - returns the latest txOut for the address
-   * `IsCCVout(TxOut)` - returns true if txOut is cryptocondition vout
-   * `IsMuSigValid(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
+   * `TxOutIsCC(TxOut)` - returns true if txOut is cryptocondition vout
+   * `TxidCheckSignature(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
    * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
    * `TransferCoins(sourceAddress, destAddress, amount)`
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
    * `CCAddress(Pubkey)` - cc address for pubkey
-   * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address with transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
+   * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
    * `ChangePubkeySet(PubkeySet, replacingPubkeySet)` - changes the pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
 JSON Functions:
    * `JSONCheckSignature(SignedJSON)` - checks signatures on signed json object (according to RFC7515)
