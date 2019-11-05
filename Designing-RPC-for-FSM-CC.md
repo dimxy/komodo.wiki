@@ -156,7 +156,7 @@ event expression:
 Cashier FSM allows a pubkey to make a deposit of coins into a pool address (where several pubkeys could make deposits) and then it allows to make cashout of coins within the limit of the attested balance.
 Balance is attested by at least M from N of attestors public keys.
 The attestors public keys are passed at the Cashier FSM instance creation and may be changed after.
-![](https://github.com/dimxy/images/blob/master/fsm-chips-cashier-no-params.png)
+![](https://github.com/dimxy/images/blob/master/fsm-chips-cashier-v1.2.png)
 
 Parameters:
 * Pubkey - depositor pubkey
