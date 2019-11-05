@@ -157,7 +157,7 @@ FSM CC functions which may be used in condition expressions:
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
    * `ChangePubkeySet(PubkeySet, PubkeySetReplacing)` - changes a pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
-   * FindTransactionByFuncId(funcid) - finds a transaction by its marker and funcid symbol in the opreturn output. Used to find arbitary transactions, for example, with json messages inside the opreturn output
+   * `FindTransactionByFuncId(funcid)` - finds a transaction by its marker and funcid symbol in the opreturn output. Used to find arbitary transactions, for example, with json messages inside the opreturn output
 JSON Functions:
    * `JSONFromTxOpReturn(tx)` - extracts json message from transaction opreturn output
    * `JSONCheckSignature(JSON)` - checks signatures in a signed json object (according to RFC7515). A signed json is a json object which contains a signature or multisignature properties and a payload property (see RFC7515)
