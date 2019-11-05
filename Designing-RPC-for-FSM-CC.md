@@ -133,7 +133,7 @@ FSM CC functions which may be used in condition expressions:
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address with transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
    * `ChangePubkeySet(PubkeySet, replacingPubkeySet)` - changes the pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
 JSON Functions:
-   * `CheckJSONSignature(SignedJSON)` - checks signatures on signed json object (according to RFC7515)
+   * `JSONCheckSignature(SignedJSON)` - checks signatures on signed json object (according to RFC7515)
    * `JSONPayload(jsigned)` - returns JSON object inside the signed json object
    * `JSONValue(json, jsonPointer)` - returns value from a json object denoted with json pointer
 
@@ -152,7 +152,7 @@ For developing a CC module which could base on FSM, instead of implementing each
 ### Example 1: Heir CC
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM definition:  
 
-![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.1-no-params.png)
+![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.2.png)
 
 Parameters:
 * OwnerPK
@@ -161,15 +161,16 @@ Parameters:
 * Timeout - OwnerPK inactivity timeout on Funds-1of2-address
 
 States:  
-* 'Fund created'
-* 'Fund allowed to spend for HeirPK'
+* 'Fund Added'
+* 'Fund Allowed to Spend for HeirPK'
 
 Events:  
-* Internal Event = 'Unlock funds if OwnerPK inactive on Funds-1of2-Address for Timeout'  
+* Internal Event: 'Unlock Funds if OwnerPK Inactive for Timeout'  
 
 Transition map:
-* 'Fund created' -> 'Fund allowed to spend for HeirPK'
-   - guard expression: allowed if current time more than time from the last transaction<br>
+* 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
+   - Event: 'Unlock funds if OwnerPK inactive for Timeout'
+   - Guard Condition: allowed if current time more than time from the last transaction<br>
 `CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
 
 
@@ -188,7 +189,7 @@ Parameters:
 * 'AttestorPubkeys' - _PubKeySet_ with attestors public keys who attest the cashout balance
 
 States:
-* Initial state - Pubkey is sending coins to its cc address
+* 'Initial State' - Pubkey is sending coins to its cc address
 * 'Deposit Done' - Pubkey transferred coins from its cc address to the PoolAddress 
 * 'Pubkey Cashout Allowed' - withdraw from the PoolAddress is allowed for PubKey within the attested balance 
 * 'Pubkey Refund Allowed' - withdraw from the PoolAddress of the previously deposited amount is allowed for the Pubkey
@@ -203,18 +204,18 @@ Events:
 
 Transition Map:
 * 'Deposit Done' -> 'Pubkey Refund Allowed'
-    - trigger event: 'Timeout'
-    - guard expression: `StateTimeout > Timeout`
+    - Event: 'Timeout'
+    - Guard Condition: `StateTimeout > Timeout`
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
-    - trigger event: 'Pubkey  Requests Refund'
-    - guard expression: 'Deposited Amount > 0'<br>
+    - Event: 'Pubkey  Requests Refund'
+    - Guard Condition: 'Deposited Amount > 0'<br>
 `MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0; 'true'; 'false')`
-    - transition action: transfer coins of deposited amount back to Pubkey which deposited it<br>
+    - Transition Action: transfer coins of deposited amount back to Pubkey which deposited it<br>
 `TransferCoins(Pubkey, MyDeposit)`
 * 'Deposit Done' -> 'Pubkey Cashout Done'
-    - trigger event: 'Pubkey Requests Cashout'     
-    - guard expression: 'Attested balance' > 0<br>
-`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage, AttestorPubkeys, M), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
-    - transition action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
+    - Event: 'Pubkey Requests Cashout'     
+    - Guard Expression: 'Attested balance' > 0<br>
+`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
+    - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 `TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)`
 
