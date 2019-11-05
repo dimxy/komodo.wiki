@@ -174,7 +174,7 @@ Variables with preset values available inside condition-expressions:
    * `FSMInstanceId` - txid of current fsminstance
 
 ## How to create new CC modules based on FSM CC Module
-For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
+For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would also check if the FSM makes the transition into the correct state.
 
 ### Example 1: Heir CC
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM definition:  
@@ -200,8 +200,7 @@ Events:
 Transition map:
 * 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
    - Event: 'Unlock funds if OwnerPK inactive for Timeout'
-   - Guard Condition: allowed if current time more than time from the last transaction<br>
-
+   - TODO: define either action and something else that would allow to spend funds for Heir
 
 ### Example 2: Cashier FSM
 
