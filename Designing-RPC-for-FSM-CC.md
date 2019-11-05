@@ -108,7 +108,7 @@ The following logical expression basic types, which derived from the blockchain 
    * 'txid' - transaction id
    * 'TxOut' - a pair of txid and vout number
    * 'Pubkey' - public key
-   * 'PubKeySet' - a set of pubkeys to verify transaction signatures
+   * 'PubKeySet' - a set of pubkeys (json array) which is used to verify transaction signatures
    * 'JSON' - a json object which values are addressable with a JSON Pointer expression
    * 'SignedJSON' - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
 
@@ -127,7 +127,7 @@ FSM CC functions which may be used in condition expressions:
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address with transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
-   * `ChangePubkeySet(PubkeySet, newPubkey)` -
+   * `ChangePubkeySet(PubkeySet, replacingPubkeySet)` - changes the pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
