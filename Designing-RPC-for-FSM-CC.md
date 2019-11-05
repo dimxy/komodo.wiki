@@ -106,9 +106,10 @@ The following logical expression types derived from the blockchain artefacts are
    * "time" - unix time in seconds (numeric)
    * "txid" - transaction id
    * "TxOut" - a pair of txid and vout number
+   * "Pubkey" - public key
    * "PubKeySet" - a set of pubkeys to verify transaction signatures
-   * "JSONObject" - a json object which values are addressable with a JSON Pointer expression
-   * "SignedJSONMessage" - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
+   * "JSON" - a json object which values are addressable with a JSON Pointer expression
+   * "SignedJSON" - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
@@ -120,6 +121,7 @@ FSM CC functions which may be used in condition expressions:
    * `IsCCVout(TxOut)` - returns true if txOut is cryptocondition vout
    * `IsMuSigValid(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
    * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
+   * CheckJSONSignature(JSON) - checks signatures on json object (according to RFC7515)
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
@@ -186,10 +188,11 @@ Transition Map:
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
     - trigger event: 'Pubkey  Requests Refund'
     - guard expression: 'Deposited Balance > 0'<br>
-`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyBalance > 0; 'true'; 'false')`
-    - action: TransferCoins(Pubkey, MyBalance)
+`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyDeposit = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyBalance > 0; 'true'; 'false')`
+    - action: TransferCoins(Pubkey, MyDeposit)
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - trigger event: 'Pubkey Requests Cashout'     
     - guard expression: <br>
-`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyBalance > 0; 'true'; 'false')`
+`SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
+    - action: TransferCoins(Pubkey, MyAttestedBalance)
 
