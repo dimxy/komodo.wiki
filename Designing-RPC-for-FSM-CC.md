@@ -102,7 +102,7 @@ Supported operators (in priority order):
    `>, >=, <, <=` comparison operators on numeric operands  
    `=, !=` equality operators on any operands  
    `&, |, !` logical operators
-   * `if(expr, true-expr, false-expr)` operator which, if 'expr' evaluates to true, runs 'true-expr', else runs 'false-expr'. Returns the value of the evaluated expression
+   `if(expr, true-expr, false-expr)` operator which, if 'expr' evaluates to true, runs 'true-expr', else runs 'false-expr'. Returns the value of the evaluated expression
    `;` expression separator in multi-expression
 
 Operands could be following:
