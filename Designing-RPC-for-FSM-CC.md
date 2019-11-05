@@ -113,7 +113,7 @@ The following Expression basic types, which derived from the blockchain artefact
    * 'txid' - transaction id
    * 'TxOut' - a pair of txid and vout number
    * 'Pubkey' - public key
-   * 'PubKeySet' - a set of pubkeys (json array) which is used to verify transaction signatures
+   * 'PubKeySet' - a set of pubkeys (actually a signed json array) which is used to verify signatures in transactions or messages
    * 'JSON' - a json object which values are addressable with a JSON Pointer expression
    * 'JSONSigned' - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
 
@@ -125,14 +125,14 @@ FSM CC functions which may be used in condition expressions:
    * `TxOutAddress(TxOut)` - returns address for txOut
    * `TxOutTime(TxOut)` - returns time in seconds for the block where txOut is mined
    * `TxOutHeight(TxOut)` - returns block height where txOut is mined
-   * `TxOutIsCC(TxOut)` - returns true if txOut is cryptocondition vout
-   * `TxidCheckSignature(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
+   * `TxOutIsCC(TxOut)` - returns true if txOut is a cryptocondition 
+   * `TxCheckSignature(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
    * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
    * `TransferCoins(sourceAddress, destAddress, amount)`
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
-   * `ChangePubkeySet(PubkeySet, PubkeySetReplacing)` - changes the pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
+   * `ChangePubkeySet(PubkeySet, PubkeySetReplacing)` - changes a pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
 JSON Functions:
    * `JSONCheckSignature(JSONSigned)` - checks signatures in a signed json object (according to RFC7515)
    * `JSONPayload(JSONSigned)` - returns a json object stored inside a signed json object payload (as in RFC7515)
