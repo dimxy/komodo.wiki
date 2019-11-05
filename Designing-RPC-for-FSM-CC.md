@@ -157,9 +157,9 @@ FSM CC functions which may be used in condition expressions:
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
    * `ChangePubkeySet(PubkeySet, PubkeySetReplacing)` - changes a pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
-   * FindMarkerTransaction(funcid) - 
+   * FindTransactionByFuncId(funcid) - finds a transaction by its marker and funcid symbol in the opreturn output. Used to find arbitary transactions, for example, with json messages inside the opreturn output
 JSON Functions:
-   * `JSONFromOpreturn(tx)`
+   * `JSONFromTxOpReturn(tx)` - extracts json message from transaction opreturn output
    * `JSONCheckSignature(JSON)` - checks signatures in a signed json object (according to RFC7515). A signed json is a json object which contains a signature or multisignature properties and a payload property (see RFC7515)
    * `JSONPayload(JSON)` - returns a json object stored inside a signed json object payload (as in RFC7515)
    * `JSONValue(JSON, stringJsonPointer)` - returns value from a json object denoted with json pointer (RFC6901)
@@ -244,7 +244,7 @@ Transition Map:
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - Event: 'Pubkey Requests Cashout'     
     - Guard Expression: 'Attested balance' > 0<br>
-`SignedMessage = JSONFromOpreturn(FindTransactionByMarker('B')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')`
+`SignedMessage = JSONFromTxOpReturn(FindTransactionByFuncId('S')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')`
     - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 `TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)`
 
