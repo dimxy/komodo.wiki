@@ -91,10 +91,11 @@ According to UML2 standard there are following types of events possible:
 ### External Events description
 TODO: External Events description
 
-### Guard Condition, Time-Event Expressions and Action Expressions
-Guard Condition is a logical Expression which, if evaluates to true, indicates that transition can be done.  
-Time-Event Expression is a logical Expression which, if evaluates to true, indicates time event has occured.  
-Action Expression is executed in a transition from a state to state, for which the action is defined, and allows to make actions on blockchain artefacts.
+### Expressions
+Expression are used in the following clauses:
+* Guard Condition is a logical Expression which, if evaluates to true, indicates that transition can be done.  
+* Time-Event Expression is a logical Expression which, if evaluates to true, indicates time event has occured.  
+* Action Expression is executed in a transition from a state to state, for which the action is defined, and allows to make actions on blockchain artefacts.
 Expressions support some operations on blockchain artefacts, variables, function return values and constants.  
 Supported operators (in priority order):  
 * `()` grouping operator  
