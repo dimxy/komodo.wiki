@@ -136,8 +136,7 @@ FSM CC functions which may be used in condition expressions:
 JSON Functions:
    * `JSONCheckSignature(JSONSigned)` - checks signatures in a signed json object (according to RFC7515)
    * `JSONPayload(JSONSigned)` - returns a json object stored inside a signed json object payload (as in RFC7515)
-   * `JSONValue(JSON, stringJsonPointer)` - returns value from a json object denoted with json pointer
-
+   * `JSONValue(JSON, stringJsonPointer)` - returns value from a json object denoted with json pointer (RFC6901)
 
 ### FSM CC preset variables
 Variables with preset values available inside condition-expressions:
@@ -147,7 +146,7 @@ Variables with preset values available inside condition-expressions:
    * `StateTimeout` - time in seconds since the transition into the current state
    * `FSMCCAddress` - FSM global CC address
 
-## How to create new CC modules based on FSM CC
+## How to create new CC modules based on FSM CC Module
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
 
 ### Example 1: Heir CC
