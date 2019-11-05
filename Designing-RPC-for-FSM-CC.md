@@ -192,7 +192,8 @@ Transition Map:
     - action: TransferCoins(Pubkey, MyDeposit)
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - trigger event: 'Pubkey Requests Cashout'     
-    - guard expression: <br>
+    - guard expression: 'Attested balance' > 0<br>
 `SignedMessage = GetJSON(FindMarkerTransaction('B')), SigValid = CheckJSONSignature(SignedMessage ), MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')), if(SigValid && MyAttestedBalance > 0; 'true'; 'false')`
-    - action: TransferCoins(Pubkey, MyAttestedBalance)
+    - action: transfer to Pubkey the amount of Attested Balance from PoolAddress<br>
+`TransferCoins(Pubkey, MyAttestedBalance)`
 
