@@ -115,7 +115,7 @@ The following Expression basic types, which derived from the blockchain artefact
    * 'Pubkey' - public key
    * 'PubKeySet' - a set of pubkeys (json array) which is used to verify transaction signatures
    * 'JSON' - a json object which values are addressable with a JSON Pointer expression
-   * 'SignedJSON' - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
+   * 'JSONSigned' - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
@@ -132,11 +132,11 @@ FSM CC functions which may be used in condition expressions:
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be different source pubkeys in the same transaction)
-   * `ChangePubkeySet(PubkeySet, replacingPubkeySet)` - changes the pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
+   * `ChangePubkeySet(PubkeySet, PubkeySetReplacing)` - changes the pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
 JSON Functions:
-   * `JSONCheckSignature(SignedJSON)` - checks signatures on signed json object (according to RFC7515)
-   * `JSONPayload(jsigned)` - returns JSON object inside the signed json object
-   * `JSONValue(json, jsonPointer)` - returns value from a json object denoted with json pointer
+   * `JSONCheckSignature(JSONSigned)` - checks signatures in a signed json object (according to RFC7515)
+   * `JSONPayload(JSONSigned)` - returns a json object stored inside a signed json object payload (as in RFC7515)
+   * `JSONValue(JSON, stringJsonPointer)` - returns value from a json object denoted with json pointer
 
 
 ### FSM CC preset variables
