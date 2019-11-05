@@ -192,9 +192,10 @@ States:
 * 'Fund Allowed to Spend for HeirPK'
 
 Events:  
-* Internal Event: 'Unlock Funds if OwnerPK Inactive for Timeout'  
+* 'Unlock Funds if OwnerPK Inactive for Timeout'  
+   - event-type: timeout event
    - Time-Event Expression:<br>
-`CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout`
+```"time-event-expression":CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout"```
 
 Transition map:
 * 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
@@ -224,12 +225,14 @@ States:
 
 Events:
 * 'Timeout' 
-    - description: if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund 
+    - event-type: timeout event
+    - description: if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
     - Time-Event Expression: `StateTimeout > Timeout`
-Allowed'
 * 'Pubkey Requests Refund'
+    - event-type message event
     - description: Pubkey requests refund the deposited amount back to the Pubkey
 * 'Pubkey Requests Cashout'
+    - event-type: message event
     - description: if a message with the attested balance exists then transition to 'Pubkey Cashout Allowed'
 
 Transition Map:
@@ -238,13 +241,12 @@ Transition Map:
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
     - Event: 'Pubkey Requests Refund'
     - Guard Condition: checks that 'Deposited Amount is more than 0'<br>
-`"guard-condition":"MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0, 'true', 'false')"`
+```"guard-condition":"MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0, 'true', 'false')"```
     - Transition Action: transfer coins of deposited amount back to Pubkey which deposited it<br>
-`"action":"TransferCoins(Pubkey, MyDeposit)"`
+```"action":"TransferCoins(Pubkey, MyDeposit)"```
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - Event: 'Pubkey Requests Cashout'     
     - Guard Condition: checks that 'Attested balance' is more than 0<br>
-`"guard-condition":"SignedMessage = JSONFromTxOpReturn(FindTransactionByFuncId('S')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')"`
+```"guard-condition":"SignedMessage = JSONFromTxOpReturn(FindTransactionByFuncId('S')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')"```
     - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
-`"action":"TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)"`
-
+```"action":"TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)"```
