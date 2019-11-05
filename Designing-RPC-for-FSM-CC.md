@@ -43,11 +43,21 @@ The concepts of FSM CC:
 + Returns:
     - fsminstance creation transaction which txid is a fsminstanceid 
 
+### fsmcreatemessageevent
+fsmcreatemessageevent - creates a simple transaction representing a message event.
++ Call:  
+    - `fsmcreatemessageevent fsminstanceid event-type`
++ Parameters:  
+    - fsminstanceid - txid of tx created by fsmcreate rpc
+    - event-id - event id 
++ Returns:
+    - a message event tx 
+
 ### fsmcreatetransition
-fsmcreatetransition - create a state transition transaction (for a dapp evaluating the FSM instance). The fsmcreatetransition rpc determines the current FSM state and searches if a event has occured which should move the FSM to the next state.<br>
+fsmcreatetransition - creates a state transition transaction (for a dapp evaluating the FSM instance). The fsmcreatetransition rpc determines the current FSM state and searches if a event has occured which should move the FSM to the next state.<br>
 (TODO: what to do, if several events have occured for this moment when fsmcreatetransition is called? set priority?)<br>
-If such a event has occured the method returns the transition transaction.
-The FSM validation code will also check the event to allow the transaction to be added to the chain.
+If such a event has occured the method returns a state transition transaction.
+The FSM validation code will also validate the state transition transaction to allow it to be added to the chain.
 + Call:  
     - `fsmcreatetransition fsminstanceid`
 + Parameters:  
@@ -71,7 +81,7 @@ fsm-json-definition structure:
 {
    {"states": [{"id":"<state-id>", "name":"<name>"},...]},
    {"events": [
-       {"id":"<event-id>", "name":"<name>", "time-event-expression(opt)"},
+       {"id":"<event-id>", "name":"<name>", "time-event-expression(opt)", , "change-event-expression(opt)"},
        ...
    ]},
    {"transitions": [
@@ -80,7 +90,7 @@ fsm-json-definition structure:
    ]}
 }
 ```
-Note: `(opt)` means 'optional'
+Note: `(opt)` means 'optional'.
 
 ### How Internal Events are Implemented
 According to UML2 standard there are following types of events possible:
@@ -126,11 +136,11 @@ The following Expression basic types, which derived from the blockchain artefact
    * 'height' - block height (numeric)
    * 'time' - unix time in seconds (numeric)
    * 'txid' - transaction id
+   * 'tx' - transaction object
    * 'TxOut' - a pair of txid and vout number
    * 'Pubkey' - public key
    * 'PubKeySet' - a set of pubkeys (actually a signed json array) which is used to verify signatures in transactions or messages
    * 'JSON' - a json object which values are addressable with a JSON Pointer expression
-   * 'JSONSigned' - a json object which contains a signature or multisignature property and a payload property (see RFC7515)
 
 ### FSM CC condition-expression functions
 FSM CC functions which may be used in condition expressions:  
@@ -147,9 +157,11 @@ FSM CC functions which may be used in condition expressions:
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
    * `ChangePubkeySet(PubkeySet, PubkeySetReplacing)` - changes a pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
+   * FindMarkerTransaction(funcid) - 
 JSON Functions:
-   * `JSONCheckSignature(JSONSigned)` - checks signatures in a signed json object (according to RFC7515)
-   * `JSONPayload(JSONSigned)` - returns a json object stored inside a signed json object payload (as in RFC7515)
+   * `JSONFromOpreturn(tx)`
+   * `JSONCheckSignature(JSON)` - checks signatures in a signed json object (according to RFC7515). A signed json is a json object which contains a signature or multisignature properties and a payload property (see RFC7515)
+   * `JSONPayload(JSON)` - returns a json object stored inside a signed json object payload (as in RFC7515)
    * `JSONValue(JSON, stringJsonPointer)` - returns value from a json object denoted with json pointer (RFC6901)
 
 ### FSM CC preset variables
@@ -159,6 +171,7 @@ Variables with preset values available inside condition-expressions:
    * `BlockTime` - block generation interval in seconds
    * `StateTimeout` - time in seconds since the transition into the current state
    * `FSMCCAddress` - FSM global CC address
+   * `FSMInstanceId` - txid of current fsminstance
 
 ## How to create new CC modules based on FSM CC Module
 For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would provide check if the FSM is in correct state.
@@ -231,7 +244,7 @@ Transition Map:
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - Event: 'Pubkey Requests Cashout'     
     - Guard Expression: 'Attested balance' > 0<br>
-`SignedMessage = GetJSON(FindMarkerTransaction('B')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')`
+`SignedMessage = JSONFromOpreturn(FindTransactionByMarker('B')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')`
     - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 `TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)`
 
