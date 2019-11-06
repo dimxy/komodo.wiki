@@ -2,25 +2,26 @@
 version 0.0.2
 
 ## Initial requirements
-The requirement is to develop a FSM CC (Antara) module. 'FSM' states for Finite State Machine. The idea behind the FSM CC module is a belief that logics of many kinds of CC modules might be implemented as state machines, so if we develop a FSM CC module which could run finite states machines defined by configurations we could have implementation for many possible CC applications as a single FSM CC.<br><br>
+This is requirements to develop a FSM CC (Antara) module. 'FSM' states for Finite State Machine. The idea behind the FSM CC module is a belief that logics of many kinds of CC modules might be implemented as state machines, so if we develop a FSM CC module which could run finite states machines defined by configurations we could have implementation for many possible CC applications as a single FSM CC.<br><br>
 The FSM CC module provides creation of FSM definitions with the fsmdefine rpc which definitions serve as templates for FSM instances created with the fsmcreate rpc.<br>
 A FSM definition has state enumeration and state transition map defined in the opreturn data of the FSM definition initial transaction.<br>
 The state transitions are driven by events. FSM module support both internal and external events. Internal events occur when something happens inside the chain, external events are delivered into the chain by oracles.
 The model of FSM CC module is partially derived from UML2 specification for the State Diagram.
 
 ## Limitations
-The first FSM CC version does not support state actions yet (defined by UML state diagram).
+The first FSM CC version does not support state actions yet (defined by UML standard for the State Diagram).
 
 ## Concepts
-The concepts of FSM CC:
+The basic terms of FSM CC Module:
 * State - state in which FSM instance could be. In one moment FSM could be only in one state. A state has an id and a name. FSM can transition from one state to another state if some event occured. 
 * Event - a external or internal event which, when occured, causes FSM transition from one state to another. One Event may occur in different moments of time (that is event instances ) 
 * Internal Event - a event that occurs inside the chain, an internal event has an attached event condition which, when fulfilled, indicates that the internal event has occured.
 * External Event - a event that occurs externally to the chain and delivered to the chain as oracle data
 * Transition - transition from one state to another
 * Transition map - a map which defines a transition for a event 
-* Guard Condition - a condition associated with transition, a event condition is a logical expression on some blockchain artefacts
+* Guard Condition - a condition associated with transition, which is a logical expression run on some blockchain artefacts
 * Transtion Action - action which is executed after transition, action is performed on blockchain artefacts
+* Validation Rules - expressions executed by FSM CC validation code which validate spending CC transactions and use state machine data for this
 
 ## RPC descriptions
 ### fsmdefine
@@ -51,7 +52,7 @@ fsmcreatemessageevent - creates a simple transaction representing a message even
     - fsminstanceid - txid of tx created by fsmcreate rpc
     - event-id - event id 
 + Returns:
-    - a message event tx 
+    - message event tx 
 
 ### fsmcreatetransition
 fsmcreatetransition - creates a state transition transaction (for a dapp evaluating the FSM instance). The fsmcreatetransition rpc determines the current FSM state and searches if a event has occured which should move the FSM to the next state.<br>
@@ -63,7 +64,7 @@ The FSM validation code will also validate the state transition transaction to a
 + Parameters:  
     - fsminstanceid - txid of tx created by fsmcreate rpc
 + Returns:
-    - a state transition tx 
+    - state transition tx 
 
 ### fsminstanceinfo
 fsminstanceinfo - returns info about fsminstance (current state).  
@@ -81,13 +82,14 @@ fsm-json-definition structure:
 {
    {"states": [{"id":"<state-id>", "name":"<name>"},...]},
    {"events": [
-       {"id":"<event-id>", "name":"<name>", "time-event-expression(opt)", , "change-event-expression(opt)"},
+       {"id":"<event-id>", "name":"<name>", "time-event-expression(opt)":"<time-event-expression>", "change-event-expression(opt)":"<change-event-expression>"},
        ...
    ]},
    {"transitions": [
        {"event":"<event-id>", "source-state":"<state-id>", "next-state":"<state-id>", "guard-condition(opt)":"<guard-condition>", "action":"<action-expression>" },
        ...
    ]}
+   {"rules": [ "<rule-expression>",... ] }
 }
 ```
 Note: `(opt)` means 'optional'.
@@ -103,10 +105,12 @@ TODO: External Events description
 
 ### Expressions
 Expression are used in the following clauses:
-* Guard Condition is a logical Expression which, if evaluates to true, indicates that transition can be done.  
-* Time-Event Expression is a logical Expression which, if evaluates to true, indicates time event has occured.  
-* Action Expression is executed in a transition from a state to state, for which the action is defined, and allows to make actions on blockchain artefacts.
-Expressions support some operations on blockchain artefacts, variables, function return values and constants.<br>
+* Guard Condition is a boolean Expression which, if evaluates to true, indicates that transition can be done.  
+* Time-Event Expression is a boolean Expression which, if evaluates to true, indicates time event has occured.  
+* Action Expression is executed while FSM is in a transition from a state to state, for which transaition this action is defined, an Action Expression allows to make actions on blockchain artefacts in response to the event which has caused this transition.
+* Rule Expression is a boolean Expression which evaluates by validation code for spending cc transactions. It allows to check FSM state and data and other blockchain artefacts to allow a transaction to be added to the chain.
+
+Expressions support a set of operations on blockchain artefacts, variables, function return values and constants.<br>
 
 Supported operators (in priority order):
 * `()` grouping operator  
@@ -142,8 +146,8 @@ The following Expression basic types, which derived from the blockchain artefact
    * 'PubKeySet' - a set of pubkeys (actually a signed json array) which is used to verify signatures in transactions or messages
    * 'JSON' - a json object which values are addressable with a JSON Pointer expression
 
-### FSM CC condition-expression functions
-FSM CC functions which may be used in condition expressions:  
+### Functions which can be used in Expressions
+FSM CC functions which may be used in Expressions:  
    * `AddressLatestTxOut(address)` - returns the latest txOut for the address
    * `TransferCoins(sourceAddress, destAddress, amount)` - transfers amount of coins on a source address to destination address
    * `TxOutIsSpent(TxOut)` - returns true if txOut is spent
@@ -164,8 +168,9 @@ JSON Functions:
    * `JSONPayload(JSON)` - returns a json object stored inside a signed json object payload (as in RFC7515)
    * `JSONValue(JSON, stringJsonPointer)` - returns value from a json object denoted with json pointer (RFC6901)
 
-### FSM CC preset variables
-Variables with preset values available inside condition-expressions:
+### Preset Variables
+Variables with preset values which are available in Expressions:
+   * `CurrentState` - current FSM state
    * `CurrentHeight` - chain's current height
    * `CurrentTime` - time of the latest block in seconds, since 1970-01-01 (unix time)
    * `BlockTime` - block generation interval in seconds
@@ -173,8 +178,8 @@ Variables with preset values available inside condition-expressions:
    * `FSMCCAddress` - FSM global CC address
    * `FSMInstanceId` - txid of current fsminstance
 
-## How to create new CC modules based on FSM CC Module
-For developing a CC module which could base on FSM, instead of implementing each time a state machine inside a new CC module, it is possible to make an appropriate FSM definition. The CC module RPC initial method should create a FSM instance and the validation code would also check if the FSM makes the transition into the correct state.
+## How to create new FSM Applications based on FSM CC Module
+For developing an Application which is based on FSM, instead of implementing each time an ad-hoc state machine inside a new CC module, it is necessary to create an appropriate FSM definition with fsmdefine rpc call and then create FSM instances with fsmcreateinstance call.
 
 ### Example 1: Heir CC
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM definition:  
@@ -192,15 +197,19 @@ States:
 * 'Fund Allowed to Spend for HeirPK'
 
 Events:  
-* 'Unlock Funds if OwnerPK Inactive for Timeout'  
+* 'OwnerPK Inactive for Timeout'  
    - event-type: timeout event
    - Time-Event Expression:<br>
 ```"time-event-expression":CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout"```
 
 Transition map:
 * 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
-   - Event: 'Unlock funds if OwnerPK inactive for Timeout'
-   - TODO: define either action and something else that would allow to spend funds for Heir
+   - Event: 'OwnerPK inactive for Timeout'
+
+Validation Rules:
+* 'Is Spending Allowed for HeirPK'
+    - description: spending allowed for HeirPK if the current state is 'Fund Allowed to Spend for HeirPK' 
+    - Rule Expression:<br>
 
 ### Example 2: Cashier FSM
 
