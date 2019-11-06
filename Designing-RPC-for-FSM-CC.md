@@ -162,7 +162,7 @@ FSM CC functions which may be used in Expressions:
    * `TxCheckSignature(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
    * `TxFuncId(tx)` returns funcid from the transaction opreturn
    * `TxCCVinHasPubkey(tx, Pubkey)` - returns true if one or more cc vin contains Pubkey
-   * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
+   * `CCAddressAmount(address)` - calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
    * `CCAddress(Pubkey)` - cc address for pubkey
    * `AmountForPubkey(address, Pubkey)` - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
