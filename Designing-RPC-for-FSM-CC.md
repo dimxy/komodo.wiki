@@ -104,7 +104,7 @@ According to UML2 standard there are following types of events possible:
 TODO: External Events description
 
 ### Expressions
-Expression are used in the following clauses:
+Expression are used in following cases:
 * Guard Condition is a boolean Expression which, if evaluates to true, indicates that transition can be done.  
 * Time-Event Expression is a boolean Expression which, if evaluates to true, indicates time event has occured.  
 * Action Expression is executed while FSM is in a transition from a state to state, for which transaition this action is defined, an Action Expression allows to make actions on blockchain artefacts in response to the event which has caused this transition.
@@ -156,6 +156,7 @@ FSM CC functions which may be used in Expressions:
    * `TxOutHeight(TxOut)` - returns block height where txOut is mined
    * `TxOutIsCC(TxOut)` - returns true if txOut is a cryptocondition 
    * `TxCheckSignature(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
+   * `TxCCVinHasPubkey(tx, Pubkey)` - returns true if one or more cc vin contains Pubkey
    * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
    * `CCAddress(Pubkey)` - cc address for pubkey
@@ -177,6 +178,7 @@ Variables with preset values which are available in Expressions:
    * `StateTimeout` - time in seconds since the transition into the current state
    * `FSMCCAddress` - FSM global CC address
    * `FSMInstanceId` - txid of current fsminstance
+   * `EvalTx` - currently validated transaction
 
 ## How to create new FSM Applications based on FSM CC Module
 For developing an Application which is based on FSM, instead of implementing each time an ad-hoc state machine inside a new CC module, it is necessary to create an appropriate FSM definition with fsmdefine rpc call and then create FSM instances with fsmcreateinstance call.
@@ -210,6 +212,7 @@ Validation Rules:
 * 'Is Spending Allowed for HeirPK'
     - description: spending allowed for HeirPK if the current state is 'Fund Allowed to Spend for HeirPK' 
     - Rule Expression:<br>
+```TxCCVinHasPubkey(EvalTx, HeirPK) | CurrentState == 'Fund Allowed to Spend for HeirPK'```
 
 ### Example 2: Cashier FSM
 
