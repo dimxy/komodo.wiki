@@ -218,7 +218,7 @@ Validation Rules:
 * 'Is Spending Allowed for HeirPK'
     - description: spending allowed for HeirPK if the current state is 'Fund Allowed to Spend for HeirPK' 
     - Rule Expression:<br>
-```TxFuncId == 'C' & (TxCCVinHasPubkey(EvalTx, HeirPK) | CurrentState == 'Fund Allowed to Spend for HeirPK')```
+```TxFuncId(EvalTx) == 'C' & (TxCCVinHasPubkey(EvalTx, HeirPK) | CurrentState == 'Fund Allowed to Spend for HeirPK')```
 
 ### Example 2: Cashier FSM
 
