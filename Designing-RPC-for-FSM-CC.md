@@ -160,6 +160,7 @@ FSM CC functions which may be used in Expressions:
    * `TxOutHeight(TxOut)` - returns block height where txOut is mined
    * `TxOutIsCC(TxOut)` - returns true if txOut is a cryptocondition 
    * `TxCheckSignature(txid, PubKeySet, M)` - checks multiple signatures on a transaction with txid, uses PubKeySet parameter for verification, returns true if at least M signatures are valid 
+   * `TxFuncId(tx)` returns funcid from the transaction opreturn
    * `TxCCVinHasPubkey(tx, Pubkey)` - returns true if one or more cc vin contains Pubkey
    * `CCAmount(address, evalcode)` - calculates amount on address taking into account only valid cc transactions (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
    * `NormalAddress(Pubkey)` - returns normal address for pubkey
@@ -217,7 +218,7 @@ Validation Rules:
 * 'Is Spending Allowed for HeirPK'
     - description: spending allowed for HeirPK if the current state is 'Fund Allowed to Spend for HeirPK' 
     - Rule Expression:<br>
-```TxCCVinHasPubkey(EvalTx, HeirPK) | CurrentState == 'Fund Allowed to Spend for HeirPK'```
+```TxFuncId == 'C' & (TxCCVinHasPubkey(EvalTx, HeirPK) | CurrentState == _Fund Allowed to Spend for HeirPK_)```
 
 ### Example 2: Cashier FSM
 
