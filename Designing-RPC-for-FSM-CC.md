@@ -21,7 +21,7 @@ The basic terms of FSM CC Module:
 * Transition map - a map which defines a transition for a event 
 * Guard Condition - a condition associated with transition, which is a logical expression run on some blockchain artefacts
 * Transtion Action - action which is executed after transition, action is performed on blockchain artefacts
-* Validation Rules - expressions executed by FSM CC validation code which validate spending CC transactions and use state machine data for this
+* Validation Rules - expressions executed by FSM CC validation code, such expressins validate spending CC transactions and can use state machine data for this and other blockchain artefacts.
 
 ## RPC descriptions
 ### fsmdefine
@@ -108,7 +108,7 @@ Expression are used in following cases:
 * Guard Condition is a boolean Expression which, if evaluates to true, indicates that transition can be done.  
 * Time-Event Expression is a boolean Expression which, if evaluates to true, indicates time event has occured.  
 * Action Expression is executed while FSM is in a transition from a state to state, for which transaition this action is defined, an Action Expression allows to make actions on blockchain artefacts in response to the event which has caused this transition.
-* Rule Expression is a boolean Expression which evaluates by validation code for spending cc transactions. It allows to check FSM state and data and other blockchain artefacts to allow a transaction to be added to the chain.
+* Rule Expression is a boolean Expression which is evaluated by the FSM validation code for spending cc transactions. A Rule Expression allows to check FSM state and data and other blockchain artefacts to allow a transaction to be added to the chain.
 
 Expressions support a set of operations on blockchain artefacts, variables, function return values and constants.<br>
 
