@@ -9,7 +9,11 @@ The state transitions are driven by events. FSM module support both internal and
 The model of FSM CC module is partially derived from UML2 specification for the State Diagram.
 
 ## Limitations
-The first FSM CC version does not support state actions yet (defined by UML standard for the State Diagram).
+The first FSM CC Module version does not support state actions yet (defined by UML standard for the State Diagram).
+(Other limitations)
+
+## Extensions
+The FSM CC Module extends UML standard for State Diagrams in that that it allows to define validation rules and expressions for validating spending cc transactions.
 
 ## Concepts
 The basic terms of FSM CC Module:
