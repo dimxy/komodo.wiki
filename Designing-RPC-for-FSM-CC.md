@@ -2,8 +2,8 @@
 version 0.0.2
 
 ## Initial requirements
-This is requirements to develop a FSM CC (Antara) module. 'FSM' states for Finite State Machine. The idea behind the FSM CC module is a belief that logics of many kinds of CC modules might be implemented as state machines, so if we develop a FSM CC module which could run finite states machines defined by configurations we could have implementation for many possible CC applications as a single FSM CC.<br><br>
-The FSM CC module provides creation of FSM definitions with the fsmdefine rpc which definitions serve as templates for FSM instances created with the fsmcreate rpc.<br>
+This is requirements to develop a FSM CC (Antara) module. 'FSM' states for Finite State Machine. The idea behind the FSM CC module is a belief that logics of many kinds of smart contracts might be implemented as state machines, so if we develop a FSM CC module which could run finite states machines defined by a configuration, we could create implementations for various smart contracts with a single FSM CC Module.<br><br>
+The FSM CC module should provide creation of FSM definitions with the fsmdefine rpc. Such definitions will serve as templates for FSM instances created with the fsmcreate rpc.<br>
 A FSM definition has state enumeration and state transition map defined in the opreturn data of the FSM definition initial transaction.<br>
 The state transitions are driven by events. FSM module support both internal and external events. Internal events occur when something happens inside the chain, external events are delivered into the chain by oracles.
 The model of FSM CC module is partially derived from UML2 specification for the State Diagram.
@@ -98,10 +98,11 @@ fsm-json-definition structure:
 ```
 Note: `(opt)` means 'optional'.
 
-### How Internal Events are Implemented
+### Internal Events description
+Internal event are those that occur inside the chain.  
 According to UML2 standard there are following types of events possible:
 * Time Events - which occur at the specified moment or after a duration. To specify this Time-Event Expressions are used (see below)
-* Change Events - occur when some chain value changed. A Change Event is defined with a logical expression
+* Change Events - occur when some value inside the blockchain has been changed. A Change Event is defined with a logical expression. It is important that a change event are not reused again, for this a transaction which creates a event should have a marker that could be spent by FSM Dapp.
 * Message Events - occur when someone requests something from a receiver by sending a message. A Message Event is implemented as a transaction sending small value to FSM global address and contains the encoded event type in the opreturn output. UML requires that events should be consumed by the State Machine and become not available after this. For the FSM CC module this is actual for Message Events so a message event's spendable vout is spent by event processing dapp.
 
 ### External Events description
@@ -186,9 +187,11 @@ Variables with preset values which are available in Expressions:
    * `FSMInstanceId` - txid of current fsminstance
    * `EvalTx` - currently validated transaction
 
-## How to create new FSM Applications based on FSM CC Module
-For developing an Application which is based on FSM, instead of implementing each time an ad-hoc state machine inside a new CC module, it is necessary to create an appropriate FSM definition with fsmdefine rpc call and then create FSM instances with fsmcreateinstance call.
+## How to use FSM CC Module
+The FSM module allows to create new smart contracts which could be modelled as finite state machine.
+For developing a smart contract which is based on FSM, instead of implementing each time an ad-hoc state machine inside a new CC module, it is necessary to create an appropriate FSM definition with fsmdefine rpc call and then create FSM instances with fsmcreateinstance call.
 
+## Examples
 ### Example 1: Heir CC
 For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM definition:  
 
