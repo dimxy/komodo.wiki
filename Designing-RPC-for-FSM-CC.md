@@ -118,9 +118,10 @@ Supported operators (in priority order):
 * `()` grouping operator  
 * `+, -, /, *` arithmetic operators on numeric operands  
 * `>, >=, <, <=` comparison operators on numeric operands  
-* `=, !=` equality operators on any operands  
+* `==, !=` equality operators on any operands  
 * `&, |, !` logical operators
 * `if(expr, true-expr, false-expr)` operator which, if 'expr' evaluates to true, runs 'true-expr', else runs 'false-expr'. Returns the value of the evaluated expression
+* `=` assignment operator allows to create and set value of a variable for its further reading in the same expression
 * `;` expression separator in multi-expression.
 
 Operands could be following:
@@ -131,9 +132,10 @@ Operands could be following:
    * return values of supported function calls
    * other expressions.
 
-If any errors occur in a logical expression the result of the expression should evaluate to `false`.
+If any errors occur in a logical expression, the result of the expression should evaluate to `false`.
 
 ### Blockchain Artefacts used in Expressions
+
 Blockchain Artefacts are named concepts from the blockchain which can be used in Expressions. Each such concept represents a basic type in Expressions.
 The following Expression basic types, which derived from the blockchain artefacts, are supported:  
    * 'string' - string value
@@ -214,14 +216,15 @@ Events:
     - event-funcid: 'C'
 
 Transition map:
-* 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
+* 'Funds Added' -> 'Fund Allowed to Spend for HeirPK'
     - event: 'OwnerPK Inactive for Timeout'
-* 'Fund Added' -> 'Fund Added'
+* 'Funds Added' -> 'Fund Added'
     - event: 'Spend Request Tx'
     - guard:<br>
 ```TxCCVinHasPubkey(EvalTx, HeirPK)```
-* 'Fund Allowed to Spend for HeirPK' -> 'Fund Allowed to Spend for HeirPK'
+* 'Funds Allowed to Spend for HeirPK' -> 'Funds Allowed to Spend for HeirPK'
     - event: 'Spend Request Tx'
+    - description: spending funds by any PK (1of2 cryptocondition will also provide only either of both PK spends)
     - guard: none
 
 ### Example 2: Cashier FSM
