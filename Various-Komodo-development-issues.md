@@ -168,3 +168,19 @@ I noticed that static libaries, to which a shared library is linking, should be 
 ### libsodium download error when building komodod
 occurs on older branches because libsodium-1.0.15 moved into releases/old directory on the web source
 update to the lastest branch with updated libsodium.mk or fix download path
+(in new komodod releases the path is fixed)
+
+### PoS chain stalled
+My two-node MARMARAXY8 POS chain stalls sometimes:
+gets into long looping, than eventually comes out from the loop but still waits for amount of secs that is more than blocktime=180
+```
+526 seconds until elegible, waiting.
+connect() to 95.216.252.178:14722 failed after select(): Connection refused (111)
+486 seconds until elegible, waiting.
+465 seconds until elegible, waiting.
+connect() to 185.25.48.72:14722 failed after select(): No route to host (113)
+422 seconds until elegible, waiting.
+358 seconds until elegible, waiting.
+```
+unsolved yet.
+First I thought it was because not utxos in some segids, but for this case there are 1 utxo in all segids
