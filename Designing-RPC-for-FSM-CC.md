@@ -195,8 +195,8 @@ The FSM module allows to create new smart contracts which could be modelled as f
 For developing a smart contract which is based on FSM, instead of implementing each time an ad-hoc state machine inside a new CC module, it is necessary to create an appropriate FSM definition with fsmdefine rpc call and then create FSM instances with fsmcreateinstance call.
 
 ## Examples
-### Example 1: Heir CC
-For example, for Heir CC module, which allows to the heir to spend funds locked by the owner after the owner inactivity time, we can have the following FSM definition:  
+### Example 1: Heir FSM
+The FSM definiton for a Heir FSM which allows for the heir to spend funds locked by the owner after the owner's inactivity time:  
 
 ![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.2.png)
 
@@ -280,7 +280,45 @@ Payments FSM allows for a Pubkey to send some funds to a PaymentAddress. Spendin
 
 ![](https://github.com/dimxy/images/blob/master/fsm-payments-v1.1.png)
 
+Parameters:
+* Pubkey
+* PaymentAddress
+* Timeout - timeout for external 'Funds Released' events 
 
+States:  
+* 'Funds Added'
+* 'Funds Released'
+* 'Funds Returned because of Timeout'
+
+Events:  
+* 'Pubkey deposited coins'  
+   - event-type: change-event
+   - description: funds transferred with cc transaction from Pubkey to Payments Address
+* 'No events for Timeout' 
+   - event-type: timeout-event
+   - event-expression:<br>
+```CurrentTime - TxOutTime( FSMLatestEvent(FMSInstance) ) > Timeout"```
+* 'Permission to Withdraw'  
+   - event-type: external-event
+   - description: event with the event-code of permission to withdraw
+* 'Spend Request Tx'
+   - event-type: message-event
+   - description: transaction to spend from PaymentAddress
+   - event-funcid: 'C'
+
+Transition map:
+* 'Funds Added' -> 'Funds Returned to PubKey'
+   - event: 'No events for timeout'
+   - action: 'Return funds to Pubkey from PaymentAddress'
+   - action expression:<br>
+```"TransferCoins(PaymentAddress, NormalAddress(Pubkey), CCAddressAmount(PaymentAddress))"```
+
+* 'Funds Added' -> 'Funds Released'
+    - trigger-event: 'Permission to Withdraw'
+
+* 'Funds Released' -> 'Funds Empty'
+    - trigger-event: 'Spend Request Tx'
+    - guard-expression: ```CurrentState = 'Funds Released'```
 
 ## FSM CC Module Implementation Ideas
 
