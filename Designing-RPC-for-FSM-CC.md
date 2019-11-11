@@ -2,7 +2,7 @@
 version 0.0.3
 
 ## What's new in 0.0.3
-* introduced 'message events' as spend request transactions in mempool (therefore 'Validation Rules' are not used any more)
+* introduced a new type of 'message events' as spend request transactions in mempool (therefore 'Validation Rules' are not used any more)
 * added payments example
 * added implementation suggestions section
 
@@ -99,7 +99,7 @@ Internal events are those that occur inside the chain.
 According to UML2 standard there are following types of events possible:
 * Time Events - which occur at the specified moment or after a duration. To specify this Time-Event Expressions are used (see below)
 * Change Events - occur when some value inside the blockchain has been changed. A Change Event is defined with a logical expression. It is important that a change event are not reused again, for this a transaction which creates a event should have a marker that could be spent by FSM Dapp.
-* Message Events - in UML standard message events occur when a sender requests something from a receiver by sending a message. UML also defines message event specializations as either 'Call For Operation' or 'Signal Receipt' cases. In FSM CC a Message Event is either a transaction requesting transferring coins from some shared CC address (in this case a message event could be defined as a 'Transfer Request' event) or a transaction in mempool which should be validated (in this case a message event could be defined as a 'Spend Request' event). That way, transaction validation rules can be specified by defining guard conditions.
+* Message Events - in UML standard message events occur when a sender requests something from a receiver by sending a message. UML defines message event specializations as either 'Call For Operation' or 'Signal Receipt' cases. In FSM CC Module a message event is either a transaction requesting transfer of coins from some shared CC address (in this case a message event could be defined as a 'Transfer Request' event) or a transaction in mempool which should be validated (in this case a message event could be defined as a 'Spend Request' event). In case of 'Spend Request' transaction validation rules are specified by defining guard conditions.
 
 UML requires that events should be consumed by the State Machine and become not available any more after this. For the FSM CC module this is actual for Change Events, so a transaction with a change event should have a spendable vout which is spent by the event processing dapp.
 
@@ -253,7 +253,7 @@ Events:
     - description: if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
     - time-event Expression: `StateTimeout > Timeout`
 * 'Pubkey Requests Refund'
-    - event-type message-event
+    - event-type: message-event
     - description: Pubkey requests refund the deposited amount back to the Pubkey
 * 'Pubkey Requests Cashout'
     - event-type: message-event
@@ -336,14 +336,15 @@ The FSM CC Module architecture is depicted on the diagram:
 That is, event evaluation in FSM CC is done both in the FSM Dapp and FSM CC validation code.
 The FSM CC validation code is responsible for processing of 'message events' (transaction in mempool). If guard condition evaluates to true, the FSM CC validation code creates a state transition transaction.
 
-FSM Module default features:
+FSM CC Module basic features:
 * The state processing code should check by default for each transition if FSM is in allowed state for this transition and evaluate the guard and/or action (if any set)
 * The FSM Module should by default distinguish FSM instances (so no need to add such expressions into FSM definitions). For this each transaction should contain fsm-instance-id in the opreturn
 * The FSM Module should by default identify and find message event tx by funcid
+* The FSM Module validation code should check all state transitions validity.
 
-### Message events
-Message events are transactions in mempool. More precisely message events are 'Call For Validation' events (like 'CallEvent' subclass of message event in UML standard).
-To identify a transaction (sent for validation in the FSM CC validation function) as a 'message event' the funcid in the tx opreturn is used.
+### Message events 'Spend Requests'
+'Spend Requests' events are transactions in mempool waiting for validation. They are often transition from a current state to self with spending some value. The FSM validation code would use the Guard condition to check if the tx is valid. 'Spend Requests' in UML State Machine terms could be named as 'Call For Validation' events (similar to 'CallEvent' subclass of the Message Event class).
+To identify a transaction inside the FSM CC validation code as a 'Spend Request' the funcid in the tx opreturn is used.
 
 ### Expression Parser
 The expression parser could be implemented with the use of 'Shunting Yard' algorithm or 'Recursive Descent' algorithm. In case of Recursive Descent a formal grammar should be defined for expression language.
