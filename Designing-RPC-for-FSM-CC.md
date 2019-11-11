@@ -202,7 +202,7 @@ For developing a smart contract which is based on FSM, instead of implementing e
 ### Example 1: Heir FSM
 The FSM definiton for a Heir FSM which allows for the heir to spend funds locked by the owner after the owner's inactivity time:  
 
-![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.3.2.png)
+![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.3.4.png)
 
 Parameters:
 * OwnerPK
@@ -218,7 +218,7 @@ Events:
 * 'OwnerPK Inactive for Timeout'  
    - event-type: timeout event
    - Time-Event Expression:<br>
-```"time-event-expression":CurrentTime - TxOutTime( AddressLatestTxOut(Funds1of2Address) ) > Timeout"```
+```CurrentTime - TxOutTime( AddressLatestTxOut(Funds1of2Address) ) > Timeout```
 * 'Spend Request Tx'
    - event-type: message event
    - event-funcid: 'C'
@@ -272,15 +272,18 @@ Transition Map:
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
     - Event: 'Pubkey Requests Refund'
     - Guard Condition: checks that 'Deposited Amount is more than 0'<br>
-```"guard-condition":"MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0, 'true', 'false')"```
-    - Transition Action: transfer coins of deposited amount back to Pubkey which deposited it<br>
-```"action":"TransferCoins(Pubkey, MyDeposit)"```
+```MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0, 'true', 'false')```
+    - Action: transfer coins of deposited amount back to Pubkey which deposited it<br>
+    - Action Expression:<br>
+```TransferCoins(Pubkey, MyDeposit)```
 * 'Deposit Done' -> 'Pubkey Cashout Done'
     - Event: 'Pubkey Requests Cashout'     
-    - Guard Condition: checks that 'Attested balance' is more than 0<br>
-```"guard-condition":"SignedMessage = JSONFromTxOpReturn(FindTransactionByFuncId('S')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')"```
-    - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
-```"action":"TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)"```
+    - Guard: checks that 'Attested balance' is more than 0<br>
+    - Guard Expression:<br>
+```SignedMessage = JSONFromTxOpReturn(FindTransactionByFuncId('S')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')```
+    - Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
+    - Action Expression:<br>
+```TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)```
 
 ### Example 3: Payments FSM
 
@@ -317,19 +320,19 @@ Events:
 Transition map:
 * 'Funds Added' -> 'Funds Returned to PubKey'
    - event: 'No events for timeout'
-   - action: 'Return funds to Pubkey from PaymentAddress'
-   - action expression:<br>
-```"TransferCoins(PaymentAddress, NormalAddress(Pubkey), CCAddressAmount(PaymentAddress))"```
+   - Action: 'Return funds to Pubkey from PaymentAddress'
+   - Action Expression:<br>
+```TransferCoins(PaymentAddress, NormalAddress(Pubkey), CCAddressAmount(PaymentAddress))```
 
 * 'Funds Added' -> 'Funds Released'
-    - trigger-event: 'Permission to Withdraw'
+    - event: 'Permission to Withdraw'
 
 * 'Funds Released' -> 'Funds Empty'
-    - trigger-event: 'Spend Request Tx'
-    - guard-expression: ```CurrentState = 'Funds Released'```
+    - event: 'Spend Request Tx'
+    - guard: none
 
 ## FSM CC Module Implementation Ideas
-
+### Achitecture
 There are following architecture components that form the FSM CC module:
 * Dapp - an application external to blockchain which scans chain and detects change amd time internal events and external events
 * As message events are actually transactions in mempool ('Call For Validation' events), their processing is performed inside FSM CC validation code. As any events in UML StateMachine specification, message events cause state transitions. Using transactions in mempool as events allows to have transition guard conditions as validation rules (see the examples above)
@@ -340,6 +343,11 @@ The FSM CC Module architecture is depicted on the diagram:
 
 That is, event evaluation in FSM CC is done both in the FSM Dapp and FSM CC validation code.
 The FSM CC validation code is responsible for processing of 'message events' (transaction in mempool). If guard condition evaluates to true, the FSM CC validation code creates a state transition transaction.
+
+State processing code should check by default for a transition if FSM is in allowed state for this transition and evaluate the guard and/or action (if any)
+
+### Message events
+Message events are transaction in mempool. Message events UML subclass is 'Call For Validation Operation'.
 To identify a transaction (sent for validation in the FSM CC validation function) as a 'message event' the funcid in the tx opreturn is used.
 
 ### Expression Parser
