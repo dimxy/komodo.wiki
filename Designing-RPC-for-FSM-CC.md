@@ -4,7 +4,7 @@ version 0.0.3
 ## What's new in 0.0.3
 * introduced 'message events' as spend request transactions in mempool (therefore 'Validation Rules' are not used any more)
 * added payments example
-* added implementation ideas section
+* added implementation suggestions section
 
 ## Initial requirements
 This is requirements to develop a FSM CC (Antara) module. 'FSM' states for Finite State Machine. The idea behind the FSM CC module is a belief that logics of many kinds of smart contracts might be implemented as state machines, so if we develop a FSM CC module which could run finite states machines defined by a configuration, we could create implementations for various smart contracts with a single FSM CC Module.<br><br>
@@ -43,7 +43,7 @@ The basic terms of FSM CC Module:
     - name - name of FSM definition
     - 'fsm-json-definition' - a json object with the definition for FSM, more info see [here](#parameter-fsm-json-definition-decomposition)
 + Returns:
-    - a fsm definition transaction which txid will be fsmdefinitionid in the call to fsmcreate rpc
+    - a fsm definition transaction which txid will be the 'fsmdefinitionid' in the call to fsmcreate rpc
 
 ### fsmcreate
 `fsmcreate` - creates and run a fsm instance based on a fsm definition.
@@ -63,7 +63,7 @@ The FSM validation code will also validate the state transition transaction to a
 + Call:  
     - `fsmcreatetransition fsminstanceid`
 + Parameters:  
-    - fsminstanceid - txid of tx created by fsmcreate rpc
+    - fsminstanceid - txid of tx created by the fsmcreate rpc
 + Returns:
     - state transition tx 
 
@@ -83,7 +83,7 @@ fsm-json-definition structure:
 {
    {"states": [{"id":"<state-id>", "name":"<name>"},...]},
    {"events": [
-       {"id":"<event-id>", "name":"<name>", "time-event-expression(opt)":"<time-event-expression>", "change-event-expression(opt)":"<change-event-expression>"},
+       {"id":"<event-id>", "name":"<name>", "time-event-expression(opt)":"<time-event-expression>", "change-event-expression(opt)":"<change-event-expression>", "message-event-funcid":"<funcid>"},
        ...
    ]},
    {"transitions": [
@@ -108,7 +108,7 @@ TODO: External Events description
 
 ### Expressions
 Expression are used in following cases:
-* Guard Condition is a boolean Expression which, if evaluates to true, indicates that transition can be done.  
+* Guard Expression is a boolean Expression which, if evaluates to true, indicates that transition can be done.  
 * Time-Event Expression is a boolean Expression which, if evaluates to true, indicates time event has occured.  
 * Action Expression is defined for transition action and is executed while the FSM is in a transition from a state to state. An Action Expression allows to make actions on blockchain artefacts in response to the event which caused this transition.
 
@@ -200,20 +200,20 @@ Parameters:
 * OwnerPK
 * HeirPK
 * Funds1of2Address
-* Timeout - OwnerPK inactivity timeout value on Funds1of2Address
+* Timeout - OwnerPK inactivity on Funds1of2Address timeout value
 
 States:  
-* 'Fund Added'
-* 'Fund Allowed to Spend for HeirPK'
+* 'Funds Added'
+* 'Funds Allowed to Spend for HeirPK'
 
 Events:  
 * 'OwnerPK Inactive for Timeout'  
-    - event-type: timeout event
-    - Time-Event Expression:<br>
+    - event-type: time-event
+    - time-event Expression:<br>
 ```CurrentTime - TxOutTime( AddressLatestTxOut(Funds1of2Address) ) > Timeout```
 * 'Spend Request Tx'
     - event-type: message event
-    - event-funcid: 'C'
+    - message-event Funcid: 'C'
 
 Transition map:
 * 'Funds Added' -> 'Fund Allowed to Spend for HeirPK'
@@ -249,34 +249,34 @@ States:
 
 Events:
 * 'Timeout' 
-    - event-type: timeout event
+    - event-type: time-event
     - description: if time from the state 'Deposit Done' is more than specified Timeout then transition to 'Pubkey Refund Allowed'
-    - Time-Event Expression: `StateTimeout > Timeout`
+    - time-event Expression: `StateTimeout > Timeout`
 * 'Pubkey Requests Refund'
-    - event-type message event
+    - event-type message-event
     - description: Pubkey requests refund the deposited amount back to the Pubkey
 * 'Pubkey Requests Cashout'
-    - event-type: message event
+    - event-type: message-event
     - description: if a message with the attested balance exists then transition to 'Pubkey Cashout Allowed'
 
 Transition Map:
 * 'Deposit Done' -> 'Pubkey Refund Allowed'
-    - Event: 'Timeout'
+    - event: 'Timeout'
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
-    - Event: 'Pubkey Requests Refund'
-    - Guard: checks that 'Deposited Amount is more than 0'<br>
-    - Guard Expression:<br>
+    - event: 'Pubkey Requests Refund'
+    - guard: checks that 'Deposited Amount is more than 0'<br>
+    - guard expression:<br>
 ```MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0, 'true', 'false')```
-    - Action: transfer coins of deposited amount back to Pubkey which deposited it<br>
-    - Action Expression:<br>
+    - action: transfer coins of deposited amount back to Pubkey which deposited it<br>
+    - action expression:<br>
 ```TransferCoins(Pubkey, MyDeposit)```
 * 'Deposit Done' -> 'Pubkey Cashout Done'
-    - Event: 'Pubkey Requests Cashout'     
-    - Guard: checks that 'Attested balance' is more than 0<br>
-    - Guard Expression:<br>
+    - event: 'Pubkey Requests Cashout'     
+    - guard: checks that 'Attested balance' is more than 0<br>
+    - guard expression:<br>
 ```SignedMessage = JSONFromTxOpReturn(FindTransactionByFuncId('S')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')```
-    - Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
-    - Action Expression:<br>
+    - action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
+    - action expression:<br>
 ```TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)```
 
 ### Example 3: Payments FSM
@@ -300,7 +300,7 @@ Events:
     - event-type: change-event
     - description: funds transferred with cc transaction from Pubkey to Payments Address
 * 'No events for Timeout' 
-    - event-type: timeout-event
+    - event-type: time-event
     - event-expression:<br>
 ```CurrentTime - TxOutTime( FSMLatestEvent(FMSInstance) ) > Timeout"```
 * 'Permission to Withdraw'  
@@ -314,8 +314,8 @@ Events:
 Transition map:
 * 'Funds Added' -> 'Funds Returned to PubKey'
     - event: 'No events for timeout'
-    - Action: 'Return funds to Pubkey from PaymentAddress'
-    - Action Expression:<br>
+    - action: 'Return funds to Pubkey from PaymentAddress'
+    - action expression:<br>
 ```TransferCoins(PaymentAddress, NormalAddress(Pubkey), CCAddressAmount(PaymentAddress))```
 * 'Funds Added' -> 'Funds Released'
     - event: 'Permission to Withdraw'
@@ -323,7 +323,7 @@ Transition map:
     - event: 'Spend Request Tx'
     - guard: none
 
-## FSM CC Module Implementation Ideas
+## FSM CC Module Implementation Suggestions
 ### Achitecture
 There are following architecture components that form the FSM CC module:
 * Dapp - an application external to blockchain which scans chain and detects change amd time internal events and external events
@@ -341,12 +341,10 @@ FSM Module default features:
 * The FSM Module should by default distinguish FSM instances (so no need to add such expressions into FSM definitions). For this each transaction should contain fsm-instance-id in the opreturn
 * The FSM Module should by default identify and find message event tx by funcid
 
-
 ### Message events
-Message events are transaction in mempool. Message events UML subclass is 'Call For Validation Operation'.
+Message events are transactions in mempool. More precisely message events are 'Call For Validation' events (like 'CallEvent' subclass of message event in UML standard).
 To identify a transaction (sent for validation in the FSM CC validation function) as a 'message event' the funcid in the tx opreturn is used.
 
 ### Expression Parser
-The expression parser could be implemented with use of Shunting Yard algorithm or Recursive Descent algorithm. In case of Recursive Descent a formal grammar should be defined for expression language
-A variant object type should be used internally to represent basic types which are allowed in expressions
-
+The expression parser could be implemented with the use of 'Shunting Yard' algorithm or 'Recursive Descent' algorithm. In case of Recursive Descent a formal grammar should be defined for expression language.
+A variant object type should be used internally to represent basic types which are allowed in expressions.
