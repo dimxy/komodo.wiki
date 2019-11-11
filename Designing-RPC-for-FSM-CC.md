@@ -10,8 +10,8 @@ version 0.0.3
 This is requirements to develop a FSM CC (Antara) module. 'FSM' states for Finite State Machine. The idea behind the FSM CC module is a belief that logics of many kinds of smart contracts might be implemented as state machines, so if we develop a FSM CC module which could run finite states machines defined by a configuration, we could create implementations for various smart contracts with a single FSM CC Module.<br><br>
 The FSM CC module should provide creation of FSM definitions with the fsmdefine rpc. Such definitions will serve as templates for FSM instances created with the fsmcreate rpc.<br>
 A FSM definition has state enumeration and state transition map defined in the opreturn data of the FSM definition initial transaction.<br>
-The state transitions are driven by events. FSM module support both internal and external events. Internal events occur when something happens inside the chain, external events are delivered into the chain by oracles.
-The model of FSM CC module is partially derived from UML2 specification for the State Diagram.
+The state transitions are driven by events. FSM module support both internal and external events. Internal events occur when something happens inside the chain, external events are delivered into the chain by oracles dapps.
+The model of FSM CC module is partially derived from UML2 State Diagram specification.
 
 ## Limitations
 The first FSM CC Module version does not support state actions yet (defined by UML standard for the State Diagram).
@@ -31,8 +31,8 @@ The basic terms of FSM CC Module:
 * External Event - a event that occurs externally to the chain and delivered to the chain as oracle data
 * Transition - transition from one state to another
 * Transition map - a map which defines a transition for a event 
-* Guard Condition - a condition associated with transition, which is a logical expression run on some blockchain artefacts
-* Transtion Action - action which is executed after transition, action is performed on blockchain artefacts
+* Guard Condition - a condition associated with a state transition. A guard condition is a boolean expression that runs on blockchain artefacts. A transition is enabled if its guard evaluates to true.
+* Transition Action - an Expression performed on blockchain artefacts which is executed after state transition.
 
 ## RPC descriptions
 ### fsmdefine
@@ -59,7 +59,7 @@ The basic terms of FSM CC Module:
 fsmcreatetransition - creates a state transition transaction (for a dapp evaluating the FSM instance). The fsmcreatetransition rpc determines the current FSM state and searches if a event has occured which should move the FSM to the next state.<br>
 (TODO: what to do, if several events have occured for this moment when fsmcreatetransition is called? set priority?)<br>
 If such a event has occured the method returns a state transition transaction.
-The FSM validation code will also validate the state transition transaction to allow it to be added to the chain.
+The FSM validation code will also validate the state transition transaction to allow the transaction to be added to the chain.
 + Call:  
     - `fsmcreatetransition fsminstanceid`
 + Parameters:  
@@ -324,17 +324,17 @@ Transition map:
     - guard: none
 
 ## FSM CC Module Implementation Suggestions
-### Achitecture
+### Architecture
 There are following architecture components that form the FSM CC module:
 * Dapp - an application external to blockchain which scans chain and detects change amd time internal events and external events
-* As message events are actually transactions in mempool ('Call For Validation' events), their processing is performed inside FSM CC validation code. As any events in UML StateMachine specification, message events cause state transitions. Using transactions in mempool as events allows to have transition guard conditions as validation rules (see the examples above)
-* To evaluate guard, time-event and change-event expressions it should be developed an expression parsing and evaluating module. Also the basic function set should be developed to support expressions.
+* 'Spend Request' message events are transactions in mempool ('Spend Request' events), their processing is performed inside FSM CC validation code. As any events in UML StateMachine specification, such message events will cause state transitions. Treating transactions in mempool as events allows to use transition guard conditions as tx validation rules (see the examples above)
+* To evaluate guard, time-event, change-event and action Expressions an expression parsing and evaluating module should be developed as a component of the FSM CC Module. Also basic functions should be developed to support Expressions.
 
 The FSM CC Module architecture is depicted on the diagram:
 ![](https://github.com/dimxy/images/blob/master/fsm-arch-v1.2.png)
 
-That is, event evaluation in FSM CC is done both in the FSM Dapp and FSM CC validation code.
-The FSM CC validation code is responsible for processing of 'message events' (transaction in mempool). If guard condition evaluates to true, the FSM CC validation code creates a state transition transaction.
+As it is shonw on the architecture diagram, the event processing in FSM CC is done both in the FSM Dapp and FSM CC validation code.
+The FSM CC validation code is responsible for processing of message events ('Spend Request' transactions in mempool). If guard condition evaluates to true, the FSM CC validation code should create a state transition transaction.
 
 FSM CC Module basic features:
 * The state processing code should check by default for each transition if FSM is in allowed state for this transition and evaluate the guard and/or action (if any set)
@@ -342,8 +342,8 @@ FSM CC Module basic features:
 * The FSM Module should by default identify and find message event tx by funcid
 * The FSM Module validation code should check all state transitions validity.
 
-### Message events 'Spend Requests'
-'Spend Requests' events are transactions in mempool waiting for validation. They are often transition from a current state to self with spending some value. The FSM validation code would use the Guard condition to check if the tx is valid. 'Spend Requests' in UML State Machine terms could be named as 'Call For Validation' events (similar to 'CallEvent' subclass of the Message Event class).
+### 'Spend Requests' Message Events
+'Spend Requests' events are transactions in mempool waiting for validation. They are often transition from a current state to self with spending some value. The FSM validation code would use the Guard condition to check if the tx is valid. 'Spend Requests' in UML State Machine terms could be named as 'Call For Validation' events (similar to 'CallEvent' subclass of the 'Message Event' classifier).
 To identify a transaction inside the FSM CC validation code as a 'Spend Request' the funcid in the tx opreturn is used.
 
 ### Expression Parser
