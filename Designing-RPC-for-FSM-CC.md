@@ -274,15 +274,29 @@ Transition Map:
     - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 ```"action":"TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)"```
 
+### Example 3: Payments FSM
+
+Payments FSM allows for a Pubkey to send some funds to a PaymentAddress. Spending from the address is locked until an external release event or timeout event has occurred.
+
+![](https://github.com/dimxy/images/blob/master/fsm-payments-v1.1.png)
+
+
+
 ## FSM CC Module Implementation Ideas
 
-There are following architecture components that form FSM CC module:
+There are following architecture components that form the FSM CC module:
 * Dapp - an application external to blockchain which scans chain and detects change amd time internal events and external events
-* As message events are actually 'Call For Validation' events, their processing is performed inside FSM CC validation code
-* To evaluate guard, time-event, change-event expressions it should be developed a expression parser and evaluator module. Also basic function set should be developed.
+* As message events are actually transactions in mempool ('Call For Validation' events), their processing is performed inside FSM CC validation code. As any events in UML StateMachine specification, message events cause state transitions. Using transactions in mempool as events allows to have transition guard conditions as validation rules (see the examples above)
+* To evaluate guard, time-event and change-event expressions it should be developed an expression parsing and evaluating module. Also the basic function set should be developed to support expressions.
 
 The FSM CC Module architecture is depicted on the diagram:
 ![](https://github.com/dimxy/images/blob/master/fsm-arch.png)
 
+That is, event evaluation in FSM CC is done both in the FSM Dapp and FSM CC validation code.
+The FSM CC validation code is responsible for processing of 'message events' (transaction in mempool). If guard condition evaluates to true, the FSM CC validation code creates a state transition transaction.
+To identify a transaction (sent for validation in the FSM CC validation function) as a 'message event' the funcid in the tx opreturn is used.
 
+### Expression Parser
+The expression parser could be implemented with use of Shunting Yard algorithm or Recursive Descent algorithm. In case of Recursive Descent a formal grammar should be defined for expression language
+A variant object type should be used internally to represent basic types which are allowed in expressions
 
