@@ -343,7 +343,11 @@ The FSM CC Module architecture is depicted on the diagram:
 That is, event evaluation in FSM CC is done both in the FSM Dapp and FSM CC validation code.
 The FSM CC validation code is responsible for processing of 'message events' (transaction in mempool). If guard condition evaluates to true, the FSM CC validation code creates a state transition transaction.
 
-State processing code should check by default for a transition if FSM is in allowed state for this transition and evaluate the guard and/or action (if any)
+FSM Module default features:
+* The state processing code should check by default for each transition if FSM is in allowed state for this transition and evaluate the guard and/or action (if any set)
+* The FSM Module should by default distinguish FSM instances (so no need to add such expressions into FSM definitions). For this each transaction should contain fsm-instance-id in the opreturn
+* The FSM Module should by default identify and find message event tx by funcid
+
 
 ### Message events
 Message events are transaction in mempool. Message events UML subclass is 'Call For Validation Operation'.
