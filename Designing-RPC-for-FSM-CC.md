@@ -194,7 +194,7 @@ For developing a smart contract which is based on FSM, instead of implementing e
 ### Example 1: Heir FSM
 The FSM definiton for a Heir FSM which allows for the heir to spend funds locked by the owner after the owner's inactivity time:  
 
-![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.3.4.png)
+![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.3.5.png)
 
 Parameters:
 * OwnerPK
@@ -232,7 +232,7 @@ Transition map:
 Cashier FSM allows a pubkey to make a deposit of coins into a pool address (where several pubkeys could make deposits) and then it allows to make cashout of coins within the limit of the attested balance.
 Balance is attested by at least M from N of attestors public keys.
 The attestors public keys are passed at the Cashier FSM instance creation and may be changed after.
-![](https://github.com/dimxy/images/blob/master/fsm-chips-cashier-v1.2.1.png)
+![](https://github.com/dimxy/images/blob/master/fsm-chips-cashier-v1.2.2.png)
 
 Parameters:
 * 'Pubkey' - depositor pubkey
@@ -283,7 +283,7 @@ Transition Map:
 
 Payments FSM allows for a Pubkey to send some funds to a PaymentAddress. Spending from the address is locked until an external release event or timeout event has occurred.
 
-![](https://github.com/dimxy/images/blob/master/fsm-payments-v1.1.png)
+![](https://github.com/dimxy/images/blob/master/fsm-payments-v1.2.png)
 
 Parameters:
 * Pubkey
