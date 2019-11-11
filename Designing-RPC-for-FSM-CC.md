@@ -283,7 +283,7 @@ Transition Map:
 
 Payments FSM allows for a Pubkey to send some funds to a PaymentAddress. Spending from the address is locked until an external release event or timeout event has occurred.
 
-![](https://github.com/dimxy/images/blob/master/fsm-payments-v1.2.png)
+![](https://github.com/dimxy/images/blob/master/fsm-payments-v1.2.2.png)
 
 Parameters:
 * Pubkey
