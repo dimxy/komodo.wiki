@@ -17,8 +17,10 @@ The model of FSM CC module is partially derived from UML2 specification for the 
 The first FSM CC Module version does not support state actions yet (defined by UML standard for the State Diagram).
 (Other limitations)
 
-## Extensions
-The FSM CC Module extends UML standard for State Diagrams in that that it allows to define validation rules and expressions for validating spending cc transactions.
+## Extensions and changes to UML StateMachine specification
+Extensions to UML StateMachines:
+* FSM CC Module has own expression language and basic function set to allow to set guards, actions, event-expressions
+* Message events in UML are specialized as CallEvent, SignalEvent or AnyReceiveEvent. In FSM CC module message events are 'Call For Validation' events (identified by funcid symbol.
 
 ## Concepts
 The basic terms of FSM CC Module:
@@ -31,7 +33,6 @@ The basic terms of FSM CC Module:
 * Transition map - a map which defines a transition for a event 
 * Guard Condition - a condition associated with transition, which is a logical expression run on some blockchain artefacts
 * Transtion Action - action which is executed after transition, action is performed on blockchain artefacts
-
 
 ## RPC descriptions
 ### fsmdefine
@@ -53,16 +54,6 @@ The basic terms of FSM CC Module:
     - 'json-parameters' - a json object with parameters for the FSM instance (like {"fundsaddress":"RG2nTYFBPTJafxQ6en2dhUgaJcMDk4RWec"})
 + Returns:
     - fsminstance creation transaction which txid is a fsminstanceid 
-
-### fsmcreatemessageevent
-fsmcreatemessageevent - creates a simple transaction representing a message event.
-+ Call:  
-    - `fsmcreatemessageevent fsminstanceid event-type`
-+ Parameters:  
-    - fsminstanceid - txid of tx created by fsmcreate rpc
-    - event-id - event id 
-+ Returns:
-    - message event tx 
 
 ### fsmcreatetransition
 fsmcreatetransition - creates a state transition transaction (for a dapp evaluating the FSM instance). The fsmcreatetransition rpc determines the current FSM state and searches if a event has occured which should move the FSM to the next state.<br>
@@ -96,10 +87,9 @@ fsm-json-definition structure:
        ...
    ]},
    {"transitions": [
-       {"event":"<event-id>", "source-state":"<state-id>", "next-state":"<state-id>", "guard-condition(opt)":"<guard-condition>", "action":"<action-expression>" },
+       {"event":"<event-id>", "source-state":"<state-id>", "next-state":"<state-id>", "guard(opt)":"<guard-expression>", "action":"<action-expression>" },
        ...
    ]}
-   {"rules": [ "<rule-expression>",... ] }
 }
 ```
 Note: `(opt)` means 'optional'.
@@ -109,7 +99,7 @@ Internal events are those that occur inside the chain.
 According to UML2 standard there are following types of events possible:
 * Time Events - which occur at the specified moment or after a duration. To specify this Time-Event Expressions are used (see below)
 * Change Events - occur when some value inside the blockchain has been changed. A Change Event is defined with a logical expression. It is important that a change event are not reused again, for this a transaction which creates a event should have a marker that could be spent by FSM Dapp.
-* Message Events - occur when a sender requests something from a receiver by sending a message. UML defines message events specializations as either 'Call For Operation' or 'Signal Receipt' cases. In FSM CC a Message Event is a cc transaction in mempool which should be validated (that is, a Message event could be defined as 'Call For Validation' event). That way, validation rules can be specified with guard conditions.
+* Message Events - occur when a sender requests something from a receiver by sending a message. UML defines message events specializations as either 'Call For Operation' or 'Signal Receipt' cases. In FSM CC a Message Event is a cc transaction in mempool which should be validated (that is, a Message event could be defined as 'Call For Validation' event). That way, transaction validation rules can be specified by defining guard conditions.
 
 UML requires that events should be consumed by the State Machine and become not available any more after this. For the FSM CC module this is actual for Change Events, so a transaction with a change event should have a spendable vout which is spent by the event processing dapp.
 
