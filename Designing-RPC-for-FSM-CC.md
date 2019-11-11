@@ -216,23 +216,23 @@ States:
 
 Events:  
 * 'OwnerPK Inactive for Timeout'  
-   - event-type: timeout event
-   - Time-Event Expression:<br>
+    - event-type: timeout event
+    - Time-Event Expression:<br>
 ```CurrentTime - TxOutTime( AddressLatestTxOut(Funds1of2Address) ) > Timeout```
 * 'Spend Request Tx'
-   - event-type: message event
-   - event-funcid: 'C'
+    - event-type: message event
+    - event-funcid: 'C'
 
 Transition map:
 * 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
-   - event: 'OwnerPK Inactive for Timeout'
+    - event: 'OwnerPK Inactive for Timeout'
 * 'Fund Added' -> 'Fund Added'
-   - event: 'Spend Request Tx'
-   - guard:<br>
+    - event: 'Spend Request Tx'
+    - guard:<br>
 ```TxCCVinHasPubkey(EvalTx, HeirPK)```
 * 'Fund Allowed to Spend for HeirPK' -> 'Fund Allowed to Spend for HeirPK'
-   - event: 'Spend Request Tx'
-   - guard: none
+    - event: 'Spend Request Tx'
+    - guard: none
 
 ### Example 2: Cashier FSM
 
@@ -271,7 +271,8 @@ Transition Map:
     - Event: 'Timeout'
 * 'Pubkey Refund Allowed' -> 'Pubkey Refund Done'
     - Event: 'Pubkey Requests Refund'
-    - Guard Condition: checks that 'Deposited Amount is more than 0'<br>
+    - Guard: checks that 'Deposited Amount is more than 0'<br>
+    - Guard Expression:<br>
 ```MyDeposit = AmountForPubkey(PoolAddress, Pubkey), if(MyDeposit > 0, 'true', 'false')```
     - Action: transfer coins of deposited amount back to Pubkey which deposited it<br>
     - Action Expression:<br>
@@ -303,30 +304,28 @@ States:
 
 Events:  
 * 'Pubkey deposited coins'  
-   - event-type: change-event
-   - description: funds transferred with cc transaction from Pubkey to Payments Address
+    - event-type: change-event
+    - description: funds transferred with cc transaction from Pubkey to Payments Address
 * 'No events for Timeout' 
-   - event-type: timeout-event
-   - event-expression:<br>
+    - event-type: timeout-event
+    - event-expression:<br>
 ```CurrentTime - TxOutTime( FSMLatestEvent(FMSInstance) ) > Timeout"```
 * 'Permission to Withdraw'  
-   - event-type: external-event
-   - description: event with the event-code of permission to withdraw
+    - event-type: external-event
+    - description: event with the event-code of permission to withdraw
 * 'Spend Request Tx'
-   - event-type: message-event
-   - description: transaction to spend from PaymentAddress
-   - event-funcid: 'C'
+    - event-type: message-event
+    - description: transaction to spend from PaymentAddress
+    - event-funcid: 'C'
 
 Transition map:
 * 'Funds Added' -> 'Funds Returned to PubKey'
-   - event: 'No events for timeout'
-   - Action: 'Return funds to Pubkey from PaymentAddress'
-   - Action Expression:<br>
+    - event: 'No events for timeout'
+    - Action: 'Return funds to Pubkey from PaymentAddress'
+    - Action Expression:<br>
 ```TransferCoins(PaymentAddress, NormalAddress(Pubkey), CCAddressAmount(PaymentAddress))```
-
 * 'Funds Added' -> 'Funds Released'
     - event: 'Permission to Withdraw'
-
 * 'Funds Released' -> 'Funds Empty'
     - event: 'Spend Request Tx'
     - guard: none
