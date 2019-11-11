@@ -331,7 +331,7 @@ There are following architecture components that form the FSM CC module:
 * To evaluate guard, time-event and change-event expressions it should be developed an expression parsing and evaluating module. Also the basic function set should be developed to support expressions.
 
 The FSM CC Module architecture is depicted on the diagram:
-![](https://github.com/dimxy/images/blob/master/fsm-arch.png)
+![](https://github.com/dimxy/images/blob/master/fsm-arch-v1.1.png)
 
 That is, event evaluation in FSM CC is done both in the FSM Dapp and FSM CC validation code.
 The FSM CC validation code is responsible for processing of 'message events' (transaction in mempool). If guard condition evaluates to true, the FSM CC validation code creates a state transition transaction.
