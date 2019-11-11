@@ -1,5 +1,10 @@
 # Designing RPC specification for FSM CC module
-version 0.0.2
+version 0.0.3
+
+## What's new in 0.0.3
+* introduced 'message events' as spend request transactions in mempool (therefore 'Validation Rules' are not used any more)
+* added payments example
+* added implementation ideas section
 
 ## Initial requirements
 This is requirements to develop a FSM CC (Antara) module. 'FSM' states for Finite State Machine. The idea behind the FSM CC module is a belief that logics of many kinds of smart contracts might be implemented as state machines, so if we develop a FSM CC module which could run finite states machines defined by a configuration, we could create implementations for various smart contracts with a single FSM CC Module.<br><br>
@@ -115,8 +120,7 @@ TODO: External Events description
 Expression are used in following cases:
 * Guard Condition is a boolean Expression which, if evaluates to true, indicates that transition can be done.  
 * Time-Event Expression is a boolean Expression which, if evaluates to true, indicates time event has occured.  
-* Action Expression is executed while FSM is in a transition from a state to state, for which transaition this action is defined, an Action Expression allows to make actions on blockchain artefacts in response to the event which has caused this transition.
-* Rule Expression is a boolean Expression which is evaluated by the FSM validation code for spending cc transactions. A Rule Expression allows to check FSM state and data and other blockchain artefacts to allow a transaction to be added to the chain.
+* Action Expression is defined for transition action and is executed while the FSM is in a transition from a state to state. An Action Expression allows to make actions on blockchain artefacts in response to the event which caused this transition.
 
 Expressions support a set of operations on blockchain artefacts, variables, function return values and constants.<br>
 
@@ -198,13 +202,13 @@ For developing a smart contract which is based on FSM, instead of implementing e
 ### Example 1: Heir FSM
 The FSM definiton for a Heir FSM which allows for the heir to spend funds locked by the owner after the owner's inactivity time:  
 
-![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.3.png)
+![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.3.2.png)
 
 Parameters:
 * OwnerPK
 * HeirPK
-* Funds-1of2-address
-* Timeout - OwnerPK inactivity timeout on Funds-1of2-address
+* Funds1of2Address
+* Timeout - OwnerPK inactivity timeout value on Funds1of2Address
 
 States:  
 * 'Fund Added'
@@ -214,17 +218,21 @@ Events:
 * 'OwnerPK Inactive for Timeout'  
    - event-type: timeout event
    - Time-Event Expression:<br>
-```"time-event-expression":CurrentTime - TxOutTime( AddressLatestTxOut('Funds-1of2-Address') ) > Timeout"```
+```"time-event-expression":CurrentTime - TxOutTime( AddressLatestTxOut(Funds1of2Address) ) > Timeout"```
+* 'Spend Request Tx'
+   - event-type: message event
+   - event-funcid: 'C'
 
 Transition map:
 * 'Fund Added' -> 'Fund Allowed to Spend for HeirPK'
-   - Event: 'OwnerPK inactive for Timeout'
-
-Validation Rules:
-* 'Is Spending Allowed for HeirPK'
-    - description: spending allowed for HeirPK if the current state is 'Fund Allowed to Spend for HeirPK' 
-    - Rule Expression:<br>
-```TxFuncId(EvalTx) == 'C' & (TxCCVinHasPubkey(EvalTx, HeirPK) | CurrentState == 'Fund Allowed to Spend for HeirPK')```
+   - event: 'OwnerPK Inactive for Timeout'
+* 'Fund Added' -> 'Fund Added'
+   - event: 'Spend Request Tx'
+   - guard:<br>
+```TxCCVinHasPubkey(EvalTx, HeirPK)```
+* 'Fund Allowed to Spend for HeirPK' -> 'Fund Allowed to Spend for HeirPK'
+   - event: 'Spend Request Tx'
+   - guard: none
 
 ### Example 2: Cashier FSM
 
