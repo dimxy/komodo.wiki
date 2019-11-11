@@ -198,7 +198,7 @@ For developing a smart contract which is based on FSM, instead of implementing e
 ### Example 1: Heir FSM
 The FSM definiton for a Heir FSM which allows for the heir to spend funds locked by the owner after the owner's inactivity time:  
 
-![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.2.png)
+![](https://github.com/dimxy/images/blob/master/fsm-heir-v1.3.png)
 
 Parameters:
 * OwnerPK
