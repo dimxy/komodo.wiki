@@ -17,6 +17,7 @@ The FSM CC Module extends UML standard for State Diagrams in that that it allows
 
 ## Concepts
 The basic terms of FSM CC Module:
+* FSM, finite state machine - a system which in one moment can be only in one state. Transitions from a state to state are driven by events.
 * State - state in which FSM instance could be. In one moment FSM could be only in one state. A state has an id and a name. FSM can transition from one state to another state if some event occured. 
 * Event - a external or internal event which, when occured, causes FSM transition from one state to another. One Event may occur in different moments of time (that is event instances ) 
 * Internal Event - a event that occurs inside the chain, an internal event has an attached event condition which, when fulfilled, indicates that the internal event has occured.
@@ -25,7 +26,7 @@ The basic terms of FSM CC Module:
 * Transition map - a map which defines a transition for a event 
 * Guard Condition - a condition associated with transition, which is a logical expression run on some blockchain artefacts
 * Transtion Action - action which is executed after transition, action is performed on blockchain artefacts
-* Validation Rules - expressions executed by FSM CC validation code, such expressins validate spending CC transactions and can use state machine data for this and other blockchain artefacts.
+
 
 ## RPC descriptions
 ### fsmdefine
@@ -99,11 +100,13 @@ fsm-json-definition structure:
 Note: `(opt)` means 'optional'.
 
 ### Internal Events description
-Internal event are those that occur inside the chain.  
+Internal events are those that occur inside the chain.  
 According to UML2 standard there are following types of events possible:
 * Time Events - which occur at the specified moment or after a duration. To specify this Time-Event Expressions are used (see below)
 * Change Events - occur when some value inside the blockchain has been changed. A Change Event is defined with a logical expression. It is important that a change event are not reused again, for this a transaction which creates a event should have a marker that could be spent by FSM Dapp.
-* Message Events - occur when someone requests something from a receiver by sending a message. A Message Event is implemented as a transaction sending small value to FSM global address and contains the encoded event type in the opreturn output. UML requires that events should be consumed by the State Machine and become not available after this. For the FSM CC module this is actual for Message Events so a message event's spendable vout is spent by event processing dapp.
+* Message Events - occur when a sender requests something from a receiver by sending a message. UML defines message events specializations as either 'Call For Operation' or 'Signal Receipt' cases. In FSM CC a Message Event is a cc transaction in mempool which should be validated (that is, a Message event could be defined as 'Call For Validation' event). That way, validation rules can be specified with guard conditions.
+
+UML requires that events should be consumed by the State Machine and become not available any more after this. For the FSM CC module this is actual for Change Events, so a transaction with a change event should have a spendable vout which is spent by the event processing dapp.
 
 ### External Events description
 TODO: External Events description
@@ -270,3 +273,16 @@ Transition Map:
 ```"guard-condition":"SignedMessage = JSONFromTxOpReturn(FindTransactionByFuncId('S')); SigValid = JSONCheckSignature(SignedMessage, AttestorPubkeys, M); MyAttestedBalance = JSONValue(JSONPayload(jsigned), '/balance')); if(SigValid & MyAttestedBalance > 0, 'true', 'false')"```
     - Transition Action: transfer to Pubkey the amount of 'Attested Balance' from PoolAddress<br>
 ```"action":"TransferCoins(PoolAddress, NormalAddress(Pubkey), MyAttestedBalance)"```
+
+## FSM CC Module Implementation Ideas
+
+There are following architecture components that form FSM CC module:
+* Dapp - an application external to blockchain which scans chain and detects change amd time internal events and external events
+* As message events are actually 'Call For Validation' events, their processing is performed inside FSM CC validation code
+* To evaluate guard, time-event, change-event expressions it should be developed a expression parser and evaluator module. Also basic function set should be developed.
+
+The FSM CC Module architecture is depicted on the diagram:
+![](https://github.com/dimxy/images/blob/master/fsm-arch.png)
+
+
+
