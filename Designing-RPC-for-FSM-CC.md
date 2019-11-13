@@ -346,7 +346,7 @@ FSM CC Module basic features:
 'Spend Requests' events are transactions in mempool waiting for validation. They are often transition from a current state to self with spending some value. The FSM validation code would use the Guard condition to check if the tx is valid. 'Spend Requests' in UML State Machine terms could be named as 'Call For Validation' events (similar to 'CallEvent' subclass of the 'Message Event' classifier).
 To identify a transaction inside the FSM CC validation code as a 'Spend Request' the funcid in the tx opreturn is used.
 
-### Expression Parser Development Suggestions
+### FSM CC Module Expressions Development Suggestions
 The expression parser could be implemented with the use of 'Shunting Yard' algorithm or 'Recursive Descent' algorithm. In case of Recursive Descent a formal grammar should be defined for expression language.
 A variant object type should be used internally to represent basic types which are allowed in expressions.
 
