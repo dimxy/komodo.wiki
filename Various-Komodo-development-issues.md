@@ -74,7 +74,7 @@ Seems it is better to use this solution:
 On forums it is suggested to use basic mpz_import /export functions to make custom types mpz_set/get
 https://stackoverflow.com/questions/6598265/convert-uint64-to-gmp-mpir-number
 
-### Evenly staking utxo distribution on segids
+### Even staking utxo distribution on segids
 It is recommended to have even amount on all the 64 segids.
 Also no segid should have amount greater that amounts on the rest segids (in this case such segid would be the winner all the time)
 
