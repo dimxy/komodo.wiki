@@ -125,7 +125,7 @@ The params are:
 The method returns a game tx in hex to be sent to the chain by sendrawtransaction rpc.<br>
 The system also passes the first turn to one of the players in the game.<br>
 
-**??? Do we assume that the players are ready for the new game? What if any of them are currently unavailable? Seems it should be a confirmation from all the players. And if all did not confirm, the creator should be able to cancel the game**
+**??? Do we assume that the players are ready for a started new game? What if any of them are currently unavailable? Seems it should be a confirmation from all the players (like spending some game tx vouts). And if all did not confirm, the creator should be able to cancel the game**
 
 ### Make a Slam RPC
 
