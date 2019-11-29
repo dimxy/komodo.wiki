@@ -112,15 +112,17 @@ Removes kogs from the container.<br>
 
 #### kogsdepositcontainer
 `kogsdepositcontainer gameid containerid`<br>
-Deposites the container to the active game
+Deposits the container to an active game
 
 #### kogsstartgame
 `kogsstartgame gameconfigid playerid1 playerid2 ...`<br>
-Player starts a new game match with 2 or more players<br>
+Player starts a new game match with 2 or more players (including himself)<br>
 The params are:
 * gameconfigid - creation txid of gameconfig object 
 * player pubkeys are passed.<br>
 The method returns a game tx in hex to be sent to the chain by sendrawtransaction rpc.<br>
+The system also passes the first turn to one of the players in the game.
+**Do we assume that the players are ready for the new game? What if any of them are currently unavailable? Seems it should be a confirmation from all the players**
 
 ### Make a Slam RPC
 
