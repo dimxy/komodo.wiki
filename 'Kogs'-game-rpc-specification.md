@@ -5,11 +5,10 @@ version: v0.3.1 (draft)
 
 This doc contains a description of an rpc for komodo blockchain Antara (cryptocondition) module for game 'Kogs'. Kogs is a computerized version of the Pogs game, which was popular in USA, in 199x.
 'Kogs' is a alias name of Pogs which stored in the blockchain as tokens.
-This blockchain rpc provides services for Kogs game GUI, for managing tokens representing kogs and slammers
+This Kogs blockchain module rpc provides services for Kogs game GUI, for managing blockchain-level game objects: players, games, tokens which store kogs, slammers, packs, containers, etc.
 
-
-## Currently implemented Kogs game objects
-Only basic functionality is defined on this initial stage.
+## Currently implemented Kogs blockchain-level game objects
+Only basic functionality is defined on this initial version.
 Each kog or slammer instance is a non-fungible token.
 Implemented objects for this stage:
 	player
@@ -133,8 +132,7 @@ tokenask tokenid 1 price  - offers the NFT for sell for the appointed price; ret
 tokenfillask tokenorderid 1 - purchases the token for the offered price
 tokentransfer tokenid pubkey 1 - sends the token to pubkey
 
-3. Rpc usage example
---------------------
+## Rpc usage example
 
 Before the usage we need to create a simple test komodo blockchain (KOGCHAIN for this example)
 For this we could use komodo manual.
@@ -146,7 +144,6 @@ The rest chain 'ac_' parameters are not significant here.
 
 The komodo manual for the chain creation:
 https://docs.komodoplatform.com/basic-docs/smart-chains/smart-chain-setup/installing-from-source.html
-
 
 Now let's proceed to the example.
 
@@ -276,8 +273,7 @@ The chain also creates a baton for the next player passing the next turn to him.
 After 3 turns the chain finishes the game and the deposited containers are returned to the players.
 
 
-4. The current version limitations
-----------------------------------
+## The current version limitations
 
 Limitations of the current kogs blockchain module version:
 	- No validation code on this stage, only rpc for honest users (cheating and malicious 'hand-made' transactions are possible). To be implemented later
