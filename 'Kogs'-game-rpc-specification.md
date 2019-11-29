@@ -70,6 +70,13 @@ kogscreategameconfig name description '{ param1, param2, ... }'
 creates game configuration. (For now only 'KogsInContainer' param is supported)
 returns game config tx in hex.
 
+### RPCs to remove objects (admin)
+#### kogsburntoken
+kogsburntoken tokenid burns token by sending its value to the dead pubkey
+
+#### kogsremoveobject
+kogsremoveobject creationtxid vout - removes the object from object list by spending its marker
+
 ### Player RPCs
 
 #### kogsunsealpack
@@ -113,6 +120,12 @@ The params are:
 	player pubkeys are passed.
 The method returns a game tx in hex to be sent to the chain by sendrawtransaction
 
+### Make a Slam RPC
+
+#### kogsslamdata
+kogsslamdata gameid playerid '{ \"armheight\":value, \"armstrength\":value }'
+the rpc sends slam data to the chain and triggers kogs flipping in the stack and the selection of the next player turn (by sending a baton to him)
+
 ### Informational RPCs
 
 #### some informational methods returning arrays of game object ids
@@ -127,17 +140,6 @@ The method returns a game tx in hex to be sent to the chain by sendrawtransactio
 #### kogsobjectinfo
 kogsobjectinfo creationtxid/tokenid
 the method returns various info about the game object of the passed id (kog, slammer, pack, container, game, gameconfig) instance
-
-#### kogsburntoken
-kogsburntoken tokenid burns token by sending its value to the dead pubkey
-
-#### kogsremoveobject
-kogsremoveobject creationtxid vout - removes the object from object list by spending its marker
-
-#### kogsslamdata
-kogsslamdata gameid playerid '{ \"armheight\":value, \"armstrength\":value }'
-the rpc sends slam data to the chain and triggers kogs flipping in the stack and the selection of the next player turn (by sending a baton to him)
-
 
 ### RPCs to transfer, sell and buy tokens
 Other methods to sell, buy or transfer tokens:
