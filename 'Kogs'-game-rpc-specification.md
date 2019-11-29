@@ -40,7 +40,7 @@ Some notes about the RPC:
 * Most of the rpc methods return one or more transactions in hexademical encoding to send them to the chain with sendrawtransaction rpc call. And sendrawtransaction call would return the txid of the just sent transaction that in most cases is the id of the created object (kog, slammer, gameconfig, game etc)
 * Usually one or more params are required with 'id' at its end (packid, tokenid etc). This is the creation transaction id of the required object or NFT. 
 * Some params are passed as cmd line strings, some as json objects in '{...}' quotes and brackets (json is to allow optional params).
-* The chain command line should have params 'ac_kogsgame=1' and '-kogssyspk=<pubkey>' set that defines the system user key who can create kogs, slammers, games.
+* The chain komodod command line should have set the param 'ac_kogsgame=1' and '-kogssyspk=<pubkey>' which defines the system user key who can create kogs, slammers, gameconfigs. Also `-ac_cc=` param should be set to value >= 2 to enable cc modules in the chain.
 
 The currently implemented RPC descriptions are in this section.
 
