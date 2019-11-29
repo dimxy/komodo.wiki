@@ -21,20 +21,19 @@ Implemented objects for this stage:
 
 No wager, chips and bundles at this stage.
 
-The system architecture ia supposed to have a web site and player's desktop and mobile applications (User App)
-The web site provides 'lobby' functionality:
-	- registering users
-	- showing kogs, slammers and packs data from the blockchain
-	- name-to-address resolution to access player queues (TODO: maybe this would not be needed if we could store this data in mempool)
-	- selling packs of kogs and slammers
+The system architecture is supposed to have a web site and player's desktop and mobile applications (GUI part)
+The web site is supposed to provide the game 'lobby' functionality:
+* registering users
+* showing kogs, slammers and packs data from the blockchain
+* name-to-address resolution to access player queues (TODO: maybe this would not be needed if we could store this data in mempool)
+* selling packs of kogs and slammers
 	
-Part of the game functionality is implemented in the User App:
-	- queuing messages in off-chain queue system to find out matching players. (TODO: maybe this could be done on chain...)
-	- finding matching players in queue and starting a game with some chain rpc
-	- managing kog stacks (purely off chain)
-	- executing slams, calculating slam results and publishing them to the chain with some chain rpc
+Part of the game functionality is implemented in the GUI part of the game:
+* queuing messages in off-chain queue system to find out matching players. (TODO: maybe this could be done on chain...)
+* finding matching players in queue and starting a game with some chain rpc
+* managing kog stacks (purely off chain)
+* executing slams, calculating slam results and publishing them to the chain with some chain rpc
 	
-
 ## RPC description
 
 Important notes:
@@ -275,13 +274,13 @@ After 3 turns the chain finishes the game and the deposited containers are retur
 
 ## The current version limitations
 
-Limitations of the current kogs blockchain module version:
-	- No validation code on this stage, only rpc for honest users (cheating and malicious 'hand-made' transactions are possible). To be implemented later
-	- Only limited rpc-level parameter and logic check, incorrect rpc usage could put a game instance in error state. It is going to be improved.
-	- No Verus cc opret support yet. This is an internal optimization and planned upgrade. It also allows to have several logical transactions in one chain transaction in many cases. It is planned to be implemented further and will have slight affect on rpcs (returned txns nubmer will be lower). 
-	- It could be multiple txns creation failures if a user has not enough utxos on his pubkey. It is recommended to have enough utxos on player pubkey or create less txns at a time (add 1-2 kogs to a container instead 40 kogs at once, for example). This is to be fixed yet.
-	- No appearanceId check yet, to be implemented yet.
-	- It is allowed to add any number of kogs to a container for now (it could be 1 kog or 2 or any number), no check yet if a slammer has been added to a container 
-	- no height and strength bad to perfect values are allowed to set in gameconfig yet (to be implemented later)
-	- bundles (with slammers) are not supported yet, slammers could be sent to a user by tokentransfer or traded by tokenask/tokenfillask rpcs.
+### Limitations of the current kogs blockchain module version:
+* No validation code on this stage, only rpc for honest users (cheating and malicious 'hand-made' transactions are possible). To be implemented later
+* Only limited rpc-level parameter and logic check, incorrect rpc usage could put a game instance in error state. It is going to be improved.
+* No Verus cc opret support yet. This is an internal optimization and planned upgrade. It also allows to have several logical transactions in one chain transaction in many cases. It is planned to be implemented further and will have slight affect on rpcs (returned txns nubmer will be lower). 
+* It could be multiple txns creation failures if a user has not enough utxos on his pubkey. It is recommended to have enough utxos on player pubkey or create less txns at a time (add 1-2 kogs to a container instead 40 kogs at once, for example). This is to be fixed yet.
+* No appearanceId check yet, to be implemented yet.
+* It is allowed to add any number of kogs to a container for now (it could be 1 kog or 2 or any number), no check yet if a slammer has been added to a container 
+* no height and strength bad to perfect values are allowed to set in gameconfig yet (to be implemented later)
+* bundles (with slammers) are not supported yet, slammers could be sent to a user by tokentransfer or traded by tokenask/tokenfillask rpcs.
 	
