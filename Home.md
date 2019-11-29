@@ -41,3 +41,8 @@
 ### Finite State Machine Antara (CC) module notes
 
 [[Designing RPC for FSM CC]]
+
+### Development of Antara Module for 'Kogs' Game
+
+[['Kogs' game rpc specification]]
+
