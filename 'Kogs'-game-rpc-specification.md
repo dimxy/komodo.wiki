@@ -50,8 +50,8 @@ The currently implemented RPC descriptions are in this section.
 `kogscreateplayer name desc {player-params} `<br>
 Creates a player object with the passed params.<br>
 Limitation: this method does not allow to create more than one player for one pk<br>
-**??? Who should create a player object, the System User or player himself?**
 
+**??? Who should create the player object, the System User or the player himself?**
 
 #### kogscreatekogs 
 `kogscreatekogs '{"kogs":[{"nameId":"name", "descriptionId":"desc", "imageId":"image-id", "setId":"set-id", "subsetId":"subset-id"}, {...}]}'`<br>
@@ -125,7 +125,7 @@ The params are:
 The method returns a game tx in hex to be sent to the chain by sendrawtransaction rpc.<br>
 The system also passes the first turn to one of the players in the game.<br>
 
-**??? Do we assume that the players are ready for the new game? What if any of them are currently unavailable? Seems it should be a confirmation from all the players**
+**??? Do we assume that the players are ready for the new game? What if any of them are currently unavailable? Seems it should be a confirmation from all the players. And if all did not confirm, the creator should be able to cancel the game**
 
 ### Make a Slam RPC
 
