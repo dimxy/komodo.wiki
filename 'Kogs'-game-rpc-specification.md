@@ -140,14 +140,14 @@ Sends slam data to the chain and triggers kogs flipping in the stack and the sel
 * kogspacklist - list packs' ids
 
 #### kogsobjectinfo
-`kogsobjectinfo creationtxid/tokenid`<br>
-Returns various info about the game object of the passed id (kog, slammer, pack, container, game, gameconfig) instance.<br>
+`kogsobjectinfo objectid`<br>
+Returns various info about the game object for the passed object creation id or tokenid: kog, slammer, pack, container, game, gameconfig instance.<br>
 
 ### RPCs to transfer, sell and buy tokens
 There are methods to sell, buy or transfer tokens which are implemented in other Token and Assets Antara modules:
-* tokenask tokenid 1 price  - offers the NFT for sell for the appointed price; returns tokenorder tx
-* tokenfillask tokenorderid 1 - purchases the token for the offered price
-* tokentransfer tokenid pubkey 1 - sends the token to pubkey
+* `tokenask tokenid 1 price`  - offers the NFT for sell for the appointed price; returns tokenorder tx (for NFT tokens amount should always be equal to 1)
+* `tokenfillask tokenorderid 1` - purchases the token for the offered price
+* `tokentransfer tokenid pubkey 1` - sends the token to pubkey
 
 ## RPC usage example
 
@@ -181,91 +181,130 @@ Use sendrawtransaction rpc to send the tx to the chain:
 ```
 ./komodo-cli -ac_name=KOGCHAIN sendrawtransaction 010000000211c4a07ea62266a7a2b5085c9086ecef4f1cddbffee2e78c0520af24107cb09900000000484730440220776f675f5995c307f86e3c046e1d976ad58a65f56d90b2b910ce65cce7e39d49022044aee80f921c641f601b07095a04aeee1d39d59a50532df73ccab8f267ad539a01ffffffff15049c93fbc09fb3229c2282ce3d9398f513abc5c2deb42d4a5785d540a56cf30000000049483045022100ee901aa8233c869e0c4fb934a25dfd8c7cb535270d6c3a284965c3c1f160ee480220461397626d688bc6e11c3ccaf6485df8cf937a6cf32d43512c46351356e15a5901ffffffff030100000000000000302ea22c8020114a663be9cdd2e39802e0c78a36a6d50d8997dc21b481cd1dde290b3fc090d68103120c008203000401cc1027000000000000302ea22c8020394accc7110779971cd4d65b8cb1b3b6ed666021f8378b4bbcf1909ff8dd63c98103120c008203000401cc0000000000000000366a34f463010367633102636321035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db07f44d012800000000000000
 ```
-The rpc returns: `1bef2ce809fb4b322a2b623033983e5135c677fded4d24111504089df495c552`    - this is the gameconfig transaction id (txid), which is also the 'gameconfigid'
+The rpc returns: 
+```1bef2ce809fb4b322a2b623033983e5135c677fded4d24111504089df495c552
+```    
+this is the gameconfig transaction id (txid), which is also the 'gameconfigid'.
 
 Note: this two-step transaction creation process is used in most RPCs which modify the chain state. These RPCs return one or several tx in hex, which to be sent to the chain with `sendrawtransaction` rpc.
 
 List of gameconfigids may be obtained with this call:
-`./komodo-cli -ac_name=KOGCHAIN kogsgameconfiglist`
+```
+./komodo-cli -ac_name=KOGCHAIN kogsgameconfiglist
+```
 
 #### Create players
 Create player1:
-`./komodo-cli -ac_name=KOGCHAIN kogscreateplayer p1 some-desc '{}'`<br>
-p1 desc - name and description, could be any<br>
+```
+./komodo-cli -ac_name=KOGCHAIN kogscreateplayer p1 some-desc '{}'
+```
+'p1' and 'desc' - name and description, could be any<br>
 `'{}'` means empty json with no parameters<br>
 Again use `sendrawtransaction` call to send tx in hex to the chain.
 
 Create player2:
-`./komodo-cli -ac_name=KOGCHAIN kogscreateplayer p2 some-desc '{}'`
+```
+./komodo-cli -ac_name=KOGCHAIN kogscreateplayer p2 some-desc '{}'
+```
 (here and further sendrawtransaction call is omitted)
 Note: each call to create a player should be done on this player's node
 (However it is also possible to create several players on the same node with the same user key)
 
 List of created player ids maybe obtained with this rpc:
-`./komodo-cli -ac_name=KOGCHAIN kogsplayerlist`
+```
+./komodo-cli -ac_name=KOGCHAIN kogsplayerlist
+```
 
 #### Create kogs and slammers
 Create some kogs (note: only user with -kogssyspk pubkey can create kogs, slammers and packs):
-`./komodo-cli -ac_name=KOGCHAIN kogscreatekogs '{"kogs":[{"nameId":"kog1", "descriptionId":"nft","imageId":"image-01","setId":"myset","subsetId":"mysubset"}, {"nameId":"kog2", "descriptionId":"nft","imageId":"image-02","setId":"myset","subsetId":"mysubset"}]}'`
+```
+./komodo-cli -ac_name=KOGCHAIN kogscreatekogs '{"kogs":[{"nameId":"kog1", "descriptionId":"nft","imageId":"image-01","setId":"myset","subsetId":"mysubset"}, {"nameId":"kog2", "descriptionId":"nft","imageId":"image-02","setId":"myset","subsetId":"mysubset"}]}'
+```
 the call returns 2 tx in hex (to be sent via `sendrawtransaction` call)
 
 Create more kogs (the system user):
-`./komodo-cli -ac_name=KOGCHAIN kogscreatekogs '{"kogs":[{"nameId":"kog3", "descriptionId":"nft","imageId":"image-03","setId":"myset","subsetId":"mysubset"}, {"nameId":"kog4", "descriptionId":"nft","imageId":"image-04","setId":"myset","subsetId":"mysubset"}, ...]}'`
+```
+./komodo-cli -ac_name=KOGCHAIN kogscreatekogs '{"kogs":[{"nameId":"kog3", "descriptionId":"nft","imageId":"image-03","setId":"myset","subsetId":"mysubset"}, {"nameId":"kog4", "descriptionId":"nft","imageId":"image-04","setId":"myset","subsetId":"mysubset"}, ...]}'
+```
 
 Create slammers:
-`./komodo-cli -ac_name=KOGCHAIN kogscreateslammers '{"slammers":[{"nameId":"slammer1", "descriptionId":"nft","imageId":"image-01","setId":"myset","subsetId":"mysubset"}, {"nameId":"slammer2", "descriptionId":"nft","imageId":"image-02","setId":"myset","subsetId":"mysubset"}, ...]}'`
+```
+./komodo-cli -ac_name=KOGCHAIN kogscreateslammers '{"slammers":[{"nameId":"slammer1", "descriptionId":"nft","imageId":"image-01","setId":"myset","subsetId":"mysubset"}, {"nameId":"slammer2", "descriptionId":"nft","imageId":"image-02","setId":"myset","subsetId":"mysubset"}, ...]}'
+```
 
 List of created kog or slammer ids maybe obtained with this rpc:
-`./komodo-cli -ac_name=KOGCHAIN kogskoglist`
-`./komodo-cli -ac_name=KOGCHAIN kogsslammerlist`
+```
+./komodo-cli -ac_name=KOGCHAIN kogskoglist
+./komodo-cli -ac_name=KOGCHAIN kogsslammerlist
+```
 
 Create packs for 2 kogs each (the system user):
-`./komodo-cli -ac_name=KOGCHAIN kogscreatepack pack1 some-desc 1 encryptkey initvector`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN kogscreatepack pack1 some-desc 1 encryptkey initvector
+```
 The 'encrypted' and 'initvector' params both should be 32-bit numbers passed in hexademical encoding, for example:
-1234567812345678123456781234567812345678123456781234567812345678<br>
+`1234567812345678123456781234567812345678123456781234567812345678`<br>
 The call returns a tx in hex to be sent via sendrawtransaction call
 
 #### Send packs to players
 Send each pack to a user pubkey (the system user)
-`./komodo-cli -ac_name=KOGCHAIN tokentransfer packid playerpk 1`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN tokentransfer packid playerpk 1
+```
 (You might also trade packs with tokenask and tokenfillask calls)
 
 User, who received the pack, might check his balance:
-`./komodo-cli -ac_name=KOGCHAIN tokenbalance packid`<br>
-the token balance should be always equal to 1
+```
+./komodo-cli -ac_name=KOGCHAIN tokenbalance packid
+```
+The token balance should be always equal to 1
 
 User, who received the pack, unpacks the pack by burning it:
-`./komodo-cli -ac_name=KOGCHAIN kogsburntoken packid`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN kogsburntoken packid
+```
 
 The system user unseals purchased packs:
-`./komodo-cli -ac_name=KOGCHAIN unsealpack packid encryptkey initvector`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN unsealpack packid encryptkey initvector
+```
 You should use the same encryptkey and initvector that you used while creating the pack.
 When a pack is unsealed its tokens are sent to the user who purchased the pack
 
 User, who received the pack, might list his tokens (kogs):
-`./komodo-cli -ac_name=KOGCHAIN kogskoglist my`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN kogskoglist my
+```
 
 Note: pack does not support adding slammers so currently the system user might just send slammer tokens with tokentransfer or trade them via tokenask tokenfillask rpcs. 
 
 #### Players create containers with kogs and slammers
 Create containers with kogs and slammers for both players (this should be done on each player's node):
-`./komodo-cli -ac_name=KOGCHAIN kogscreatecontainer c1 some-desc playerid1 kogid1 kogid2 slammerid1`<br>
-`./komodo-cli -ac_name=KOGCHAIN kogscreatecontainer c2 some-desc playerid2 kogid3 kogid4 slammerid2`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN kogscreatecontainer c1 some-desc playerid1 kogid1 kogid2 slammerid1
+./komodo-cli -ac_name=KOGCHAIN kogscreatecontainer c2 some-desc playerid2 kogid3 kogid4 slammerid2
+```
 Each call returns four txns in hex each (for sending to the chain with sendrawtransaction rpc). The first tx is the created container tx (sendrawtransaction call would return a txid which is the containerid).<br>
 
 #### A Player starts a game
 Start a new game:
-`./komodo-cli -ac_name=KOGCHAIN kogsstartgame gameconfigid player1 player2`<br>
-the call return the game tx in hex (to be sent to the chain).
+```
+./komodo-cli -ac_name=KOGCHAIN kogsstartgame gameconfigid player1 player2
+```
+The call returns the game tx in hex (to be sent to the chain).
 
 Deposit each container to the game (this should be done on each player's node):<br>
-`./komodo-cli -ac_name=KOGCHAIN kogsdepositcontainer containerid1`<br>
-`./komodo-cli -ac_name=KOGCHAIN kogsdepositcontainer containerid2`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN kogsdepositcontainer containerid1
+./komodo-cli -ac_name=KOGCHAIN kogsdepositcontainer containerid2
+```
 The returned tx in hex should be sent to the chain with sendrawtransaction rpc.<br>
  
 As both container are deposited, the chain creates a 'baton' tx and sends it to the player whose turn is the first.
 The current state of the game (which player turn is now, kogs in stack and won kogs) could be obtained with the call:
-`./komodo-cli -ac_name=KOGCHAIN kogsobjectinfo gameid`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN kogsobjectinfo gameid
+```
 Example kogsobjectinfo output for a gameid:
 ```
 ./komodo-cli -ac_name=KOGCHAIN kogsobjectinfo 5284cc0543d584fb84a848bf517409d45c4b832f0784894f3890f2390889c6f7
@@ -296,12 +335,13 @@ Example kogsobjectinfo output for a gameid:
 
 #### Players Perform Slams in Turn
 Player whose turn is now sends his slam data to the chain:
-`./komodo-cli -ac_name=KOGCHAIN kogsslamdata gameid playerid '{"armheight":"15", "armstrength":"20"}'`<br>
+```
+./komodo-cli -ac_name=KOGCHAIN kogsslamdata gameid playerid '{"armheight":"15", "armstrength":"20"}'
+```
 (The returned tx in hex should be sent to the chain with sendrawtransaction rpc).<br>
 After this call the chain applies the slam data, flips the kogs in the stack and removes the flipped kogs from the stack 
 The chain also creates a baton for the next player passing the next turn to him. Then he calls kogsslamdata rpc too.
-After 3 turns the chain finishes the game and the deposited containers are returned to the players.
-
+After 3 passed turns the chain finishes the game and the deposited containers are returned to the players (this is the currently implemented `Play for keeps` game mode).
 
 ## The current version limitations
 
