@@ -147,6 +147,7 @@ Sends slam data to the chain and triggers kogs flipping in the stack and the sel
 #### kogsobjectinfo
 `kogsobjectinfo objectid`<br>
 Returns various info about the game object for the passed object creation id or tokenid: kog, slammer, pack, container, game, gameconfig instance.<br>
+See below an 'kogsobjectinfo' output example for a gameid.
 
 ### RPCs to transfer, sell and buy tokens
 There are methods to sell, buy or transfer tokens which are implemented in other Token and Assets Antara modules:
@@ -321,6 +322,7 @@ Example kogsobjectinfo output for a gameid:
   "descriptionId": "",
   "originatorPubKey": "035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db",
   "gameinfo": {
+    "finished" : "false",
     "KogsWonByPlayerId": [
     ],
     "KogsWonByPlayerIdTotals": [
