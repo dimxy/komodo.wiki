@@ -106,7 +106,7 @@ Creates container from kogs for the player with playerid.<br>
 The method does not allow to add kogs to more than one container<br>
 
 #### kogsaddkogstocontainer
-`kogsaddkogstocontainer containerid kogid kogid slammerid ...`<br>
+`kogsaddkogstocontainer containerid kogid1 kogid2 ... slammerid ...`<br>
 Adds kogs and slammers to the container
 
 #### kogsremovekogsfromcontainer
