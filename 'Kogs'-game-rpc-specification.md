@@ -1,5 +1,5 @@
 # KOGS game blockchain rpcs description 
-version: v0.3.1 (draft)
+doc version: v0.3.2 (draft)
 
 ## Introduction
 
@@ -72,15 +72,6 @@ creates a pack of the packsize from available kogs<br>
 creates game configuration. (For now only 'KogsInContainer' param is supported)<br>
 returns game config tx in hex.<br>
 
-### RPCs to remove objects (admin)
-#### kogsburntoken
-`kogsburntoken tokenid`<br>
-burns a token by sending its value to the dead pubkey<br>
-
-#### kogsremoveobject
-`kogsremoveobject creationtxid vout`<br>
-removes the object from object list by spending its marker.<br>
-
 #### kogsunsealpack
 `kogsunsealpack packid enckey initvector`<br>
 decrypts pack and returns txns sending the pack's NFTs to the pack owner<br>
@@ -96,7 +87,18 @@ the rpc creates a new pack tx and encrypts its content of the added nfts tokenid
 * When the purchaser wants to unseal the pack he burns it with kogsburntoken rpc. 
 * The the System User calls kogsunsealpack method for burned pack which decrypts pack content and create txns which send the pack's NFTs to the purchaser.
 
+### RPCs to remove objects (admin)
+
+#### kogsremoveobject
+`kogsremoveobject creationtxid vout`<br>
+removes the object from object list by spending its marker.<br>
+
 ### Player RPCs
+
+#### kogsburntoken
+`kogsburntoken tokenid`<br>
+burns a token by sending its value to the dead pubkey<br>
+This rpc is used by players to burn pack tokens. When a player burns a pack token, the System User unseals it.<br> 
 
 #### kogscreatecontainer
 `kogscreatecontainer name desc playerid tokenid1 tokenid2 ...`<br>
