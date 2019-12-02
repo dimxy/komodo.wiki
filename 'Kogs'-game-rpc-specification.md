@@ -316,7 +316,7 @@ Example kogsobjectinfo output for a gameid:
 ./komodo-cli -ac_name=KOGSCHAIN kogsobjectinfo 5284cc0543d584fb84a848bf517409d45c4b832f0784894f3890f2390889c6f7
 {
   "result": "success",
-  "objectId": "G",
+  "objectType": "G",
   "version": "1",
   "nameId": "",
   "descriptionId": "",
