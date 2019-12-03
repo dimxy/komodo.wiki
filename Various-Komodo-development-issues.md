@@ -194,4 +194,4 @@ I suggest switching to use AmountFromValue or ParseFixedPoint function (the firs
 ### libnspv never restores connection to reloaded spv nodes
 Seems connection to a reloaded node could be restored from that node side - if it reconnects to nspv.exe node
 If run libnspv as a library (run inside some GUI app) which does not advertises its ip-address, the reloaded node does not know where to connect.
-Seems we need  =to implement polling in the GUI
+Seems we need to implement polling in the GUI, or even better: in each call check if no nodes then rediscover peers 
