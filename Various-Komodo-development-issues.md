@@ -190,3 +190,8 @@ In cc modules we use a statement to convert string coins to satoshis, similar to
 int64_t  amount = atof((char *)params[1].get_str().c_str()) * COIN + 0.00000000499999;
 for coin value '2.22226666' it gives '222226665'
 I suggest switching to use AmountFromValue or ParseFixedPoint function (the first one throws exception, the second returns bool. The functions check satoshi accuracy, for example, treat 2.222266666666 as incorrect amount, so we should check bool result or the value could be uninitialized
+
+### libnspv never restores connection to reloaded spv nodes
+Seems connection to a reloaded node could be restored from that node side - if it reconnects to nspv.exe node
+If run libnspv as a library (run inside some GUI app) which does not advertises its ip-address, the reloaded node does not know where to connect.
+Seems we need  =to implement polling in the GUI
