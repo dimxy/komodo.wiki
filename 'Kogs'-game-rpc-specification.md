@@ -1,7 +1,11 @@
 # KOGS game blockchain rpcs description 
-doc version: v0.3.3 (draft)
+doc version: v0.3.4 (draft)
 
 ### Corrections
+#### 0.3.4
+in kogsgamelist added a param playerid
+
+#### 0.3.3
 example section: kogscreateplayer is called by the player
 
 ## Introduction
@@ -141,7 +145,7 @@ Sends slam data to the chain and triggers kogs flipping in the stack and the sel
 ### Informational RPCs
 
 #### Some informational methods returning arrays of game object ids:
-* `kogsgamelist` - list gameids (creation txids)
+* `kogsgamelist [playerid]` - list gameids (creation txids) either all or in which playerid participates
 * `kogsgameconfiglist` - list gameconfigids
 * `kogsplayerlist` - lists players' tokenids
 * `kogskoglist [my]` - lists kogs' tokenids (if 'my' is present then only kogs on the mypk are shown)
