@@ -311,8 +311,8 @@ The call returns the game tx in hex (to be sent to the chain).
 
 Deposit each container to the game (this should be done on each player's node):<br>
 ```
-./komodo-cli -ac_name=KOGSCHAIN kogsdepositcontainer containerid1
-./komodo-cli -ac_name=KOGSCHAIN kogsdepositcontainer containerid2
+./komodo-cli -ac_name=KOGSCHAIN kogsdepositcontainer gameid containerid1
+./komodo-cli -ac_name=KOGSCHAIN kogsdepositcontainer gameid containerid2
 ```
 The returned tx in hex should be sent to the chain with sendrawtransaction rpc.<br>
  
