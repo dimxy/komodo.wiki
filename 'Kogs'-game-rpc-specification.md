@@ -1,5 +1,8 @@
 # KOGS game blockchain rpcs description 
-doc version: v0.3.2 (draft)
+doc version: v0.3.3 (draft)
+
+### Corrections
+example section: kogscreateplayer is called by the player
 
 ## Introduction
 
@@ -172,6 +175,8 @@ https://docs.komodoplatform.com/basic-docs/smart-chains/smart-chain-setup/instal
 
 Now let's proceed to the example.
 
+### The System User activity:
+
 #### First, create game configuration (empty):
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogscreategameconfig gc1 some-desc '{}'
@@ -199,28 +204,6 @@ Note: this two-step transaction creation process is used in most RPCs which modi
 List of gameconfigids may be obtained with this call:
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogsgameconfiglist
-```
-
-#### Create players
-Create player1:
-```
-./komodo-cli -ac_name=KOGSCHAIN kogscreateplayer p1 some-desc '{}'
-```
-'p1' and 'desc' - name and description, could be any<br>
-`'{}'` means empty json with no parameters<br>
-Again use `sendrawtransaction` call to send tx in hex to the chain.
-
-Create player2:
-```
-./komodo-cli -ac_name=KOGSCHAIN kogscreateplayer p2 some-desc '{}'
-```
-(here and further sendrawtransaction call is omitted)
-Note: each call to create a player should be done on this player's node
-(However it is also possible to create several players on the same node with the same user key)
-
-List of created player ids maybe obtained with this rpc:
-```
-./komodo-cli -ac_name=KOGSCHAIN kogsplayerlist
 ```
 
 #### Create kogs and slammers
@@ -285,6 +268,30 @@ User, who received the pack, might list his tokens (kogs):
 ```
 
 Note: pack does not support adding slammers so currently the system user might just send slammer tokens with tokentransfer or trade them via tokenask tokenfillask rpcs. 
+
+### Player Activity
+
+#### Create player object
+Create player1:
+```
+./komodo-cli -ac_name=KOGSCHAIN kogscreateplayer some-player1-name some-desc '{}'
+```
+'some-player1-name' and 'some-desc' - player name and description<br>
+`'{}'` means empty json with no parameters<br>
+Again use `sendrawtransaction` call to send tx in hex to the chain.
+
+Create player2:
+```
+./komodo-cli -ac_name=KOGSCHAIN kogscreateplayer some-player2-name some-desc '{}'
+```
+(here and further sendrawtransaction call is omitted)
+Note: each call to create a player should be done on this player's node
+(However it is also possible to create several players on the same node with the same user key)
+
+List of created player ids maybe obtained with this rpc:
+```
+./komodo-cli -ac_name=KOGSCHAIN kogsplayerlist
+```
 
 #### Players create containers with kogs and slammers
 Create containers with kogs and slammers for both players (this should be done on each player's node):
