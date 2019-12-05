@@ -64,7 +64,7 @@ NOTE: the baton remains unspent in the loop if a miner closes the loop!
 
 ## Rules for Marmara stake tx validation:
 Stake tx is the last tx of a PoS block that spends staling utxo to self.<br>
-Staking utxo is an activated utxo that participated in PoS algorithm
+Staking utxo is an activated utxo that participated in PoS algorithm.<br>
 These rules are invoked by PoS code (not by the Marmara module validation code):
 * check cc opret is present in cc vout
 * check vout size = 1
@@ -72,7 +72,7 @@ These rules are invoked by PoS code (not by the Marmara module validation code):
 
 There are other stake tx checks by the PoS algorithm.
 
-## Rules for Marmara coinbase tx validation:
+## Rules for Marmara coinbase tx validation
 These rules for checking Marmara coinbase are invoked by the consensus code (not by the Marmara module validation code):
 * check cc opret is present in cc vout
 * check marmara coinbase funcid<br>
