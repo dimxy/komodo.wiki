@@ -1,6 +1,7 @@
 # Marmara Antara (CC) Module Validation Rules
 
-This is a specification for rules enforced for Marmara cc transactions in Marmara module validation code
+This is a specification for rules enforced for Marmara cc transactions in Marmara module validation code.
+Version: 0.1
 
 ## Rules for tx creating activated coins (funcid='A')
 * coins from normal inputs are allowed only for activated coins funding coins tx.<br>
