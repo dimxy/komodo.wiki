@@ -21,8 +21,8 @@ See common rules for funcid='A'
 ### Two kinds of request txns: 'Create Loop' tx (funcid='B') and 'Request Credit' tx funcid='R'
 These tx are funded from normal coins so they will be checked when they are being spent by Issue or Transfer txns.
 The checks for validity of the txn of these kinds are:
-* check that the funcid matches issue/transfer tx
-* Check 'Request credit for self' rule: check that the pubkey in the opret matches the pubkey in the normal vins
+* check that the funcid matches issue/transfer tx kind ('B' -> 'I', 'R' -> 'T')
+* check 'Request credit for self' rule: check that the pubkey in the opret matches the pubkey in the normal vins
 * check baton presence
 
 ### 'Issue Credit' (funcid='I') and 'Transfer Credit' (funcid='T')
@@ -31,20 +31,32 @@ For 'Issue Credit' tx:
 For 'Transfer Credit' tx
 * Validate 'Request Credit' tx
 For both tx kinds check:
-* Validate the request tx is not in mempool
-* Check that cc opret is parseable
-* Mature height more than current height 
+* validate the request tx is not in mempool
+* check that cc opret is parseable
+* check mature height more than current height 
+* check the pubkey in opret matches endorser/issuer pubkey in cc vout
+* check issuer/endorser activated amount equals amount in endorser/issuer cc vout
 * check the baton spending
 * disable spending the settlement marker
 Only for 'Issue Credit' tx:
 * check for the settlement marker presence
 Only for 'Transfer Credit' tx:
-* check locked-in-loop fund redistribution: N-1/N fund is returned to the previous endorsers
+* check locked-in-loop fund redistribution: 
+    - 1/N loop fund is taken from the new endorser activated address
+    - 1/N fund is returned to the previous endorsers
 
 
-## Rules for settlement tx (funcid='S' or 'D'):
-check chain height > mature height
+## Rules for settlement tx normal settlement (funcid='S') or patial settlement (funcid='D'):
+* check the the chain height > mature height
+* check settlement marker spending
+For 'S' and 'D': 
+* check the all the available LCL amount goes to the credit receiver normal
+For 'S':
+* check the available amount equals loop amount in opret
+For 'D':
+* check the available amount less than loop amount in opret
 
+NOTE: the baton remains unspent in the loop if a miner closes the loop!
 
 ## Rules for stake txns validation:
 Stake tx outputs participate in PoS algorithm. If a stake tx vout vins it is spent to self in the last tx of a PoS block.<br>
