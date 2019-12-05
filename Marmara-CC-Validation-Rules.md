@@ -7,20 +7,20 @@ This is a specification for rules enforced for Marmara cc transactions in Marmar
 This kind of tx is funded from normal inputs, so we could only validate such txns when they are being spent. If such a tx is considered as invalid we cannot remove them from the chain and should always ignore them. To correctly calculate the amount of activated coin (ignoring possible invalid 'A' tx outputs) we will use both in the validation and rpc code a unified function IsMarmaraActivatedVout() that will check previous txns funding activated addresses and selecting only valid vouts.
 * coins from normal inputs are allowed only to the same cc vout pubkey (that is, Marmara coin activation is always only to self).
 
-## Rules for locked-in-loop coins:
+## Rules for locked-in-loop coins
 ### There are two kinds of request txns: 'Create Loop' tx (funcid='B') and 'Request Credit' tx (funcid='R')
-These txns do not have cc inputs so they will be checked only when they are being spent by a Issue or Transfer tx.
+These txns do not have cc inputs so they will be checked only when they are being spent by a Issue or Transfer tx.<br>
 The checks for validity of txns of these kinds are:
 * check that the funcid matches issue/transfer tx kind ('B' -> 'I', 'R' -> 'T')
 * check 'Request credit for self' rule: check that the pubkey in the opret matches the pubkey in the normal vins
 * check issuer/endorser pubkey equals the pubkey in the tx opret (that is, the credit is issued by the pubkey which was requested in request tx)
 * check the baton presence
 
-### Rules for 'Issue Credit' (funcid='I') and 'Transfer Credit' (funcid='T') txns
+### Rules for 'Issue Credit' (funcid='I') and 'Transfer Credit' (funcid='T') txns<br>
 For 'Issue Credit' tx:
-* Validate 'Create Loop' tx
-For 'Transfer Credit' tx
-* Validate 'Request Credit' tx
+* Validate 'Create Loop' tx<br>
+For 'Transfer Credit' tx<br>
+* Validate 'Request Credit' tx<br>
 For both tx kinds check:
 * validate the request tx is not in mempool
 * check that cc opret is parseable
@@ -29,28 +29,28 @@ For both tx kinds check:
 * check the pubkey in opret matches endorser/issuer pubkey in cc vout
 * check new issuer/endorser activated amount equals amount in endorser/issuer cc vout
 * check the baton spending
-* disable spending the settlement marker
+* disable spending the settlement marker<br>
 Only for 'Issue Credit' tx:
 * the loop amount is taken from the new endorser activated address and goes to 1of2 loop address
 * check for the settlement marker presence
-* check createtxid in opret matches previous txid
+* check createtxid in opret matches previous txid<br>
 Only for 'Transfer Credit' tx:
 * check locked-in-loop fund redistribution: 
     - 1/N of the loop amount is taken from the new endorser activated address and goes to 1of2 loop address
     - 1/N fund is returned to the previous endorsers normal addresses
 * check createtxid in opret matches the createtxid in previous tx opret
-* disable unknown cc vouts
+* disable unknown cc vouts.
 
-## Rules for normal Settlement tx (funcid='S') or partial settlement tx (funcid='D'):
+## Rules for normal Settlement tx (funcid='S') or partial settlement tx (funcid='D')
 * check the the chain height > mature height
-* check settlement marker spending
+* check settlement marker spending<br>
 For 'S' and 'D': 
-* check the all the available LCL amount goes to the credit receiver normal outputs
+* check the all the available LCL amount goes to the credit receiver normal outputs<br>
 For 'S':
-* check the available amount equals the loop amount in opret
+* check the available amount equals the loop amount in opret<br>
 For 'D':
 * check the available amount less than the loop amount in opret
-* disable unknown cc vouts
+* disable unknown cc vouts.<br>
 
 NOTE: the baton remains unspent in the loop if a miner closes the loop!
 
