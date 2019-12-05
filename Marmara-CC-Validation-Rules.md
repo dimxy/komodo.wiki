@@ -10,16 +10,18 @@ Exceptions are:
     - coins to normal outputs are allowed only for settlement tx (funcid='S' or 'D')
     - coins from normal inputs are allowed only for coins activation (funcid='A'), create loop ('B") and request credit ('R') transactions.<br>
 These kinds of tx are funded from normal inputs, so we could only validate them when such txns are being spent. If such txns are considered as invalid we cannot remove them from the chain and should always ignore them. To correctly calculate the amount of activated coin (ignoring possible invalid 'A' tx outputs) we will use both in the validation and rpc code a unified function IsMarmaraVout() that will be checking such txns and selecting only valid txns.
-* coins from normal inputs are allowed only to the same cc vout pubkey (that is, Marmara coin activation is only to self)
+* coins from normal inputs are allowed only to the same cc vout pubkey (that is, Marmara coin activation is always only to self)
 ### Opreturns are valid
-* ensure each cc vout has a parseavle cc opret 
+* ensure each tx cc vout has a parseable cc opret 
 
 ## Rules for creating activated coins (funcid='A')
 See common rules for funcid='A'
 
 ## Rules for lock in loop coins:
-for all LCL txns:
-* Check each tx vout has cc opret (now marmara supports only cc oprets)
+### 'Create Loop Request Credit' tx (funcid='B') and 'Request Credit' tx funcid='R'
+These tx are funded from normal coins so they will be checked when they are being spent by Issue or Transfer txns
+
+### 'Issue Credit' (funcid='I') and 'Transfer Credit' (funcid='T')
 
 
 ## Rules for stake txns validation:
