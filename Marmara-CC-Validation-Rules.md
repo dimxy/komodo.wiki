@@ -13,6 +13,7 @@ These txns do not have cc inputs so they will be checked only when they are bein
 The checks for validity of txns of these kinds are:
 * check that the funcid matches issue/transfer tx kind ('B' -> 'I', 'R' -> 'T')
 * check 'Request credit for self' rule: check that the pubkey in the opret matches the pubkey in the normal vins
+* check issuer/endorser pubkey equals the pubkey in the tx opret (that is, the credit is issued by the pubkey which was requested in request tx)
 * check the baton presence
 
 ### Rules for 'Issue Credit' (funcid='I') and 'Transfer Credit' (funcid='T') txns
@@ -24,6 +25,7 @@ For both tx kinds check:
 * validate the request tx is not in mempool
 * check that cc opret is parseable
 * check mature height in create tx is more than current height 
+* check receiver pk != issuer pk (cannot issue credit to self)
 * check the pubkey in opret matches endorser/issuer pubkey in cc vout
 * check new issuer/endorser activated amount equals amount in endorser/issuer cc vout
 * check the baton spending
