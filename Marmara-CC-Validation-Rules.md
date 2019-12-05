@@ -1,6 +1,6 @@
 # Marmara Antara (CC) Module Validation Rules
 
-This is a specification for cc transaction rules checked in Marmara module validation code
+This is a specification for rules enforced for Marmara cc transactions in Marmara module validation code
 
 ## Rules common for all kinds of the Marmara txns
 ### Check transaction balance
@@ -33,18 +33,19 @@ For 'Transfer Credit' tx
 For both tx kinds check:
 * validate the request tx is not in mempool
 * check that cc opret is parseable
-* check mature height more than current height 
+* check mature height in create tx is more than current height 
 * check the pubkey in opret matches endorser/issuer pubkey in cc vout
-* check issuer/endorser activated amount equals amount in endorser/issuer cc vout
+* check new issuer/endorser activated amount equals amount in endorser/issuer cc vout
 * check the baton spending
 * disable spending the settlement marker
 Only for 'Issue Credit' tx:
 * check for the settlement marker presence
+* check createtxid in opret matches previous txid
 Only for 'Transfer Credit' tx:
 * check locked-in-loop fund redistribution: 
-    - 1/N loop fund is taken from the new endorser activated address
-    - 1/N fund is returned to the previous endorsers
-
+    - 1/N loop amount is taken from the new endorser activated address and goes to 1of2 loop address
+    - 1/N fund is returned to the previous endorsers normal addresses
+* check createtxid in opret matches createtx in previous tx opret
 
 ## Rules for settlement tx normal settlement (funcid='S') or patial settlement (funcid='D'):
 * check the the chain height > mature height
@@ -58,11 +59,20 @@ For 'D':
 
 NOTE: the baton remains unspent in the loop if a miner closes the loop!
 
-## Rules for stake txns validation:
-Stake tx outputs participate in PoS algorithm. If a stake tx vout vins it is spent to self in the last tx of a PoS block.<br>
-These rules are invoked by staking code (not by the Marmara module validation code)
-...
+## Rules for Marmara stake tx validation:
+Stake tx is the last tx of a PoS block that spends staling utxo to self.<br>
+Staking utxo is an activated utxo that participated in PoS algorithm
+These rules are invoked by PoS code (not by the Marmara module validation code):
+* check cc opret is present in cc vout
+* check vout size = 1
+* check stake tx opret matches staking utxo opret
+There are other stake tx checks by the PoS algorithm
 
+## Rules for Marmara coinbase tx validation:
+These rules for checking Marmara coinbase are invoked by the consensus code (not by the Marmara module validation code):
+* check cc opret is present in cc vout
+* check marmara coinbase funcid 
+There are other coinbase tx checks by the base consensus code
  
 
 
