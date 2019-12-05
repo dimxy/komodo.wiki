@@ -47,7 +47,7 @@ Only for 'Transfer Credit' tx:
 * check createtxid in opret matches the createtxid in previous tx opret
 * disable unknown cc vouts.
 
-## Rules for normal Settlement tx (funcid='S') or partial settlement tx (funcid='D')
+## Rules for successful settlement tx (funcid='S') or partial settlement tx (funcid='D')
 * check the current chain height > mature height
 * check the settlement marker spending<br>
 
