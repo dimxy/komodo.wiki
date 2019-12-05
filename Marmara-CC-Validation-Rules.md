@@ -60,14 +60,14 @@ Staking utxo is an activated utxo that participated in PoS algorithm
 These rules are invoked by PoS code (not by the Marmara module validation code):
 * check cc opret is present in cc vout
 * check vout size = 1
-* check stake tx opret matches staking utxo opret
-There are other stake tx checks by the PoS algorithm
+* check stake tx opret matches staking utxo opret<br>
+There are other stake tx checks by the PoS algorithm.
 
 ## Rules for Marmara coinbase tx validation:
 These rules for checking Marmara coinbase are invoked by the consensus code (not by the Marmara module validation code):
 * check cc opret is present in cc vout
-* check marmara coinbase funcid 
-There are other coinbase tx checks by the base consensus code
+* check marmara coinbase funcid<br>
+There are other coinbase tx checks by the base consensus code.
  
 
 
