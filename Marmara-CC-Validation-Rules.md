@@ -17,10 +17,13 @@ The checks for validity of txns of these kinds are:
 * check the baton presence
 
 ### Rules for 'Issue Credit' (funcid='I') and 'Transfer Credit' (funcid='T') txns<br>
+
 For 'Issue Credit' tx:
 * Validate 'Create Loop' tx<br>
+
 For 'Transfer Credit' tx<br>
 * Validate 'Request Credit' tx<br>
+
 For both tx kinds check:
 * validate the request tx is not in mempool
 * check that cc opret is parseable
@@ -30,10 +33,12 @@ For both tx kinds check:
 * check new issuer/endorser activated amount equals amount in endorser/issuer cc vout
 * check the baton spending
 * disable spending the settlement marker<br>
+
 Only for 'Issue Credit' tx:
 * the loop amount is taken from the new endorser activated address and goes to 1of2 loop address
 * check for the settlement marker presence
 * check createtxid in opret matches previous txid<br>
+
 Only for 'Transfer Credit' tx:
 * check locked-in-loop fund redistribution: 
     - 1/N of the loop amount is taken from the new endorser activated address and goes to 1of2 loop address
@@ -42,12 +47,15 @@ Only for 'Transfer Credit' tx:
 * disable unknown cc vouts.
 
 ## Rules for normal Settlement tx (funcid='S') or partial settlement tx (funcid='D')
-* check the the chain height > mature height
-* check settlement marker spending<br>
+* check the current chain height > mature height
+* check the settlement marker spending<br>
+
 For 'S' and 'D': 
 * check the all the available LCL amount goes to the credit receiver normal outputs<br>
+
 For 'S':
 * check the available amount equals the loop amount in opret<br>
+
 For 'D':
 * check the available amount less than the loop amount in opret
 * disable unknown cc vouts.<br>
@@ -61,13 +69,15 @@ These rules are invoked by PoS code (not by the Marmara module validation code):
 * check cc opret is present in cc vout
 * check vout size = 1
 * check stake tx opret matches staking utxo opret<br>
+
 There are other stake tx checks by the PoS algorithm.
 
 ## Rules for Marmara coinbase tx validation:
 These rules for checking Marmara coinbase are invoked by the consensus code (not by the Marmara module validation code):
 * check cc opret is present in cc vout
 * check marmara coinbase funcid<br>
-There are other coinbase tx checks by the base consensus code.
+
+There are other coinbase tx checks by the basic consensus code.
  
 
 
