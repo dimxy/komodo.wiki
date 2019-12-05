@@ -4,7 +4,7 @@ This is a specification for rules enforced for Marmara cc transactions in Marmar
 Version: 0.1
 
 ## Rules for tx creating activated coins (funcid='A')
-* coins from normal inputs are allowed only for activated coins funding coins tx.<br>
+* coins from normal inputs are allowed only for transactions creating activated coins.<br>
 This kind of tx is funded from normal inputs, so we could only validate such txns when they are being spent. If such a tx is considered as invalid we cannot remove them from the chain and should always ignore them. To correctly calculate the amount of activated coin (ignoring possible invalid 'A' tx outputs) we will use both in the validation and rpc code a unified function IsMarmaraActivatedVout() that will check previous txns funding activated addresses and selecting only valid vouts.
 * coins from normal inputs are allowed only to the same cc vout pubkey (that is, Marmara coin activation is always only to self).
 
