@@ -1,12 +1,15 @@
 # Marmara Antara (CC) Module Validation Rules
 
 This is a specification for rules enforced for Marmara cc transactions in Marmara module validation code.<br>
-Version: 0.1
+Version: 0.1.1
+
+## What's new
+* specified how check 'Activation coin is always to self' is performed
 
 ## Rules for tx creating activated coins (funcid='A')
 * coins from normal inputs are allowed only for transactions creating activated coins.<br>
 This kind of tx is funded from normal inputs, so we could only validate such txns when they are being spent. If such a tx is considered as invalid we cannot remove them from the chain and should always ignore them. To correctly calculate the amount of activated coin (ignoring possible invalid 'A' tx outputs) we will use both in the validation and rpc code a unified function IsMarmaraActivatedVout() that will check previous txns funding activated addresses and selecting only valid vouts.
-* coins from normal inputs are allowed only to the same cc vout pubkey (that is, Marmara coin activation is always only to self).
+* coins from normal inputs are allowed only to the same cc vout pubkey (that is, Marmara coin activation is always only to self) - this rule actually checks that pubkey from the opret matches the activated vout plus normal inputs for this pubkey more than 0.
 
 ## Rules for locked-in-loop coins
 ### There are two kinds of request txns: 'Create Loop' tx (funcid='B') and 'Request Credit' tx (funcid='R')
