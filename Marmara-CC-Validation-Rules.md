@@ -48,6 +48,7 @@ Only for 'Transfer Credit' tx:
     - 1/N of the loop amount is taken from the new endorser activated address and goes to 1of2 loop address
     - 1/N fund is returned to the previous endorsers normal addresses
 * check createtxid in opret matches the createtxid in previous tx opret
+* check max endorsers in a loop (currently 64)
 * disable unknown cc vouts.
 
 ## Rules for successful settlement tx (funcid='S') or partial settlement tx (funcid='D')
