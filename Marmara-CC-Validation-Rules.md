@@ -1,10 +1,13 @@
 # Marmara Antara (CC) Module Validation Rules
 
 This is a specification for rules enforced for Marmara cc transactions in Marmara module validation code.<br>
-Version: 0.1.1
+Version: 0.1.2
 
-## What's new
+## What's new 
+<br>in 0.1.1:
 * specified how check 'Activation coin is always to self' is performed
+<br>in 0.1.2:
+* added check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)
 
 ## Rules for tx creating activated coins (funcid='A')
 * coins from normal inputs are allowed only for transactions creating activated coins.<br>
@@ -18,7 +21,8 @@ The checks for validity of txns of these kinds are:
 * check that the funcid matches issue/transfer tx kind ('B' -> 'I', 'R' -> 'T')
 * check 'Request credit for self' rule: check that the pubkey in the opret matches the pubkey in the normal vins
 * check issuer/endorser pubkey equals the pubkey in the tx opret (that is, the credit is issued by the pubkey which was requested in request tx)
-* check the baton presence
+* check the baton vin presence
+* check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)
 
 ### Rules for 'Issue Credit' (funcid='I') and 'Transfer Credit' (funcid='T') txns<br>
 
