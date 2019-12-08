@@ -4,9 +4,10 @@ This is a specification for rules enforced for Marmara cc transactions in Marmar
 Version: 0.1.2
 
 ## What's new 
-<br>in 0.1.1:
-* specified how check 'Activation coin is always to self' is performed
-<br>in 0.1.2:
+in 0.1.1:
+* specified how check 'Activation coin is always to self' is performed<br>
+
+in 0.1.2:
 * added check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)
 
 ## Rules for tx creating activated coins (funcid='A')
