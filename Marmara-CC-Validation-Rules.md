@@ -8,7 +8,8 @@ in 0.1.1:
 * specified how check 'Activation coin is always to self' is performed<br>
 
 in 0.1.2:
-* added check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)
+* added new check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)
+* added new check stake tx is not spent with marmara global pk<br>
 
 ## Rules for tx creating activated coins (funcid='A')
 * coins from normal inputs are allowed only for transactions creating activated coins.<br>
@@ -78,7 +79,8 @@ Staking utxo is an activated utxo that participated in PoS algorithm.<br>
 These rules are invoked by PoS code (not by the Marmara module validation code):
 * check cc opret is present in cc vout
 * check vout size = 1
-* check stake tx opret matches staking utxo opret<br>
+* check stake tx opret matches staking utxo opret
+* check stake tx is not spent with marmara global pk<br>
 
 There are other stake tx checks by the PoS algorithm.
 
