@@ -1,15 +1,19 @@
 # Marmara Antara (CC) Module Validation Rules
 
 This is a specification for rules enforced for Marmara cc transactions in Marmara module validation code.<br>
-Version: 0.1.2
+Doc Version: 0.1.3
 
 ## What's new 
-in 0.1.1:
-* specified how check 'Activation coin is always to self' is performed<br>
+in 0.1.3:
+* added issue tx check rule for settlement tx validation
 
 in 0.1.2:
 * added new check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)
 * added new check stake tx is not spent with marmara global pk<br>
+
+in 0.1.1:
+* specified how check 'Activation coin is always to self' is performed<br>
+
 
 ## Rules for tx creating activated coins (funcid='A')
 * coins from normal inputs are allowed only for transactions creating activated coins.<br>
