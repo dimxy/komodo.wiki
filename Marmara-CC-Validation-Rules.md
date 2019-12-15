@@ -59,16 +59,19 @@ Only for 'Transfer Credit' tx:
 
 ## Rules for successful settlement tx (funcid='S') or partial settlement tx (funcid='D')
 * check the current chain height > mature height
-* check the settlement marker spending<br>
+* check the settlement open/close marker (referring the issue tx) spending<br>
+* check the issue tx is valid
 
-For 'S' and 'D': 
-* check the all the available LCL amount goes to the credit receiver normal outputs<br>
+For funcids 'S' and 'D': 
+* check the all the available LCL amount goes to the credit holder normal outputs<br>
 
 For 'S':
 * check the available amount equals the loop amount in opret<br>
 
 For 'D':
 * check the available amount less than the loop amount in opret
+
+For both funcids:
 * disable unknown cc vouts.<br>
 
 NOTE: the baton remains unspent in the loop if a miner closes the loop!
