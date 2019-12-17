@@ -23,8 +23,11 @@
 [[An idea of Escrow cryptocondition contract to develop]]
 
 ***
+### Development problems and issues
 
 [[Various Komodo development issues]]
+
+[[Using GMP Library with int64_t]]
 
 ***
 
