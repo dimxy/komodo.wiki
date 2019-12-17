@@ -14,12 +14,13 @@ So when we are trying to pass always 8-byte int64_t to 4 bytes it is truncated.
 
 The problem continues when we use arithmetic GMP function which accept as a second param basic type 'long int' or 
 
-## Part I. Solution for set/get int64_t
+## Part I. Solution for set/get for int64_t and uint64_t values
 To be correct we cannot use mpz_set_si, mpz_get_si, and also mpz_set_ui and mpz_get_ui (the last two are for unsigned long int) with int64_t or uint64_t type because the `long int` type has variable length on different platforms.
-(Please note that there are some GMP library distribution which are fixed for use 'unsigned long long int' for particular mpz functions but this does not solve the problem completely)
-GMP library has special functions mpz_import and mpz_export which allow to load/unload integers of various types.
+(Please note that there are some GMP library distribution which are patched for use 'unsigned long long int' for particular mpz functions but this does not solve the problem completely.)
 
-There is an implementation of mpz_t set/get functions for int64_t type.
+The GMP library has special functions mpz_import and mpz_export which allow to load/unload integers of various types.
+
+This is an implementation of mpz_t set/get functions for int64_t and uint64_t types.
 ```
 void mpz_set_si64( mpz_t rop, int64_t op )
 {
@@ -28,7 +29,7 @@ void mpz_set_si64( mpz_t rop, int64_t op )
     mpz_import(rop, 1, 1, sizeof(op_abs), 0, 0, &op_abs);
 
     // NOTE: mpz_import does not understand signed values so we need to set the sign ourselves:
-    // as the GMP doc says:
+    // as the GMP library doc says:
     // https://gmplib.org/manual/Integer-Import-and-Export.html#Integer-Import-and-Export
     if (isneg)
     	mpz_neg(rop, rop);   
