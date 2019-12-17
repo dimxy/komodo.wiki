@@ -9,8 +9,9 @@ It was discovered that GMP `mpz_set_si(mpz, value)` function truncates the value
 
 The problem is in that that mpz_set_si has signature: 
 `__GMP_DECLSPEC void mpz_set_si (mpz_ptr, signed long int);`
-This `signed long int` has size of 8 bytes on Linux and 4 bytes on Windows ([https://en.cppreference.com/w/cpp/language/types](https://en.cppreference.com/w/cpp/language/types))
-So when we are trying to pass always 8-byte int64_t to 4 bytes it is truncated.
+
+This `signed long int` has the size of 8 bytes on Linux and 4 bytes on Windows ([https://en.cppreference.com/w/cpp/language/types](https://en.cppreference.com/w/cpp/language/types))
+So when we are trying to pass always 8-byte `int64_t` value to 4 bytes `long int` parameter on Windows the value is truncated.
 
 The problem continues when we use arithmetic GMP function which accept as a second param basic type 'long int' or 
 
