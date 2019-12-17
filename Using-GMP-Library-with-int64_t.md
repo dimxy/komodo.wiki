@@ -63,7 +63,7 @@ uint64_t mpz_get_ui64( mpz_t op )
 ```
 This implementation is added to komodod source (see gmp_i64.h)
 
-## Part II. Do not use mpz_add_ui, mpz_sub_ui, mpz_mul_si, mpz_mul_ui etc functions with int64_t or uint64_t parameter
+## Part II. Do not use functions like mpz_add_ui, mpz_sub_ui, mpz_mul_si, mpz_mul_ui, mpz_cmp_si etc with int64_t or uint64_t parameter (value will be truncated on Windows)
 
 Please also be careful when using GMP arithmetic functions which accept base types as the second operand because of the same truncation problem.<br>
 For example, load a int64_t value first into an mpz_t variable instead of using int64_t value as a `unsigned long` parameter of mpz_add_ui.
