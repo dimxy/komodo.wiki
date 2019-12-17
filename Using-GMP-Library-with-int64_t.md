@@ -12,17 +12,60 @@ The problem is in that that mpz_set_si has signature:
 This `signed long int` has size of 8 bytes on Linux and 4 bytes on Windows ([https://en.cppreference.com/w/cpp/language/types](https://en.cppreference.com/w/cpp/language/types))
 So when we are trying to pass always 8-byte int64_t to 4 bytes it is truncated.
 
-## Solution
-To be correct we cannot use mpz_set_si, mpz_get_si, and also mpz_set_ui and mpz_get_ui (the last two are for unsigned long int) with int64_t or uint64_t type because the `long int` type has variable length on vaious platform.
+The problem continues when we use arithmetic GMP function which accept as a second param basic type 'long int' or 
+
+## Part I. Solution for set/get int64_t
+To be correct we cannot use mpz_set_si, mpz_get_si, and also mpz_set_ui and mpz_get_ui (the last two are for unsigned long int) with int64_t or uint64_t type because the `long int` type has variable length on different platforms.
+(Please note that there are some GMP library distribution which are fixed for use 'unsigned long long int' for particular mpz functions but this does not solve the problem completely)
 GMP library has special functions mpz_import and mpz_export which allow to load/unload integers of various types.
 
-There is an implementation of 
+There is an implementation of mpz_t set/get functions for int64_t type.
+```
+void mpz_set_si64( mpz_t rop, int64_t op )
+{
+    int isneg = op < 0 ? 1 : 0;
+    int64_t op_abs = op < 0 ? -op : op;
+    mpz_import(rop, 1, 1, sizeof(op_abs), 0, 0, &op_abs);
 
+    // NOTE: mpz_import does not understand signed values so we need to set the sign ourselves:
+    // as the GMP doc says:
+    // https://gmplib.org/manual/Integer-Import-and-Export.html#Integer-Import-and-Export
+    if (isneg)
+    	mpz_neg(rop, rop);   
+}
 
-## Warning
+int64_t mpz_get_si64( mpz_t op )
+{
+    uint64_t u, u_abs;
 
-Please also be careful when using GMP arithmetic functions which accept base types as the second operand because of the same problem.
-For example, load int64_t value into mpz_t variable instead using int64_t value as a mpz_add_ui parameter:
+    mpz_export(&u, NULL, 1, sizeof(u), 0, 0, op);
+    u_abs = u < 0 ? -u : u;
+    // NOTE: mpz_export treats values as unsigned so we need to analyze the sign ourselves:
+    if (mpz_sgn(op) < 0)
+	return -(int64_t)u_abs;
+    else
+        return (int64_t)u_abs;
+}
+
+void mpz_set_ui64( mpz_t rop, uint64_t op )
+{
+    mpz_import(rop, 1, 1, sizeof(op), 0, 0, &op);
+}
+
+uint64_t mpz_get_ui64( mpz_t op )
+{
+    uint64_t u;
+    mpz_export(&u, NULL, 1, sizeof(u), 0, 0, op);
+    return u;
+}
+```
+This implementation is added to komodod source (see gmp_i64.h)
+
+## Part II. Do not use mpz_add_ui, mpz_sub_ui, mpz_mul_si, mpz_mul_ui etc with int64_t
+
+Please also be careful when using GMP arithmetic functions which accept base types as the second operand because of the same truncation problem.<br>
+For example, load a int64_t value first into an mpz_t variable instead of using int64_t value as a `unsigned long` parameter of mpz_add_ui.
+
 Incorrect:
 ```
 mpz_t mpzValue;
@@ -42,7 +85,3 @@ int64_t int64Value = 0x100000000000000000LL;
 mpz_set_si64(mpzValue2, int64value);
 mpz_add(mpzValue1, mpzValue1, mpzValue2);  
 ```
-
-
-
- 
