@@ -218,3 +218,12 @@ ContextualCheckBlock failed ht.352
 This is because blocktime is too low (< 180) and received prices data alogorithm calculates incorrect timimg value
 Use blocktime >= 180 sec
 
+### Mingw compiler aborts when building komodod for Windows
+When cross-compiling komodod for Windows on Debian I got mingw ldd failed with a message:
+```bFD (GNU Binutils) 2.28 assertion fail ../../../upstream/bfd/cofflink.c:265```
+
+**Solution:**
+* Use Ubuntu OS
+* Upgrade mingw compiler:
+`sudo update-alternatives --config x86_64-w64-mingw32-gcc` (select POSIX option)
+`sudo update-alternatives --config x86_64-w64-mingw32-g++` (select POSIX option)
