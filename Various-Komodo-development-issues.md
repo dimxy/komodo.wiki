@@ -189,10 +189,13 @@ unsolved yet.
 First I thought it was because not utxos in some segids, but for this case there are 1 utxo in all segids
 
 ### atof problem
-In cc modules we use a statement to convert string coins to satoshis, similar to this:
+In cc modules we use a statement to convert string coins to satoshis, similar to this:<br>
+```
 int64_t  amount = atof((char *)params[1].get_str().c_str()) * COIN + 0.00000000499999;
-for coin value '2.22226666' it gives '222226665'
-I suggest switching to use AmountFromValue or ParseFixedPoint function (the first one throws exception, the second returns bool. The functions check satoshi accuracy, for example, treat 2.222266666666 as incorrect amount, so we should check bool result or the value could be uninitialized
+``
+For the coin value of '2.22226666' it returns '222226665' which might be a problem if some function expects the exact value.
+
+I suggest switching to use AmountFromValue or ParseFixedPoint function (the first one throws exception, the second returns bool. The functions check satoshi accuracy, for example, treat 2.222266666666 as incorrect amount, so we should check bool result or the value could be uninitialized.
 
 ### libnspv never restores connection to reloaded spv nodes
 Seems connection to a reloaded node could be restored from that node side - if it reconnects to nspv.exe node
