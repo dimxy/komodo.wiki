@@ -218,8 +218,11 @@ ContextualCheckBlock failed ht.352
 This is because blocktime is too low (< 180) and received prices data alogorithm calculates incorrect timimg value
 Use blocktime >= 180 sec
 
+### Cross compile komodod for Windows cannot find libcc.dll
+To force rebuild libcc.dll remove src/cc/customcc.so library
+
 ### Mingw compiler aborts when building komodod for Windows
-When cross-compiling komodod for Windows on Debian I got mingw ldd failed with a message:<br>
+When cross-compiling komodod for Windows with `build-win.sh` on Debian I got mingw ldd failed with a message:<br>
 ```bFD (GNU Binutils) 2.28 assertion fail ../../../upstream/bfd/cofflink.c:265```
 
 **Solution:**
