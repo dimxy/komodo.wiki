@@ -198,3 +198,13 @@ I suggest switching to use AmountFromValue or ParseFixedPoint function (the firs
 Seems connection to a reloaded node could be restored from that node side - if it reconnects to nspv.exe node
 If run libnspv as a library (run inside some GUI app) which does not advertises its ip-address, the reloaded node does not know where to connect.
 Seems we need to implement polling in the GUI, or even better: in each call check if no nodes then rediscover peers 
+
+### When Prices DTO running 'ERROR: CheckTransaction(): invalid script data for coinbase time lock' appears
+Errors in console or debug.log
+```
+ERROR: CheckTransaction(): invalid script data for coinbase time lock
+ContextualCheckBlock failed ht.352
+```
+This is because blocktime is too low (< 180) and received prices data alogorithm calculates incorrect timimg value
+Use blocktime >= 180 sec
+
