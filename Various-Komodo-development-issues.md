@@ -1,12 +1,15 @@
 
 
 ### Errors 'tx inputs not found' on komodod start:
+Error in console or debug log:
+```
 tx inputs not found tx=982ca8a3fea28d2c19f145ff7796450df4ffabb6faa95ab2d29d6dd9ec7f14a4 prev=a8e6f4673a760c558bec610c68ebde4368fc21a579ca221ec4a92548a24c1607
 ERROR: AcceptToMemoryPool: tx inputs not found
 tx inputs not found tx=1681b0f9c04ad1850c09676131559ba5d6519ae4b5757c90decc3ed11e5eed8c prev=cbf952effe5335db952092976dcffba69d571ba44cc5561aeaee541bc4083810
 ERROR: AcceptToMemoryPool: tx inputs not found
 ...
-'prev' is the coinbase tx. The research showed that its block (which hash was not output in gettransactions rpc but it was present in the wtx object) was not in the chain. Seems I sent the tx like 982ca8a3fea28d2c19f145ff7796450df4ffabb6faa95ab2d29d6dd9ec7f14a4 and it was saved in the wallet. But later the chain was reorged and its block was disconnected.
+```
+The 'prev' is the coinbase tx. A research showed that its block (which hash was not output in gettransactions rpc but it was present in the wtx object) was not in the chain. Seems once I sent a tx like 982ca8a3fea28d2c19f145ff7796450df4ffabb6faa95ab2d29d6dd9ec7f14a4 and it was saved in the wallet. But later the chain was reorged and its block was disconnected.
 On start komodod tried to add the wallet txns to the chain mempool and received that error.
 
 ### Error 'Coinbase pays too much' when node starts to resync (at height=1)
@@ -20,10 +23,12 @@ So my komodod had several outdated notary pubkeys, therefore it could not valida
 
 ### Sometimes CPubKey::IsFullyValid() does not detect bad pubkey (correction: pubkey2pk did not check the source array length).
 For example tokentransfer rpc has the call to IsFullyValid(). Once it returned true for pubkey with removed last nibble digit (after '59E' removed '2'):
+```
 ./komodo-cli -ac_name=DIMXY11 tokentransfer 9c2775cd8c7302d79b0664adc26e709db59b74683f3d964ca40ff572b9da9604 02850be3666b776f745d5ea420a8f08984300ebf898c6719ed012420663b4659e 66
 {
   "result": "success",
   "hex": "0400008085202f8902127d77543ac1f4ae1618a385cb9da76e61da68c3522c683d4ab4091a9cf86457000000004847304402203501fb7a518bbccffcc6f68b8f6eca5d6b52aa8a0f3f262db4c5896ec03c2c4202206c849f25ada57efd63403f42b307ba6f6381f2f6e9b78cc641ad0dfb60cda78e01ffffffff0496dab972f50fa44c963d3f68749bb59d706ec2ad64069bd702738ccd75279c010000007b4c79a276a072a26ba067a5658021035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db8140f3100b478b1e6371ec0f1215c59d52eea3758b68f04459c251deb10ccf9f3c827c65bc05cb9d89ffb6f1b0dc5b6443b414acdc26740a30f894d0616cd32f47b8a100af038001f2a10001ffffffff044200000000000000302ea22c8020c8b3f3d643228289e7c1dd772e43a640ff2e2837152e520620cc4186c78fd9b98103120c008203000401ccc819000000000000302ea22c80206befaca20275e1c8880ad164a673ee6a024758b6bb78e044f7a2f70839e1f6318103120c008203000401cccc3c0000000000002321035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874dbac0000000000000000476a45f2749c2775cd8c7302d79b0664adc26e709db59b74683f3d964ca40ff572b9da9604012102850be3666b776f745d5ea420a8f08984300ebf898c6719ed012420663b46594b000000005b0000000000000000000000000000"
+```
 But the other call returned 'invalid pubkey' for the same params. Strange!
 Suggestion: use check for pubkey length=33 instead (or in addition to it)
 
@@ -66,13 +71,15 @@ On Windows GMP mpz_get_si returned a truncated value (after setting 64bit value 
 On Linux it worked okay.
 The problem was with this GMP repo we use to build komodo https://github.com/joshuayabut/libgmp (seems it is unofficial):
 it uses this signature:
+```
 void mpz_set_si (mpz_ptr dest, signed long int val);
+```
 This 'signed long int' type has different sizes of linux (8 bytes) and windows 64bit (4 bytes) platforms (https://en.cppreference.com/w/cpp/language/types)
 We developer a patch for this issue which uses internaly mpz_set_ui which uses 'unsigned long long int', it is always 8 byte size.
 Interesting, that in official doc mpz_set_ui still uses 8/4 byte 'unsigned long int', so our patch would not work if we change the repo to official GMP repo.
 Seems it is better to use this solution:
-On forums it is suggested to use basic mpz_import /export functions to make custom types mpz_set/get
-https://stackoverflow.com/questions/6598265/convert-uint64-to-gmp-mpir-number
+On forums it is suggested to use basic mpz_import and mpz_export functions to make custom types mpz_set/get
+https://stackoverflow.com/questions/6598265/convert-uint64-to-gmp-mpir-number (note 
 
 See more info here:
 [[Using GMP Library with int64_t]]
