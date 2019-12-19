@@ -82,7 +82,7 @@ For 'D':
 For both funcids:
 * disable unknown cc vouts.<br>
 
-NOTE: the baton remains unspent in the loop if a miner closes the loop!
+NOTE: the baton remains unspent in the loop on the holder because now any miner might close the loop (now there is an additional OPENCLOSE marker which is spent)!
 
 ## Rules for Marmara stake tx validation:
 Stake tx is the last tx of a PoS block that spends staling utxo to self.<br>
