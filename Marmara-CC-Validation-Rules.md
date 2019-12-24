@@ -1,9 +1,14 @@
 # Marmara Antara (CC) Module Validation Rules
 
 This is a specification for rules enforced for Marmara cc transactions in Marmara module validation code.<br>
-Doc Version: 0.1.4
+Doc Version: 0.1.5
 
 ## What's new 
+in 0.1.5
+* rule added: for issue/transfer tx disable spending activated coins with global pk
+* rule added: for issue/transfer tx, for previous lcl vouts compare opret pubkeys with the validated tx pubkeys
+* rules added: disable creation of tx with funcids 'A','K' and 'C' (this is special kinds of tx)
+
 in 0.1.4
 * removed rule 'coins from normal inputs are allowed only to the same cc vout pubkey'
 * changed rule: 'check the <del>available</del> _settled_ amount _more or_ equal the loop amount in opret'
@@ -46,7 +51,7 @@ For both tx kinds check:
 * check that cc opret is parseable
 * check mature height in create tx is more than current height 
 * check receiver pk != issuer pk (cannot issue credit to self)
-* check the pubkey in opret matches endorser/issuer pubkey in cc vout
+* check the pubkey in opret matches endorser/issuer pubkey in cc vout (cc vout is reconstructible with the pubkey)
 * check new issuer/endorser activated amount equals amount in endorser/issuer cc vout
 * check the baton spending
 * disable spending the settlement marker<br>
@@ -62,6 +67,11 @@ Only for 'Transfer Credit' tx:
     - 1/N fund is returned to the previous endorsers normal addresses
 * check createtxid in opret matches the createtxid in previous tx opret
 * check max endorsers in a loop (currently 64)
+
+For both tx types:
+* for activated coins vins - disable spending with marmara global pk
+* for locked-in-loop vins - get the previous txns, collect their opret pubkeys and compare with the pubkeys in the validated tx vouts (except the latest pubkey)
+* disable unknown cc vins
 * disable unknown cc vouts.
 
 ## Rules for successful settlement tx (funcid='S') or partial settlement tx (funcid='D')
@@ -83,6 +93,9 @@ For both funcids:
 * disable unknown cc vouts.<br>
 
 NOTE: the baton remains unspent in the loop on the holder because now any miner might close the loop (now there is an additional OPENCLOSE marker which is spent)!
+
+## Rules for tx with 'C' (coinbase), 'A' (activated coins) and 'K' (lcl coins) funcids:
+* disable tx with these funcids (this is allowed only in miner code bypassing these cc validation rules)
 
 ## Rules for Marmara stake tx validation:
 A 'stake tx' is the last tx of a PoS block that spends staking utxo to self.<br>
