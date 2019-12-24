@@ -70,7 +70,7 @@ Only for 'Transfer Credit' tx:
 
 For both tx types:
 * for activated coins vins - disable spending with marmara global pk
-* for locked-in-loop vins - get the previous txns, collect their opret pubkeys and compare with the pubkeys in the validated tx vouts (except the latest pubkey)
+* for locked-in-loop vins - get the previous txns, collect their opret pubkeys and compare with the pubkeys in the validated tx vouts (except the latest pubkey). For 'I' previous pks should be empty
 * disable unknown cc vins
 * disable unknown cc vouts.
 
