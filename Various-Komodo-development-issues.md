@@ -230,3 +230,11 @@ When cross-compiling komodod for Windows with `build-win.sh` on Debian I got min
 * Upgrade mingw compiler:<br>
 `sudo update-alternatives --config x86_64-w64-mingw32-gcc` (select POSIX option)<br>
 `sudo update-alternatives --config x86_64-w64-mingw32-g++` (select POSIX option)<br>
+
+### Valid Transaction seems lost in the chain
+In PoS + PoW two-node chain I sent a valid marmaraissue tx.
+first getrawtransaction showed the tx was in mempool (no confirmation)
+then getrawtransaction showed 'no information about tx'
+eventually the tx appeared in the chain.
+Seems the reason for this was the chain reorganization due to both mining nodes
+
