@@ -1,9 +1,11 @@
 # Marmara Antara (CC) Module Validation Rules
 
 This is a specification for rules enforced for Marmara cc transactions in Marmara module validation code.<br>
-Doc Version: 0.1.5
+Doc Version: 0.2.0
 
 ## What's new 
+in 0.2.0
+many updates in validation
 in 0.1.5
 * rule added: for issue/transfer tx disable spending activated coins with global pk
 * rule added: for issue/transfer tx, for previous lcl vouts compare opret pubkeys with the validated tx pubkeys
@@ -22,7 +24,7 @@ in 0.1.2:
 
 in 0.1.1:
 * specified how check 'Activation coin is always to self' is performed<br>
-
+---
 
 ## Rules for tx creating activated coins (funcid='A')
 * coins from normal inputs are allowed only for transactions creating activated coins.<br>
@@ -36,7 +38,7 @@ The checks for validity of txns of these kinds are:
 * check 'Request credit for self' rule: check that the pubkey in the opret matches the pubkey in the normal vins
 * check issuer/endorser pubkey equals the pubkey in the tx opret (that is, the credit is issued by the pubkey which was requested in request tx)
 * check the baton vin presence
-* check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)
+* check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)<br>
 
 ### Rules for 'Issue Credit' (funcid='I') and 'Transfer Credit' (funcid='T') txns<br>
 
@@ -66,13 +68,14 @@ Only for 'Transfer Credit' tx:
     - 1/N of the loop amount is taken from the new endorser activated address and goes to 1of2 loop address
     - 1/N fund is returned to the previous endorsers normal addresses
 * check createtxid in opret matches the createtxid in previous tx opret
-* check max endorsers in a loop (currently 64)
+* check max endorsers in a loop (currently 64)<br>
 
 For both tx types:
 * for activated coins vins - disable spending with marmara global pk
 * for locked-in-loop vins - get the previous txns, collect their opret pubkeys and compare with the pubkeys in the validated tx vouts (except the latest pubkey). For 'I' previous pks should be empty
 * disable unknown cc vins
-* disable unknown cc vouts.
+* identify all cc vouts and check fixed cc balance (including markers)
+* check for loop createtxid for LCL vouts
 
 ## Rules for successful settlement tx (funcid='S') or partial settlement tx (funcid='D')
 * check the current chain height > mature height
@@ -90,12 +93,13 @@ For 'D':
 * check the settled amount less than the loop amount in opret
 
 For both funcids:
-* disable unknown cc vouts.<br>
+* disable unknown cc vouts (actually no cc vouts allowed for settlement tx except cc change).<br>
+* check for loop createtxid for LCL vouts<br>
 
 NOTE: the baton remains unspent in the loop on the holder because now any miner might close the loop (now there is an additional OPENCLOSE marker which is spent)!
 
 ## Rules for tx with 'C' (coinbase), 'A' (activated coins) and 'K' (lcl coins) funcids:
-* disable tx with these funcids (this is allowed only in miner code bypassing these cc validation rules)
+* check such vouts are spent only to self (with possible aggregation when several utxo spent to one utxo)
 
 ## Rules for Marmara stake tx validation:
 A 'stake tx' is the last tx of a PoS block that spends staking utxo to self.<br>
@@ -104,14 +108,18 @@ These rules are invoked by komodod PoS code (not by the Marmara module validatio
 * check cc opret is present in cc vout
 * check vout size = 1
 * check stake tx opret matches staking utxo opret
-* check stake tx is not spent with marmara global pk<br>
+* check stake tx is not spent with marmara global pk
+* check stake multiplier is correct for funcid
+* check for activated 3x multiplier == 3 if loop is not settled yet<br>
 
 There are other stake tx checks by the PoS algorithm.
 
 ## Rules for Marmara coinbase tx validation
 These rules for checking Marmara coinbase are invoked by the consensus code (not by the Marmara module validation code):
-* check cc opret is present in cc vout
-* check marmara coinbase funcid<br>
+* check cc opret is present in cc vout and could be decoded 
+* for even blocks check opret spent to the address of the stake tx vout
+* for even blocks check opret pk == stake tx pk
+* check marmara coinbase allowed funcids (checked when opret is decoded)<br>
 
 There are other coinbase tx checks by the basic consensus code.
  
