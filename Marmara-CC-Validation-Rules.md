@@ -79,8 +79,8 @@ For both tx types:
 
 ## Rules for successful settlement tx (funcid='S') or partial settlement tx (funcid='D')
 * check the current chain height > mature height
-* check the settlement open/close marker (referring the issue tx) spending<br>
-* check the issue tx is valid
+* check the settlement open/close marker (referring the issue tx) spending
+* check the issue tx is valid<br>
 
 For funcids 'S' and 'D': 
 * check the all the available LCL amount goes to the credit holder normal outputs<br>
@@ -93,7 +93,7 @@ For 'D':
 * check the settled amount less than the loop amount in opret
 
 For both funcids:
-* disable unknown cc vouts (actually no cc vouts allowed for settlement tx except cc change).<br>
+* disable unknown cc vouts (actually no cc vouts allowed for settlement tx except cc change) - check the cc change
 * check for loop createtxid for LCL vouts<br>
 
 NOTE: the baton remains unspent in the loop on the holder because now any miner might close the loop (now there is an additional OPENCLOSE marker which is spent)!
