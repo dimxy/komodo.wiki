@@ -4,7 +4,7 @@ This is a specification for rules enforced for Marmara cc transactions in Marmar
 Doc Version: 0.2.0
 
 ## What's new 
-in 0.2.0
+in 0.2.0<br>
 many updates in validation<br>
 
 in 0.1.5
