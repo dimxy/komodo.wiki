@@ -93,8 +93,8 @@ For 'D':
 * check the settled amount less than the loop amount in opret
 
 For both funcids:
-* disable unknown cc vouts (actually no cc vouts allowed for settlement tx except cc change) - check the cc change
-* check for loop createtxid for LCL vouts<br>
+* disable unknown cc vouts. Actually no cc vouts allowed for settlement tx. The if amount on the loop is more than the amount in the opret cc change is not created as it is unclear where to send it. All avalabale amount will go to the holder (other validation rules and IsMaramaraLockedAmount should prevent adding and using strange amounts in the loop)
+* check for loop createtxid for LCL vouts to prevent spending other loop vouts<br>
 
 NOTE: the baton remains unspent in the loop on the holder because now any miner might close the loop (now there is an additional OPENCLOSE marker which is spent)!
 
