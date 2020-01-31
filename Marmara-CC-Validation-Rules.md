@@ -5,18 +5,19 @@ Doc Version: 0.2.0
 
 ## What's new 
 in 0.2.0
-many updates in validation
+many updates in validation<br>
+
 in 0.1.5
 * rule added: for issue/transfer tx disable spending activated coins with global pk
 * rule added: for issue/transfer tx, for previous lcl vouts compare opret pubkeys with the validated tx pubkeys
-* rules added: disable creation of tx with funcids 'A','K' and 'C' (this is special kinds of tx)
+* rules added: disable creation of tx with funcids 'A','K' and 'C' (this is special kinds of tx)<br>
 
 in 0.1.4
 * removed rule 'coins from normal inputs are allowed only to the same cc vout pubkey'
-* changed rule: 'check the <del>available</del> _settled_ amount _more or_ equal the loop amount in opret'
+* changed rule: 'check the <del>available</del> _settled_ amount _more or_ equal the loop amount in opret'<br>
 
 in 0.1.3:
-* added issue tx check rule for settlement tx validation
+* added issue tx check rule for settlement tx validation<br>
 
 in 0.1.2:
 * added new check that the tx referred by the baton is a cc tx (to prevent fake issue or transfer txns)
