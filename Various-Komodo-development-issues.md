@@ -253,10 +253,12 @@ Seems this error appears when the node is replicated on bad network and a PoS bl
 ### Staked Marmara chain stalled after being not active
 the configuration: 2 PoS and 1 PoW nodes.
 Once after start all the nodes repeatedly were mining at the same height and no advancing.
-there were errors in all debug.logs: 
+
+There were errors in all the debug.logs: 
 ```
 2020-02-08 09:15:58 ERROR: ConnectBlock: ac_staked chain failed slow komodo_checkPOW
 2020-02-08 09:16:01 komodostaking ERROR: [MCLT0:292] bnhash=0cb32256f1f68a25ace79cd5a49bbfea > bnTarget=0071a000000000000000000000000000 ht.292 PoW diff violation PoSperc.76 vs goalperc.75
 ```
 I called `setgenerate false` on all the nodes then called `setgenerate true` with 0 or 2 (appropriately) and the chain resumed.
-Something bad with bnTarget happened seems
+Something bad with bnTarget happened seems.
+Maybe it is bad to start chains with -gen and better to call setgenerate from komodod-cli.
