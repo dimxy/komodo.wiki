@@ -77,7 +77,7 @@ name | type | description | example
 "symbol" | optional, string | symbol name which value is retrieved | `"symbol":"USD_BTC"`
 "valuepath" | optional, string | json pointer to value | `"valuepath":"/BTC/price"`
 "averagepaths" | optional, array of strings | list of json pointers to values. If present, the average value is calculated. In position of array index in the json pointer it could be '*' which means to use all the array elements | `"averagepaths":["/prices/*/bid", /prices/*/ask"]`
-"customdata" | optional, string | arbitrary data passed to custom lib function | `"customlib":"/price"` 
+"customdata" | optional, string | arbitrary data passed to custom lib function | `"customdata":"/price"` 
 
 Notes:
 * "results" must be array of objects if "substitutes" parameter is NOT used (otherwise it should be only the object, not an array)
