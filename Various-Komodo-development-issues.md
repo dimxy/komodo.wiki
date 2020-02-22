@@ -261,7 +261,7 @@ There were errors in all the debug.logs:
 ```
 I called `setgenerate false` on all the nodes then called `setgenerate true` with 0 or 2 (appropriately) and the chain resumed.
 Something bad with bnTarget happened seems.
-Maybe it is bad to start chains with -gen and better to call setgenerate from komodod-cli.
+Maybe it is bad to start nodes with -gen option set and better to call setgenerate from komodod-cli.
 
 ### Error cannot find header file db_cxx.h when building komodod for windows with build-win.sh
 The error cleared after `make clean`.
