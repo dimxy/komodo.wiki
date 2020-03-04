@@ -265,5 +265,5 @@ Maybe it is bad to start nodes with -gen option set and better to call setgenera
 
 ### Error cannot find header file db_cxx.h when building komodod for windows with build-win.sh
 The error cleared after `make clean` and `cd src/cryptoconditions; make clean`.
-Update: sometimes after I built komodod for target linux platform (on the same Ubuntu box) `make clean` ends with error that it could not remove libdb_ccx. Repeating make clean and make clean in cryptocondition do not clear this error. If try to build the build also finishes with a error. But after this build, make clean already cleans well, with no errors.
+Update: sometimes after I built komodod for target linux platform (on the same Ubuntu box) `make clean` ends with error that it could not remove libdb_ccx. Repeating make clean and make clean in cryptocondition do not clear this error. If try to build the build also finishes with an error. But after this build, make clean already cleans well, with no errors.
 
