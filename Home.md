@@ -49,3 +49,5 @@
 
 [['Kogs' game rpc specification]]
 
+[[ElectrumX server cc rpc support requirements]]
+
