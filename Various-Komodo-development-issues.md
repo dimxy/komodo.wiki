@@ -265,5 +265,10 @@ Maybe it is bad to start nodes with -gen option set and better to call setgenera
 
 ### Error cannot find header file db_cxx.h when building komodod for windows with build-win.sh
 The error cleared after `make clean` and `cd src/cryptoconditions; make clean`.
-Update: sometimes after I built komodod for target linux platform (on the same Ubuntu box) `make clean` ends with error that it could not remove libdb_ccx. Repeating make clean and make clean in cryptocondition do not clear this error. If try to build the build also finishes with an error. But after this build, make clean already cleans well, with no errors.
+Update: sometimes after I built komodod for target linux platform (on the same Ubuntu box) `make clean` ends with error that it could not remove libdb_ccx. Repeated make clean and make clean in cryptocondition do not clear this error. If try to build the build also ends with an error. But after this build, make clean already cleans it well, with no errors.
 
+### How to change default compile optimisation flag -O1 
+To disable hiding variables under debug, it is needed to turn off the compiler optimisation (change default -O1 to -O0 or -Og 
+The default flags are set by ./depends/hosts/*.mk in host_CFLAGS env vars
+The optimisation flags are also additionally set in ./src/Makefile.am for each library included into komodod
+  
