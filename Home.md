@@ -51,3 +51,5 @@
 
 [[ElectrumX server cc rpc support requirements]]
 
+[[Kogs cc validation rules]]
+
