@@ -17,7 +17,7 @@ Batons or gamefinished spend the previous initial game or slam data tx.
 Gamefinished tx also contains token vouts to return the deposited containers to the owners.
 
 The performed checks are:
-* Load the previous initial game or slam data object, the loading function checks the the previous object is valid
+* Load the previous initial game or slam data object, the loading function checks that the previous object is valid
 * Load the previous game object and check the fixed baton amount value (TODO: combine with the previous check).
 * Call baton creation function to create a test baton or gamefinished object and compare it with the validated object
 
@@ -31,7 +31,7 @@ Only for baton:
 ### Validation rules for adding or removing kogs to containers
 Adding or removing kogs to containers are needed for organising user's kogs
 The checks are:
-* load the referred container (loading function also checks the container validity)
+* load the referred container (the loading function also checks the container validity)
 * check the container is still on the owner pubkey (not deposited)
 
 Checks only for the adding kogs operation code:
@@ -47,10 +47,42 @@ Checks only for removing kogs operation code:
 Containers are sent to a game to allow to make the kogs stack and begin slams.
 The checks are:
 
-* load the referred game (loading function also checks the game object validity)
-* check the game is not started or finished (that is no batons yet or gamefinished is already created)
+* load the referred game (the loading function also checks the game object validity)
+* check the game is not started or finished (that is, no batons yet or gamefinished objects are already created)
 
-Only for depositing containers to a game:
-* 
+Only for operation code of depositing containers to a game:
+* check that there no spending with the global pk
+* for all the being sent containers get their owner pks and check if each owner pk has not already sent a container to this game
+* get the game config and check for each container its kog size matches the param in the config
+
+Only for operation code of claiming containers from a game:
+* check all cc vins are valid 1of2 addresses corresponding to the gameid
+* check each container is sent back to its owner
+* TODO: maybe add a check that each cc vin must match the container vouts (to prevent sending containers to unknown vouts to destroy them, however the tokens validation code would guarantee that no token satoshi is ever lost so this is not possible)
  
-   
+### Validation of slam data tx
+The checks are:
+* load the spent baton (the loading function checks the baton validity)
+* load the game object (the loading function checks the game object validity - TODO: describe how?)
+* load the playerid (the loading function checks the baton validity)
+* check that slam data creator pubkey matches the playerid creator pubkey 
+* check that arm-height and arm-strength are in the acceptable intervals
+* check that there is no spendings with the global pk in the tx
+
+### Validation of stop advertising tx
+The checks are:
+* for the first cc vin load the initial advertising object (the loading function also checks the advertising object validity)
+* check the the validated tx creator has normal vins signed with the pubkey that also signed the source advertising object (to prevent unauthorised spending from the global address where the advertising marker is located) 
+* check that playerid in the source ad object matches the playerid in the current tx 
+* check that no other cc vins exist that spend with the global pk 
+
+### Common checks in the loading function
+Common checks for NFT txns:
+* check the opreturn and parse it into C++ kogs object 
+* find the cc vouts and check if any of them match the tokens in the opreturn
+* check that the total token amount == 1 sat
+* for creation tx check that there are normal vin signed with the creator pubkey stored in the token opreturn
+
+Common check for non-NFT txns:
+* check the opreturn and parse it into C++ kogs object
+* TODO: for creation tx check that there are normal vin signed with the creator pubkey stored in the opreturn
