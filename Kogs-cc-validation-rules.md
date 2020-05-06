@@ -87,4 +87,4 @@ Common checks for NFT txns:
 
 Common check for non-NFT txns:
 * check the opreturn and parse it into C++ kogs object
-* TODO: for creation tx check that there are normal vin signed with the creator pubkey stored in the opreturn
+* TODO: for the creation tx check that there is a normal vin signed with the creator pubkey stored in the opreturn
