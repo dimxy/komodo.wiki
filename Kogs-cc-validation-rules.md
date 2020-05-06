@@ -17,7 +17,7 @@ Batons or gamefinished spend the previous initial game or slam data tx.
 Gamefinished tx also contains token vouts to return the deposited containers to the owners.
 
 The performed checks are:
-* Load the previous initial game or slam data object, the loading function checks that the previous object is valid
+* Load the previous initial game or slam data object, the loading function checks that the previous object is valid (see loading function checks description below)
 * Load the previous game object and check the fixed baton amount value (TODO: combine with the previous check).
 * Call baton creation function to create a test baton or gamefinished object and compare it with the validated object
 * TODO: check in the baton creation function that the containers are sent into a game only with a validate 'deposit container' operation code (check this code in the opret when listing containers on a game), ignore the containers sent with a simple token transfer rpc
@@ -65,7 +65,7 @@ Only for operation code of claiming containers from a game:
 ### Validation of slam data tx
 The checks are:
 * load the spent baton (the loading function checks the baton validity)
-* load the game object (the loading function checks the game object validity - TODO: describe how?)
+* load the game object (the loading function checks the game object validity)
 * load the playerid (the loading function checks the baton validity)
 * check that slam data creator pubkey matches the playerid creator pubkey 
 * check that arm-height and arm-strength are in the acceptable intervals
