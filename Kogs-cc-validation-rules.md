@@ -40,6 +40,7 @@ The checks only for the adding kogs operation code:
 * TODO: maybe add check that sent kogs were on the container owner pubkey (to prevent sending other user kogs to the container)
 
 Checks only for removing kogs operation code:
+* TODO: check the tx has inputs signed with the container owner 
 * check that the all spent 1of2 addresses in the tx match the containerid
 * check that all the kogs are transferred to the their owners and there is the only destination pubkey (maybe simply check that kogs are sent to the container owner?)
 * the container owner pk matches the destination pubkey for the sent kogs
@@ -59,6 +60,7 @@ Only for operation code of depositing containers to a game:
 * TODO: when getting kogs on a container, check that the kogs are sent into a container only with a validate 'add kogs' operation code (check this code in the opret), ignore the kogs sent with a simple token transfer rpc 
 
 Only for operation code of claiming containers from a game:
+* TODO: check the tx has inputs signed with the container owner 
 * check all cc vins are valid 1of2 addresses corresponding to the gameid
 * check each container is sent back to its owner
 * TODO: maybe add a check that each cc vin must match the container vouts (to prevent sending containers to unknown vouts to destroy them, however the tokens validation code would guarantee that no token satoshi is ever lost so this is not possible)
