@@ -24,7 +24,7 @@ The performed checks are:
 
 Only for gamefinished:
 * check that all tx's 1of2 vin addresses match the gameid  
-* check that all container vouts are sent to the container's owner by checking the destination pubkeys  
+* check that all container and slammer vouts are sent to the their owner by checking the destination pubkeys  
 
 Only for baton:
 * check no spendings with global pubkey (to prevent spending from 1of2 addresses for batons)
@@ -54,6 +54,8 @@ The checks are:
 
 Only for operation code of depositing containers to a game:
 * check that there no spending with the global pk
+
+Removed these checks for adding as all this is checked too in the baton creation function:
 * for all the being sent containers get their owner pks and check if each owner pk has not already sent a container to this game
 * get the game config and check for each container its kog size matches the param in the config
 * TODO: check each owner is sending only one container and one slammer
@@ -62,8 +64,8 @@ Only for operation code of depositing containers to a game:
 Only for operation code of claiming containers from a game:
 * TODO: check the tx has inputs signed with the container owner 
 * check all cc vins are valid 1of2 addresses corresponding to the gameid
-* check each container is sent back to its owner
-* TODO: maybe add a check that each cc vin must match the container vouts (to prevent sending containers to unknown vouts to destroy them, however the tokens validation code would guarantee that no token satoshi is ever lost so this is not possible)
+* get owner pubkey for all the tokenid on the game address and for each token vout check each container and slammer is sent back to its owner
+* TODO: maybe add a check that each cc vin must match the container vouts (to prevent sending containers to unknown vouts to try to destroy them, however the tokens validation code would guarantee that no token satoshi is ever lost so this is not possible)
  
 ### Validation of slam data tx
 The checks are:
