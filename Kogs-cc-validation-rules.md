@@ -29,6 +29,17 @@ Only for gamefinished:
 Only for baton:
 * check no spendings with global pubkey (to prevent spending from 1of2 addresses for batons)
 
+Checks in the baton and gamefinished creation function:
+checks for batons (maybe we need them only for the first baton...):
+* check deposited container number == player number
+* check each container size == config
+* get playerid owners in each container and check owner size == playerid size
+(do we check playerid matches containerid creator pubkey?)
+(do we need to check that the set of playerids who deposited the containers match the set of playerids in the game?)
+* get deposited slammers and check their number == player number
+(we do not check slammer owner pubkeys yet. How to check them?) 
+
+
 ### Validation rules for adding or removing kogs to containers
 Operations of adding or removing kogs to containers are needed for organising user's kogs
 The checks are:
@@ -89,6 +100,7 @@ Common checks for NFT txns:
 * find the cc vouts and check if any of them match the tokens in the opreturn
 * check that the total token amount == 1 sat
 * for creation tx check that there are normal vin signed with the creator pubkey stored in the token opreturn
+* for kogs, slammers, packs it is checked that the syspk is the creator
 
 Common check for non-NFT txns:
 * check the opreturn and parse it into C++ kogs object
