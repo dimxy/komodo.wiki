@@ -98,12 +98,12 @@ The checks are:
 
 ### Common checks in the loading function
 Common checks for NFT txns:
-* check the opreturn and parse it into C++ kogs object 
+* check the opreturn and parse it into a C++ kogs object 
 * find the cc vouts and check if any of them match the tokens in the opreturn
 * check that the total token amount == 1 sat
 * for creation tx check that there are normal vin signed with the creator pubkey stored in the token opreturn
 * for kogs, slammers, packs it is checked that the syspk is the creator
 
 Common check for non-NFT txns:
-* check the opreturn and parse it into C++ kogs object
+* check the opreturn and parse it into a C++ kogs object
 * TODO: for the creation tx check that there is a normal vin signed with the creator pubkey stored in the opreturn
