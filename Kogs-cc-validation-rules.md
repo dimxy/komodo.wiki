@@ -24,10 +24,12 @@ The performed checks are:
 
 Only for gamefinished:
 * check that all tx's 1of2 vin addresses match the gameid  
-* check that all container and slammer vouts are sent to the their owners by checking the destination pubkeys  
+* check that all container and slammer vouts are sent to the their owners by checking the destination pubkeys 
+* calculation of the winner player id based on the flipped-kogs-by-player array 
 
 Only for baton:
 * check no spendings with global pubkey (to prevent spending from 1of2 addresses for batons)
+* calculation of the new stack state and flipped-kogs-by-player array based on the slam data and the previous stack state 
 
 Checks in the baton and gamefinished creation function:
 checks for batons (maybe we need them only for the first baton...):
