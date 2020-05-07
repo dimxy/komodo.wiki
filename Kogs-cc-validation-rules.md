@@ -68,7 +68,7 @@ The checks are:
 Only for operation code of depositing containers to a game:
 * check that there no spending with the global pk
 
-_Removed these checks for adding as all this is checked too in the baton creation function:_
+_Removed these checks for adding as all of them are checked in the baton creation function:_
 * _for all the being sent containers get their owner pks and check if each owner pk has not already sent a container to this game_
 * _get the game config and check for each container its kog size matches the param in the config_
 * _TODO: check each owner is sending only one container and one slammer_
