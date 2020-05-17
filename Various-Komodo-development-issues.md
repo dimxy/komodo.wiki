@@ -333,5 +333,5 @@ After mining on, one of those four txns continued to stay in mempool:
 ```
 The tx was not in the chain (so it was not the issue when a cc tx could be both in a block and mempool as a result of the failed late block mining)
 If try to resend it, got '-25 missing inputs' error.
-It turned out that another tx (db24da14c05cb3f37d1f383e6cb1325a44d1d142438ef24f544506578e8f20cc) that had been created a day before, on another node, was able to spend an input of 'd5b5' tx, from which '3c06' tx depended on, too.
+It turned out that another tx (db24da14c05cb3f37d1f383e6cb1325a44d1d142438ef24f544506578e8f20cc) that had been created a day before, on another node, was able to spend an input of 'd5b5' tx (seems it was in the wallet and was sent on the node startup), from which '3c06' tx depended on, too.
 Could it be a problem, resulting in cc validation code to behave differently on two nodes (if we allow to refer txns in the mempool), thus creating forks?  
