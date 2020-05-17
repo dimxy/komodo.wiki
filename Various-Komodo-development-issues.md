@@ -271,4 +271,67 @@ Update: sometimes after I built komodod for target linux platform (on the same U
 To disable hiding variables under debug, it is needed to turn off the compiler optimisation (change default -O1 to -O0 or -Og 
 The default flags are set by ./depends/hosts/*.mk in host_CFLAGS env vars
 The optimisation flags are also additionally set in ./src/Makefile.am for each library included into komodod
-  
+(but now receive an error after komodod start '_nDecemberHardfork not found') 
+
+### mempool issue
+I sent two tokencreate and tokentransfer (enabled for use mempool tx), with mining turned off
+Mempool was:
+```
+./komodo-cli -ac_name=DIMXY14 getrawmempool true
+{
+  "3c8ac39975b5d85886a171add1e4f922929fc77614ac359c6ae4b1372ae0c812": {
+    "size": 353,
+    "fee": 0.00010000,
+    "time": 1589628739,
+    "height": 627,
+    "startingpriority": 0,
+    "currentpriority": 0,
+    "depends": [
+    ]
+  },
+  "d5b58ff8cf99541848d5e368580aeaf05b545538dbf30072695ef5ad11b5d341": {
+    "size": 352,
+    "fee": 0.00010000,
+    "time": 1589628652,
+    "height": 627,
+    "startingpriority": 0,
+    "currentpriority": 0,
+    "depends": [
+    ]
+  },
+  "3c067f73487e6723ea80d94a8e71fc6345db3bbe74ba8c49e25578abf6d88448": {
+    "size": 546,
+    "fee": 0.00010000,
+    "time": 1589628716,
+    "height": 627,
+    "startingpriority": 1281.138790035587,
+    "currentpriority": 1281.138790035587,
+    "depends": [
+      "d5b58ff8cf99541848d5e368580aeaf05b545538dbf30072695ef5ad11b5d341"
+    ]
+  },
+  "66eee08e49ce7b8926d30a9f0540070d15e4a2eca1575822174e9d53ae6a1a97": {
+    "size": 546,
+    "fee": 0.00010000,
+    "time": 1589628787,
+    "height": 627,
+    "startingpriority": 45978.64768683274,
+    "currentpriority": 45978.64768683274,
+    "depends": [
+      "3c8ac39975b5d85886a171add1e4f922929fc77614ac359c6ae4b1372ae0c812"
+    ]
+  }
+}
+```
+
+After mining on, one of those four txns continued to stay in mempool:
+```
+./komodo-cli -ac_name=DIMXY14 getrawmempool 
+[
+  "3c067f73487e6723ea80d94a8e71fc6345db3bbe74ba8c49e25578abf6d88448"
+]
+```
+The tx was not in the chain (so it was not the issue when a cc tx could be both in a block and mempool as a result of the failed late block mining)
+If try to resend it, got '-25 missing inputs' error.
+It turned out that another tx (db24da14c05cb3f37d1f383e6cb1325a44d1d142438ef24f544506578e8f20cc) that had been created a day before, on another node, was able to spend an input of 'd5b5' tx, from which '3c06' tx depended on, too.
+Could it be a problem, resulting in cc validation code to behave differently on two nodes (if we allow to refer txns in the mempool), thus creating forks?  
