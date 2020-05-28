@@ -208,9 +208,10 @@ For the coin value of '2.22226666' it returns '222226665' which might be a probl
 I suggest switching to use AmountFromValue or ParseFixedPoint function (the first one throws exception, the second returns bool. The functions check satoshi accuracy, for example, treat 2.222266666666 as incorrect amount, so we should check bool result or the value could be uninitialized.
 
 ### libnspv never restores connection to restarted spv nodes
-Seems connection to a restarted node could be restored from a restarted komodod spv node side (if it reconnects to nspv.exe client - even so?).
-If libnspv is run as a library (run inside some GUI app) which does not advertises its ip-address, the restarted node does not know where to connect.
-Seems we need to implement polling in the GUI, or even better: in each call check if no nodes then rediscover peers 
+Seems connection to a restarted node could be restored from a restarted komodod spv node side. 
+If nspv.exe connected it shuts down its event loop if no more server nodes connected.
+If libnspv is run as a library (inside some GUI app) it does not advertise its ip-address, so the restarted node does not know where to connect.
+Seems we need to implement polling in the GUI, or even better: in each call check if no nodes then rediscover peers. 
 
 ### When Prices DTO running 'ERROR: CheckTransaction(): invalid script data for coinbase time lock' appears
 Errors in console or debug.log
