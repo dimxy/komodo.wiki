@@ -345,3 +345,17 @@ Here is the other node mempool state, before mining:
 ]
 ```
 Could this case some time create a problem, resulting in cc validation code behaving differently on two nodes (if we allow to refer txns in the mempool), thus creating forks?  
+
+### CCPubKey hung in libnspv 
+Called in libnspv from FinalizeCCtx sometime hung on cc_conditionBinary.
+Could not exactly remember what was the reason
+Later a fix was added into cryptocondition.c, probably it fixed that issue:
+```
+ConditionTypes_t asnSubtypes(uint32_t mask) {
+    ConditionTypes_t types;
+    memset(&types, '\0', sizeof(types));
+    uint8_t buf[4] = {0,0,0,0};
+    int maxId = 0;
+```
+
+
