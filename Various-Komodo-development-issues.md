@@ -353,7 +353,7 @@ Later a fix was added into cryptocondition.c, probably it fixed that issue:
 ```
 ConditionTypes_t asnSubtypes(uint32_t mask) {
     ConditionTypes_t types;
-    memset(&types, '\0', sizeof(types));
+    memset(&types, '\0', sizeof(types));  // the fix added this line
     uint8_t buf[4] = {0,0,0,0};
     int maxId = 0;
 ```
