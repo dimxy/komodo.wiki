@@ -359,4 +359,14 @@ ConditionTypes_t asnSubtypes(uint32_t mask) {
     int maxId = 0;
 ```
 
-
+### Errors MarmaraValidateStakeTx in marmara node debug.log
+When syncing a marmara node such errors could be found:
+```
+2020-06-14 17:37:45 marmara MarmaraValidateStakeTx ERROR: found activated opret not equal to vintx opret, opret=OP_RETURN ef430121035d94f42e0545a7a5a10988b5b3b359739ed59de7566b69d62f250281cfb5ae4d422c0300feffff7f vintx opret= h=207939
+```
+Investigation showed that the stake vintx could not be loaded a that moment
+(But this vintx exist in the chain and could be loaded later)
+I saw that even on a non-mining node, doing full syncing
+That would mean that probably a fork is in the chain and the node was receiving a block referring vintx not in the chain(?)
+But how do such errors happen on a node doing full sync?
+Could this be synchronisation implementation errors?
