@@ -369,4 +369,4 @@ Investigation showed that the stake vintx could not be loaded a that moment
 I saw that even on a non-mining node, doing full syncing
 That would mean that probably a fork is in the chain and the node was receiving a block referring vintx not in the chain(?)
 But how do such errors happen on a node doing full sync?
-Could this be synchronisation implementation errors?
+Could this be synchronisation implementation errors? The errors might happens while doing full sync pretty deeply from the tip, so it could not be blocks from forked nodes
