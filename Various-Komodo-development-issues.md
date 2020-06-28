@@ -369,8 +369,8 @@ Investigation showed that the stake vintx could not be loaded a that moment
 I saw that even on a non-mining node, doing full syncing
 That would mean that probably a fork is in the chain and the node was receiving a block referring vintx not in the chain(?)
 But how do such errors happen on a node doing full sync?
-Could this be synchronisation implementation errors? The errors might happens while doing full sync pretty deeply from the tip, so it could not be blocks from forked nodes
----
+Could this be synchronisation implementation errors? The errors might happens while doing full sync pretty deeply from the tip, so it could not be blocks from forked nodes.
+
 More log example:
 ```
 2020-06-16 13:01:38 UpdateTip: new best=0a24e667d5ece678c4d45cc87bc45295d4edf22fd20504b0941e99e9eef5c80d  height=113273  log2_work=36.875327  log2_stake=-inf  tx=219701  date=2020-04-05 15:34:31 progress=0.526814  cache=19.7MiB(59869tx)
@@ -387,5 +387,5 @@ note this height 113526, it is more than the current sync height (113275)
 added the stake vintx that could not be loaded with GetTransaction:
 2020-06-16 13:01:40 ConnectBlock adding tx to index 5c5295d4491a450868c119b5d94bbdd21bdb9e020eec26fafc5c29cdd54af2ad <-- tx that was not found
 ```
-It looks like when the node was syncing, at the height=113275 it received a block with much newer height (this block referred the stake vintx that was mined in the block at the height 113330 that still was bigger than the current height=113275.
+It looks like when the node was syncing, at the height=113275 it received a block with much newer height (this block referred the stake vintx that was mined in the block at the height 113330 that still was bigger than the current height=113275, so GetTransaction for it failed).
 It is not clear why some node sent that block 113526 at that moment. It was not a new block though as the actual chain height was > 215000 atm
