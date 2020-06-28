@@ -1,12 +1,13 @@
 # Suggested changes in komodod basic code needed for Marmara to work
 Working on Marmara I had to make some changes in komodod basic code to enable some features for Marmara.
 
-## New CCtxidaddr_tweak function
+### New CCtxidaddr_tweak function
 This function is like the existing CCtxidaddr function but the new one also tweaks the last byte of the pubkey created from a txid, to make the created pubkey valid that is checked with secp256k1_ec_pubkey_parse function.
 Without this validation, a cryptocondition deserialization from JSON function (secp256k1FromJSON) fails.
 I suggest to use this function in all contracts to enable all tx be serializable to JSON correctly
+used in marmara
 
-## Adding pubkeys to CC opret
+### Adding pubkeys to CC opret
 Here is how MakeCC1vout now looks like:
 ```
 CTxOut MakeCC1vout(uint8_t evalcode,CAmount nValue, CPubKey pk, std::vector<std::vector<unsigned char>>* vData)
@@ -33,7 +34,8 @@ Yet another reason for this is the the cc opret parsing function `COptCCParams(s
 
 (The same considerations are for MakeCC1of2vout function where adding 2 pubkeys is currently commented out.
 
-## Changes in ExtractDestination function
+in marmara 
 
-
-
+### Changes in ExtractDestination function
+Remove the code that added the M-of-N pubkey as vSolution[1]
+done in the codebase in May 2020
