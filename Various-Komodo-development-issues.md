@@ -377,12 +377,15 @@ More log example:
 2020-06-16 13:01:38 UpdateTip: new best=0123f852a6b0962f2af214932ebca7af64bb449ab30ddec8f03cfbd3afe88465  height=113274  log2_work=36.875342  log2_stake=-inf  tx=219703  date=2020-04-05 15:35:25 progress=0.526819  cache=19.7MiB(59870tx)
 2020-06-16 13:01:38 UpdateTip: new best=0b06f801e68ac418303c7bf655f0141fc6f08b82b3d726cefa04df06c27146fd  height=113275  log2_work=36.875357  log2_stake=-inf  tx=219705  date=2020-04-05 15:40:13 progress=0.526824  cache=19.7MiB(59871tx)
 2020-06-16 13:01:39 GetTransaction could not find txid=5c5295d4491a450868c119b5d94bbdd21bdb9e020eec26fafc5c29cdd54af2ad
-2020-06-16 13:01:39 marmara MarmaraValidateStakeTx ERROR: found bad lock-in-loop opret not equal to vintx opret, opret=OP_RETURN ef4b01d28e18a06354ab1a13268d7d3da80e2142b9bd161567275021b201fae1babdc92103ba684a133f4a1cdef02b0ccb28e1b67e7e3fb8abcda115e24728c4adaac58242 vintx opret= h=113526 <--- note this height
+2020-06-16 13:01:39 marmara MarmaraValidateStakeTx ERROR: found bad lock-in-loop opret not equal to vintx opret, opret=OP_RETURN ef4b01d28e18a06354ab1a13268d7d3da80e2142b9bd161567275021b201fae1babdc92103ba684a133f4a1cdef02b0ccb28e1b67e7e3fb8abcda115e24728c4adaac58242 vintx opret= h=113526 
+note this height 113526, it is more than the current sync height (113275)
 ...
 ...
 2020-06-16 13:01:40 UpdateTip: new best=00c98569c03418496269fe7c57b4d113f1c71e95b302b04a5259c972511ec325  height=113330  log2_work=36.876073  log2_stake=-inf  tx=219818  date=2020-04-05 16:37:11 progress=0.527080  cache=19.7MiB(59829tx)
 2020-06-16 13:01:40 ConnectBlock adding tx to index 00c02b2b6b3a4fd226f36160fd64a9ba6c937d55cfbf1e4273d084f0271909fd
 2020-06-16 13:01:40 ConnectBlock adding tx to index 8ff58ca6284073454f16aacfc3e4270100c8a2c2fa067eaa18d90a473008ccb2
+added the stake vintx that could not be loaded with GetTransaction:
 2020-06-16 13:01:40 ConnectBlock adding tx to index 5c5295d4491a450868c119b5d94bbdd21bdb9e020eec26fafc5c29cdd54af2ad <-- tx that was not found
 ```
-It looks like when the node was syncing, at the height=113275 it received a block with much newer height (this block referred the stake vintx that was mined in the block at the height 113330 that still was bigger than the current height=113275
+It looks like when the node was syncing, at the height=113275 it received a block with much newer height (this block referred the stake vintx that was mined in the block at the height 113330 that still was bigger than the current height=113275.
+It is not clear why some node sent that block 113526 at that moment. It was not a new block though as the actual chain height was > 215000 atm
