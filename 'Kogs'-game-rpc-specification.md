@@ -279,6 +279,12 @@ List of created player ids maybe obtained with this rpc:
 ./komodo-cli -ac_name=KOGSCHAIN kogsplayerlist
 ```
 
+#### Advertise player
+Each player advertises himself that he is ready to play:
+```
+./komodo-cli -ac_name=KOGSCHAIN kogsadvertiseplayer '{"playerid": "id", "opts" : [ "playforkeeps", "playforfun", "playforwages" ] }'
+```
+
 #### Players create containers with kogs and slammers
 Each player creates a container with kogs:
 ```
