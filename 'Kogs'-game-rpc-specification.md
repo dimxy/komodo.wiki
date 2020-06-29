@@ -183,7 +183,7 @@ Now let's proceed to the example.
 
 #### First, create game configuration (empty):
 ```
-./komodo-cli -ac_name=KOGSCHAIN kogscreategameconfig gc1 some-desc '{}'
+./komodo-cli -ac_name=KOGSCHAIN kogscreategameconfig gc1 some-desc '{ "KogsInContainer":4, "KogsInStack":4, "KogsToAdd":2, "MaxTurns":2, "HeightRanges":[{"Left":0,"Right":10, "UpperValue":50}, {"Left":10,"Right":100, "UpperValue":100}], "StrengthRanges":[{"Left":0,"Right":10, "UpperValue":50}, {"Left":10,"Right":100, "UpperValue":100}] }'
 ```
 The params 'gc1', 'some-desc' are 'name' and 'description', they could be any strings.
 
@@ -222,6 +222,7 @@ Create more kogs (the system user):
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogscreatekogs '{"kogs":[{"nameId":"kog3", "descriptionId":"nft","imageId":"image-03","setId":"myset","subsetId":"mysubset"}, {"nameId":"kog4", "descriptionId":"nft","imageId":"image-04","setId":"myset","subsetId":"mysubset"}, ...]}'
 ```
+Note: to play a game you need the number of kogs that is set in the gameconfig, for each player
 
 Create slammers:
 ```
@@ -234,50 +235,30 @@ List of created kog or slammer ids maybe obtained with this rpc:
 ./komodo-cli -ac_name=KOGSCHAIN kogsslammerlist
 ```
 
-Create packs for 2 kogs each (the system user):
+#### Sysuser sends kogs and slammers to players
+Send  to a user pubkey 
 ```
-./komodo-cli -ac_name=KOGSCHAIN kogscreatepack pack1 some-desc 1 encryptkey initvector
-```
-The 'encrypted' and 'initvector' params both should be 32-bit numbers passed in hexademical encoding, for example:
-`1234567812345678123456781234567812345678123456781234567812345678`<br>
-The call returns a tx in hex to be sent via sendrawtransaction call
+./komodo-cli -ac_name=KOGSCHAIN tokentransfer kogid playerpk 1
+./komodo-cli -ac_name=KOGSCHAIN tokentransfer slammerid playerpk 1
 
-#### Send packs to players
-Send each pack to a user pubkey (the system user)
-```
-./komodo-cli -ac_name=KOGSCHAIN tokentransfer packid playerpk 1
 ```
 (You might also trade packs with tokenask and tokenfillask calls)
 
-User, who received the pack, might check his balance:
-```
-./komodo-cli -ac_name=KOGSCHAIN tokenbalance packid
-```
-The token balance should be always equal to 1
 
-User, who received the pack, unpacks the pack by burning it:
-```
-./komodo-cli -ac_name=KOGSCHAIN kogsburntoken packid
-```
 
-The system user unseals purchased packs:
-```
-./komodo-cli -ac_name=KOGSCHAIN unsealpack packid encryptkey initvector
-```
-You should use the same encryptkey and initvector that you used while creating the pack.
-When a pack is unsealed its tokens are sent to the user who purchased the pack
-
-User, who received the pack, might list his tokens (kogs):
+User, who received the kogs, might list his tokens (kogs):
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogskoglist my
+./komodo-cli -ac_name=KOGSCHAIN kogsslammerlist my
+
 ```
 
 Note: pack does not support adding slammers so currently the system user might just send slammer tokens with tokentransfer or trade them via tokenask tokenfillask rpcs. 
 
 ### Player Activity
 
-#### Create player object
-Create player1:
+#### Create player object for yourself
+User1 creates player1:
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogscreateplayer some-player1-name some-desc '{}'
 ```
@@ -285,7 +266,7 @@ Create player1:
 `'{}'` means empty json with no parameters<br>
 Again use `sendrawtransaction` call to send tx in hex to the chain.
 
-Create player2:
+User2 creates player2:
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogscreateplayer some-player2-name some-desc '{}'
 ```
@@ -299,12 +280,12 @@ List of created player ids maybe obtained with this rpc:
 ```
 
 #### Players create containers with kogs and slammers
-Create containers with kogs and slammers for both players (this should be done on each player's node):
+Each player creates a container with kogs:
 ```
-./komodo-cli -ac_name=KOGSCHAIN kogscreatecontainer c1 some-desc playerid1 kogid1 kogid2 slammerid1
-./komodo-cli -ac_name=KOGSCHAIN kogscreatecontainer c2 some-desc playerid2 kogid3 kogid4 slammerid2
+./komodo-cli -ac_name=KOGSCHAIN kogscreatecontainer c1 some-desc playerid1 kogid1 kogid2
+./komodo-cli -ac_name=KOGSCHAIN kogscreatecontainer c2 some-desc playerid2 kogid3 kogid4
 ```
-Each call returns four txns in hex each (for sending to the chain with sendrawtransaction rpc). The first tx is the created container tx (sendrawtransaction call would return a txid which is the containerid).<br>
+Each call returns txns in hex each (for sending to the chain with sendrawtransaction rpc). The first tx is the created container tx (sendrawtransaction call would return a txid which is the containerid).<br>
 
 #### A Player starts a game
 Start a new game:
@@ -313,14 +294,25 @@ Start a new game:
 ```
 The call returns the game tx in hex (to be sent to the chain).
 
-Deposit each container to the game (this should be done on each player's node):<br>
+Each player commits random values to the game (qty = 1 + number-of-turns*2, so if max-turns=2 each player needs to commit 1+2*2=5 randoms):
+./komodo-cli -ac_name=KOGSCHAIN kogscommitrandoms gameid 0 r1 r2 r3 r4 r5
+
+After all have committed, each player reveals randoms:
+./komodo-cli -ac_name=KOGSCHAIN kogsrevealrandoms gameid 0 r1 r2 r3 r4 r5
+
+
+Each player deposits a container with kogs (with quantity equal to the value in the gameconfig) and deposits a slammer to the game:<br>
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogsdepositcontainer gameid containerid1
-./komodo-cli -ac_name=KOGSCHAIN kogsdepositcontainer gameid containerid2
+./komodo-cli -ac_name=KOGSCHAIN kogsdepositslammer gameid slammerid1
 ```
 The returned tx in hex should be sent to the chain with sendrawtransaction rpc.<br>
  
-As both container are deposited, the chain creates a 'baton' tx and sends it to the player whose turn is the first.
+As both containers and slammers are deposited, it is allowed for the player, who created the game, to create the first baton to the player whose turn is the first.
+
+./komodo-cli -ac_name=KOGSCHAIN kogscreatefirstbaton gameid
+
+
 The current state of the game (which player turn is now, kogs in stack and won kogs) could be obtained with the call:
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogsobjectinfo gameid
@@ -362,17 +354,11 @@ Player whose turn is now sends his slam data to the chain:
 (The returned tx in hex should be sent to the chain with sendrawtransaction rpc).<br>
 After this call the chain applies the slam data, flips the kogs in the stack and removes the flipped kogs from the stack 
 The chain also creates a baton for the next player passing the next turn to him. Then he calls kogsslamdata rpc too.
-After 3 passed turns the chain finishes the game and the deposited containers are returned to the players (this is the currently implemented `Play for keeps` game mode).
+After configured max-turns param the current slam finishes the game and the deposited containers and slammers are returned to the players (this is the currently implemented `Play for keeps` game mode).
 
 ## The current version limitations
 
 ### Limitations of the current kogs blockchain module version:
-* No validation code on this stage, only rpc for honest users (cheating and malicious 'hand-made' transactions are possible). To be implemented later
-* Only limited rpc-level parameter and logic check, incorrect rpc usage could put a game instance in error state. It is going to be improved.
-* No Verus cc opret support yet. This is an internal optimization and planned upgrade. It also allows to have several logical transactions in one chain transaction in many cases. It is planned to be implemented further and will have slight affect on rpcs (returned txns nubmer will be lower). 
-* It could be multiple txns creation failures if a user has not enough utxos on his pubkey. It is recommended to have enough utxos on player pubkey or create less txns at a time (add 1-2 kogs to a container instead 40 kogs at once, for example). This is to be fixed yet.
-* No appearanceId check yet, to be implemented yet.
-* It is allowed to add any number of kogs to a container for now (it could be 1 kog or 2 or any number), no check yet if a slammer has been added to a container 
-* no height and strength bad to perfect values are allowed to set in gameconfig yet (to be implemented later)
+* only play-for-fun mode is supported (no play-for-keeps and play-for-wages modes support yet)
 * bundles (with slammers) are not supported yet, slammers could be sent to a user by tokentransfer or traded by tokenask/tokenfillask rpcs.
 	
