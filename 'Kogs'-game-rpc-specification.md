@@ -61,8 +61,9 @@ Limitation: this method does not allow to create more than one player for one pk
 **??? Who should create the player object, the System User or the player himself?**
 
 #### kogscreatekogs 
-`kogscreatekogs '{"kogs":[{"nameId":"name", "descriptionId":"desc", "imageId":"image-id", "setId":"set-id", "subsetId":"subset-id"}, {...}]}'`<br>
+`kogscreatekogs '{"kogs":[{"nameId":"name", "descriptionId":"desc", "imageId":"image-id", "setId":"set-id", "subsetId":"subset-id", "packId":"id"}, {...}]}'`<br>
 Creates transactions for NFT with the passed params<br>
+packId param is optional 
 Returns an array of token creation txns in hex [hextx1, hextx2,...]<br>
 
 #### kogscreateslammers
@@ -108,22 +109,31 @@ burns a token by sending its value to the dead pubkey<br>
 This rpc is used by players to burn pack tokens. When a player burns a pack token, the System User unseals it.<br> 
 
 #### kogscreatecontainer
-`kogscreatecontainer name desc playerid tokenid1 tokenid2 ...`<br>
-Creates container from kogs for the player with playerid.<br> 
-The method does not allow to add kogs to more than one container<br>
+`kogscreatecontainer name desc playerid`<br>
+Creates a container to store kogs in it for the player with playerid.<br> 
 
 #### kogsaddkogstocontainer
-`kogsaddkogstocontainer containerid kogid1 kogid2 ... slammerid ...`<br>
-Adds kogs and slammers to the container
+`kogsaddkogstocontainer containerid kogid1 kogid2 ...`<br>
+Adds kogs to a container
 
 #### kogsremovekogsfromcontainer
 `kogsremovekogsfromcontainer '{ "containerid":"id", "gameid":"id", "tokenids": [kogid1, kogid2] }'`<br>
 Removes kogs from the container.<br>
 'gameid' is optional, passed if container is deposited to the started game and the system user wants to remove lost kogs.
 
-#### kogsdepositcontainer
-`kogsdepositcontainer gameid containerid`<br>
+#### kogsdeposittokens
+`kogsdepositcontainer gameid containerid slammerid`<br>
 Deposits the container to an active game
+
+#### kogsadvertiseplayer
+`kogsadvertiseplayer '{"playerid": "id", "opts" : [ "playforkeeps", "playforfun", "playforwages" ] }`<br>
+Advertises a player to be ready for playing with one or mode game modes set
+
+#### kogsstopadvertiseplayer
+`kogsstopadvertiseplayer playerid` removes a palyerid from the advertised players' list
+
+#### kogsadvertisedplayerlist
+`kogsadvertisedplayerlist` return list of advertised players
 
 #### kogsstartgame
 `kogsstartgame gameconfigid playerid1 playerid2 ...`<br>
