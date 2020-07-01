@@ -1,7 +1,10 @@
 # KOGS game blockchain rpcs description 
-doc version: v0.3.4 (draft)
+doc version: v0.3.5 (draft)
 
 ### Corrections
+#### 0.3.5
+updated for the last rpc additions and changes, updated game rpc example flow
+
 #### 0.3.4
 in kogsgamelist added a param playerid
 
@@ -72,18 +75,17 @@ creates slammer NFT creation transactions with the passed params<br>
 returns an array of token creation txns in hex [hextx1, hextx2,...]<br>
 
 #### kogscreatepack 
-`kogscreatepack name description packsize encryptkey initvector`<br>
-creates a pack of the packsize from available kogs<br>
+`kogscreatepack name description packsize`<br>
+creates a pack of the packsize<br>
 
 #### kogscreategameconfig
 `kogscreategameconfig name description '{ param1, param2, ... }'`<br>
-creates game configuration. (For now only 'KogsInContainer' param is supported)<br>
-returns game config tx in hex.<br>
+creates game configuration.<br>
+returns game config tx in hex to send it to the chain.<br>
 
 #### kogsunsealpack
-`kogsunsealpack packid enckey initvector`<br>
-decrypts pack and returns txns sending the pack's NFTs to the pack owner<br>
-Befor this the pack must be burned with kogsburntoken rpc.<br>
+`kogsunsealpack packid`<br>
+Unseals a pack by burning it. It is supposed that the system user would create NFTs of the pack size and sends them to the pack owner.<br>
 
 A scenario for managing packs' content:
 * Before any pack creation the System User creates and remembers an encryption key of 32 byte and initialization vector of 32 byte.
@@ -123,17 +125,14 @@ Removes kogs from the container.<br>
 
 #### kogsdeposittokens
 `kogsdepositcontainer gameid containerid slammerid`<br>
-Deposits the container to an active game
+Deposits a container and a slammer to an active game
 
 #### kogsadvertiseplayer
 `kogsadvertiseplayer '{"playerid": "id", "opts" : [ "playforkeeps", "playforfun", "playforwages" ] }`<br>
 Advertises a player to be ready for playing with one or mode game modes set
 
 #### kogsstopadvertiseplayer
-`kogsstopadvertiseplayer playerid` removes a palyerid from the advertised players' list
-
-#### kogsadvertisedplayerlist
-`kogsadvertisedplayerlist` return list of advertised players
+`kogsstopadvertiseplayer playerid` removes a playerid from the advertised players' list
 
 #### kogsstartgame
 `kogsstartgame gameconfigid playerid1 playerid2 ...`<br>
@@ -144,12 +143,12 @@ The params are:
 The method returns a game tx in hex to be sent to the chain by sendrawtransaction rpc.<br>
 The system also passes the first turn to one of the players in the game.<br>
 
-**??? Do we assume that the players are ready for a started new game? What if any of them are currently unavailable? Seems it should be a confirmation from all the players (like spending some game tx vouts). And if all did not confirm, the creator should be able to cancel the game**
+_Do we assume that the players are ready for a started new game? What if any of them are currently unavailable? Seems it should be a confirmation from all the players (like spending some game tx vouts). And if all did not confirm, the creator should be able to cancel the game. Now we have advertising rpc for that_
 
 ### Make a Slam RPC
 
 #### kogsslamdata
-`kogsslamdata gameid playerid '{ \"armheight\":value, \"armstrength\":value }'`<br>
+`kogsslamdata gameid playerid armheight armstrength`<br>
 Sends slam data to the chain and triggers kogs flipping in the stack and the selection of the next player turn (by sending a baton to him).<br>
 
 ### Informational RPCs
@@ -162,6 +161,7 @@ Sends slam data to the chain and triggers kogs flipping in the stack and the sel
 * `kogsslammerlist [my]` - lists slammers' tokenids (if 'my' is present then only slammers on the mypk are shown)
 * `kogscontainerlist [my]` - lists containers' tokenids (if 'my' is present then only containers on the mypk are shown)
 * `kogspacklist` - list packs' ids
+* `kogsadvertisedplayerlist` return list of advertised players
 
 #### kogsobjectinfo
 `kogsobjectinfo objectid`<br>
@@ -254,9 +254,7 @@ Send  to a user pubkey
 ```
 (You might also trade packs with tokenask and tokenfillask calls)
 
-
-
-User, who received the kogs, might list his tokens (kogs):
+User, who received kogs and slammers, might list his tokens:
 ```
 ./komodo-cli -ac_name=KOGSCHAIN kogskoglist my
 ./komodo-cli -ac_name=KOGSCHAIN kogsslammerlist my
@@ -295,13 +293,18 @@ Each player advertises himself that he is ready to play:
 ./komodo-cli -ac_name=KOGSCHAIN kogsadvertiseplayer '{"playerid": "id", "opts" : [ "playforkeeps", "playforfun", "playforwages" ] }'
 ```
 
-#### Players create containers with kogs and slammers
-Each player creates a container with kogs:
+#### Players create containers and add kogs to them
+Each player creates a empty container:
 ```
-./komodo-cli -ac_name=KOGSCHAIN kogscreatecontainer c1 some-desc playerid1 kogid1 kogid2
-./komodo-cli -ac_name=KOGSCHAIN kogscreatecontainer c2 some-desc playerid2 kogid3 kogid4
+./komodo-cli -ac_name=KOGSCHAIN kogscreatecontainer c1 some-desc playerid
 ```
-Each call returns txns in hex each (for sending to the chain with sendrawtransaction rpc). The first tx is the created container tx (sendrawtransaction call would return a txid which is the containerid).<br>
+Each call returns txns in hex each (for sending to the chain with sendrawtransaction rpc). The first tx is the created container tx (sendrawtransaction call will return a txid which is the containerid).<br>
+
+Each player adds kogs to his container (the kogs number must be equal to the param in the gameconfig
+```
+./komodo-cli -ac_name=KOGSCHAIN kogsaddkogstocontainer containerid kogid1 kogid2 ...
+``` 
+
 
 #### A Player starts a game
 Start a new game:
@@ -310,17 +313,16 @@ Start a new game:
 ```
 The call returns the game tx in hex (to be sent to the chain).
 
-Each player commits random values to the game (qty = 1 + number-of-turns*2, so if max-turns=2 each player needs to commit 1+2*2=5 randoms):
-./komodo-cli -ac_name=KOGSCHAIN kogscommitrandoms gameid 0 r1 r2 r3 r4 r5
+Each player commits random values to the game (qty = 1 + number-of-turns*2*player-number, so if max-turns=2 and there are two players each player needs to commit 1+2*2*2=9 randoms):
+./komodo-cli -ac_name=KOGSCHAIN kogscommitrandoms gameid 0 r1 r2 r3 r4 r5 r6 r7 r8 r9
 
-After all have committed, each player reveals randoms:
-./komodo-cli -ac_name=KOGSCHAIN kogsrevealrandoms gameid 0 r1 r2 r3 r4 r5
+After all have committed, each player reveals the committed randoms:
+./komodo-cli -ac_name=KOGSCHAIN kogsrevealrandoms gameid 0 r1 r2 r3 r4 r5 r6 r7 r8 r9
 
 
 Each player deposits a container with kogs (with quantity equal to the value in the gameconfig) and deposits a slammer to the game:<br>
 ```
-./komodo-cli -ac_name=KOGSCHAIN kogsdepositcontainer gameid containerid1
-./komodo-cli -ac_name=KOGSCHAIN kogsdepositslammer gameid slammerid1
+./komodo-cli -ac_name=KOGSCHAIN kogsdeposittoken gameid containerid1 slammerid
 ```
 The returned tx in hex should be sent to the chain with sendrawtransaction rpc.<br>
  
