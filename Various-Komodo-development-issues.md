@@ -347,6 +347,11 @@ Here is the other node mempool state, before mining:
 ```
 Could this case some time create a problem, resulting in cc validation code behaving differently on two nodes (if we allow to refer txns in the mempool), thus creating forks?  
 
+That situation when a tx is both in mempool and in a block occurs because when on a cc chain a block is validated its cc txns are put into mempool. This is good because cc txns might refer mempool txns. If the block is added to the chain its txns are removed from the mempool (in removeForBlock() func).
+The problem happens when this block is failed (because a remote block has come in earlier and added first) and its txns continue to stay in the mempool. (This is actually the cause of that "Mempool missing inputs" error)
+So I think we need to do some clean up and restore the previous mempool state if a block is failed.
+This is done in testing in marmara chain.
+
 ### CCPubKey hung in libnspv 
 When called in libnspv, from FinalizeCCtx, CCPubKey sometimes hung on cc_conditionBinary.
 I could not exactly remember what was the reason.
