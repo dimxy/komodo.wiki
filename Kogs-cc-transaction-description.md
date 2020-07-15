@@ -5,13 +5,14 @@ Some used keywords:
 * funcid - one byte functional id in tx data
 * objectType - another one byte id indicating object type
 * pk - public key
+* BLOB - additional data blob added after the parseable data in OP_RETURN or OP_DROP
 ---
 
 Create one NFT (kog/slammer)
 ```
 vin.*: type=normal desc=txfee
 vout.0: type="cc EVAL_TOKENS" nValue=10000 pk=tokens-globalpk desc="token marker"
-vout.1: type="cc EVAL_TOKENS,EVAL_KOGS" nValue=1 OP_DROP="eval=EVAL_TOKEN name description pubkey BLOB="eval=EVAL_KOGS funcid='c' version imageid setid subsetid"" desc="NFT supply"
+vout.1: type="cc EVAL_TOKENS,EVAL_KOGS" nValue=1 OP_DROP="eval=EVAL_TOKEN name description pubkey BLOB="eval=EVAL_KOGS funcid='c' version imageid setid subsetid [packId]"" desc="NFT supply"
 vout.2: type="cc EVAL_KOGS" nValue=10000 pk=kogs-globalpk desc="kogs marker"
 vout.n-1: type=normal desc=change
 ```
@@ -68,7 +69,7 @@ Stop advertise player
 ```
 vin.*: type=normal desc=txfee
 vin.1: type="cc EVAL_KOGS" objectType='A' 
-vout.1: type="cc EVAL_KOGS" nValue=5000 desc="spend marker amount to self" 
+vout.1: type="cc EVAL_KOGS" desc="spend marker amount to self" 
 vout.n-2: type=normal desc=change 
 vout.n-1: type=normal OP_RETURN="eval=EVAL_KOGS funcid='c' version eval=EVAL_KOGS objectType='E' version playerid"
 ```
