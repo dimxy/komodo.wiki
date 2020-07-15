@@ -28,11 +28,13 @@ vout.n-1: type=normal desc=change
 ```
 
 Create container NFT 
+```
 vin.*: type=normal desc=txfee
 vout.0: type="cc EVAL_TOKENS" nValue=10000 pk=tokens-globalpk desc="token marker"
 vout.1: type="cc EVAL_TOKENS,EVAL_KOGS" nValue=1 OP_DROP="eval=EVAL_TOKEN name description pubkey BLOB="eval=EVAL_KOGS funcid='c' version playerid"" desc="NFT supply"
 vout.2: type="cc EVAL_KOGS", nValue=10000 pk=kogs-globalpk desc="kogs marker"
 vout.n-1: type=normal desc=change
+```
 
 Add NFT to a container
 ```
@@ -44,11 +46,13 @@ vout.n-1: type=normal OP_RETURN="eval=EVAL_KOGS funcid='c' version eval=EVAL_KOG
 ```
 
 Remove NFT from a container
+```
 vin.*: type=normal desc=txfee
 vin.1+: type="cc EVAL_TOKENS" 
 vout.0+: type="cc EVAL_TOKENS,EVAL_KOGS" nValue=1 pk=any desc="token value", OP_DROP="eval=EVAL_TOKENS funcid='t' version tokenid"
 vout.n-2: type=normal desc=change
 vout.n-1: type=normal OP_RETURN="eval=EVAL_KOGS funcid='c' version eval=EVAL_KOGS objectType='J' version" desc="to indicate for validation code this is an add to container tx"
+```
 
 Create player
 ```
@@ -135,6 +139,7 @@ vin.1: type="cc EVAL_KOGS" objectType='G' desc="attach to the prev baton or game
 vin.2+: type="cc EVAL_KOGS" objectType='X' desc="attach to the deposit tx, only for the first baton"
 vin.3+: type="cc EVAL_KOGS" objectType='T' desc="attach to the reveal random tx"
 vout.0: type="cc EVAL_KOGS" nValue=1 desc="output to next player pk to attach the next baton to it"
+vout.1+: type="cc EVAL_TOKENS,EVAL_KOGS" nValue=1, pk=prevpk desc="optional, container or slammer to the owner, if game is finished", OP_DROP="eval=EVAL_TOKENS funcid='t' version tokenid"
 vout.n-2: type=normal desc=change
 vout.n-1: type=normal OP_RETURN="eval=EVAL_KOGS funcid='c' version eval=EVAL_KOGS objectType='B' version gameid gameconfigid playerids KogsInStack KogsFlipped armHeight armStrength numHashTxids HashTxids numRandomTxids RandomTxids nextTurn prevTurnCount isFinished winnerId"
 ```
