@@ -53,3 +53,5 @@
 
 [[Kogs cc validation rules]]
 
+[[Kogs cc transaction description]]
+
