@@ -1,5 +1,8 @@
 ##  Kogs cc module transaction structure description
 This is a description of Kogs cc transaction, their inputs and outputs.<br>
+Kogs cc module is built on top of Tokens cc and uses Nonfungible token (NFT) cc object in kogs transactions.<br>
+Most of Kogs cc transactions are combined with Tokens cc outputs where NFT data is stored.<br> 
+The last opreturn contains the kogs objectType which defines which operation on NFTs is done (like adding kogs to a container or depositing cointainers to a game etc)
 Some used keywords:
 * desc - description of an input or output
 * funcid - one byte functional id in tx data
