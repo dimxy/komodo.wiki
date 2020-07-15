@@ -5,6 +5,8 @@ Some used keywords:
 * funcid - one byte functional id in tx data
 * objectType - another one byte id indicating object type
 * pk - public key
+* OP_RETURN - unspendable output with application data
+* OP_DROP - application data added to a cc output
 * BLOB - additional data blob added after the parseable data in OP_RETURN or OP_DROP
 ---
 
