@@ -392,5 +392,46 @@ note this height 113526, it is more than the current sync height (113275)
 added the stake vintx that could not be loaded with GetTransaction:
 2020-06-16 13:01:40 ConnectBlock adding tx to index 5c5295d4491a450868c119b5d94bbdd21bdb9e020eec26fafc5c29cdd54af2ad <-- tx that was not found
 ```
-It looks like when the node was syncing, at the height=113275 it received a block with much newer height (this block referred the stake vintx that was mined in the block at the height 113330 that still was bigger than the current height=113275, so GetTransaction for it failed).
+It looks like when the node was syncing, at the height=113275 it received a block with a newer height (this block referred the stake vintx that was mined in the block at the height 113330 that still was bigger than the current height=113275, so GetTransaction for it failed).
 It is not clear why some node sent that block 113526 at that moment. It was not a new block though as the actual chain height was > 215000 atm
+
+### Problem with building code with thread_local private static class member on MacOS
+Created a simple multithreaded class for error with public static set and get methods and a private static var storing the error value.
+The get and set were defined in the class definition in include header and the static error was defined in one of the cpp.
+The build was okay but on the first use the app crashed on MacOS with BAD_ACCESS error on the first use of the method (Linux build worked alright though). Apparently the error var was not linked correctly.
+The issue on MacOS was resolved when the get and set method definitions were moved from the header to the same cpp where the error var was defined and only get set declarations remained in the header: 
+
+CCinclude.h:
+```
+// multithreaded CCerror version
+class CCerrorMT {
+private:
+    static thread_local std::string th_cc_error;
+public:
+    static void clear();
+    static void set(const std::string &err);
+    static std::string get();
+    static bool empty();
+};
+```
+
+CCutilsbits.cpp:
+```
+thread_local std::string CCerrorMT::th_cc_error;
+void CCerrorMT::clear()
+{
+    th_cc_error.clear();
+}
+void CCerrorMT::set(const std::string &err)
+{
+    th_cc_error = err;
+}
+std::string CCerrorMT::get()
+{
+    return th_cc_error;
+}
+bool CCerrorMT::empty()
+{
+    return th_cc_error.empty();
+}
+```
