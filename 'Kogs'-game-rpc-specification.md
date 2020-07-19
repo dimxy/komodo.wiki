@@ -128,7 +128,7 @@ Removes kogs from the container.<br>
 Deposits a container and a slammer to an active game
 
 #### kogsadvertiseplayer
-`kogsadvertiseplayer '{"playerid": "id", "opts" : [ "playforkeeps", "playforfun", "playforwages" ] }`<br>
+`kogsadvertiseplayer '{"playerid": "id", "opts" : [ "playforkeeps", "playforfun", "playforwages" ] }'`<br>
 Advertises a player to be ready for playing with one or mode game modes set
 
 #### kogsstopadvertiseplayer
