@@ -28,9 +28,10 @@ Value:
 We make several functions:
 void SetCCUnspentsV2(uint8_t evalcode, char *address, std::vector<CCIndex> &outputs, int start, int end, int max) gets all outputs for a cc address
 void SetCCUnspentsV2(uint8_t evalcode, char *address, uint256 creationid, std::vector<CCIndex> &outputs, int start, int end, int max) gets outputs for a cc address and for creation-id
-(could be two more functions for extended keys: with the funcid and version)
+(could be two more functions for extended keys: with the funcid and version).
 
 The functions have params of start and end heights and max number of results. (As I said I think we should not return millions from a marker address and provide how to get it partially) 
 
-I think if have rules defined where evalcode and creationid are stored in the opreturn or opdrop we could make the unified code updating this db (in main.cpp), without modifing each cc's code
-Seems this could be done only for the new cryptocondition version2 for which we could get the evalcode(s) from the output and check if the opreturn matches the evalcode
+I think if we have rules defined where the evalcode and creationid are stored in the opreturn or opdrop we could make the unified code updating this db (in main.cpp), without modifying each cc's code.
+
+Also it seems this db could be done only for the new cryptocondition version2 for which we could get the evalcode(s) from the output and check if the opreturn matches the evalcode.
