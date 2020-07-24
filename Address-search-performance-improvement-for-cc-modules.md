@@ -1,7 +1,7 @@
 Trying to work out a db soluton to solve the performance problem when cc addresses are searched. It depends on use cases.
 I could see two main use cases:
-1) getting list of cc utxos and their data on a ccaddress (including markers and usual addresses)
-2) searching for utxos with planid (creation txid) of a cc instance on an address (like in AddTokenInput for tokenid)
+1) getting list of cc utxos and their data on a ccaddress (including marker addresses and usual cc addresses)
+2) searching for utxos with planid (creation txid) of a cc instance on an address (like in AddTokenInputs for tokenid)
 (It could be also a use case of getting spent utxos on a ccaddress. I almost never use this, maybe we could do without it) 
 
 We have two options in the codebase: leveldb and berkeleydb. Leveldb is used for indexes and berkeleydb is used for the wallet.
