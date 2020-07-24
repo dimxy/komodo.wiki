@@ -21,6 +21,7 @@
 ***
 
 [[An idea of Escrow cryptocondition contract to develop]]
+[[Address search performance improvement for cc modules]]
 
 ***
 ### Development problems and issues
