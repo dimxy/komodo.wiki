@@ -32,7 +32,7 @@ void SetCCUnspentsV2(uint8_t evalcode, char *address, uint256 creationid, std::v
 ```
 (could be two more functions for extended keys: with the funcid and version).
 
-The functions have params of start and end heights and max number of results. (As I said I think we should not return millions from a marker address and provide how to get it partially) 
+The functions have params of start and end heights and max number of results. (I think we should not return millions from a marker address and provide a way how to get the results partially).
 
 I think if we have rules defined where the evalcode and creationid are stored in the opreturn or opdrop we could make the unified code updating this db (in main.cpp), without modifying each cc's code.
 
