@@ -36,4 +36,5 @@ The functions have params of start and end heights and max number of results. (I
 
 I think if we have rules defined where the evalcode and creationid are stored in the opreturn or opdrop we could make the unified code updating this db (in main.cpp), without modifying each cc's code.
 
-Also it seems this db could be done only for the new cryptocondition version2 for which we could get the evalcode(s) from the output and check if the opreturn matches the evalcode.
+Also it seems this db could be done only for the new cryptoconditions lib version2 for which we could get the evalcode(s) from tx cc outputs and check if the opreturn matches the evalcode.
+The cryptoconditions lib v2 also allows to ensure that only valid cc transactions are added to the chain and removes the need to validate the already added referred transactions, so the info in the cc index will be valid
