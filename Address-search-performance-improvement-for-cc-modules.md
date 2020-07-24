@@ -1,0 +1,36 @@
+Trying to work out a db soluton to solve the performance problem when cc addresses are searched. It depends on use cases.
+I could see two main use cases:
+1) getting list of cc utxos and their data on a ccaddress (including markers and usual addresses)
+2) searching for utxos with planid (creation txid) of a cc instance on an address (like in AddTokenInput for tokenid)
+(It could be also a use case of getting spent utxos on a ccaddress. I almost never use this, maybe we could do without it) 
+
+We have two options in the codebase: leveldb and berkeleydb. Leveldb is used for indexes and berkeleydb is used for the wallet.
+Leveldb is very simple and allows to store key value and enumeration of values by the key or by its part.
+As leveldb stores in a sorted order it provides logarithmic complexity.
+Berkeley db supports b-tree or hash access. The hash access provides O(1) complexity and it is good for the second use case. But considering that we need also getting all utxos I think leveldb seems sufficient.
+We might create a special leveldb-based ccindex db designed for cc modules, basically for those 2 use cases: 
+```
+Key:
+  evalcode - maybe not needed as it could be several evalcodes in a vout and no need to duplicate the entry for each one
+  ccaddress
+  planid
+  funcid
+  version
+
+Value:
+  txid
+  index
+  satoshi
+  height
+  spk with OP_DROP data
+  opreturn data (only if it exists for this evalcode)
+```
+We make several functions:
+void SetCCUnspentsV2(uint8_t evalcode, char *address, std::vector<CCIndex> &outputs, int start, int end, int max) gets all outputs for a cc address
+void SetCCUnspentsV2(uint8_t evalcode, char *address, uint256 creationid, std::vector<CCIndex> &outputs, int start, int end, int max) gets outputs for a cc address and for creation-id
+(could be two more functions for extended keys: with the funcid and version)
+
+The functions have params of start and end heights and max number of results. (As I said I think we should not return millions from a marker address and provide how to get it partially) 
+
+I think if have rules defined where evalcode and creationid are stored in the opreturn or opdrop we could make the unified code updating this db (in main.cpp), without modifing each cc's code
+Seems this could be done only for the new cryptocondition version2 for which we could get the evalcode(s) from the output and check if the opreturn matches the evalcode
