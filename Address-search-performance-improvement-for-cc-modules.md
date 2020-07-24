@@ -26,8 +26,10 @@ Value:
   opreturn data (only if it exists for this evalcode)
 ```
 We make several functions:
-void SetCCUnspentsV2(uint8_t evalcode, char *address, std::vector<CCIndex> &outputs, int start, int end, int max) gets all outputs for a cc address
-void SetCCUnspentsV2(uint8_t evalcode, char *address, uint256 creationid, std::vector<CCIndex> &outputs, int start, int end, int max) gets outputs for a cc address and for creation-id
+```
+void SetCCUnspentsV2(uint8_t evalcode, char *address, std::vector<CCIndex> &outputs, int start, int end, int max); // gets all outputs for a cc address, using a partial key
+void SetCCUnspentsV2(uint8_t evalcode, char *address, uint256 creationid, std::vector<CCIndex> &outputs, int start, int end, int max); // gets outputs for a cc address and for creation-id, using a more extended key
+```
 (could be two more functions for extended keys: with the funcid and version).
 
 The functions have params of start and end heights and max number of results. (As I said I think we should not return millions from a marker address and provide how to get it partially) 
