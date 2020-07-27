@@ -272,7 +272,7 @@ Update: sometimes after I built komodod for target linux platform (on the same U
 To disable hiding variables under debug, it is needed to turn off the compiler optimisation (change default -O1 to -O0 or -Og 
 The default flags are set by ./depends/hosts/*.mk in host_CFLAGS env vars
 The optimisation flags are also additionally set in ./src/Makefile.am for each library included into komodod
-(but now receive an error after komodod start '_nDecemberHardfork not found') 
+(but now receive an error after komodod start '_nDecemberHardfork not found' - this looks like module organisation issue, maybe move this var into the lib common) 
 
 ### mempool issue
 I sent two tokencreate and tokentransfer (enabled for use mempool tx), with mining turned off
