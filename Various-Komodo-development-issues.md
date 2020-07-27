@@ -435,3 +435,10 @@ bool CCerrorMT::empty()
     return th_cc_error.empty();
 }
 ```
+
+### Different mempool state when tx is added to mempool and the block is connected
+There is a problem that might affect cc module validation code. It is because the mempool state is different when a cc tx is validated first time on addition to mempool and second time when the block with it is connected.
+The first time the cc validation does not see the tx in mempool, the second time it sees the tx because on the block being connected 
+all its cc txns are added to mempool.
+One side effect of that is when the validation code checks for some utxo and finds it not spent in mempool, but the second time it fails to find this utxo because it is spent by the validated tx.
+(Example: kogs cc baton validation code looks for token utxo deposited to the game. But the game finishing tx sends tokens back to the owners, so when the kogs validates the game finish baton it encounters that the tokens are sent back by the finishing baton itself.)
