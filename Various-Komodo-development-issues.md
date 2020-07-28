@@ -438,15 +438,14 @@ bool CCerrorMT::empty()
 
 
 ### Different mempool state on different nodes
-The cc validation code should not rely that mempool txns are exactly the same on all nodes. The mempool delivery is not reliable and some mempool txns might lost when they travel to other nodes.
-So the validation code should not check that a tx (taht is not directly spent) exists in mempool, better to check only for confirmed txns (but this is also not very good as txns might get lost as a reorg result).
+The cc validation code should not rely that mempool txns are exactly the same on all nodes. The delivery of a tx to nodes' mempool queue is not reliable and some mempool txns might lost when they travel to other nodes.
+So the validation code should not check that a tx (that is not directly spent) exists in mempool, better to check only for confirmed txns (but this is also not very good as txns might get lost as a reorg result).
 
 An important thing is, if validation code still needs to check that some tx is available in mempool, it should not just list them
 
 ### Different mempool state on the same node when cc tx is added to mempool and the block with this tx is connected
 There is a problem that might affect cc module validation code. It is because the mempool state is different when a cc tx is validated first time on addition to mempool and the second time when the block with this tx is connected to the chain.
-The first time the cc validation code does not yet see the tx in mempool but the second time it already sees the tx because on the block being connected 
-all its cc txns are added to mempool.
+The first time the cc validation code does not yet see the tx in mempool but the second time it already sees the tx in mempool because on the block being connected as all the block's cc txns are added to mempool.
 
 One side effect of that is when the cc validation code might fail if it checks for some utxo and in the first validation run finds that it is not spent in mempool, but the second time it fails to find this utxo because that utxo is spent by the validated tx itself.
 
