@@ -1,3 +1,5 @@
+updated: key and value changed
+
 Trying to work out a db soluton to solve the performance problem when cc addresses are searched. It depends on use cases.
 I could see two main use cases:
 1) getting list of cc utxos and their data on a ccaddress (including marker addresses and usual cc addresses)
@@ -12,10 +14,11 @@ We might create a special leveldb-based ccindex db designed for cc modules, basi
 ```
 Key:
   evalcode - maybe not needed as it could be several evalcodes in a vout and no need to duplicate the entry for each one
-  ccaddress
-  planid
-  funcid
-  version
+  ccaddress - address of cc vout
+  creationid - the initial cc transaction
+  txhash - cc transaction txid
+  index - cc vout number
+note: decided not to have funcid and version in the key (unlikely someone will search by funcid)    
 
 Value:
   txid
@@ -24,15 +27,17 @@ Value:
   height
   spk with OP_DROP data
   opreturn data (only if it exists for this evalcode)
+  funcid
+  version - opret version
 ```
-We make several functions:
+
+We create several functions:
 ```
 void SetCCUnspentsV2(uint8_t evalcode, char *address, std::vector<CCIndex> &outputs, int start, int end, int max); // gets all outputs for a cc address, using a partial key
-void SetCCUnspentsV2(uint8_t evalcode, char *address, uint256 creationid, std::vector<CCIndex> &outputs, int start, int end, int max); // gets outputs for a cc address and for creation-id, using a more extended key
+void SetCCUnspentsV2(uint8_t evalcode, char *address, uint256 creationid, std::vector<CCIndex> &outputs, int start, int end, int max); // gets outputs for a cc address and creationid, using a more extended key. This is needed to quickly find all outputs for this creationid on this address (like AddTokenCCInputs function does)
 ```
-(could be two more functions for extended keys: with the funcid and version).
 
-The functions have params of start and end heights and max number of results. (I think we should not return millions from a marker address and provide a way how to get the results partially).
+The functions will have params of start and end heights and max number of results. (I think we should not return millions from a marker address and provide a way how to get the results partially).
 
 I think if we have rules defined where the evalcode and creationid are stored in the opreturn or opdrop we could make the unified code updating this db (in main.cpp), without modifying each cc's code.
 
