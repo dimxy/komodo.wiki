@@ -10,7 +10,7 @@ We have two options in the codebase: leveldb and berkeleydb. Leveldb is used for
 Leveldb is very simple and allows to store key value and enumeration of values by the key or by its part.
 As leveldb stores in a sorted order it provides logarithmic complexity.
 Berkeley db supports b-tree or hash access. The hash access provides O(1) complexity and it is good for the second use case. But considering that we need also getting all utxos I think leveldb seems sufficient.
-We might create a special leveldb-based ccindex db designed for cc modules, basically for those 2 use cases: 
+We might create a special leveldb-based index db of unspents designed for cc modules, basically for those 2 use cases above. The key and value structure of this db: 
 ```
 Key:
   evalcode - maybe not needed as it could be several evalcodes in a vout and no need to duplicate the entry for each one
@@ -21,8 +21,6 @@ Key:
 note: decided not to have funcid and version in the key (unlikely someone will search by funcid)    
 
 Value:
-  txid
-  index
   satoshi
   height
   spk with OP_DROP data
