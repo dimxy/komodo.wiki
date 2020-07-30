@@ -15,7 +15,7 @@ We might create a special leveldb-based index db of unspents designed for cc mod
 Key:
   evalcode - maybe not needed as it could be several evalcodes in a vout and no need to duplicate the entry for each one
   ccaddress - address of cc vout
-  creationid - the initial cc transaction
+  creationid - id of the initial cc transaction
   txhash - cc transaction txid
   index - cc vout number
 note: decided not to have funcid and version in the key (unlikely someone will search by funcid)    
