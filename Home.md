@@ -24,8 +24,6 @@
 
 [[Address search performance improvement for cc modules]]
 
-[[Comments on the multiple eval code cryptoconditions lib extension]]
-
 ***
 ### Development problems and issues
 
