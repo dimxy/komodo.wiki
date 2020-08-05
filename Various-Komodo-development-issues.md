@@ -454,7 +454,7 @@ One side effect of that is when the cc validation code might fail if it checks f
 As a recommendation - cc code should never check for txns while those are in mempool and should check only confirmed txns and yet not check that those txns are spent in mempool. 
 
 
-### Missing inputs on komodod start
+### Missing inputs msgs on komodod start
 On komodod start it does reapplying txns from the wallet:
 ```
 * frame #0: 0x00000001002ee6b2 komodod`AcceptToMemoryPool(pool=0x0000000101507880, state=0x00007ffeefbfe110, tx=<unavailable>, fLimitFree=<unavailable>, pfMissingInputs=0x0000000000000000, fRejectAbsurdFee=<unavailable>, dosLevel=0) at main.cpp:1935:141
@@ -463,3 +463,11 @@ On komodod start it does reapplying txns from the wallet:
     frame #3: 0x00000001000084b6 komodod`AppInit(argc=<unavailable>, argv=<unavailable>) at bitcoind.cpp:236:24
     frame #4: 0x0000000100bdc14f komodod`main(argc=15, argv=0x00007ffeefbff858) at bitcoind.cpp:264:20
 ```
+Some txns might already spent hence 'missing inputs' msgs.
+Note: normally the 'missing inputs' message is commented out.
+
+### 'Missing inputs' on node sync 
+Normally 'missing inputs' msg is commented.
+When a remote block is connected its txns are sent to the mempool and then removed (roughly speaking)
+So it could be that when txns are sent to mempool on the remote node they might be relayed to this node after the block is connected. So the inputs might me removed from the mempool and the relayed txns are failed to be put into the mempool.
+ 
