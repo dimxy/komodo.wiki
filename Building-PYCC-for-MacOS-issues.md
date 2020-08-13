@@ -21,7 +21,7 @@ When I built pycc.so running make it ended with a lot of errors like
             "_PyImport_ExecCodeModuleEx", referenced from:
                 pyo3::types::module::PyModule::from_code::h5221d5256e3ab9a9 in libpyo3-a79a90d0681fac3f.rlib(pyo3-a79a90d0681fac3f.pyo3.dl3qelwn-cgu.9.rcgu.o)
 ```
-The solution for Mac was found here: https://github.com/PyO3/pyo3, to create a ~/.cargo/config with params
+The solution for Mac was found here: https://github.com/PyO3/pyo3, it is to create a ~/.cargo/config with params (or add to an existing config):
 ```
 [target.x86_64-apple-darwin]
 rustflags = [
