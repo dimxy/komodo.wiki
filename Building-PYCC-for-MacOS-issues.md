@@ -12,7 +12,7 @@ To make headers like "Python.h" available for the compiler I added `-L /Library/
 
 When komodod is built it could not load with an error 'Python3 could not be found'. The `otool -L komodod` showed that a dylib relative dependency to the python3 was added. To resolve it I added `-Wl,-rpath,/Library/Developer/CommandLineTools/Library/Frameworks` to CXXFLAGS var in build-mac.sh
 
-### Building pycc.so on MacOS
+### Building libpycc.dylib on MacOS
 When I built pycc.so running make it ended with a lot of errors like 
 ```Undefined symbols for architecture x86_64:
             "_PyImport_ExecCodeModuleEx", referenced from:
