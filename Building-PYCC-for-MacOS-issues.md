@@ -1,4 +1,4 @@
-# Plz note this when building PYCC komodod and pycctx.so lib for MacOS
+# Several issues when building PYCC komodod and pycctx.so lib for MacOS
 
 Used MacOS: Catalyna
 
