@@ -8,9 +8,10 @@ The ref to Python lib is defined in src/Makefile.am
 Be careful it defines both version numbers (3.n), you should install the exact version as default. It was initially set by -lpython3.6m
 but I changed it to 3.7 as 3.6 installation is not directly supported on my MacOS.
 
-To make headers like "Python.h" available for the compiler I added `-L /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.7/headers` to CPPFLAGS var in build-mac.sh
+To make headers like "Python.h" available for the compiler I added 
+`-L /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.7/headers` to CPPFLAGS var in build-mac.sh
 
-When komodod is built it could not load with an error 'Python3 could not be found'. The `otool -L komodod` showed that a dylib relative dependency to the python3 was added. To resolve it I added `-Wl,-rpath,/Library/Developer/CommandLineTools/Library/Frameworks` to CXXFLAGS var in build-mac.sh
+When komodod is built it could not load with an error 'Python3 could not be found'. The `otool -L komodod` showed that a dylib relative dependency to the python3 was added: `@rpath/Python3.framework/Versions/3.7/Python3`. To resolve it I added `-Wl,-rpath,/Library/Developer/CommandLineTools/Library/Frameworks` to CXXFLAGS var in build-mac.sh
 
 ### Building libpycc.dylib on MacOS
 When I built pycc.so running make it ended with a lot of errors like 
