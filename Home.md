@@ -59,5 +59,5 @@
 
 ### Python CC (PYCC) development
 
-[[building for MacOS]] 
+[[Building PYCC for MacOS issues]] 
 
