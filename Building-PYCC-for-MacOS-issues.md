@@ -12,7 +12,7 @@ Be careful it defines both version numbers (3.n), you should install the exact v
 but I changed it to 3.7 as 3.6 installation is not directly supported on my MacOS.
 
 To make headers like "Python.h" and lib libpython3.7m.dylib available for the compiler I added<br>
-`-I /usr/local/opt/python@3.7/Frameworks/Python.framework/Headers` and
+`-I /usr/local/opt/python@3.7/Frameworks/Python.framework/Headers` and<br>
 `-L /usr/local/opt/python@3.7/3.7.8_1/Frameworks/Python.framework/Versions/3.7/lib/` to CPPFLAGS var in build-mac.sh
 
 (Note: first I tried these params:<br> I added `-L/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.7/headers` to CPPFLAGS and yet I added `-Wl,-rpath,/Library/Developer/CommandLineTools/Library/Frameworks` to CXXFLAGS to resolve relative dependency to the python3 that was added: `@rpath/Python3.framework/Versions/3.7/Python3`. Then it was built okay but komodod began to print errors like base58.py is not installed. Installing base58 with pip3 did not resolve the issue so it looks like this python in /Library... folder is a different installation, and it did not have pip3 in itself)
