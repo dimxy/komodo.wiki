@@ -14,7 +14,7 @@ but I changed it to 3.7 as 3.6 installation is not directly supported on my MacO
 To make headers like "Python.h" available for the compiler I added<br>
 `-L /usr/local/Cellar/python@3.7/3.7.8_1/Frameworks/Python.framework/Versions/3.7/lib/` to CPPFLAGS var in build-mac.sh
 
-(Note: first I tried these params:<br> `-L/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.7/headers` to CPPFLAGS and yet I added `-Wl,-rpath,/Library/Developer/CommandLineTools/Library/Frameworks` to CXXFLAGS to resolve relative dependency to the python3 that was added: `@rpath/Python3.framework/Versions/3.7/Python3`. Then it was built okay but komodod began to print errors like base58.py is not installed. Installing base58 with pip3 did not resolve the issue so it looks like this python in /Library... folder is a different installation, and it did not have pip3 in itself)
+(Note: first I tried these params:<br> I added `-L/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.7/headers` to CPPFLAGS and yet I added `-Wl,-rpath,/Library/Developer/CommandLineTools/Library/Frameworks` to CXXFLAGS to resolve relative dependency to the python3 that was added: `@rpath/Python3.framework/Versions/3.7/Python3`. Then it was built okay but komodod began to print errors like base58.py is not installed. Installing base58 with pip3 did not resolve the issue so it looks like this python in /Library... folder is a different installation, and it did not have pip3 in itself)
 
 ### Building libpycctx.dylib on MacOS
 When I built libpycctx.dylib (running make) make ended with a lot of errors like: 
