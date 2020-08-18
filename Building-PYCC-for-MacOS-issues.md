@@ -12,10 +12,10 @@ Be careful it defines both version numbers (3.n), you should install the exact v
 but I changed it to 3.7 as 3.6 installation is not directly supported on my MacOS.
 
 To make headers like "Python.h" and lib libpython3.7m.dylib available for the compiler I added<br>
-`-I /usr/local/opt/python@3.7/Frameworks/Python.framework/Headers` and<br>
-`-L /usr/local/opt/python@3.7/3.7.8_1/Frameworks/Python.framework/Versions/3.7/lib/` to CPPFLAGS var in build-mac.sh
+`-I /usr/local/opt/python@3.7/Frameworks/Python.framework/Headers` to CPPFLAGS var and<br>
+`-L /usr/local/opt/python@3.7/3.7.8_1/Frameworks/Python.framework/Versions/3.7/lib/` to LDFLAGS var in build-mac.sh
 
-this is how env vars in build-mac.sh look like:
+this is how the customised env vars in build-mac.sh look like:
 ```
 CPPFLAGS="-I$PREFIX/include -I/usr/local/opt/python@3.7/Frameworks/Python.framework/Headers -arch x86_64" \
 LDFLAGS="-L$PREFIX/lib -L/usr/local/opt/python@3.7/Frameworks/Python.framework/Versions/Current/lib -arch x86_64 -Wl,-no_pie" \
