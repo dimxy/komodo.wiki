@@ -6,8 +6,7 @@ Used MacOS: Catalyna
 
 Note: To build komodod with pycc support you also need to pass --enable-pycc flag to configure.
 
-Where the reference to the python lib is:
- 
+Where the reference to the python lib is:<br>
 the ref to Python lib is defined in src/Makefile.am.
 Be careful it defines both version numbers (3.n), you should install the exact version as default. It was initially set by -lpython3.6m
 but I changed it to 3.7 as 3.6 installation is not directly supported on my MacOS.
