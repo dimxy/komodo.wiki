@@ -8,8 +8,8 @@ Note: To build komodod with pycc support you also need to pass --enable-pycc fla
 
 Where the reference to the python lib is:<br>
 the ref to Python lib is defined in src/Makefile.am.
-Be careful it defines both version numbers (3.n), you should install the exact version as default. It was initially set by -lpython3.6m
-but I changed it to 3.7 as 3.6 installation is not directly supported on my MacOS.
+Be careful it should be defined both major and minor version numbers (3.n) and you should install the exact version as default in the OS. In Makefile.am the version was initially set as -lpython3.6m,
+for mac I changed it to 3.7 as 3.6 installation is not directly supported on my MacOS.
 
 To make headers like "Python.h" and lib libpython3.7m.dylib available for the compiler I added<br>
 `-I /usr/local/opt/python@3.7/Frameworks/Python.framework/Headers` to CPPFLAGS var and<br>
