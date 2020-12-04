@@ -471,3 +471,11 @@ Normally 'missing inputs' msg is commented.
 When a remote block is connected its txns are sent to the mempool and then removed (roughly speaking)
 So it could be that when txns are sent to mempool on the remote node they might be relayed to this node after the block is connected. So the inputs might me removed from the mempool and the relayed txns are failed to be put into the mempool.
  
+### ConnectInputs error without explanatory notes
+
+On console there is an error like this, with no extra notes:
+```
+ERROR: CScriptCheck(): b1761b73d69583a7227f0657f4afc21d1bd6bbbf7b935d660668397476f0c861:0 VerifySignature failed: Script evaluated without error but finished with a false/empty top stack element
+ERROR: AcceptToMemoryPool: ConnectInputs failed b1761b73d69583a7227f0657f4afc21d1bd6bbbf7b935d660668397476f0c861
+```
+This most probably tells about incorrect signature hash and shows itself on an nspv client with bad hash calculation
