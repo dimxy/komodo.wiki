@@ -471,6 +471,9 @@ Normally 'missing inputs' msg is commented.
 When a remote block is connected its txns are sent to the mempool and then removed (roughly speaking)
 So it could be that when txns are sent to mempool on the remote node they might be relayed to this node after the block is connected. So the inputs might me removed from the mempool and the relayed txns are failed to be put into the mempool.
  
+### 'Missing inputs' -25 on sendrawtransaction of a cc tx (yet another issue)
+Yet another 'missing inputs' might happen if the address index is incoherent with blocks. THis might happen after a node crash or not shutdown properly. Use -reindex to rebuild the indexes 
+
 ### ConnectInputs error without explanatory notes on sending a transaction
 
 On console there is an error like this, with no extra notes:
