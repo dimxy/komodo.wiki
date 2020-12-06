@@ -482,7 +482,7 @@ On the client side a -26 error code is returned with a error message '16: mandat
 
 This most probably tells about incorrect signature hash and shows itself on an nspv client with bad hash calculation
 
-### Yet another transaction staying in mempool issue on non-mining node
+### Yet another transaction staying in mempool on non-mining node issue
 If a tx is sent with low txfee it is accepted to local mempool (by default settings) but may be rejected by remote nodes by the rate limiter. So the tx stays in the local node mempool and is never mined.
 It is recommended to set txfee dependent on the tx size (as default 100 sat/kB * size-in-kB)
 
