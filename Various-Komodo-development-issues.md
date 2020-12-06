@@ -481,3 +481,8 @@ ERROR: AcceptToMemoryPool: ConnectInputs failed b1761b73d69583a7227f0657f4afc21d
 On the client side a -26 error code is returned with a error message '16: mandatory-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack element)`
 
 This most probably tells about incorrect signature hash and shows itself on an nspv client with bad hash calculation
+
+### Yet another transaction staying in mempool issue on non-mining node
+If a tx is sent with low txfee it is accepted to local mempool (by default settings) but may be rejected by remote nodes by the rate limiter. So the tx stays in the local node mempool and is never mined.
+It is recommended to set txfee dependent on the tx size (as default 100 sat/kB * size-in-kB)
+
