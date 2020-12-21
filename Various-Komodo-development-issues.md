@@ -489,3 +489,6 @@ This most probably tells about incorrect signature hash and shows itself on an n
 If a tx is sent with low txfee it is accepted to local mempool (by default settings) but may be rejected by remote nodes by the rate limiter. So the tx stays in the local node mempool and is never mined.
 It is recommended to set txfee dependent on the tx size (as default 100 sat/kB * size-in-kB)
 
+### libnspv or bitcoin-net timeout if doing many requests
+the nspv server has a rate limiter not allowing same requests less than 1 per second. In such a case the nspv server simply ignores requests
+causing timeouts on the client side
