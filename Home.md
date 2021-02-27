@@ -64,4 +64,3 @@
 ### Cryptoconditions v2
 [[Cryptoconditions library v2 'mixed mode' notes]]
 
-[[Rethinking cryptoconditions]]
