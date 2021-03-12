@@ -494,11 +494,11 @@ the komodod nspv server has a rate limiter not allowing same requests more than 
 
 
 ### How it is possible to have a tx in mempool double spending the same utxo
-This is possible:<br>
-suppose I have one node mining and second node non-mining. I am testing the agreements cc.<br>
-First on the node1 I create an agreements create proposal tx and send it to node1
-Then on the node2 I create an accept tx (spending the proposal tx, checking it is mined by verifying hashBlock not null) and send it to node2. This tx becomes the agreementtx.<br> 
-Then on the node1 I create an update proposal tx and send it to node1<br>
-Then on the node2 I create another accept tx (spending the update proposal tx and agreementtx) and send it to node2<br> 
-Just after, with no delay, on the node1 I create a dispute tx and pass the agreementtxid as a parameter. The dispute creation rpc iterates from the agreementtx to the last tx with CCgetspenttxid function. The last tx should be the second accept tx, but as it was sent to the node1 and has not reached yet the node2, CCgetspenttxid returns the first agreement tx. So the dispute tx is created spending again the argeement tx. I send the dispute tx to the node2. As there is no yet the second accepted tx relayed into the node2 mempool yet the dispute tx gets all right into node2 mempool. When the disput tx is relayed to the node1 it is rejected there as its inputs already spent. But when the second accept tx is mined and synced in the block to node2 it turns out that the second accept tx and dispute tx both spend the same agreement tx.<br>
+This is possible.<br>
+I am testing the agreements cc. Suppose I have one node mining and second node non-mining. <br>
+* First on the node1 I create an agreement create proposal tx and send it to node1<br>
+* Then on the node2 I create an accept tx (spending the proposal tx, checking it is mined by verifying hashBlock not null) and send it to node2. This tx becomes the agreementtx.<br> 
+* Then on the node1 I create an update proposal tx and send it to node1<br>
+* Then on the node2 I create the second update accept tx (spending the update proposal tx and agreementtx) and send it to node2<br> 
+* Just after, with no delay, on the node1 I create a dispute tx and pass the agreementtxid as a parameter. The dispute creation rpc iterates from the first agreementtx to the last tx with the use of CCgetspenttxid function. The last tx should be the second accept tx, but as it was sent to the node1 and has not reached yet the node2, CCgetspenttxid returns the first agreement tx. So the dispute tx is created spending again the argeement tx. I send the dispute tx to the node2. As there is no yet the second accepted tx relayed into the node2 mempool yet the dispute tx gets all right into node2 mempool. When the disput tx is relayed to the node1 it is rejected there as its inputs already spent. But when the second accept tx is mined and synced in the block to node2 it turns out that the second accept tx and dispute tx both spend the same agreement tx.<br><br>
 So we should be careful with mempool, don't trust mempool txns if there is important data in such txns - could be double spent (I think we could trust txns in mempool if this is game txns or so and losing it does not affect anything seriously)      
