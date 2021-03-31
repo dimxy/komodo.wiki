@@ -49,7 +49,7 @@ Blockchain Artefacts are named concepts from the blockchain which can be used in
 'JSON' - a json object which values are addressable with a JSON Pointer expression
 
 **Functions in Expressions**<br>
-CC functions which may be used in Expressions:
+CC functions that may be used in Expressions:
 * AddressLatestTxOut(address) - returns the latest txOut for the address
 * TransferCoins(sourceAddress, destAddress, amount) - transfers amount of coins on a source address to destination address
 * TxOutIsSpent(TxOut) - returns true if txOut is spent
