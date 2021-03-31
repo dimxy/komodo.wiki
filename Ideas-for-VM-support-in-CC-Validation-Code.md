@@ -36,22 +36,21 @@ If any errors occur in a logical expression, the result of the expression should
 
 **Blockchain Artefacts used in Expressions**<br>
 Blockchain Artefacts are named concepts from the blockchain which can be used in Expressions. Each such concept represents a basic type in Expressions. The following Expression basic types, which derived from the blockchain artefacts, are supported:
-'string' - string value
-'amount' - amount (numeric)
-'address' - blockchain address type
-'height' - block height (numeric)
-'time' - unix time in seconds (numeric)
-'txid' - transaction id
-'tx' - transaction object
-'TxOut' - a pair of txid and vout number
-'Pubkey' - public key
-'PubKeySet' - a set of pubkeys (actually a signed json array) which is used to verify signatures in transactions or messages
-'JSON' - a json object which values are addressable with a JSON Pointer expression
+* 'string' - string value
+* 'amount' - amount (numeric)
+* 'address' - blockchain address type
+* 'height' - block height (numeric)
+* 'time' - unix time in seconds (numeric)
+* 'txid' - transaction id
+* 'tx' - transaction object
+* 'TxOut' - a pair of txid and vout number
+* 'Pubkey' - public key
+* 'PubKeySet' - a set of pubkeys (actually a signed json array) which is used to verify signatures in transactions or messages
+* 'JSON' - a json object which values are addressable with a JSON Pointer expression
 
 **Functions in Expressions**<br>
-CC functions that may be used in Expressions:
+CC functions that may be used in Expressions (draft list):
 * AddressLatestTxOut(address) - returns the latest txOut for the address
-* TransferCoins(sourceAddress, destAddress, amount) - transfers amount of coins on a source address to destination address
 * TxOutIsSpent(TxOut) - returns true if txOut is spent
 * TxOutAddress(TxOut) - returns address for txOut
 * TxOutTime(TxOut) - returns time in seconds for the block where txOut is mined
@@ -62,7 +61,7 @@ CC functions that may be used in Expressions:
 * TxCCVinHasPubkey(tx, Pubkey) - returns true if one or more cc vin contains Pubkey
 * CCAddressAmount(address) - calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
 * NormalAddress(Pubkey) - returns normal address for pubkey
-* CCAddress(Pubkey) - cc address for pubkey
+* CCAddress(Pubkey, evalcode1, ...) - cc address for pubkey
 * AmountForPubkey(address, Pubkey) - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
 * ChangePubkeySet(PubkeySet, PubkeySetReplacing) - changes a pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
 * FindTransactionByFuncId(funcid) - finds a transaction by its marker and funcid symbol in the opreturn output. Used to find arbitary transactions, for example, with json messages inside the opreturn output
