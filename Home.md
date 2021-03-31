@@ -64,5 +64,5 @@
 ### Cryptoconditions v2
 [[Cryptoconditions library v2 'mixed mode' notes]]
 
-[[Ideas for VM support in cc validation]]
+[[Ideas for VM support in CC Validation Code]]
 
