@@ -61,7 +61,7 @@ CC functions that may be used in Expressions (draft list):
 * TxCCVinHasPubkey(tx, Pubkey) - returns true if one or more cc vin contains Pubkey
 * CCAddressAmount(address) - calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
 * NormalAddress(Pubkey) - returns normal address for pubkey
-* CCAddress(Pubkey, evalcode1, ...) - cc address for pubkey
+* CCAddress(Pubkey, evalcode1, ...) - cc address for pubkey and evalcode(s)
 * AmountForPubkey(address, Pubkey) - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
 * ChangePubkeySet(PubkeySet, PubkeySetReplacing) - changes a pubkey set using the provided replacement pubkeys, the replacing PubKey set should be signed with majority of pubkeys in the actual PubkeySet
 * FindTransactionByFuncId(funcid) - finds a transaction by its marker and funcid symbol in the opreturn output. Used to find arbitary transactions, for example, with json messages inside the opreturn output
