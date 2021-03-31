@@ -13,7 +13,8 @@ After an initial tx created more subsequent txns could be created during the con
 Each cc tx contains a funcid and on adding such a tx to the chain the VM is started with the validation expression (from the definition tx) matching to this funcid from the tx. Along with the validation expression from the definition tx the data from the validated tx is also passed to the VM as a parameter (tx context). If the expression is evaluated to true the validation is treated okay and the transaction is allowed to be added to the chain.
 
 ### VM Expression Language
-The VM expression language is a simple expression language allows to access the tx and chain data and make calculations eventually resulting to bool value. It should use set of logical, arithmetic and array operators and allows to refer to inputs and outputs of the validated tx, vintx and several chain parameters, by using keywords and several predefined function names.
+The VM expression language is a simple expression language which allows to access the tx parts and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.
+(I already worked on a Finite State Machine specification () a year ago and devised then a draft of such expression language. So I use samples from it here  
 
  
 
