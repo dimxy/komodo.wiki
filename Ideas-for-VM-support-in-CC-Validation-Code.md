@@ -1,11 +1,14 @@
 # Implementation of Virtual Machine in cc validation code
 
+### Doc History
+**Version 0.1** Initial content added
+
+### Introduction
 In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts. Expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
 This VM mechanism will allow to implement new cc contacts with no changing chain core code and add new cc modules to the chain with no hardforks.
-
-### Doc History
-#### Version 0.1
-Initial content added
+In fact, the proposed expression language is a Domain Specific Language (DSL). Why it is good to have a DSL for blockchain validation?<br>
+First, of all we could store it inside the chain and not to build to the code, so we won't need to recompile the chain sources each time we need new validation rules, instead we just send a new transaction with new rules.<br>
+Second, because of it is a DSL and not a generation purpose language, we could adapt it to using blockchain artefacts, that is embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use.<br>
 
 ### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
@@ -94,12 +97,16 @@ Iterators allow to apply some expression to all vins or vouts.
 ### Not Turing Complete
 To prevent gas fee necessity, the expression language is not Turing complete, so loops are not allowed. However, iterators over tx inputs or outputs are supported. This is the only loop-like construct in the language. Iterators allow to apply an expression to the iterated elements (and are expressions themselves so should return a bool value, too <- not sure about this).
 
+###VM Contract Upgradeability
+We can propose a simple technique to upgrade VM contract definitions: preserve in the definition tx a special output indicating the contract is actual. If this output is spent this mean a contract upgrade is existing. To make a contract non-upgradeable we should send this output to an unspendable address.
+
 ### Expression Examples
 #### Calculate that amount of cc inputs equals amount of cc outputs
 ```
 inputs = 0
 outputs = 0
-ForEachCCVin(evalTx, outputs = output + iter.)
+ForEachCCVin(evalTx, 'outputs = output + iter. \
+)
 ``` 
 
 
