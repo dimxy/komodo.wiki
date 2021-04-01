@@ -4,12 +4,12 @@
 **Version 0.1** Initial content added
 
 ### Introduction
-In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts. Expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
+In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts and allowing to define transaction validation rules. Rule expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
 This VM mechanism will allow to implement new cc contacts with no changing chain core code and add new cc modules to the chain with no hardforks.
-In fact, the proposed expression language is a Domain Specific Language (DSL). Why it is good to have a DSL for blockchain validation?<br>
+In fact, the proposed rule expression language is a Domain Specific Language (DSL). Why it is good to have a DSL for blockchain validation?<br>
 * First, of all we could store it inside the chain and not to build to the code, so we won't need to recompile the chain sources each time we need new validation rules, instead we just send a new transaction with new rules.<br>
 * Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use, and free from errors.<br>
-I drafted a list of blockchain objects and their properties supported in this expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
+I drafted a list of blockchain objects and their properties supported in this rule expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
 ### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
@@ -23,8 +23,8 @@ After an initial tx created more subsequent txns could be created during the con
 Each cc tx contains a funcid and on adding such a tx to the chain the VM is started with the validation expression (from the definition tx) matching to this funcid from the tx. Along with the validation expression from the definition tx the data from the validated tx is also passed to the VM as a parameter (tx context). If the expression is evaluated to true the validation is treated okay and the transaction is allowed to be added to the chain.
 
 ### VM Expression Language
-The VM expression language is a simple expression language which allows to access the tx parts and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.
-(I already worked on a [Finite State Machine specification](https://github.com/dimxy/komodo/wiki/Designing-RPC-for-FSM-CC) a year ago and devised then a draft of such expression language. So I use samples from it here).<br>
+The VM expression language is a simple expression language which allows to access the tx parts and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
+The language intentionally does not support loops and if-else construct. Instead logical groupings of expressions are provided under the scope of and, or, xor boolean operators.<br>
 
 Here is a draft of the VM Expression Language Specification:<br>  
 **Operators in Expressions**<br>
@@ -125,15 +125,15 @@ Iterators allow to apply some expression to all vins or vouts.
 * `ForEachTxIn(tx) expression` iterate by all vins
 * `ForEachTxOut(tx) expression` iterate by all vouts
 
-**Logical Expressions Grouping***<br>
-Several expressions may be grouped under one of possible logical operators and, or and xor. For grouping xml-like syntax is used with tags:
+**Logical Expressions Grouping:**<br>
+Several expressions may be grouped into sets of rules under one of possible logical operators and, or and xor. For grouping xml-like syntax is used with tags:
 * `<and>...</and>` 'and' grouping 
 * `<or>...</or>` 'or' grouping 
 * `<xor>...</xor>` 'xor' grouping 
 Expression inside groups must be organised with `<e>...</e>` tags.
 Groups may be nested.<br>
 A error property may be set for any of a tag, like: `<and error="invalid tx data">...</and>` or `<e error="expression not evaluated">`. Those errors will be propagated to the validation code to be reported in the debug.log. Topmost errors will override lower level errors.   
-Example of groups:<b>
+Example of groups with nested ones and an error property:<b>
 ```
 <and error="rule not valid">
   <e>expresson1</e>
@@ -158,6 +158,7 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 ### Expression Examples
 #### Calculate that amount of cc inputs equals amount of cc outputs
 ```
+<e error="inputs outputs not equal"
 inputs = 0;
 outputs = 0;
 ForEachTxIn(evalTx) \     
