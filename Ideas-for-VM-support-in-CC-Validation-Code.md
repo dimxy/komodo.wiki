@@ -126,21 +126,25 @@ Iterators allow to apply some expression to all vins or vouts.
 * `ForEachTxOut(tx) expression` iterate by all vouts
 
 **Logical Expressions Grouping***<br>
-Several expressions may be grouped under logical operators and, or and xor. For grouping xml-like syntax is used:
+Several expressions may be grouped under one of possible logical operators and, or and xor. For grouping xml-like syntax is used:
 * `<and>...</and>` 'and' grouping 
 * `<or>...</or>` 'or' grouping 
 * `<xor>...</xor>` 'xor' grouping 
 Expression inside groups must be organised with `<e>...</e>` tags.
-Groups may be nested.
-For example:<b>
+Groups may be nested.<br>
+Example of groups:<b>
 ```
 <and>
-  <e>expresson</e>
-  <e>expression</e>
+  <e>expresson1</e>
+  <e>expression2</e>
   <or>
-    <e>expression</e>
-    <e>expression</e>
+    <e>expression3</e>
+    <e>expression4</e>
   </or>
+  <xor>
+    <e>expression5</e>
+    <e>expression6</e>
+  </xor>
 </and>
 ```
 
