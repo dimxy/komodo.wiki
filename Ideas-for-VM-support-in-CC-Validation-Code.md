@@ -92,7 +92,6 @@ Objects has properties and methods that may be used in Expressions (draft list):
 * `vin.hasPubkey(pubkey)` returns true if this vin contains 'pubkey'
 * `vin.isCC` returns true if cc input
 * `vin.hasEval(evalCode)` returns true if vin has evalcode
-* `CCAddressAmount(address)` calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
 
 'vout' properties and methods:<br>
 * `vout.amount` returns amount
@@ -102,27 +101,28 @@ Objects has properties and methods that may be used in Expressions (draft list):
 'pubkey' properties and methods:<br>
 * `pubkey.address` returns normal address for pubkey
 * `pubkey.ccaddress(evalcode1, ...)` cc address for pubkey for the evalcode(s)
-* `AmountForPubkey(address, pubkey)` returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
 
 'chain' properties and methods:<br>
-* CurrentHeight - chain's current height
-* CurrentTime - time of the latest block in seconds, since 1970-01-01 (unix time)
-* BlockTime - block generation interval in seconds
+* `chain.currentHeight` chain's current height
+* `chain.currentTime` time of the latest block in seconds, since 1970-01-01 (unix time)
+* `chain.blockTime` block generation interval in seconds
 
 **Supported Functions:**<br>
-* MakeTxo(txid, n) - creates a txo object from txid and vout number
-* GetTransaction(txid) - returns a tx (transaction object) for a txid
-* FindLatestTxo(address) - returns the latest txo object (with the most recent height) for an address
+* `MakeTxo(txid, n)` creates a txo object from txid and vout number
+* `GetTransaction(txid)` returns a tx (transaction object) for a txid
+* `FindLatestTxo(address)` returns the latest txo object (with the most recent height) for an address
+* `CCAddressAmount(address)` calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true) - not sure we need this
+* `AddressAmount(address)` returns normal address amount
 
 **Preset Variables**<br>
-Variables with preset values which are available in Expressions:
-* EvalTx - currently validated transaction 
-* iter - iterator value
+Variables with preset values which are available in expressions:
+* `evalTx` currently validated transaction 
+* `iter` iterator value
 
 **Iterators**<br>
 Iterators allow to apply some expression to all vins or vouts. 
-* `ForEachTxIn(tx) expression` - iterate by all vins
-* `ForEachTxOut(tx) expression` - iterate by all vouts
+* `ForEachTxIn(tx) expression` iterate by all vins
+* `ForEachTxOut(tx) expression` iterate by all vouts
 
 ### Not Turing Complete
 To prevent gas fee necessity, the expression language is not Turing complete, so loops are not allowed. However, iterators over tx inputs or outputs are supported. This is the only loop-like construct in the language. Iterators allow to apply an expression to the iterated elements (and are expressions themselves so should return a bool value, too <- not sure about this).
