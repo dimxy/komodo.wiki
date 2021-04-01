@@ -51,21 +51,21 @@ If any errors occur in a logical expression, the result of the expression should
 
 **Embedded types and objects**<br>
 Embedded types represent blockchain artefacts which can be used in expression operands, in function parameters or returns. The following basic types are supported and checked in runtime:<br>
-* 'string' - string value
-* 'amount' - amount (numeric)
-* 'index' - integer index
-* 'txid' - transaction id
-* 'time' - unix time in seconds (numeric)
-* 'pubkey' - public key
-* 'address' - blockchain address type
-* 'sequence' - an array of elements of same type
+* `string` string value
+* `amount` amount (numeric)
+* `index` integer index
+* `txid` transaction id
+* `timestamp` unix time in seconds (numeric)
+* `pubkey` public key
+* `address` blockchain address type
+* `sequence` an array of elements of same type
 
 Blockchain complex objects:<br>
-* 'chain' - chain object
-* 'tx' - transaction object, has inputs and outputs
-* 'vin' - tx input
-* 'vout' - tx output
-* 'txo' - a pair of txid and vout number 
+* `chain` chain object
+* `tx` transaction object, has inputs and outputs
+* `vin` tx input
+* `vout` tx output
+* `txo` a pair of txid and vout number 
 
 Note that type matching is checked at runtime, when the VM is started. Type of variable is defined implicitly as the result of expressions parsing.
 
@@ -84,7 +84,7 @@ Objects has properties and methods that may be used in Expressions (draft list):
 * `tx.funcId` returns funcid from the transaction opreturn
 * `tx.data` tx data from the tx opreturn
 * `tx.vin` sequence of vin objects
-* `tx.vout' sequence of vout objects 
+* `tx.vout` sequence of vout objects 
 
 'vin' properties and methods:<br>
 * `vin.hash` previous txid
@@ -126,15 +126,16 @@ Iterators allow to apply some expression to all vins or vouts.
 * `ForEachTxOut(tx) expression` iterate by all vouts
 
 **Logical Expressions Grouping***<br>
-Several expressions may be grouped under one of possible logical operators and, or and xor. For grouping xml-like syntax is used:
+Several expressions may be grouped under one of possible logical operators and, or and xor. For grouping xml-like syntax is used with tags:
 * `<and>...</and>` 'and' grouping 
 * `<or>...</or>` 'or' grouping 
 * `<xor>...</xor>` 'xor' grouping 
 Expression inside groups must be organised with `<e>...</e>` tags.
 Groups may be nested.<br>
+A error property may be set for any of a tag, like: `<and error="invalid tx data">...</and>` or `<e error="expression not evaluated">`. Those errors will be propagated to the validation code to be reported in the debug.log. Topmost errors will override lower level errors.   
 Example of groups:<b>
 ```
-<and>
+<and error="rule not valid">
   <e>expresson1</e>
   <e>expression2</e>
   <or>
