@@ -24,7 +24,7 @@ Each cc tx contains a funcid and on adding such a tx to the chain the VM is star
 
 ### VM Expression Language
 The VM expression language is a simple expression language which allows to access the tx parts and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
-The language intentionally does not support loops and if-else construct. Instead logical groupings of expressions are provided under the scope of and, or, xor boolean operators.<br>
+The language intentionally does not support loops and if-else construct. Instead logical groupings of expressions are provided under the scope of and, or, xor boolean operators. This appears to be more oriented on rule creation<br>
 
 Here is a draft of the VM Expression Language Specification:<br>  
 **Operators in Expressions**<br>
@@ -118,7 +118,6 @@ Objects has properties and methods that may be used in Expressions (draft list):
 Variables with preset values which are available in expressions:
 * `evalTx` currently validated transaction 
 * `iter` iterator value
-* `error` 
 
 **Iterators**<br>
 Iterators allow to apply some expression to all vins or vouts. 
@@ -159,14 +158,14 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 ### Expression Examples
 #### Calculate that amount of cc inputs equals amount of cc outputs
 ```
-<e error="inputs outputs not equal"
+<e error="inputs outputs not equal">
   inputs = 0;
   outputs = 0;
-  ForEachTxIn(evalTx) \     
+  ForEachTxIn(evalTx)      
     inputs = inputs + GetTransaction(iter.hash).vout[iter.n];
-  ForEachTxOut(evalTx) \
+  ForEachTxOut(evalTx) 
     outputs = outputs + iter.amount;
-  inputs == outputs; // the last expression is used as the result of a multi-expression
+  inputs == outputs; <!-- the last expression is used as the result of a multi-expression -->
 </e>
 ``` 
 
@@ -178,4 +177,7 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 </e>
 ```
 
-
+### TODO:
+We need yet to solve following questions:
+* Shared expressions (helpers) that might receive parameters and return output values. Probably we could have a common section and use additional xml-like tags to describe common
+* Looks like this VM contracts should be defined under a single evalcode
