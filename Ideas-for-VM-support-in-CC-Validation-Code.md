@@ -139,7 +139,7 @@ ForEachTxOut(evalTx) \
 inputs == outputs; // the last expression is used as the result of a multi-expression
 ``` 
 
-#### Allow to spend an output if at least 100 block confirmations exist
+#### Check if for an output at least 100 block confirmations exist
 ```
 txo = evalTx.vin[0];
 txo.height + 100 < chain.height 
