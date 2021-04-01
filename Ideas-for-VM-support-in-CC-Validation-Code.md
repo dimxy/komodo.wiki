@@ -74,46 +74,48 @@ Objects has properties and methods that may be used in Expressions (draft list):
 'txo' properties and methods:<br>
 * `txo.txid` txo's txid
 * `txo.n` txo's index
-* `txo.IsSpent` returns true if txOut is spent
-* `txo.Address` returns address for txOut
-* `txo.Time` returns time in seconds for the block where txOut is mined
-* `txo.Height` returns block height where txOut is mined
-* `txo.IsCC` returns true if txOut is a cryptocondition
+* `txo.isSpent` returns true if txo is spent
+* `txo.address` returns address for txo
+* `txo.time` returns time in seconds for the block where txOut is mined
+* `txo.height` returns block height where txOut is mined
+* `txo.isCC` returns true if txOut is a cryptocondition
 
 'tx' properties and methods:<br>
 * `tx.funcId` returns funcid from the transaction opreturn
+* `tx.data` tx data from the tx opreturn
 * `tx.vin` sequence of vin objects
 * `tx.vout' sequence of vout objects 
 
 'vin' properties and methods:<br>
-* vin.hash - previous txid
-* vin.n - previous tx vout index
-* vin.hasPubkey(pubkey) - returns true if this vin contains 'pubkey'
-* vin.isCC - returns true if cc input
-* vin.hasEval(evalCode)
-* CCAddressAmount(address) - calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
+* `vin.hash` previous txid
+* `vin.n` previous tx vout index
+* `vin.hasPubkey(pubkey)` returns true if this vin contains 'pubkey'
+* `vin.isCC` returns true if cc input
+* `vin.hasEval(evalCode)` returns true if vin has evalcode
+* `CCAddressAmount(address)` calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
 
 'vout' properties and methods:<br>
-* vout.amount - returns amount
-* vout.isCC - returns true if cc output
-* vin.hasEval(evalCode) - returns true if has evalcode
+* `vout.amount` returns amount
+* `vout.isCC` returns true if cc output
+* `vin.hasEval(evalCode)` returns true if has evalcode
 
 'pubkey' properties and methods:<br>
-* pubkey.address - returns normal address for pubkey
-* pubkey.ccaddress(evalcode1, ...) - cc address for pubkey for the evalcode(s)
-* AmountForPubkey(address, Pubkey) - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
+* `pubkey.address` returns normal address for pubkey
+* `pubkey.ccaddress(evalcode1, ...)` cc address for pubkey for the evalcode(s)
+* `AmountForPubkey(address, pubkey)` returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
 
-**Supported Functions**
-* MakeTxo(txid, n) - returns txo object
-* GetTransaction(txid) - returns a tx (transaction object) by a txid
-* AddressLatestTxOut(address) - returns the latest txout (with most recent height) for an address
-
-**Blockchain Data Preset Variables**<br>
-Variables with preset values which are available in Expressions:
-* Context - current tx context
+'chain' properties and methods:<br>
 * CurrentHeight - chain's current height
 * CurrentTime - time of the latest block in seconds, since 1970-01-01 (unix time)
 * BlockTime - block generation interval in seconds
+
+**Supported Functions:**<br>
+* MakeTxo(txid, n) - creates a txo object from txid and vout number
+* GetTransaction(txid) - returns a tx (transaction object) for a txid
+* FindLatestTxo(address) - returns the latest txo object (with the most recent height) for an address
+
+**Preset Variables**<br>
+Variables with preset values which are available in Expressions:
 * EvalTx - currently validated transaction 
 * iter - iterator value
 
