@@ -8,7 +8,8 @@ In this document a concept of a virtual machine (VM) running inside cc validatio
 This VM mechanism will allow to implement new cc contacts with no changing chain core code and add new cc modules to the chain with no hardforks.
 In fact, the proposed expression language is a Domain Specific Language (DSL). Why it is good to have a DSL for blockchain validation?<br>
 * First, of all we could store it inside the chain and not to build to the code, so we won't need to recompile the chain sources each time we need new validation rules, instead we just send a new transaction with new rules.<br>
-* Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use.<br>
+* Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use, and free from errors.<br>
+I drafted a list of blockchain objects and their properties supported in this expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
 ### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
@@ -29,6 +30,7 @@ Here is a draft of the VM Expression Language Specification:<br>
 **Operators in Expressions**<br>
 Supported operators (in priority order):
 * `()` grouping operator
+* `[]` sequence indexing
 * `+, -, /, *` arithmetic operators on numeric operands
 * `>, >=, <, <=` comparison operators on numeric operands
 * `==, !=` equality operators on any operands
@@ -46,22 +48,25 @@ Operands  could be following:
 * other expressions.
 If any errors occur in a logical expression, the result of the expression should evaluate to false.
 
-**Embedded Types**<br>
-Embedded types represent blockchain artefacts which can be used in expression operands, in function parameters or returns. The following types are defined:
+**Embedded types and objects**<br>
+Embedded types represent blockchain artefacts which can be used in expression operands, in function parameters or returns. The following basic types are supported and checked in runtime:<br>
 * 'string' - string value
 * 'amount' - amount (numeric)
-* 'address' - blockchain address type
-* 'height' - block height (numeric)
-* 'time' - unix time in seconds (numeric)
+* 'index' - integer index
 * 'txid' - transaction id
-* 'tx' - transaction object
-* 'TxOut' - a pair of txid and vout number
-* 'PubKey' - public key
+* 'time' - unix time in seconds (numeric)
+* 'pubkey' - public key
+* 'address' - blockchain address type
 * 'sequence' - an array of elements of same type
+
+Blockchain complex objects:<br>
+* 'chain' - chain object
+* 'tx' - transaction object, has inputs and outputs
+* 'txo' - a pair of txid and vout number 
 Note that type matching is checked at runtime, when the VM is started. Type of variable is defined implicitly as the result of expressions parsing.
 
-**Functions in Expressions**<br>
-CC functions that may be used in Expressions (draft list):
+**Objects' properties and methods**<br>
+Object has methods that may be used in Expressions (draft list):
 * AddressLatestTxOut(address) - returns the latest txOut for the address
 * TxOutIsSpent(TxOut) - returns true if txOut is spent
 * TxOutAddress(TxOut) - returns address for txOut
@@ -101,15 +106,18 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 ### Expression Examples
 #### Calculate that amount of cc inputs equals amount of cc outputs
 ```
-inputs = 0
-outputs = 0
+inputs = 0;
+outputs = 0;
 ForEachTxIn(evalTx) \     
-  inputs = inputs + GetTransaction(iter.hash).vout[iter.n]
+  inputs = inputs + GetTransaction(iter.hash).vout[iter.n];
 ForEachTxOut(evalTx) \
-  outputs = outputs + iter.nAmount
-inputs == outputs // the last expression is used as the result
+  outputs = outputs + iter.nAmount;
+inputs == outputs; // the last expression is used as the result of a multi-expression
 ``` 
 
-#### Calculate that amount of cc inputs equals amount of cc outputs
+#### Allow to spend an output if at least 100 blocks confirmations exist
+vintx = GetTransaction(evalTx.vin[0])
+
+
 
 
