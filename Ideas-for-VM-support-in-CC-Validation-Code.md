@@ -104,6 +104,7 @@ Objects has properties and methods that may be used in Expressions (draft list):
 * AmountForPubkey(address, Pubkey) - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
 
 **Supported Functions**
+* MakeTxo(txid, n) - returns txo object
 * GetTransaction(txid) - returns a tx (transaction object) by a txid
 * AddressLatestTxOut(address) - returns the latest txout (with most recent height) for an address
 
@@ -139,10 +140,10 @@ ForEachTxOut(evalTx) \
 inputs == outputs; // the last expression is used as the result of a multi-expression
 ``` 
 
-#### Check if for an output at least 100 block confirmations exist
+#### Check if for a spent input at least 100 block confirmations exist
 ```
-txo = evalTx.vin[0];
-txo.height + 100 < chain.height 
+txo = MakeTxo(evalTx.vin[0].hash, evalTx.vin[0].n);
+txo.height + 100 < chain.height; 
 ```
 
 
