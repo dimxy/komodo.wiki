@@ -1,9 +1,13 @@
-# How to implement Virtual Machine in cc validation code
+# Implementation of Virtual Machine in cc validation code
 
-In this document there is a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts. Expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
+In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts. Expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
 This VM mechanism will allow to implement new cc contacts with no changing chain core code and add new cc modules to the chain with no hardforks.
 
-### VM-based Contract
+### Doc History
+#### Version 0.1
+Initial content added
+
+### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
 **Contract Defintion Transaction**<br>
 To create a new VM-based contract first a definition tx is created with a set of validation expressions (to be run inside the VM).<br> 
@@ -51,7 +55,7 @@ Basic types represent blockchain artefacts which can be used in expressions, in 
 * 'TxOut' - a pair of txid and vout number
 * 'PubKey' - public key
 * 'sequence' - an array of elements of same type
-Note that type matching is checked at runtime, when the VM is started.
+Note that type matching is checked at runtime, when the VM is started. Type of variable is defined implicitly as the result of expressions parsing.
 
 **Functions in Expressions**<br>
 CC functions that may be used in Expressions (draft list):
@@ -78,6 +82,7 @@ Variables with preset values which are available in Expressions:
 * CurrentTime - time of the latest block in seconds, since 1970-01-01 (unix time)
 * BlockTime - block generation interval in seconds
 * EvalTx - currently validated transaction 
+* iter - iterator value
 
 **Iterators**<br>
 Iterators allow to apply some expression to all vins or vouts. 
@@ -87,7 +92,15 @@ Iterators allow to apply some expression to all vins or vouts.
 * ForEachCCOut(tx, expression) - iterate by all cc vouts
 
 ### Not Turing Complete
-To prevent gas fee necessity, the expression language is not Turing complete, so loops are not allowed. However, iterators over tx inputs or outputs are supported. This is the only loop-like construct in the language. Iterators allow to apply an expression to the iterated elements and should return a bool value, too.
+To prevent gas fee necessity, the expression language is not Turing complete, so loops are not allowed. However, iterators over tx inputs or outputs are supported. This is the only loop-like construct in the language. Iterators allow to apply an expression to the iterated elements (and are expressions themselves so should return a bool value, too <- not sure about this).
+
+### Expression Examples
+#### Calculate that amount of cc inputs equals amount of cc outputs
+```
+inputs = 0
+outputs = 0
+ForEachCCVin(evalTx, outputs = output + iter.)
+``` 
 
 
 
