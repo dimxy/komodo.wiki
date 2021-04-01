@@ -46,8 +46,8 @@ Operands  could be following:
 * other expressions.
 If any errors occur in a logical expression, the result of the expression should evaluate to false.
 
-**Basic Types**<br>
-Basic types represent blockchain artefacts which can be used in expressions, in function parameters or return. The following basic types are supported:
+**Embedded Types**<br>
+Embedded types represent blockchain artefacts which can be used in expression operands, in function parameters or returns. The following types are defined:
 * 'string' - string value
 * 'amount' - amount (numeric)
 * 'address' - blockchain address type
