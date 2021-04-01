@@ -186,7 +186,14 @@ We need yet to solve or discuss questions, regarding reusable code, using evalco
 **Shared reusable expressions**
 We can allow to create shared expressions (helpers) that can be reused in the same contract code or even to create a library of helpers. Helpers should be able to receive parameters and return output values. 
 Probably we could have a common section in contract definitions and use additional xml-like tags to define shared expressions. We also need parameter binding feature. For example:<br>
-<shared name="GetTokenData" in0="tokenid:txid" out0="data:bytes"
-
+```
+<shared name="GetTokenData" in0="tokenid:txid" return="data:bytes">shared expression code goes here<shared>
+```
+Now the shared code could be called from another expression:<br>
+```
+<e>
+   data = GetTokenData(tokenid)
+</e>
+```
 * How to trigger the VM validation? Looks like this VM contracts should be defined under a single dedicated evalcode (so the VM validation is triggered when a certain evalcode is set in a tx's inputs and/or outputs.
 * How the VM validation will interact with other evalcodes? We can have several evalcodes in the same tx or even in the same input or output. Then both validation codes are triggered.
