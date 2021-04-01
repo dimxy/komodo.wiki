@@ -30,6 +30,7 @@ Here is a draft of the VM Expression Language Specification:<br>
 **Operators in Expressions**<br>
 Supported operators (in priority order):
 * `()` grouping operator
+* `.` access chain object properties or methods
 * `[]` sequence indexing
 * `+, -, /, *` arithmetic operators on numeric operands
 * `>, >=, <, <=` comparison operators on numeric operands
@@ -62,26 +63,49 @@ Embedded types represent blockchain artefacts which can be used in expression op
 Blockchain complex objects:<br>
 * 'chain' - chain object
 * 'tx' - transaction object, has inputs and outputs
+* 'vin' - tx input
+* 'vout' - tx output
 * 'txo' - a pair of txid and vout number 
+
 Note that type matching is checked at runtime, when the VM is started. Type of variable is defined implicitly as the result of expressions parsing.
 
 **Objects' properties and methods**<br>
-Object has methods that may be used in Expressions (draft list):
-* AddressLatestTxOut(address) - returns the latest txOut for the address
-* TxOutIsSpent(TxOut) - returns true if txOut is spent
-* TxOutAddress(TxOut) - returns address for txOut
-* TxOutTime(TxOut) - returns time in seconds for the block where txOut is mined
-* TxOutHeight(TxOut) - returns block height where txOut is mined
-* TxOutIsCC(TxOut) - returns true if txOut is a cryptocondition
-* TxFuncId(tx) returns funcid from the transaction opreturn
-* TxInHasPubkey(tx, Pubkey) - returns true if one or more cc vin contains Pubkey
-* IsEvalTxOut(tx, vout, evalCode)
-* IsEvalTxIn(tx, vin, evalCode)
+Objects has properties and methods that may be used in Expressions (draft list):
+'txo' properties and methods:<br>
+* `txo.txid` txo's txid
+* `txo.n` txo's index
+* `txo.IsSpent` returns true if txOut is spent
+* `txo.Address` returns address for txOut
+* `txo.Time` returns time in seconds for the block where txOut is mined
+* `txo.Height` returns block height where txOut is mined
+* `txo.IsCC` returns true if txOut is a cryptocondition
+
+'tx' properties and methods:<br>
+* `tx.funcId` returns funcid from the transaction opreturn
+* `tx.vin` sequence of vin objects
+* `tx.vout' sequence of vout objects 
+
+'vin' properties and methods:<br>
+* vin.hash - previous txid
+* vin.n - previous tx vout index
+* vin.hasPubkey(pubkey) - returns true if this vin contains 'pubkey'
+* vin.isCC - returns true if cc input
+* vin.hasEval(evalCode)
 * CCAddressAmount(address) - calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
-* NormalAddress(Pubkey) - returns normal address for pubkey
-* CCAddress(Pubkey, evalcode1, ...) - cc address for pubkey and evalcode(s)
+
+'vout' properties and methods:<br>
+* vout.amount - returns amount
+* vout.isCC - returns true if cc output
+* vin.hasEval(evalCode) - returns true if has evalcode
+
+'pubkey' properties and methods:<br>
+* pubkey.address - returns normal address for pubkey
+* pubkey.ccaddress(evalcode1, ...) - cc address for pubkey for the evalcode(s)
 * AmountForPubkey(address, Pubkey) - returns amount which was sent to this address by the transactions funded with this Pubkey (NOTE: it could be several source pubkeys in the same transaction)
-* GetTransaction(txid) - finds a transaction by its marker and funcid symbol in the opreturn output. Used to find arbitary transactions, for example, with json messages inside the opreturn output
+
+**Supported Functions**
+* GetTransaction(txid) - returns a tx (transaction object) by a txid
+* AddressLatestTxOut(address) - returns the latest txout (with most recent height) for an address
 
 **Blockchain Data Preset Variables**<br>
 Variables with preset values which are available in Expressions:
@@ -111,13 +135,14 @@ outputs = 0;
 ForEachTxIn(evalTx) \     
   inputs = inputs + GetTransaction(iter.hash).vout[iter.n];
 ForEachTxOut(evalTx) \
-  outputs = outputs + iter.nAmount;
+  outputs = outputs + iter.amount;
 inputs == outputs; // the last expression is used as the result of a multi-expression
 ``` 
 
-#### Allow to spend an output if at least 100 blocks confirmations exist
-vintx = GetTransaction(evalTx.vin[0])
-
-
+#### Allow to spend an output if at least 100 block confirmations exist
+```
+txo = evalTx.vin[0];
+txo.height + 100 < chain.height 
+```
 
 
