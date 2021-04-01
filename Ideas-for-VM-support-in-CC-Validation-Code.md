@@ -118,11 +118,31 @@ Objects has properties and methods that may be used in Expressions (draft list):
 Variables with preset values which are available in expressions:
 * `evalTx` currently validated transaction 
 * `iter` iterator value
+* `error` 
 
 **Iterators**<br>
 Iterators allow to apply some expression to all vins or vouts. 
 * `ForEachTxIn(tx) expression` iterate by all vins
 * `ForEachTxOut(tx) expression` iterate by all vouts
+
+**Logical Expressions Grouping***<br>
+Several expressions may be grouped under logical operators and, or and xor. For grouping xml-like syntax is used:
+* `<and>...</and>` 'and' grouping 
+* `<or>...</or>` 'or' grouping 
+* `<xor>...</xor>` 'xor' grouping 
+Expression inside groups must be organised with `<e>...</e>` tags.
+Groups may be nested.
+For example:<b>
+```
+<and>
+  <e>expresson</e>
+  <e>expression</e>
+  <or>
+    <e>expression</e>
+    <e>expression</e>
+  </or>
+</and>
+```
 
 ### Not Turing Complete
 To prevent gas fee necessity, the expression language is not Turing complete, so loops are not allowed. However, iterators over tx inputs or outputs are supported. This is the only loop-like construct in the language. Iterators allow to apply an expression to the iterated elements (and are expressions themselves so should return a bool value, too <- not sure about this).
