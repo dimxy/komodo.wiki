@@ -51,6 +51,7 @@ If any errors occur in a logical expression, the result of the expression should
 
 **Embedded types and objects**<br>
 Embedded types represent blockchain artefacts which can be used in expression operands, in function parameters or returns. The following basic types are supported and checked in runtime:<br>
+* `byte` byte array value
 * `string` string value
 * `amount` amount (numeric)
 * `index` integer index
@@ -113,6 +114,9 @@ Objects has properties and methods that may be used in Expressions (draft list):
 * `FindLatestTxo(address)` returns the latest txo object (with the most recent height) for an address
 * `CCAddressAmount(address)` calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true) - not sure we need this
 * `AddressAmount(address)` returns normal address amount
+* several byte array functions
+* several string functions
+* several math functions
 
 **Preset Variables**<br>
 Variables with preset values which are available in expressions:
@@ -178,6 +182,11 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 ```
 
 ### TODO:
-We need yet to solve following questions:
-* Shared expressions (helpers) that might receive parameters and return output values. Probably we could have a common section and use additional xml-like tags to describe common
-* Looks like this VM contracts should be defined under a single evalcode
+We need yet to solve or discuss questions, regarding reusable code, using evalcodes to trigger the VM validation and interaction with other cc modules.
+**Shared reusable expressions**
+We can allow to create shared expressions (helpers) that can be reused in the same contract code or even to create a library of helpers. Helpers should be able to receive parameters and return output values. 
+Probably we could have a common section in contract definitions and use additional xml-like tags to define shared expressions. We also need parameter binding feature. For example:<br>
+<shared name="GetTokenData" in0="tokenid:txid" out0="data:bytes"
+
+* How to trigger the VM validation? Looks like this VM contracts should be defined under a single dedicated evalcode (so the VM validation is triggered when a certain evalcode is set in a tx's inputs and/or outputs.
+* How the VM validation will interact with other evalcodes? We can have several evalcodes in the same tx or even in the same input or output. Then both validation codes are triggered.
