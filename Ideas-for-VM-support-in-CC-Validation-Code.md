@@ -7,8 +7,8 @@
 In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts. Expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
 This VM mechanism will allow to implement new cc contacts with no changing chain core code and add new cc modules to the chain with no hardforks.
 In fact, the proposed expression language is a Domain Specific Language (DSL). Why it is good to have a DSL for blockchain validation?<br>
-First, of all we could store it inside the chain and not to build to the code, so we won't need to recompile the chain sources each time we need new validation rules, instead we just send a new transaction with new rules.<br>
-Second, because of it is a DSL and not a generation purpose language, we could adapt it to using blockchain artefacts, that is embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use.<br>
+* First, of all we could store it inside the chain and not to build to the code, so we won't need to recompile the chain sources each time we need new validation rules, instead we just send a new transaction with new rules.<br>
+* Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use.<br>
 
 ### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
@@ -69,7 +69,7 @@ CC functions that may be used in Expressions (draft list):
 * TxOutHeight(TxOut) - returns block height where txOut is mined
 * TxOutIsCC(TxOut) - returns true if txOut is a cryptocondition
 * TxFuncId(tx) returns funcid from the transaction opreturn
-* TxCCVinHasPubkey(tx, Pubkey) - returns true if one or more cc vin contains Pubkey
+* TxInHasPubkey(tx, Pubkey) - returns true if one or more cc vin contains Pubkey
 * IsEvalTxOut(tx, vout, evalCode)
 * IsEvalTxIn(tx, vin, evalCode)
 * CCAddressAmount(address) - calculates amount on address taking into account cc transactions. The cc transactions must be valid to be accounted (that is, with ExactAmounts for cc inputs and cc outputs function evaluating to true)
@@ -89,10 +89,8 @@ Variables with preset values which are available in Expressions:
 
 **Iterators**<br>
 Iterators allow to apply some expression to all vins or vouts. 
-* ForEachVin(tx, expression) - iterate by all vins
-* ForEachCCVin(tx, expression) - iterate by all cc vins
-* ForEachOut(tx, expression) - iterate by all vouts
-* ForEachCCOut(tx, expression) - iterate by all cc vouts
+* `ForEachTxIn(tx) expression` - iterate by all vins
+* `ForEachTxOut(tx) expression` - iterate by all vouts
 
 ### Not Turing Complete
 To prevent gas fee necessity, the expression language is not Turing complete, so loops are not allowed. However, iterators over tx inputs or outputs are supported. This is the only loop-like construct in the language. Iterators allow to apply an expression to the iterated elements (and are expressions themselves so should return a bool value, too <- not sure about this).
@@ -105,8 +103,11 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 ```
 inputs = 0
 outputs = 0
-ForEachCCVin(evalTx, 'outputs = output + iter. \
-)
+ForEachTxIn(evalTx) \
+  inputs = inputs + GetTransaction(iter.hash).vout[iter.n]
+ForEachTxOut(evalTx) \
+  outputs = outputs + iter.nAmount
+inputs == outputs
 ``` 
 
 
