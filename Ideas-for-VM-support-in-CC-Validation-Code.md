@@ -160,19 +160,22 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 #### Calculate that amount of cc inputs equals amount of cc outputs
 ```
 <e error="inputs outputs not equal"
-inputs = 0;
-outputs = 0;
-ForEachTxIn(evalTx) \     
-  inputs = inputs + GetTransaction(iter.hash).vout[iter.n];
-ForEachTxOut(evalTx) \
-  outputs = outputs + iter.amount;
-inputs == outputs; // the last expression is used as the result of a multi-expression
+  inputs = 0;
+  outputs = 0;
+  ForEachTxIn(evalTx) \     
+    inputs = inputs + GetTransaction(iter.hash).vout[iter.n];
+  ForEachTxOut(evalTx) \
+    outputs = outputs + iter.amount;
+  inputs == outputs; // the last expression is used as the result of a multi-expression
+</e>
 ``` 
 
 #### Ensure if for an input spent by the validated tx at least 100 block confirmations exist
 ```
-txo = MakeTxo(evalTx.vin[0].hash, evalTx.vin[0].n);
-txo.height + 100 < chain.height; 
+<e error="not enough confirmations">
+  txo = MakeTxo(evalTx.vin[0].hash, evalTx.vin[0].n);
+  txo.height + 100 < chain.height; 
+</e>
 ```
 
 
