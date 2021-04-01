@@ -103,12 +103,13 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 ```
 inputs = 0
 outputs = 0
-ForEachTxIn(evalTx) \
+ForEachTxIn(evalTx) \     
   inputs = inputs + GetTransaction(iter.hash).vout[iter.n]
 ForEachTxOut(evalTx) \
   outputs = outputs + iter.nAmount
-inputs == outputs
+inputs == outputs // the last expression is used as the result
 ``` 
 
+#### Calculate that amount of cc inputs equals amount of cc outputs
 
 
