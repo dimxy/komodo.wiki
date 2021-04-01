@@ -201,4 +201,4 @@ Now the shared code could be called from another expression:<br>
 Another question is how to trigger the VM validation? Looks like this VM contracts should be defined under a single dedicated evalcode (so the VM validation is triggered when a certain evalcode is set in a tx's inputs and/or outputs.
 
 **Interaction with other evalcodes**<br>
-How the VM validation will interact with other evalcodes? We can have several evalcodes in the same tx or even in the same input or output. Then both validation codes are triggered.
+How the VM validation will interact with other evalcodes? We can have several evalcodes in the same tx or even in the same input or output. Then validation code for each evalcode is triggered.
