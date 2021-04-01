@@ -130,10 +130,11 @@ Several expressions may be grouped into sets of rules under one of possible logi
 * `<and>...</and>` 'and' grouping 
 * `<or>...</or>` 'or' grouping 
 * `<xor>...</xor>` 'xor' grouping 
+
 Expression inside groups must be organised with `<e>...</e>` tags.
 Groups may be nested.<br>
 A error property may be set for any of a tag, like: `<and error="invalid tx data">...</and>` or `<e error="expression not evaluated">`. Those errors will be propagated to the validation code to be reported in the debug.log. Topmost errors will override lower level errors.   
-Example of groups with nested ones and an error property:<b>
+Example of groups with nested ones and an error property:<br>
 ```
 <and error="rule not valid">
   <e>expresson1</e>
