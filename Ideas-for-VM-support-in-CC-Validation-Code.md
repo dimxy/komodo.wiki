@@ -127,7 +127,7 @@ Iterators allow to apply some expression to all vins or vouts.
 ### Not Turing Complete
 To prevent gas fee necessity, the expression language is not Turing complete, so loops are not allowed. However, iterators over tx inputs or outputs are supported. This is the only loop-like construct in the language. Iterators allow to apply an expression to the iterated elements (and are expressions themselves so should return a bool value, too <- not sure about this).
 
-###VM Contract Upgradeability
+### VM Contract Upgradeability
 We can propose a simple technique to upgrade VM contract definitions: preserve in the definition tx a special output indicating the contract is actual. If this output is spent this mean a contract upgrade is existing. To make a contract non-upgradeable we should send this output to an unspendable address.
 
 ### Expression Examples
@@ -142,7 +142,7 @@ ForEachTxOut(evalTx) \
 inputs == outputs; // the last expression is used as the result of a multi-expression
 ``` 
 
-#### Check if for a spent input at least 100 block confirmations exist
+#### Ensure if for an input spent by the validated tx at least 100 block confirmations exist
 ```
 txo = MakeTxo(evalTx.vin[0].hash, evalTx.vin[0].n);
 txo.height + 100 < chain.height; 
