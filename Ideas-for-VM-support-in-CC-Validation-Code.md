@@ -1,4 +1,4 @@
-# Implementation of Virtual Machine in cc validation code
+# Implementation of Virtual Machine in komodo chain cc validation code
 
 ### Doc History
 **Version 0.1** Initial content added
@@ -24,7 +24,7 @@ After an initial tx created more subsequent txns could be created during the con
 Each cc tx contains a funcid and on adding such a tx to the chain the VM is started with the validation expression (from the definition tx) matching to this funcid from the tx. Along with the validation expression from the definition tx the data from the validated tx is also passed to the VM as a parameter (tx context). If the expression is evaluated to true the validation is treated okay and the transaction is allowed to be added to the chain.
 
 ### VM Expression Language
-The VM expression language is a simple expression language which allows to access the tx parts and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
+The VM expression language is a simple expression language which allows to access transaction parts like inputs and outputs and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
 The language intentionally does not support loops and if-else construct. Instead, several expressions could be combined in groups under the scope of boolean operators 'and', 'or', 'xor'. This appears to be more oriented towards a rule framework<br>
 
 Here is a draft of the VM Expression Language Specification:<br>  
