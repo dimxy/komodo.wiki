@@ -25,7 +25,7 @@ Each cc tx contains a funcid and on adding such a tx to the chain the VM is star
 
 ### VM Expression Language
 The VM expression language is a simple expression language which allows to access the tx parts and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
-The language intentionally does not support loops and if-else construct. Instead logical groupings of expressions are provided under the scope of and, or, xor boolean operators. This appears to be more oriented on rule creation<br>
+The language intentionally does not support loops and if-else construct. Instead, several expressions could be combined in groups under the scope of boolean operators 'and', 'or', 'xor'. This appears to be more oriented towards a rule framework<br>
 
 Here is a draft of the VM Expression Language Specification:<br>  
 **Operators in Expressions**<br>
