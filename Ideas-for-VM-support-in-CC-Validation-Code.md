@@ -13,12 +13,13 @@ I drafted a list of blockchain objects and their properties supported in this ru
 
 ### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
-**Contract Defintion Transaction**<br>
+**Contract Definition Transaction**<br>
 To create a new VM-based contract first a definition tx is created with a set of validation expressions (to be run inside the VM).<br> 
-We continue using the funcid concept, so for each funcid an expression is defined. Each tx in a VM-based cc contract should have a funcid with a matched particular expression.
+We continue using the funcid concept, so for each funcid an expression is defined. Each tx in a VM-based cc contract should have a funcid with a corresponding rule expression.
+The table with funcids and expressions could be stored int the transaction opreturn or a special kind vout could be developed. 
 
 **Contract Instance Transactions**<br>
-Next, a contract initialise tx is created which refers the definition tx. We may create one or many initialise txns and by that one or many instances of the same contract are made.
+Next, a contract instance initialise tx is created which refers the contract definition tx. We may create one or many initialise txns and by that one or many instances of the same contract are created.
 After an initial tx created more subsequent txns could be created during the contract instance lifetime. 
 Each cc tx contains a funcid and on adding such a tx to the chain the VM is started with the validation expression (from the definition tx) matching to this funcid from the tx. Along with the validation expression from the definition tx the data from the validated tx is also passed to the VM as a parameter (tx context). If the expression is evaluated to true the validation is treated okay and the transaction is allowed to be added to the chain.
 
