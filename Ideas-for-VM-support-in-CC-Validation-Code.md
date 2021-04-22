@@ -1,9 +1,8 @@
 # Implementation of Virtual Machine in komodo chain cc validation code
 
 ### Doc History
-**Version 0.1** Initial content added
-**Version 0.2** development status added, as well as samples description
-
+**Version 0.1** Initial content added<br>
+**Version 0.2** development status added, as well as samples description<br>
 
 ### Introduction
 In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts and allowing to define transaction validation rules. Rule expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
@@ -59,19 +58,24 @@ Object `chainActive` properties and methods:<br>
 * `chainActive.height()` returns current height.
 Example: allow to spend if current height > 1200: `AND { chainActive.height() > 1200 }`
 
+### Rule Expression Usage Principles
+Rule expressions could be stored in two places in the transaction:
+* Contract-like, when expressions are stored in the transaction opreturn data (or a special kind vout could be developed). This introduces a contract style when there is a contract definition and contract instance transactions exist
+* Non-contract-like, when expressions are simply stored inside cryptoconditions, in the newly added eval condition data parameter (so the rule will be applied to the output where this eval condition is stored). This is a non-contract approach when rules just determine if one tx could spend another tx.
+
 ### VM-based Contract Described
-A VM based contract will have a definition transaction and instance transactions.<br><br>
+A VM-based contract will have a definition transaction and instance transactions.<br><br>
 **Contract Definition Transaction**<br>
 To create a new VM-based contract first a definition tx is created with a set of validation expressions (to be run inside the VM).<br> 
 We continue using the funcid concept, so for each funcid an expression is defined. Each tx in a VM-based cc contract should have a funcid with a corresponding rule expression.
-Rule expressions could be stored in two places in the transaction:
-* in the transaction opreturn data (or a special kind vout could be developed)
-* inside cryptoconditions, in the newly added eval condition data parameter (so the rule will be applied to the output where this eval condition is stored).
 
 **Contract Instance Transactions**<br>
 Next, a contract instance initialise tx is created which refers the contract definition tx. We may create one or many initialise txns and by that one or many instances of the same contract are created.
 After an initial tx created more subsequent txns could be created during the contract instance lifetime. 
 Each cc tx contains a funcid and on adding such a tx to the chain the VM is started with the validation expression (from the definition tx) matching to this funcid from the tx. Along with the validation expression from the definition tx the data from the validated tx is also passed to the VM as a parameter (tx context). If the expression is evaluated to true the validation is treated okay and the transaction is allowed to be added to the chain.
+
+### Non-contract VM-based Rules Usage Described
+For non-contract usage one could create a transaction with one or several cc output, with a spending rule expression inside the output's cryptocondition scriptPubKey. When such an output is spent the rule in the output's scriptPubKey is evaluated into true or false and the output is allowed to be spent or not.
 
 ### VM Expression Language
 The VM expression language is a simple expression language which allows to access transaction parts like inputs and outputs and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
