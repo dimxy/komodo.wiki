@@ -53,7 +53,7 @@ Object `tx` properties and methods:<br>
 * `vout[i].nValue` - amount value
 * `vout[i].scriptPubKey.isCC` - returns true if it is a cryptocondition scriptPubKey 
 * `funcid` - returns a string with the funcid from the tx opreturn
-* `height()` returns the tx block height
+* `height()` - returns the tx block height
 
 Object `evaltx`<br>
 `evaltx` is the currently validated transaction and has the same like transaction `tx` properties and methods.<br>
