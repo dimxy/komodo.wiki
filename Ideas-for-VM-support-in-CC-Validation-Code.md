@@ -1,8 +1,8 @@
 # Implementation of Virtual Machine in komodo chain cc validation code
 
 ### Doc History
-**Version 0.1** Initial content added<br>
-**Version 0.2** development status added, as well as samples description<br>
+**Version 0.1:** Initial content added<br>
+**Version 0.2:** development status added, as well as samples description<br>
 
 ### Introduction
 In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts and allowing to define transaction validation rules. Rule expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
@@ -25,7 +25,8 @@ ccvmsample1 definetx does not support several expressions for each funcid. Inste
 Any rule expression should be started with one of two possible constructs:
 * `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True
 * `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True
-Inside the compound statement {...} could be a list of expressions, other AND {...} or OR {...} rule constructs or iterable FOR(var : iterable) {...} 
+Inside the compound statement {...} could be a list of expressions, other AND {...} or OR {...} rule constructs or iterable statement FOR(var : iterable) {...}<br> 
+No returned errors are supported yet.
 
 **FOR-statement**<br>
 FOR(var : iterable) { ... } allows to iterate over tx.vin or tx.vout arrays. FOR-statement always evaluates to True.<br> 
@@ -81,7 +82,7 @@ For non-contract usage one could create a transaction with one or several cc out
 The VM expression language is a simple expression language which allows to access transaction parts like inputs and outputs and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
 The language intentionally does not support loops and if-else construct. Instead, several expressions could be combined in groups under the scope of boolean operators 'and', 'or', 'xor'. This appears to be more oriented towards a rule framework<br>
 
-Here is a draft of the VM Expression Language Specification:<br>  
+Here is a draft of the VM Expression Language Specification (Note: currently implemented only part of it - see above):<br>  
 **Operators in Expressions**<br>
 Supported operators (in priority order):
 * `()` grouping operator
@@ -175,37 +176,32 @@ Objects has properties and methods that may be used in Expressions (draft list):
 
 **Preset Variables**<br>
 Variables with preset values which are available in expressions:
-* `evalTx` currently validated transaction 
-* `iter` iterator value
+* `evaltx` currently validated transaction 
+* `chainActive` active chain object with its properties and methods
 
-**Iterators**<br>
-Iterators allow to apply some expression to all vins or vouts. 
-* `ForEachTxIn(tx) expression` iterate by all vins
-* `ForEachTxOut(tx) expression` iterate by all vouts
+**Iterator FOR**<br>
+Iterator FOR allows to apply expressions to iterable chain object, like tx vins or vouts. 
+* `FOR(vin : tx.vin) { block-statement }` iterate by all transaction vins
+* `FOR(vout : tx.vout) { block-statement }` iterate by all transaction vouts
 
 **Logical Expressions Grouping:**<br>
-Several expressions may be grouped into sets of rules under one of possible logical operators and, or and xor. For grouping xml-like syntax is used with tags:
-* `<and>...</and>` 'and' grouping 
-* `<or>...</or>` 'or' grouping 
-* `<xor>...</xor>` 'xor' grouping 
+Several expressions may be grouped into sets of rules under one of possible logical operators `AND` or `OR`. For grouping the following syntax is used:
+* `AND {...}` 'and' grouping 
+* `OR {...}` 'or' grouping 
 
-Expression inside groups must be organised with `<e>...</e>` tags.
-Groups may be nested.<br>
-A error property may be set for any of a tag, like: `<and error="invalid tx data">...</and>` or `<e error="expression not evaluated">`. Those errors will be propagated to the validation code to be reported in the debug.log. Topmost errors will override lower level errors.   
+Expression inside logical groups must be organised with `{ ... }` tags. Groups may be nested.<br>
+A returned error variable may be set for a group, like: `AND("invalid tx opreturn data"){ ... }` or `OR("too early to spend"){...}`. Those errors will be propagated to the validation code to be reported if the rule evaluated to false. Topmost errors will override lower level errors.   
 Example of groups with nested ones and an error property:<br>
 ```
-<and error="rule not valid">
-  <e>expresson1</e>
-  <e>expression2</e>
-  <or>
-    <e>expression3</e>
-    <e>expression4</e>
-  </or>
-  <xor>
-    <e>expression5</e>
-    <e>expression6</e>
-  </xor>
-</and>
+AND { 
+  AND("spend not allowed at this height") {
+    chainActive.height > 15000
+  }
+  AND("invalid cc vout") {
+    evaltx.vout[0].scriptPubKey.isCC
+    evaltx.vout[0].nValue == 10000
+  }
+}
 ```
 
 ### Not Turing Complete
@@ -217,23 +213,25 @@ We can propose a simple technique to upgrade VM contract definitions: preserve i
 ### Expression Examples
 #### Calculate that amount of cc inputs equals amount of cc outputs
 ```
-<e error="inputs outputs not equal">
-  inputs = 0;
-  outputs = 0;
-  ForEachTxIn(evalTx)      
-    inputs = inputs + GetTransaction(iter.hash).vout[iter.n];
-  ForEachTxOut(evalTx) 
-    outputs = outputs + iter.amount;
-  inputs == outputs; <!-- the last expression is used as the result of a multi-expression -->
-</e>
+AND("inputs not equal outputs") {
+  inputs = 0
+  outputs = 0
+  FOR(vin : evaltx.vin) {     
+    inputs = inputs + GetTransaction(vin.hash).vout[vin.n].nValue
+  }
+  FOR(vout : evaltx.vout) { 
+    outputs = outputs + vout.nValue
+  }
+  inputs == outputs
+}
 ``` 
 
-#### Ensure if for an input spent by the validated tx at least 100 block confirmations exist
+#### Ensure at least 100 confirmations exist for an input spent by the validated tx 
 ```
-<e error="not enough confirmations">
-  txo = MakeTxo(evalTx.vin[0].hash, evalTx.vin[0].n);
-  txo.height + 100 < chain.height; 
-</e>
+AND("not enough confirmations") {
+  txo = MakeTxo(evaltx.vin[0].hash, evaltx.vin[0].n)
+  txo.height + 100 < chainActive.height
+}
 ```
 
 ### TODO:
