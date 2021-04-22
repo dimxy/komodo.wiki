@@ -29,7 +29,8 @@ Any rule expression should be started with one of two possible constructs:
 Inside the compound statement {...} could be a list of expressions, other AND {...} or OR {...} rule constructs or iterable FOR(var : iterable) {...} 
 
 **FOR-statement**<br>
-FOR(var : iterable) { ... } allows to iterate over tx.vin or tx.vout arrays. FOR-statement always evaluates to True. Example: allow to spend if evaltx has a cc vout:
+FOR(var : iterable) { ... } allows to iterate over tx.vin or tx.vout arrays. FOR-statement always evaluates to True.<br> 
+Example: allow to spend if evaltx has a cc vout:
 ```
 AND {
    hasCCO = False
@@ -51,11 +52,12 @@ Object `tx` properties and methods:<br>
 * `vout[i].scriptPubKey.isCC` - is cryptocondition scriptPubKey 
 
 Object `evaltx`<br>
-`evaltx` is the currently validated transaction and has the same like transaction `tx` properties and methods.
-Example: `AND { evaltx.vout[0].nValue > 1000 }`
+`evaltx` is the currently validated transaction and has the same like transaction `tx` properties and methods.<br>
+Example: allow to spend if vout0 amount > 1000: `AND { evaltx.vout[0].nValue > 1000 }`
 
 Object `chainActive` properties and methods:<br>
 * `chainActive.height()` returns current height.
+Example: allow to spend if current height > 1200: `AND { chainActive.height() > 1200 }`
 
 ### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
