@@ -61,6 +61,9 @@ Object `chainActive` properties and methods:<br>
 *`chainActive.height()` returns current height.<br>
 Example: allow to spend if current height > 1200: `AND { chainActive.height() > 1200 }`
 
+**Implemented Functions:**
+* `GetTransaction(hash)` - returns `tx` object in the chain
+
 ### Rule Expression Usage Principles
 Rule expressions could be stored in two places in the transaction:
 * Contract-like, when expressions are stored in the transaction opreturn data (or a special kind vout could be developed). This introduces a contract style when there is a contract definition and contract instance transactions exist
@@ -84,7 +87,7 @@ For non-contract usage one could create a transaction with one or several cc out
 The VM expression language is a simple expression language which allows to access transaction parts like inputs and outputs and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
 The language intentionally does not support loops and if-else construct. Instead, several expressions could be combined in groups under the scope of boolean operators 'and', 'or', 'xor'. This appears to be more oriented towards a rule framework<br>
 
-Here is a draft of the VM Expression Language Specification (Note: currently implemented only part of it - see above):<br>  
+Here is a draft of the VM Expression Language Specification (Note: currently implemented only part of it - see the update above):<br>  
 **Operators in Expressions**<br>
 Supported operators (in priority order):
 * `()` grouping operator
