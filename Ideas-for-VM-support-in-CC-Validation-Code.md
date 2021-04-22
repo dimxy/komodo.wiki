@@ -2,6 +2,8 @@
 
 ### Doc History
 **Version 0.1** Initial content added
+**Version 0.2** development status added, as well as samples description
+
 
 ### Introduction
 In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts and allowing to define transaction validation rules. Rule expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
@@ -12,13 +14,48 @@ In fact, the proposed rule expression language is a Domain Specific Language (DS
 I drafted a list of blockchain objects and their properties supported in this rule expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
 ### Update on the current development
-The code for this rule expression technology located here: (github)[https://github.com/dimxy/komodo/tree/test-rule-expr].<br>
-To test it two sample rpc sets are developed:
+The code for this rule expression technology is located here: (github)[https://github.com/dimxy/komodo/tree/test-rule-expr].<br>
+To test it, two sample rpc sets are developed:
 * ccvmsample1 - allows to create a definition tx with a rule expression and two instance txns (to create funds and spend it with the rule evaluated)
 * ccvmsample2 - allows to create and a spend txns, a create tx will have a cc vout with a rule expression in the eval condition. The rule will be evaluated when a spend tx is added to the chain.
 
+**Limitations:**<br>
+ccvmsample1 definetx does not support several expressions for each funcid. Instead only single expression is stored and it will be applied to any spending transaction
 
+**Rule expressions currently supported:**<br>
+Any rule expression should be started with one of two possible constructs:
+* `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True
+* `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True
+Inside the compound statement {...} could be a list of expressions, other AND {...} or OR {...} rule constructs or iterable FOR(var : iterable) {...} 
 
+**FOR-statement**<br>
+FOR(var : iterable) { ... } allows to iterate over tx.vin or tx.vout arrays. FOR-statement always evaluates to True. Example: allow to spend if evaltx has a cc vout:
+```
+AND {
+   hasCCO = False
+   FOR(vout : evaltx.vout) {
+      hasCC = hasCC ||  vout.scriptPubKey.isCC
+   }
+   hasCC
+}
+```
+
+**Blockchain objects currently supported in expressions:**<br>
+Object `tx` properties and methods:<br>
+* `vin` - array of vins
+* `vin[i].hash` - string with the hash of the spent utxo
+* `vin[i].n` - n of the spent utxo 
+* `vin[i].scriptSig.isCC` - is cryptocondition scriptSig
+* `vout` - array of vouts
+* `vout[i].nValue` - amount value
+* `vout[i].scriptPubKey.isCC` - is cryptocondition scriptPubKey 
+
+Object `evaltx`<br>
+`evaltx` is the currently validated transaction and has the same like transaction `tx` properties and methods.
+Example: `AND { evaltx.vout[0].nValue > 1000 }`
+
+Object `chainActive` properties and methods:<br>
+* `chainActive.height()` returns current height.
 
 ### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
