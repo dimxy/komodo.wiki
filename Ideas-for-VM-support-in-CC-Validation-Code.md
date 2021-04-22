@@ -11,12 +11,23 @@ In fact, the proposed rule expression language is a Domain Specific Language (DS
 * Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use, and free from errors.<br>
 I drafted a list of blockchain objects and their properties supported in this rule expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
+### Update on the current development
+The code for this rule expression technology located here: (github)[https://github.com/dimxy/komodo/tree/test-rule-expr].<br>
+To test it two sample rpc sets are developed:
+* ccvmsample1 - allows to create a definition tx with a rule expression and two instance txns (to create funds and spend it with the rule evaluated)
+* ccvmsample2 - allows to create and a spend txns, a create tx will have a cc vout with a rule expression in the eval condition. The rule will be evaluated when a spend tx is added to the chain.
+
+
+
+
 ### VM-based Contract Described
 A VM based contract will have a definition transaction and instance transactions.<br><br>
 **Contract Definition Transaction**<br>
 To create a new VM-based contract first a definition tx is created with a set of validation expressions (to be run inside the VM).<br> 
 We continue using the funcid concept, so for each funcid an expression is defined. Each tx in a VM-based cc contract should have a funcid with a corresponding rule expression.
-The table with funcids and expressions could be stored int the transaction opreturn or a special kind vout could be developed. 
+Rule expressions could be stored in two places in the transaction:
+* in the transaction opreturn data (or a special kind vout could be developed)
+* inside cryptoconditions, in the newly added eval condition data parameter (so the rule will be applied to the output where this eval condition is stored).
 
 **Contract Instance Transactions**<br>
 Next, a contract instance initialise tx is created which refers the contract definition tx. We may create one or many initialise txns and by that one or many instances of the same contract are created.
