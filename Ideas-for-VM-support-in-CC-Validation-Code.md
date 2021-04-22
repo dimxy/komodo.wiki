@@ -37,7 +37,7 @@ Example: allow to spend if evaltx has a cc vout:
 AND {
    hasCC = False
    FOR(vout : evaltx.vout) {
-      hasCC = hasCC ||  vout.scriptPubKey.isCC
+      hasCC = hasCC || vout.scriptPubKey.isCC
    }
    hasCC
 }
