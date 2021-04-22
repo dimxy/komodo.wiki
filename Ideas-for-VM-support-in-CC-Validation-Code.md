@@ -102,11 +102,11 @@ Supported operators (in priority order):
 
 **Possible Operands**<br>
 Operands  could be following:
-* preset variables which values obtained from the blockchain (like 'CurrentHeight')
+* preset variables which values obtained from the blockchain (like `chainActive`)
 * variables in definition rpc which values are assigned with instance parameters
 * variables defined in expressions
 * constants defined in expressions
-* return values of supported function calls
+* return values of supported function calls (like `chainActive.height()`)
 * other expressions.
 If any errors occur in a logical expression, the result of the expression should evaluate to false.
 
@@ -165,9 +165,7 @@ Objects has properties and methods that may be used in Expressions (draft list):
 * `pubkey.ccaddress(evalcode1, ...)` cc address for pubkey for the evalcode(s)
 
 'chain' properties and methods:<br>
-* `chain.currentHeight` chain's current height
-* `chain.currentTime` time of the latest block in seconds, since 1970-01-01 (unix time)
-* `chain.blockTime` block generation interval in seconds
+* `chain.height()` chain's current height
 
 **Supported Functions:**<br>
 * `MakeTxo(txid, n)` creates a txo object from txid and vout number
