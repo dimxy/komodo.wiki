@@ -14,7 +14,7 @@ In fact, the proposed rule expression language is a Domain Specific Language (DS
 I drafted a list of blockchain objects and their properties supported in this rule expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
 ### Update on the current development
-The code for this rule expression technology is located here: (github)[https://github.com/dimxy/komodo/tree/test-rule-expr].<br>
+The code for this rule expression technology is located here: [https://github.com/dimxy/komodo/tree/test-rule-expr](https://github.com/dimxy/komodo/tree/test-rule-expr).<br>
 To test it, two sample rpc sets are developed:
 * ccvmsample1 - allows to create a definition tx with a rule expression and two instance txns (to create funds and spend it with the rule evaluated)
 * ccvmsample2 - allows to create and a spend txns, a create tx will have a cc vout with a rule expression in the eval condition. The rule will be evaluated when a spend tx is added to the chain.
