@@ -56,7 +56,7 @@ Object `evaltx`<br>
 Example: allow to spend if vout0 amount > 1000: `AND { evaltx.vout[0].nValue > 1000 }`
 
 Object `chainActive` properties and methods:<br>
-* `chainActive.height()` returns current height.
+*`chainActive.height()` returns current height.<br>
 Example: allow to spend if current height > 1200: `AND { chainActive.height() > 1200 }`
 
 ### Rule Expression Usage Principles
