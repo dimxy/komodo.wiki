@@ -26,14 +26,16 @@ Any rule expression should be started with one of two possible constructs:
 * `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True
 * `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True
 Inside the compound statement {...} could be a list of expressions, other AND {...} or OR {...} rule constructs or iterable statement FOR(var : iterable) {...}<br> 
-No returned errors are supported yet.
+
+Many expressions operators (`+,-,*,:,(),==,!=`) are supported<br>
+No errors that are returned from rules are supported yet.<br>
 
 **FOR-statement**<br>
 FOR(var : iterable) { ... } allows to iterate over tx.vin or tx.vout arrays. FOR-statement always evaluates to True.<br> 
 Example: allow to spend if evaltx has a cc vout:
 ```
 AND {
-   hasCCO = False
+   hasCC = False
    FOR(vout : evaltx.vout) {
       hasCC = hasCC ||  vout.scriptPubKey.isCC
    }
