@@ -48,10 +48,12 @@ Object `tx` properties and methods:<br>
 * `vin` - array of vins
 * `vin[i].hash` - string with the hash of the spent utxo
 * `vin[i].n` - n of the spent utxo 
-* `vin[i].scriptSig.isCC` - is cryptocondition scriptSig
+* `vin[i].scriptSig.isCC` - true if it is a cryptocondition scriptSig
 * `vout` - array of vouts
 * `vout[i].nValue` - amount value
-* `vout[i].scriptPubKey.isCC` - is cryptocondition scriptPubKey 
+* `vout[i].scriptPubKey.isCC` - returns true if it is a cryptocondition scriptPubKey 
+* `funcid` - returns a string with the funcid from the tx opreturn
+* `height()` returns the tx block height
 
 Object `evaltx`<br>
 `evaltx` is the currently validated transaction and has the same like transaction `tx` properties and methods.<br>
