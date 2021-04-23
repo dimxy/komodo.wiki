@@ -34,7 +34,7 @@ No errors that are returned from rules are supported yet.<br>
 FOR(var : iterable) { ... } allows to iterate over tx.vin or tx.vout arrays. FOR-statement always evaluates to True.<br> 
 Example: allow to spend if evaltx has at least a cc vout:
 ```
-AND {
+{
    hasCC = False
    FOR(vout : evaltx.vout) {
       hasCC = hasCC || vout.scriptPubKey.isCC
