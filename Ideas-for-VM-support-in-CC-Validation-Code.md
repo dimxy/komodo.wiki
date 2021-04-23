@@ -12,7 +12,7 @@ In fact, the proposed rule expression language is a Domain Specific Language (DS
 * Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use, and free from errors.<br>
 I drafted a list of blockchain objects and their properties supported in this rule expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
-### Update on the current results
+### Update on the current status
 The code for this rule expression technology is located here: [https://github.com/dimxy/komodo/tree/test-rule-expr](https://github.com/dimxy/komodo/tree/test-rule-expr).<br>
 To test it, two sample rpc sets are developed:
 * ccvmsample1 - allows to create a definition tx with a rule expression and two instance txns (to create funds and spend it with the rule evaluated)
@@ -25,21 +25,37 @@ ccvmsample1 definetx does not support several expressions for each funcid. Inste
 Any rule expression should be started with one of two possible constructs:
 * `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True
 * `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True
-Inside the compound statement {...} could be a list of expressions, other AND {...} or OR {...} rule constructs or iterable statement FOR(var : iterable) {...}<br> 
+Inside the compound statement {...} could be a list of expressions, another compound statement { ... }, other AND {...} or OR {...} rule constructs or iterable statement FOR(var : iterable) {...}<br> 
 
 Many expressions operators (`+,-,*,:,(),==,!=`) are supported<br>
 No errors that are returned from rules are supported yet.<br>
+
+**Compound Statement**
+Compound statement is a list of several statement inside braces {....}.
+The last statement of the compound statement is used as the result of the whole compound statement.
+A compound statement may appear only inside `AND{...}` or `OR{...}` rule statement. Example:<br>
+```
+AND {
+  { # compound statement begins
+    h = chainActive.height()
+    h > 100 # this is the logical result of the compound statement 
+  } # compound statement ends
+}
+```
 
 **FOR-statement**<br>
 FOR(var : iterable) { ... } allows to iterate over tx.vin or tx.vout arrays. FOR-statement always evaluates to True.<br> 
 Example: allow to spend if evaltx has at least a cc vout:
 ```
+AND
 {
-   hasCC = False
-   FOR(vout : evaltx.vout) {
-      hasCC = hasCC || vout.scriptPubKey.isCC
-   }
-   hasCC # this is the actual result, true or false 
+  { # compound statement
+     hasCC = False
+     FOR(vout : evaltx.vout) {
+       hasCC = hasCC || vout.scriptPubKey.isCC
+     }
+     hasCC # last statement is the actual result for the whole compound statement 
+  }
 }
 ```
 
@@ -87,11 +103,12 @@ We continue using the funcid concept, so for each funcid an expression is define
 Next, a contract instance initialise tx is created which refers the contract definition tx. We may create one or many initialise txns and by that one or many instances of the same contract are created.
 After an initial tx created more subsequent txns could be created during the contract instance lifetime. 
 Each cc tx contains a funcid and on adding such a tx to the chain the VM is started with the validation expression (from the definition tx) matching to this funcid from the tx. Along with the validation expression from the definition tx the data from the validated tx is also passed to the VM as a parameter (tx context). If the expression is evaluated to true the validation is treated okay and the transaction is allowed to be added to the chain.
+_Note: funcids to rules mapping not supported yet - see the update on current status_
 
 ### Non-contract VM-based Rules Usage Described
 For non-contract usage one could create a transaction with one or several cc output, with a spending rule expression inside the output's cryptocondition scriptPubKey. When such an output is spent the rule in the output's scriptPubKey is evaluated into true or false and the output is allowed to be spent or not.
 
-### VM Expression Language
+### VM Expression Language (not fully supported yet - see the update on current status above)
 The VM expression language is a simple expression language which allows to access transaction parts like inputs and outputs and some chain data and make calculations eventually resulting to a bool value. It should use a set of logical, arithmetic, string and array operators and will allow to refer to the inputs and outputs of validated txns, previous txns and some chain parameters (like current height, block params etc), by using keywords and predefined function names.<br>
 The language intentionally does not support loops and if-else construct. Instead, several expressions could be combined in groups under the scope of boolean operators 'and', 'or', 'xor'. This appears to be more oriented towards a rule framework<br>
 
