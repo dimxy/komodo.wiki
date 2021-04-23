@@ -88,7 +88,16 @@ Example: allow to spend if current height > 1200: `AND { chainActive.height() > 
 * Allow to spend if at least 10 confirmations for the spent tx:<br>
 ```AND { GetTransaction(evaltx.vin[1].hash).height() + 10 < chainActive.height() }```
 * Allow to spend only if spending tx output is a cc and has certain value:<br>
-```AND { evaltx.vout[0].scriptPubKey.isCC && evaltx.vout[0].nValue==100000000 }```
+```AND { evaltx.vout[0].scriptPubKey.isCC && evaltx.vout[0].nValue==100000000 }```<br>
+**Sample1 rpc example:**<br>
+allow to spend if chain height > 100<br>
+```komodo-cli -ac_name=DIMXY21 ccvmsample1define "AND { chainActive.height() > 100 }"```
+**Sample2 rpc example:**<br>
+Allow to spend if the spending tx has at least one cc vout:<br> 
+First, create tx with cc spk with the rule expression:<br>
+```komodo-cli -ac_name=TESTCHAIN ccvmsample2fund 1 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }``` 
+Second, create tx spending the first tx. It should have exactly the same expression:<br>
+```komodo-cli -ac_name=TESTCHAIN ccvmsample2spend txid 0 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }```
 
 ### Rule Expression Usage Principles
 Rule expressions could be stored in two places in the transaction:
