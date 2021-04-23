@@ -42,12 +42,6 @@ AND {
    hasCC
 }
 ```
-**More currently working examples:**
-Allow to spend if at least 10 confirmations for the spent tx:
-```AND { GetTransaction(evaltx.vin[1].hash).height() + 10 < chainActive.height() }```
-Allow to spend only if spending tx output is a cc and has certain value:
-```AND { evaltx.vout[0].scriptPubKeu.isCC && evaltx.vout[0].nValue==100000000 }```
-
 
 **Blockchain objects currently supported in expressions:**<br>
 Object `tx` properties and methods:<br>
@@ -70,7 +64,13 @@ Object `chainActive` properties and methods:<br>
 Example: allow to spend if current height > 1200: `AND { chainActive.height() > 1200 }`
 
 **Implemented Functions:**
-* `GetTransaction(hash)` - returns `tx` object in the chain
+* `GetTransaction(hash)` - returns `tx` object from the chain
+
+**More currently working examples:**<br>
+* Allow to spend if at least 10 confirmations for the spent tx:<br>
+```AND { GetTransaction(evaltx.vin[1].hash).height() + 10 < chainActive.height() }```
+* Allow to spend only if spending tx output is a cc and has certain value:<br>
+```AND { evaltx.vout[0].scriptPubKey.isCC && evaltx.vout[0].nValue==100000000 }```
 
 ### Rule Expression Usage Principles
 Rule expressions could be stored in two places in the transaction:
