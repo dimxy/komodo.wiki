@@ -12,7 +12,7 @@ In fact, the proposed rule expression language is a Domain Specific Language (DS
 * Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use, and free from errors.<br>
 I drafted a list of blockchain objects and their properties supported in this rule expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
-### Update on the current development
+### Update on the current results
 The code for this rule expression technology is located here: [https://github.com/dimxy/komodo/tree/test-rule-expr](https://github.com/dimxy/komodo/tree/test-rule-expr).<br>
 To test it, two sample rpc sets are developed:
 * ccvmsample1 - allows to create a definition tx with a rule expression and two instance txns (to create funds and spend it with the rule evaluated)
@@ -32,7 +32,7 @@ No errors that are returned from rules are supported yet.<br>
 
 **FOR-statement**<br>
 FOR(var : iterable) { ... } allows to iterate over tx.vin or tx.vout arrays. FOR-statement always evaluates to True.<br> 
-Example: allow to spend if evaltx has a cc vout:
+Example: allow to spend if evaltx has at least a cc vout:
 ```
 AND {
    hasCC = False
@@ -42,6 +42,12 @@ AND {
    hasCC
 }
 ```
+**More currently working examples:**
+Allow to spend if at least 10 confirmations for the spent tx:
+```AND { GetTransaction(evaltx.vin[1].hash).height() + 10 < chainActive.height() }```
+Allow to spend only if spending tx output is a cc and has certain value:
+```AND { evaltx.vout[0].scriptPubKeu.isCC && evaltx.vout[0].nValue==100000000 }```
+
 
 **Blockchain objects currently supported in expressions:**<br>
 Object `tx` properties and methods:<br>
