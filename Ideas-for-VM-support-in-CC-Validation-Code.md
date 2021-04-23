@@ -25,9 +25,11 @@ ccvmsample1 definetx does not support several expressions for each funcid. Inste
 Any rule expression should be started with one of two possible constructs:
 * `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True<br>
 * `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True<br>
-Inside the compound statement {...} could be a list of expressions, unnamed compound statement { ... }, other AND {...} or OR {...} rule constructs or iterable statement FOR(var : iterable) {...}<br> 
+Inside the compound statement {...} could be: a list of expressions, unnamed compound statement { ... }, other AND {...} or OR {...} rule statements or iterable statement FOR(var : iterable) {...}<br> 
 
-Many expressions operators (`+,-,*,:,(),==,!=`) are already supported<br>
+Many number operators `+,-,*,:,(),==,!=` are built-in and supported<br>
+Built-in logical operators `&&` and `||` are supported<br>
+Several built-in string function supported: `len`, 'lower`, `upper`, `strip`, `split`<br> 
 No errors that are returned from rules are supported yet.<br>
 
 **Unnamed Compound Statement**
