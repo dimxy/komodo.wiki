@@ -23,15 +23,15 @@ ccvmsample1 definetx does not support several expressions for each funcid. Inste
 
 **Rule expressions currently supported:**<br>
 Any rule expression should be started with one of two possible constructs:
-* `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True
-* `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True
-Inside the compound statement {...} could be a list of expressions, another compound statement { ... }, other AND {...} or OR {...} rule constructs or iterable statement FOR(var : iterable) {...}<br> 
+* `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True<br>
+* `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True<br>
+Inside the compound statement {...} could be a list of expressions, unnamed compound statement { ... }, other AND {...} or OR {...} rule constructs or iterable statement FOR(var : iterable) {...}<br> 
 
-Many expressions operators (`+,-,*,:,(),==,!=`) are supported<br>
+Many expressions operators (`+,-,*,:,(),==,!=`) are already supported<br>
 No errors that are returned from rules are supported yet.<br>
 
-**Compound Statement**
-Compound statement is a list of several statement inside braces {....}.
+**Unnamed Compound Statement**
+Unnamed compound statement is a list of several statements inside braces {....}, it is not a rule statement as it does not have AND or OR keyword beforehand.<br>
 The last statement of the compound statement is used as the result of the whole compound statement.
 A compound statement may appear only inside `AND{...}` or `OR{...}` rule statement. Example:<br>
 ```
