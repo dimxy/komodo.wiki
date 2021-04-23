@@ -36,10 +36,10 @@ The last statement of the compound statement is used as the result of the whole 
 A compound statement may appear only inside `AND{...}` or `OR{...}` rule statement. Example:<br>
 ```
 AND {
-  { # compound statement begins
+  {                           # unnamed compound statement begins
     h = chainActive.height()
-    h > 100 # this is the logical result of the compound statement 
-  } # compound statement ends
+    h > 100                   # last statement is the logical result of an unnamed compound statement 
+  }                           # unnamed compound statement ends
 }
 ```
 
@@ -49,12 +49,12 @@ Example: allow to spend if evaltx has at least a cc vout:
 ```
 AND
 {
-  { # compound statement
+  {                           # using unnamed compound statement
      hasCC = False
      FOR(vout : evaltx.vout) {
        hasCC = hasCC || vout.scriptPubKey.isCC
      }
-     hasCC # last statement is the actual result for the whole compound statement 
+     hasCC                    # last statement is the actual result for the unnamed compound statement 
   }
 }
 ```
