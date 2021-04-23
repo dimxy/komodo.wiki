@@ -81,23 +81,35 @@ Object `chainActive` properties and methods:<br>
 * `chainActive.height()` returns active chain current height.<br>
 Example: allow to spend if current height > 1200: `AND { chainActive.height() > 1200 }`
 
-**Implemented Functions:**
+**Currently Implemented Functions:**
 * `GetTransaction(hash)` - returns `tx` object from the chain
 
-**More currently working examples:**<br>
+**More expression examples:**<br>
 * Allow to spend if at least 10 confirmations for the spent tx:<br>
 ```AND { GetTransaction(evaltx.vin[1].hash).height() + 10 < chainActive.height() }```
 * Allow to spend only if spending tx output is a cc and has certain value:<br>
 ```AND { evaltx.vout[0].scriptPubKey.isCC && evaltx.vout[0].nValue==100000000 }```<br>
-**Sample1 rpc example:**<br>
-allow to spend if chain height > 100<br>
-```komodo-cli -ac_name=DIMXY21 ccvmsample1define "AND { chainActive.height() > 100 }"```
-**Sample2 rpc example:**<br>
-Allow to spend if the spending tx has at least one cc vout:<br> 
-First, create tx with cc spk with the rule expression:<br>
-```komodo-cli -ac_name=TESTCHAIN ccvmsample2fund 1 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }``` 
-Second, create tx spending the first tx. It should have exactly the same expression:<br>
-```komodo-cli -ac_name=TESTCHAIN ccvmsample2spend txid 0 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }```
+
+**Sample1 (contract-like) rpc usage example:**<br>
+Allow to spend if chain height > 100.<br>
+First create a contract 'definition tx' with a rule expression, then make 'create' and 'spend tx' referring the definition tx. The rule works when the 'spend tx' (with a cc vin) is added to the chain<br>
+```
+komodo-cli -ac_name=TESTCHAIN ccvmsample1define "AND { chainActive.height() > 100 }"
+sendrawtransaction ...
+komodo-cli -ac_name=TESTCHAIN ccvmsample1create definetxid pubkey 1 010203
+sendrawtransaction ...
+komodo-cli -ac_name=TESTCHAIN ccvmsample1spend definetxid pubkey 1 0102030405
+sendrawtransaction ...
+```
+**Sample2 (expression in the spk) rpc example:**<br>
+Allow to spend if the spending tx has at least one cc vout.<br> 
+First, create tx with cc spk with the rule expression. Then, create tx spending the first tx. It should have exactly the same expression:<br>
+```
+komodo-cli -ac_name=TESTCHAIN ccvmsample2fund 1 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }
+sendrawtransaction ...
+komodo-cli -ac_name=TESTCHAIN ccvmsample2spend txid 0 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }
+sendrawtransaction ...
+```
 
 ### Rule Expression Usage Principles
 Rule expressions could be stored in two places in the transaction:
