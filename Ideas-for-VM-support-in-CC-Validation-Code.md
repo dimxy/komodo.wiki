@@ -1,6 +1,6 @@
 # Implementation of Virtual Machine in komodo chain cc validation code
 
-### Doc History
+### Document History
 **Version 0.1:** Initial content added<br>
 **Version 0.2:** development status added, as well as samples description<br>
 
