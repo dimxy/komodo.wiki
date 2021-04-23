@@ -51,12 +51,12 @@ Example: allow to spend if evaltx has at least a cc vout:
 ```
 AND
 {
-  {                           # using unnamed compound statement
+  {                              # using unnamed compound statement
      hasCC = False
      FOR(vout : evaltx.vout) {
        hasCC = hasCC || vout.scriptPubKey.isCC
      }
-     hasCC                    # last statement is the actual result for the unnamed compound statement 
+     hasCC = True                # last statement is the actual result for the unnamed compound statement 
   }
 }
 ```
