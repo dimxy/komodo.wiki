@@ -56,7 +56,7 @@ AND
      FOR(vout : evaltx.vout) {
        hasCC = hasCC || vout.scriptPubKey.isCC
      }
-     hasCC = True                # last statement is the actual result for the unnamed compound statement 
+     hasCC == True               # last statement is the actual result for the unnamed compound statement 
   }
 }
 ```
