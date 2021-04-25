@@ -74,7 +74,7 @@ Object `tx` properties and methods:<br>
 * `height()` - returns the tx block height
 
 Object `evaltx`<br>
-`evaltx` is the currently validated transaction and has the same like transaction `tx` properties and methods.<br>
+`evaltx` is the currently validated transaction and has the same properties and methods as transaction `tx` object.<br>
 Example: allow to spend if vout0 amount > 1000: `AND { evaltx.vout[0].nValue > 1000 }`
 
 Object `chainActive` properties and methods:<br>
