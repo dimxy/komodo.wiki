@@ -29,7 +29,7 @@ Inside the compound statement {...} could be: a list of expressions, unnamed com
 
 Many number operators `+,-,*,:,(),==,!=` are built-in and supported<br>
 Built-in logical operators `&&` and `||` are supported<br>
-Several built-in string function supported: `len`, 'lower`, `upper`, `strip`, `split`<br> 
+Several built-in string function supported: `len`, `lower`, `upper`, `strip`, `split`<br> 
 No errors that are returned from rules are supported yet.<br>
 
 **Unnamed Compound Statement**
