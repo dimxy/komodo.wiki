@@ -12,7 +12,7 @@ This contract shold allow to create stablecoin treasury pool and issue coins in 
 
 The contract should not convert existing coins but just store the stablecoin amount in the OP_RETURN as CAmount number.
 There should be rpc to transfer stablecoin from a user to user (from the current node pubkey to a destnation pubkey)
-Total issued stablecoin balance should be preserved and ensured by consensus code when stablecoin is transferred to other users (think about any rpc being changed by a malicious user to try to steal or add stablecoins.
+Total issued stablecoin balance should be preserved and ensured by consensus code when stablecoin is transferred to other users (think about any rpc being changed by a malicious user to try to steal or add stablecoins).
 
 **Hints**:
 * Installation instructions and how to run a komodo assets chain: https://developers.komodoplatform.com/basic-docs/smart-chains/smart-chain-setup/installing-from-source.html
