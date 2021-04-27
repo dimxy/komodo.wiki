@@ -66,3 +66,6 @@
 
 [[Ideas for VM support in CC Validation Code]]
 
+### Other notes
+[[Test task for cc developers]]
+
