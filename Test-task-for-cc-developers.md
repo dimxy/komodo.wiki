@@ -18,7 +18,7 @@ Total issued stablecoin balance should be preserved and ensured by consensus cod
 * Installation instructions and how to run a komodo assets chain: https://developers.komodoplatform.com/basic-docs/smart-chains/smart-chain-setup/installing-from-source.html
 * Cryptoconditions Documentation: https://github.com/KomodoPlatform/Mastering_CryptoConditions<br>
 * Use the existing in the code CC Faucet as an example how to add new evalcode, develop consensus code and add new rpcs, add and parse data in the opreturn.<br>
-* use -pubkey to set current public key
+* use -pubkey to set current public key on a node
 * use -ac_cc=2 to enable cryptoconditions support in your assets chain
 * use -testnode=1 chain param to run a test chain of a single node, but ensure your chain could synchronise to another node
 
