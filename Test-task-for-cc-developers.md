@@ -21,4 +21,5 @@ Total issued stablecoin balance should be preserved and ensured by consensus cod
 * use -pubkey to set current public key on a node
 * use -ac_cc=2 to enable cryptoconditions support in your assets chain
 * use -testnode=1 chain param to run a test chain of a single node, but ensure your chain could synchronise to another node
+* use myGetTransaction function to get spent transactions and validate the stablecoin balance
 
