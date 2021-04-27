@@ -2,6 +2,7 @@
 
 **Goal**: 
 Implement a simple stablecoin in komodo assets chain.<br>
+
 **How to start**:<br>
 Make a fork from https://github.com/komodoplatform.com/komodo.git and build it on linux or macos.<br>
 Allocate a new evalcode and add custom consensus code for this eval code and implement needed rpc to create transactions - for the stable coin contract.<br>
