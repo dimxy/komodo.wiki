@@ -3,6 +3,7 @@
 ### Document History
 **Version 0.1:** Initial content added<br>
 **Version 0.2:** development status added, as well as samples description<br>
+**Version 0.3:** update for chips added
 
 ### Introduction
 In this document a concept of a virtual machine (VM) running inside cc validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts and allowing to define transaction validation rules. Rule expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
@@ -12,7 +13,7 @@ In fact, the proposed rule expression language is a Domain Specific Language (DS
 * Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use, and free from errors.<br>
 I drafted a list of blockchain objects and their properties supported in this rule expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
-### Update on the current status
+### Update on the current status on Komodo codebase
 The code for this rule expression technology is located here: [https://github.com/dimxy/komodo/tree/test-rule-expr](https://github.com/dimxy/komodo/tree/test-rule-expr).<br>
 To test it, two sample rpc sets are developed:
 * ccvmsample1 - allows to create a definition tx with a rule expression and two instance txns (to create funds and spend it with the rule evaluated)
@@ -21,7 +22,12 @@ To test it, two sample rpc sets are developed:
 **Limitations:**<br>
 ccvmsample1 definetx does not support several expressions for each funcid. Instead only single expression is stored and it will be applied to any spending transaction
 
-**Rule expressions currently supported:**<br>
+### Update: added PoC support for CHIPS project
+In the CHIPS, instead of evaluation of rule expressions in cc modules, a new opcode OP_EVALTXRULES is implemented that allows to and a spending rule expression into the scriptPubKey. <br>
+Added support for a new function DecodeOpReturn that accepts a transaction object and opreturn structure description and returns a map object with decoded opreturn fields (from the last vout).<br>
+Added a sample rpc sendtoaddresswithrule that enables to add a rule expression into the spk and optionally opreturn to the transaction.
+
+### Rule expressions currently supported
 Any rule expression should be started with one of two possible constructs:
 * `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True<br>
 * `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True<br>
@@ -83,6 +89,7 @@ Example: allow to spend if current height > 1200: `AND { chainActive.height() > 
 
 **Currently Implemented Functions:**
 * `GetTransaction(hash)` - returns `tx` object from the chain
+* `DecodeOpReturn(tx, opreturn-desc) - for a tx (maybe eval tx)
 
 **More expression examples:**<br>
 * Allow to spend if at least 10 confirmations for the spent tx:<br>
