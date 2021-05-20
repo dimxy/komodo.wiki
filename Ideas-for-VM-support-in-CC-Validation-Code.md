@@ -135,12 +135,11 @@ When decoded, fields are accessible by their names in the opreturn-desc, for exa
 * Allow to spend only if spending tx output is a cc and has certain value:<br>
 ```AND { evaltx.vout[0].scriptPubKey.isCC && evaltx.vout[0].nValue==100000000 }```<br>
 
-
 ### Rule Expression Usage Principles
-Rule expressions could be stored in two places in the transaction:
-* Contract-like, when expressions are stored in the transaction opreturn data (or a special kind vout could be developed). This introduces a contract style when there is a contract definition and contract instance transactions exist
+Rule expressions could be implemented in the following ways:
+* CC contract-like, when expressions are stored in the transaction opreturn data (or a special kind vout could be developed). This introduces a contract style when there is a contract definition and contract instance transactions exist
 * Non-contract-like, when expressions are simply stored inside cryptoconditions, in the newly added eval condition data parameter (so the rule will be applied to the output where this eval condition is stored). This is a non-contract approach when rules just determine if one tx could spend another tx
-* implemented as a new opcode, added to the scriptPubKey, additionally validating the utxo (see CHIPS update).
+* Implemented as a new script opcode, which allows to add a rule to the scriptPubKey and by that additionally validating the transaction spending the utxo with the rule (see CHIPS update).
 
 ### VM-based Contract Described
 A VM-based contract will have a definition transaction and instance transactions.<br><br>
