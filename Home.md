@@ -64,7 +64,7 @@
 ### Cryptoconditions v2
 [[Cryptoconditions library v2 'mixed mode' notes]]
 
-[[Ideas for VM support in CC Validation Code]]
+[[Extension of consensus with DSL language with access to transaction properties and chain objects]]
 
 ### Other notes
 [[Test task for cc developers]]
