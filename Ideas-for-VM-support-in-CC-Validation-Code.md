@@ -32,7 +32,7 @@ First run - adding a spending rule to allow to spend the utxo if the spending tx
 ```
 chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.1 'AND { DecodeOpReturn(evaltx, "{funcid:C}").funcid=="C" }'
 ```
-Second run - spending the previously created utxo with the rule, referring the utxo txid and vout, also adding an opreturn with 'C' :<br>
+Second run - spending the previously created utxo with the rule, referring the utxo txid and vout, also adding an opreturn with 'C'. The created tx spends only the referred utxo, so the txfee is also taken from it (also the privkey should exist in the wallet for the address):<br>
 ```
 chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.09 "" 11064fe04e0b3bf26d3464a02a5068697637dda127e40248a56d1b0832703702 1 '["C"]'
 ```
