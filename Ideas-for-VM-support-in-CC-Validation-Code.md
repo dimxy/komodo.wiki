@@ -25,7 +25,8 @@ ccvmsample1 definetx does not support several expressions for each funcid. Inste
 ### Update: added PoC support for CHIPS project
 In the CHIPS, instead of evaluation of rule expressions in cc modules, a new opcode OP_EVALTXRULES is implemented that allows to and a spending rule expression into the scriptPubKey. <br>
 Added support for a new function DecodeOpReturn that accepts a transaction object and opreturn structure description and returns a map object with decoded opreturn fields (from the last vout).<br>
-Added a sample rpc sendtoaddresswithrule that enables to add a rule expression into the spk and optionally opreturn to the transaction.
+Added a sample rpc sendtoaddresswithrule that enables to add a rule expression into the spk and optionally opreturn to the transaction. The rpc should be run as follows:<br>
+first run - add a spending rule
 
 ### Rule expressions currently supported
 Any rule expression should be started with one of two possible constructs:
