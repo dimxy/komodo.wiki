@@ -23,9 +23,9 @@ To test it, two sample rpc sets are developed:
 ccvmsample1 definetx does not support several expressions for each funcid. Instead only single expression is stored and it will be applied to any spending transaction
 
 ### Update: added PoC support for CHIPS project
-In the CHIPS, instead of evaluation of rule expressions in cc modules, a new opcode OP_EVALTXRULES is implemented that allows to and a spending rule expression into the scriptPubKey. <br>
-Added support for a new function DecodeOpReturn that accepts a transaction object and opreturn structure description and returns a map object with decoded opreturn fields (from the last vout).<br>
-Added a sample rpc sendtoaddresswithrule that enables to add a rule expression into the spk and optionally opreturn to the transaction. 
+In the CHIPS, instead of adding of rule expressions into cryptoconditions, a new script opcode OP_EVALTXRULES is implemented that allows to add a spending rule expression into the scriptPubKey. <br>
+Also a support is added for a new expression function `DecodeOpReturn` that accepts a transaction object and opreturn structure description and returns a map object with decoded opreturn fields (from the last vout).<br>
+Added a sample rpc `sendtoaddresswithrule` that enables to add a rule expression into the spk and optionally opreturn to the transaction. 
 It also allows to create and send a transaction spending the utxo protected by a rule
 The rpc could be run as follows:<br>
 First run - adding a spending rule to allow to spend the utxo if the spending tx funcd = 'C':<br> 
