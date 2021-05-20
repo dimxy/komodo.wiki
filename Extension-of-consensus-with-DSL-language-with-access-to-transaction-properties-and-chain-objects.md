@@ -4,11 +4,11 @@
 **Version 0.3:** update for chips added
 
 ### Introduction
-In this document a concept of a virtual machine (VM) running inside validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts and allowing to define transaction validation rules. Rule expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new cc transactions are added to the chain.<br>
-This VM mechanism will allow to implement new cc contacts with no changing chain core code and add new cc modules to the chain with no hardforks.
+In this document a concept of a virtual machine (VM) running inside validation code is described. The VM is based on an interpreter of a simple expression language defined on blockchain artefacts and allowing to define transaction validation rules. Rule expressions will be stored in contract definition transactions and the VM will be executed on those expressions inside blockchain validation code, when new transactions are added to the chain.<br>
+This VM mechanism will allow to implement new validation logic with no changing blockchain core code and add new cc modules to the chain with no hardforks.
 In fact, the proposed rule expression language is a Domain Specific Language (DSL). Why it is good to have a DSL for blockchain validation?<br>
-* First, of all we could store it inside the chain and not to build to the code, so we won't need to recompile the chain sources each time we need new validation rules, instead we just send a new transaction with new rules.<br>
-* Second, because of it is a DSL and not a generation purpose language, we could adapt it to using specific blockchain artefacts, that is, embed blockchain entities into the language itself, thus making validation code simple and clean, easy to build and use, and free from errors.<br>
+* First, we could store it inside transactions and not to build into the code, so we won't need to recompile the chain source code each time we need new validation rules. Instead we just send a new transaction with new rules.<br>
+* Second, because of it is a DSL and not a general purpose language, we could create it natively referring any blockchain artefacts, thus making validation code simple and clean, easy to build and use, and free from errors.<br>
 I drafted a list of blockchain objects and their properties supported in this rule expression language (see below). This list is actually the result of more than two years coding of custom consensus apps in C++ in komodo assets blockchains.
 
 ### Update on the current status on Komodo codebase
