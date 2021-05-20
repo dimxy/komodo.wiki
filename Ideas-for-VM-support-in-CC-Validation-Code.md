@@ -22,6 +22,27 @@ To test it, two sample rpc sets are developed:
 **Limitations:**<br>
 ccvmsample1 definetx does not support several expressions for each funcid. Instead only single expression is stored and it will be applied to any spending transaction
 
+**Sample1 (contract-like) rpc usage example:**<br>
+Allow to spend if chain height > 100.<br>
+First create a contract 'definition tx' with a rule expression, then make 'create' and 'spend tx' referring the definition tx. The rule works when the 'spend tx' (with a cc vin) is added to the chain<br>
+```
+komodo-cli -ac_name=TESTCHAIN ccvmsample1define "AND { chainActive.height() > 100 }"
+sendrawtransaction ...
+komodo-cli -ac_name=TESTCHAIN ccvmsample1create definetxid pubkey 1 010203
+sendrawtransaction ...
+komodo-cli -ac_name=TESTCHAIN ccvmsample1spend definetxid pubkey 1 0102030405
+sendrawtransaction ...
+```
+**Sample2 (expression in the spk) rpc example:**<br>
+Allow to spend if the spending tx has at least one cc vout.<br> 
+First, create tx with cc spk with the rule expression. Then, create tx spending the first tx. It should have exactly the same expression:<br>
+```
+komodo-cli -ac_name=TESTCHAIN ccvmsample2fund 1 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }
+sendrawtransaction ...
+komodo-cli -ac_name=TESTCHAIN ccvmsample2spend txid 0 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }
+sendrawtransaction ...
+```
+
 ### Update: added PoC support for CHIPS project
 In the CHIPS, instead of adding of rule expressions into cryptoconditions, a new script opcode OP_EVALTXRULES is implemented that allows to add a spending rule expression into the scriptPubKey. <br>
 Also a support is added for a new expression function `DecodeOpReturn` that accepts a transaction object and opreturn structure description and returns a map object with decoded opreturn fields (from the last vout).<br>
@@ -112,26 +133,6 @@ When decoded, fields are accessible by their names in the opreturn-desc, for exa
 * Allow to spend only if spending tx output is a cc and has certain value:<br>
 ```AND { evaltx.vout[0].scriptPubKey.isCC && evaltx.vout[0].nValue==100000000 }```<br>
 
-**Sample1 (contract-like) rpc usage example:**<br>
-Allow to spend if chain height > 100.<br>
-First create a contract 'definition tx' with a rule expression, then make 'create' and 'spend tx' referring the definition tx. The rule works when the 'spend tx' (with a cc vin) is added to the chain<br>
-```
-komodo-cli -ac_name=TESTCHAIN ccvmsample1define "AND { chainActive.height() > 100 }"
-sendrawtransaction ...
-komodo-cli -ac_name=TESTCHAIN ccvmsample1create definetxid pubkey 1 010203
-sendrawtransaction ...
-komodo-cli -ac_name=TESTCHAIN ccvmsample1spend definetxid pubkey 1 0102030405
-sendrawtransaction ...
-```
-**Sample2 (expression in the spk) rpc example:**<br>
-Allow to spend if the spending tx has at least one cc vout.<br> 
-First, create tx with cc spk with the rule expression. Then, create tx spending the first tx. It should have exactly the same expression:<br>
-```
-komodo-cli -ac_name=TESTCHAIN ccvmsample2fund 1 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }
-sendrawtransaction ...
-komodo-cli -ac_name=TESTCHAIN ccvmsample2spend txid 0 "AND{ { hasCC = False; FOR(vout : evaltx.vout) { hasCC = hasCC || vout.scriptPubKey.isCC }; hasCC!=False } }
-sendrawtransaction ...
-```
 
 ### Rule Expression Usage Principles
 Rule expressions could be stored in two places in the transaction:
