@@ -46,8 +46,10 @@ sendrawtransaction ...
 ### Update: added PoC support for CHIPS project
 In the CHIPS, instead of adding of rule expressions into cryptoconditions, a new script opcode OP_EVALTXRULES is implemented that allows to add a spending rule expression into the scriptPubKey. <br>
 Also a support is added for a new expression function `DecodeOpReturn` that accepts a transaction object and opreturn structure description and returns a map object with decoded opreturn fields (from the last vout).<br>
-Added a sample rpc `sendtoaddresswithrule` that enables to add a rule expression into the spk and optionally opreturn to the transaction. 
-It also allows to create and send a transaction spending the utxo protected by a rule
+Added a sample rpc `sendtoaddresswithrule` that enables to add a rule expression into the spk .<br> 
+This rpc also allows to create and send a transaction spending the utxo protected by a rule and add an optional opreturn.<br>
+The opreturn is a json array of string or number values (treated as int64). A string of 1 char is stored as a single byte in the opreturn (to allow to store funcids for example), like '["C", 12345, "myString" [ 1, "another string" ]]'. The json should be enclosed in apostrophes in the cmd line param.<br> 
+An opreturn could be also passed as a hexstring instead of json.<br>
 The rpc could be run as follows:<br>
 First run - adding a spending rule to allow to spend the utxo if the spending tx funcd = 'C':<br> 
 ```
