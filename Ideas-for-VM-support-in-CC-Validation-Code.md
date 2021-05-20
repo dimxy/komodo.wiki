@@ -60,7 +60,7 @@ Second run - spending the previously created utxo with the rule, referring the u
 chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.09 "" 11064fe04e0b3bf26d3464a02a5068697637dda127e40248a56d1b0832703702 1 '["C"]'
 ```
 
-### Rule expressions currently supported
+### Currently supported rule expressions
 Any rule expression should be started with one of two possible constructs:
 * `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True<br>
 * `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True<br>
@@ -141,7 +141,7 @@ Rule expressions could be implemented in the following ways:
 * Non-contract-like, when expressions are simply stored inside cryptoconditions, in the newly added eval condition data parameter (so the rule will be applied to the output where this eval condition is stored). This is a non-contract approach when rules just determine if one tx could spend another tx
 * Implemented as a new script opcode, which allows to add a rule to the scriptPubKey and by that additionally validating the transaction spending the utxo with the rule (see CHIPS update).
 
-### VM-based Contract Described
+### VM-based CC Contract Described
 A VM-based contract will have a definition transaction and instance transactions.<br><br>
 **Contract Definition Transaction**<br>
 To create a new VM-based contract first a definition tx is created with a set of validation expressions (to be run inside the VM).<br> 
