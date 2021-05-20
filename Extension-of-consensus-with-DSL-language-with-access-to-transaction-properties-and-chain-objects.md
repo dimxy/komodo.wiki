@@ -120,8 +120,8 @@ Example: allow to spend if current height > 1200: `AND { chainActive.height() > 
 
 **Currently Implemented Functions:**
 * `GetTransaction(hash)` - returns `tx` object from the chain
-* `DecodeOpReturn(tx, opreturn-desc)` - for a tx (also may be the evaltx) and opreturn description, decodes the tx last vout's opreturn into internal object accessible by properties defined int the opreturn-desc. The opreturn-desc has a list of names and type descriptions denoting the next opreturn field type and format. Name are arbitrary and used to access field values in the decoded object<br>
-Type descriptors: 'C' - one char (like a funcid), 'I' - int32_t, 'V' - CAmount(int64_t), 'S' - string prefixed with a string length as a compactsize value, 'H' - uint256, 'A' - array of set of fields prefixed by a array length as a compactsize value<br>
+* `DecodeOpReturn(tx, opreturn-desc)` - for a tx (also may be the evaltx) and opreturn description, decodes the tx last vout's opreturn into internal object accessible by properties defined int the opreturn-desc. The opreturn-desc has a list of names and type descriptions denoting the next opreturn field type and format. Names are arbitrary and used to access field values in the decoded object<br>
+Type descriptors: 'C' - one char (like a funcid), 'I' - int32_t, 'V' - CAmount(int64_t), 'S' - string prefixed with a string length as a compact-size value, 'H' - uint256, 'A' - array of set of fields prefixed by the array length as a compact-size value<br>
 An opreturn-desc sample:<br>
 `{myfuncid:C,myheight:I,myamount:V,mystr:S,mytxid:H,myarray:A{prevtxid:H,prevheight:I}}`<br>
 When decoded, fields are accessible by their names in the opreturn-desc, for example:<br>
