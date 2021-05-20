@@ -25,8 +25,13 @@ ccvmsample1 definetx does not support several expressions for each funcid. Inste
 ### Update: added PoC support for CHIPS project
 In the CHIPS, instead of evaluation of rule expressions in cc modules, a new opcode OP_EVALTXRULES is implemented that allows to and a spending rule expression into the scriptPubKey. <br>
 Added support for a new function DecodeOpReturn that accepts a transaction object and opreturn structure description and returns a map object with decoded opreturn fields (from the last vout).<br>
-Added a sample rpc sendtoaddresswithrule that enables to add a rule expression into the spk and optionally opreturn to the transaction. The rpc should be run as follows:<br>
-first run - add a spending rule
+Added a sample rpc sendtoaddresswithrule that enables to add a rule expression into the spk and optionally opreturn to the transaction. 
+It also allows to create and send a transaction spending the utxo protected by a rule
+The rpc could be run as follows:<br>
+* first run - adding a spending rule:<br> 
+`chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.1 'AND { DecodeOpReturn(evaltx, "{funcid:C}").funcid=="C" }'` - adding a rule to allow to spend if the spending tx funcd = 'C'
+* second run - spending the utxo with the rule:<br>
+`chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.09 "" 11064fe04e0b3bf26d3464a02a5068697637dda127e40248a56d1b0832703702 1 '["C"]'` - spending the protected utxo, passed the utxo txid and vout, plus added an opreturn with 'C' <br>
 
 ### Rule expressions currently supported
 Any rule expression should be started with one of two possible constructs:
@@ -90,7 +95,12 @@ Example: allow to spend if current height > 1200: `AND { chainActive.height() > 
 
 **Currently Implemented Functions:**
 * `GetTransaction(hash)` - returns `tx` object from the chain
-* `DecodeOpReturn(tx, opreturn-desc) - for a tx (maybe eval tx)
+* `DecodeOpReturn(tx, opreturn-desc) - for a tx (also may be the eval tx) and opreturn description, decodes the tx last vout's opreturn into internal object accessible by properties defined int the opreturn-desc. The opreturn-desc has a list of names and type descriptions denoting the next opreturn field type and format. Name are arbitrary and used to access field values in the decoded object<br>
+Type descriptors: 'C' - one char (like a funcid), 'I' - int32_t, 'V' - CAmount(int64_t), 'S' - string (prefixed with a string length as a compactsize value), 'H' - uint256, 'A' - array of set of fields, prefixed by a array length as a compactsize value)<br>
+An opreturn-desc sample:<br>
+`{myfuncid:C,myheight:I,myamount:V,mystr:S,mytxid:H,myarray:A{prevtxid:H,prevheight:I}}`<br>
+When decoded, fields are accessible by their names in the opreturn-desc, for example:<br>
+`AND { opret = DecodeOpReturn(evaltx, "{myfuncid:C,crid:H}"); crid != evaltx.vin[0].hash }`<br>
 
 **More expression examples:**<br>
 * Allow to spend if at least 10 confirmations for the spent tx:<br>
