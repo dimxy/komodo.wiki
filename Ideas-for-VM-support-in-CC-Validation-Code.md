@@ -1,0 +1,1 @@
+moved here: [[Extension of consensus with DSL language with access to transaction properties and chain objects]]
