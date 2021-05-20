@@ -28,10 +28,14 @@ Added support for a new function DecodeOpReturn that accepts a transaction objec
 Added a sample rpc sendtoaddresswithrule that enables to add a rule expression into the spk and optionally opreturn to the transaction. 
 It also allows to create and send a transaction spending the utxo protected by a rule
 The rpc could be run as follows:<br>
-* first run - adding a spending rule:<br> 
-`chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.1 'AND { DecodeOpReturn(evaltx, "{funcid:C}").funcid=="C" }'`<br>- adding a rule to allow to spend if the spending tx funcd = 'C'
-* second run - spending the utxo with the rule:<br>
-`chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.09 "" 11064fe04e0b3bf26d3464a02a5068697637dda127e40248a56d1b0832703702 1 '["C"]'`<br> - spending the protected utxo, passed the utxo txid and vout, plus added an opreturn with 'C' <br>
+First run - adding a spending rule to allow to spend the utxo if the spending tx funcd = 'C':<br> 
+```
+chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.1 'AND { DecodeOpReturn(evaltx, "{funcid:C}").funcid=="C" }'
+```
+Second run - spending the previously created utxo with the rule, referring the utxo txid and vout, also adding an opreturn with 'C' :<br>
+```
+chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.09 "" 11064fe04e0b3bf26d3464a02a5068697637dda127e40248a56d1b0832703702 1 '["C"]'
+```
 
 ### Rule expressions currently supported
 Any rule expression should be started with one of two possible constructs:
