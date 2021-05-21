@@ -1,7 +1,7 @@
 **1. Changing cc scriptPubKey to use cc address instead or condition**<br>
 Currently there is an issue with the cc technology that it generates cc addresses which actually are unusable: there is no way to send cc value to a cc address - we always need a pubkey to pass it to a cc rpc and create a transaction with cc outputs for this pubkey. 
 This confusing users who could get cc addresses with an rpc or see them in the explorer.<br> 
-But we can fix this if change CC scriptPubKey: now it contains a fingerprinted condition but we may put the R-prefixed CC-address there by hash160-ing of the condition. Then we could create cc vouts using only CC-addresses (without pubkeys, which is more user friendly).<br>
+But we can fix this if change CC scriptPubKey: now it contains a fingerprinted condition but we may put there the R-prefixed CC-address by hash160-ing the cc condition. Then we could create cc vouts using only CC-addresses (without pubkeys, which is more user friendly).<br>
 The scriptSig is unchanged. The evaluating code just need to hash160 additionally the condition evaluated from the fulfilment (from the. scriptSig) to compare it with CC-address in the scriptPubKey.
 The current spk/scriptSig structure:
 ```
