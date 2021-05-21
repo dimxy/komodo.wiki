@@ -66,6 +66,8 @@
 
 [[Extension of consensus with DSL language with access to transaction properties and chain objects]]
 
+[[CC address improvement suggestion]]
+
 ### Other notes
 [[Test task for cc developers]]
 
