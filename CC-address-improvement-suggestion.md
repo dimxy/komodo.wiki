@@ -6,12 +6,12 @@ The scriptSig is unchanged. The evaluating code just need to hash160 additionall
 The current spk/scriptSig structure:
 ```
 scriptSig: <fulfillment>
-scriptPubKey <condition> OP_CHECKCRYPTOCONDITION
+scriptPubKey <condition> OP_CHECKCRYPTOCONDITION - evalulates fulfilment and compares it to condition 
 ```
 The proposed spk/scriptSig structure:
 ```
 scriptSig: <fulfillment>
-scriptPubKey <cc-address> OP_CHECKCRYPTOCONDITION_V21
+scriptPubKey <cc-address> OP_CHECKCRYPTOCONDITION_V21 - evalulates fulfilment, hashes it and compares it to cc-address 
 ```
 **2. Multisig destination addresses**<br>
 Another problem is with multisignature cryptocondition addresses: currently we could not tell to which addresses a multisig cc vout is sent. We pulled code from Verus that deals with this, but it was not compatible with our cc address structure. They actually add pubkeys in OP_DROP and use them to create R-addresses extracted in ExtractDestination(). Their R-addresses are not derived from cc conditions but just simply normal addresses. We use cc addresses in the indexes and the Verus method of address extraction from cc outputs broke our indexes - so we disabled this extraction.<br>
