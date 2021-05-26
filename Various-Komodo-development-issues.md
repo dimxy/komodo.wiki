@@ -513,3 +513,10 @@ I saw this on a single mining node after the node's failure and restart - the bl
 
 ### Slow qa tests on a VPC
 qa test_channels.py runs for very long time because it waits for 2 confirmations after most of txns bit blocks are generated slowly on the VPC (perhaps because of difficulty in the bootstrapped test chain) 
+
+### how to run lib cryptoconditions tests:
+do make clean
+and do ./autogen.sh; ./configure
+python test_secp256k1.py may require secp256k1 module
+Install it by `.env/bin/pip install secp256k1`
+(maybe first you'll need pip3 python3.x-dev but not sure)
