@@ -512,7 +512,7 @@ if a coinbase (without maturity checking) is added to tx, if a reorg occurs this
 I saw this on a single mining node after the node's failure and restart - the block became orphan
 
 ### Slow qa tests on a VPC
-qa test_channels.py runs for very long time because it waits for 2 confirmations after most of txns bit blocks are generated slowly on the VPC (perhaps because of difficulty in the bootstrapped test chain) 
+qa test_channels.py runs for a very long time because it waits for 2 confirmations after most of test txns, however blocks are generated very slowly on my VPC (perhaps because of high difficulty in the bootstrapped test chain) 
 
 ### how to run lib cryptoconditions tests:
 do make clean<br>
