@@ -518,6 +518,6 @@ qa test_channels.py runs for very long time because it waits for 2 confirmations
 do make clean<br>
 and do ./autogen.sh; ./configure<br>
 run `make test`<br>
-if errors, notes that python test_secp256k1.py may require secp256k1 module<br>
+if errors, note that python test_secp256k1.py may require missing secp256k1 module<br>
 Install it by `.env/bin/pip install secp256k1`<br>
 (maybe first you'll need pip3 python3.x-dev but not sure)
