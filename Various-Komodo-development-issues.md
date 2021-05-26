@@ -506,3 +506,10 @@ So we should be careful with mempool, don't trust mempool txns if there is impor
 ### Yet another case for -25 error (no message) on sendrawtransaction   
 if you spend an utxo with a tx and while this tx is in mempool and you try to spend the same utxo with yet another tx then on sending this tx to the chain you will receive that -25 error with no message.
 (in test-eval-nft branch a error message 'tx replacement in mempool not allowed' was added)
+
+### A case for -26 error on sendrawtransaction (coinbase in the inputs)
+if a coinbase (without maturity checking) is added to tx, if a reorg occurs this coinbase might be a bad input (if the block becomes orphan)
+I saw this on a single mining node after the node's failure and restart - the block became orphan
+
+### Slow qa tests on a VPC
+qa test_channels.py runs for very long time because it waits for 2 confirmations after most of txns bit blocks are generated slowly on the VPC (perhaps because of difficulty in the bootstrapped test chain) 
