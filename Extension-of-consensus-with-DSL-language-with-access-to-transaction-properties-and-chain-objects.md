@@ -59,7 +59,7 @@ chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.09 "" 110
 ```
 There is also a dice betting example with a OP_EVALTXRULES opcode demo added to the chips extension ().
 
-The repo with chips opcode extension: `https://github.com/dimxy/chips3/tree/txrule-poc`<br> 
+The repo with chips opcode extension: [https://github.com/dimxy/chips3/tree/txrule-poc](https://github.com/dimxy/chips3/tree/txrule-poc)<br> 
 
 ### Currently supported rule expressions
 Any rule expression should be started with one of two possible constructs:
