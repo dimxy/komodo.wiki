@@ -57,6 +57,9 @@ Second run - spending the previously created utxo with the rule, referring the u
 ```
 chips-cli sendtoaddresswithrule "mwgWZJWErxjAiNhXyLXnkzEZudSXdLsa7R" 0.09 "" 11064fe04e0b3bf26d3464a02a5068697637dda127e40248a56d1b0832703702 1 '["C"]'
 ```
+There is also a dice betting example with a OP_EVALTXRULES opcode demo added to the chips extension ().
+
+The repo with chips opcode extension: `https://github.com/dimxy/chips3/tree/txrule-poc`<br> 
 
 ### Currently supported rule expressions
 Any rule expression should be started with one of two possible constructs:
