@@ -63,8 +63,8 @@ The repo with chips opcode extension: [https://github.com/dimxy/chips3/tree/txru
 
 ### Currently supported rule expressions
 Any rule expression should be started with one of two possible constructs:
-* `AND { ... }` - rule statement requiring that all the statements inside { ... } evaluate to True<br>
-* `OR { ... }` - rule statement requiring that any of the statements inside { ... } evaluate to True<br>
+* `AND { ... }` - rule statement requiring that all the statements inside { ... }, which have the boolean return type, evaluate to True<br>
+* `OR { ... }` - rule statement requiring that any of the statements inside { ... }, which have the boolean return type, evaluate to True<br>
 Inside the compound statement {...} could be: a list of expressions, unnamed compound statement { ... }, other AND {...} or OR {...} rule statements or iterable statement FOR(var : iterable) {...}<br> 
 
 Many number operators `+,-,*,:,(),==,!=` are built-in and supported<br>
