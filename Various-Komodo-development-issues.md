@@ -521,3 +521,8 @@ run `make test`<br>
 if errors, note that python test_secp256k1.py may require missing secp256k1 module<br>
 Install it by `.env/bin/pip install secp256k1`<br>
 (maybe first you'll need pip3 python3.x-dev but not sure)
+
+### error library not found for -lidn2 on build komodod
+Seems this happened when I built dependencies manually running make. Apparently libcurl was built with a wrong option requiring libidn2.
+The error resolved when I removed all libcurl.a files, including intermediate libcurl.a files. 
+(it is even simpler to recreate the repo)
