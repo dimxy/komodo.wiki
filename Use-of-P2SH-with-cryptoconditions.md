@@ -33,11 +33,11 @@ There is yet another issue with P2SH outputs.
 
 Some cc modules need to know which transaction outputs belong to the cc module, that is contain this module evalcode in the output conditions. For example, if a transaction has two cc outputs one of them is a token output, cc module validation code must know which it is to preserve token value balance in the transaction, to prevent tokens injection from non-tokens vouts. 
 
-For that the cryptoconditions version 2 was developed where conditions in scriptPubKeys serialised only partially, with cc evalcodes exposed for reading. But this exposure could not be done in P2SH outputs where the whole script is hashed. To use P2SH we need to stick with cryptoconditions v1 (where the whole condition is fingerprinted) but some metadata about its content, like evalcodes in the condition, could be put in OP_DROP field after the P2SH script in the scriptPubKey. 
+For that the cryptoconditions version 2 was developed where conditions in scriptPubKeys are serialised only partially and cc evalcodes are exposed for reading. But this exposure could not be done in P2SH outputs where the whole original script is hashed. To use P2SH we need to stick with cryptoconditions v1 (where the whole condition was fingerprinted) but have some metadata about its content, like evalcodes in the condition. Such metadata could be put in OP_DROP field, after the P2SH script in the scriptPubKey. 
 
-Of course, the metadata in OP_DROP must be checked on spending the output. For example, the token evalcode in the metadata to verify the token balance must be checked that it is indeed present in the condition (we can do this at the spending event because the condition is readable only in the spending scriptSig).  
+Of course, the metadata in OP_DROP must be checked on spending the output. For example, when the token validation code finds the token evalcode inside an output's metadata and identifies it as a token output and verifies the token balance, it must also check later that this evalcode is indeed present in the condition - it can do this at the spending event because the condition is readable in the spending scriptSig.  
 
-Some work on the source code is required, to add this to existing chains a hardfork is needed.
+Some work on the source code is required to implement this CC address usage extension, and to add this to existing chains a hardfork is needed.
 
 TLDR:
 * A CC address as not a normal P2PK or P2PKH address although it may look similar! It cannot be used in the same way for sending coins to it with the simple sendtoaddress rpc
