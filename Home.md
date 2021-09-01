@@ -66,7 +66,10 @@
 
 [[Extension of consensus with DSL language with access to transaction properties and chain objects]]
 
-[[CC address improvement suggestion]]
+[[CC address improvement (outdated)]]
+
+[[Use of P2SH with cryptoconditions]]
+
 
 ### Other notes
 [[Test task for cc developers]]
