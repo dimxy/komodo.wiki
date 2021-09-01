@@ -2,14 +2,14 @@
 
 ### What is the CC address and what is it used for?
 
-CC address is obtained by a blockchain internal function ExtractDestination which is actually extracts from a transaction output a part specific for each type of the output and makes it an address by hashing it and converting to base58 system, so all address types look similar however they are obtained from different destinations.
+A CC address of a transaction cc output is obtained by a blockchain internal function ExtractDestination() which actually extracts from a transaction output some part specific for each type of the output and makes it an address by hashing it and converting to base58 system, so all address types look similar although they are obtained from different destination types.
 
-For example, for a P2PK output its destination is simply a pubkey, so the address is the pubkey, hashed with (SHA256+RIPEMD160 algorithms)
+For example, for a P2PK output its destination is simply a pubkey, so the address is the pubkey hashed with (SHA256+RIPEMD160 algorithms) and converted to base58.
 For a P2PKH output the destination is the address itself.
-For a CC output the destination is a fingerprinted serialised cryptocondition, so the CC address is again a RIPEMD160 hash transformed into base58. That way, a CC address looks like a normal address (by 'normal' we usual addresses from commonly used P2PK and P2PKH outputs) however we _cannot_ use them like normal addresses, that is send coins to a cc address with sendtoaddress - such coins would be lost because could not be spent ever.
+For a CC output the destination is a fingerprinted serialised cryptocondition, so the CC address is again a RIPEMD160 hash transformed into base58. A CC address looks like a normal address (by 'normal' we usual addresses from commonly used P2PK and P2PKH outputs) however we _cannot_ use them like normal addresses, that is to send coins to a cc address with sendtoaddress rpc - such coins would be lost because could not be spent ever.
 
-But addresses (including cc addresses) are used for yet another purpose - in the chain AddressIndex or UnspentIndex, as a unified unique key to output's data.
-So a CC address currently is used internally for indexing purpose.
+But addresses (including cc addresses) are used for yet another purpose - in the chain's AddressIndex or UnspentIndex, as a unified unique key to utxo's data.
+So the CC address currently is used only internally for indexing purpose.
 
 ### How could we use CC addresses in transactions
 Currently to create a transaction with cc outputs we use some cc module's rpc which needs a destination pubkey to create a condition for a tx output (cryptoconditions are not aware of blockchain addresses and use pubkeys themselves). The created cryptocondition is serialised and fingerprinted and put into the transaction output's scriptPubKey as a script `<condition> OP_CHECKCRYPTOCONDITION`. When such a script is evaluated the OP_CHECKCRYPTOCONDITION opcode triggers verifying signatures, thresholds and other cryptoconditions in the counterpart called 'fulfilment' stored in the transaction input (spending this output). The fulfilment is actually the serialised condition with the difference that it is not fingerprinted and its content is readable. 
