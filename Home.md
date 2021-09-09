@@ -74,3 +74,4 @@
 ### Other notes
 [[Test task for cc developers]]
 
+[[BIP47 technical description]]
