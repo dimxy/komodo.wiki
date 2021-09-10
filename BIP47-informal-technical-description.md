@@ -11,16 +11,22 @@ Exchange of info happens in the blockchain by sending a transaction to a special
 
 Notes that PaymentCode derivation path starts from m/47/... so it won't overlap with BIP32 HD wallet path.
 
-What is ECDH (Elliptic Curve Diffie-Hellman algorithm)? ECDH allows to generate a shared secret for two key pairs (this is a basic feature of the sec256k1 library existing in all bitcoin-based chains). Alice needs her private key and Bob's pubkey and Bob respectively needs his private key and Alice's pubkey. With this info they can create the same shared key on both sides, each locally, without exchange any other messages over the net.
+What is ECDH (Elliptic Curve Diffie-Hellman algorithm)? ECDH allows to generate a shared secret for two key pairs (this is a basic feature of the sec256k1 library existing in all bitcoin-based chains). Alice needs her private key and Bob's pubkey and Bob respectively needs his private key and Alice's pubkey. With this info they can create the same shared key on both sides, each doing this locally, without exchanging any other messages over the net.
 
-### How BIP47 protocol works to establish a channel between Alice and Bob to send/receive transactions 
+### How BIP47 protocol works to establish a channel between Alice and Bob for sending/receiving transactions 
 
-A payment code actually contains a components of an extended pubkey and is used to generate new pubkeys.
+A payment code actually contains components of an extended pubkey and which is used to generate new pubkeys.
 
 BIP47 states that initially Alice gets Bob's payment code and how this is done is out of scope of the payment protocol.
 (This is not quite well explained. Could Bob publish his payment code on a web page or he must pass it to Alice securely off chain? Seems it must be done securely because knowing it anyone could trace Bob's pubkeys in Alice-Bob exchange. )
 
-The first task is to securely transfer Alice's payment code to Bob so they both could generate same pubkeys from the pubkey in the payment code. As Alice has Bob's payment code she can make a notification address from it
+The first task is to securely transfer Alice's payment code to Bob so they both could generate same pubkeys from the pubkey in the payment code. As Alice has Bob's payment code she can make a notification address from it and sends an informational transaction (using one of her key pairs). She also can make a Bob's pubkey from his payment code and generate the ECDH secret shared key for Alice-Bob key pairs. Alice adds her payment code obscured with the secret key (actually not encrypted but xor-ed it). When Bob receive this transaction he obtains Alice pubkey from the transaction first input and also generate the same secret key and by xor-ing gets Alice's payment code.
+
+Now both Alice and Bob have each other's payment code and can use the xpub from it as the master pubkey for this payment channel to derive pubkeys (and addresses from them) for new transactions occurring between both of them. (Obviously they both must remember xpriv for his/her payment code and derive privkeys for the pubkeys used by the other side in transactions)
+
+### How key derivation is done
+Derivation of a pubkey/privkey from another privkey/publey is done by lib functions secp256k1_ec_privkey_tweak_add and secp256k1_ec_pubkey_tweak_add which add to a privkey and pubkey respectively some scalar value (in BIP32 it is obtained from chain code and child key number). These functions guarantee that if the same value is added to the privkey and pubkey from a key pair those tweaked privkey and pubkey would form a new valid key pair.  
+
 
 ### My questions
 I still think sending Bob's payment code securely, out of BIP47 definitions is a limitation. It would be better if Bob could publish his payment code (or something else) on a web site for anyone to establish a one-to-one payment channel. Could Bob's payment code be detached from his notification address and just generated lately and send back to Alice via the secure channel? That is, Bob would publish not the payment code but a sort of an advertisement with an isolated pubkey, just to establish a secure channel to exchange payment codes.       
