@@ -531,3 +531,8 @@ The error resolved when I removed all libcurl.a files, including intermediate li
 config.log shows that conftest file must be compiled with c++17 option. But changing the checked function __gmpn_sub_n fixed that:<br>
 old: `AC_CHECK_LIB([gmp],[[__gmpn_sub_n]],GMP_LIBS=-lgmp, [AC_MSG_ERROR(libgmp missing)])` - failed<br>
 fixed: `AC_CHECK_LIB([gmp],[__gmpn_sub_n],GMP_LIBS=-lgmp, [AC_MSG_ERROR(libgmp missing)])` - worked
+
+### build error on Ubuntu when downloading openssl after 30 Sept 2021
+the certificate  Digital Signature Trust expired on 30 Sept 2021
+remove it and update certs:
+https://stackoverflow.com/questions/69387175/git-for-windows-ssl-certificate-problem-certificate-has-expired
