@@ -526,3 +526,8 @@ Install it by `.env/bin/pip install secp256k1`<br>
 Seems this happened when I built dependencies manually running make. Apparently libcurl was built with a wrong option requiring libidn2.
 The error resolved when I removed all libcurl.a files, including intermediate libcurl.a files. 
 (it is even simpler to recreate the repo)
+
+### configure -lgmp AC_CHECK_LIB failed
+config.log shows that conftest file must be compiled with c++17 option. But changing the checked function __gmpn_sub_n fixed that:<br>
+old: `AC_CHECK_LIB([gmp],[[__gmpn_sub_n]],GMP_LIBS=-lgmp, [AC_MSG_ERROR(libgmp missing)])` - failed<br>
+fixed: `AC_CHECK_LIB([gmp],[__gmpn_sub_n],GMP_LIBS=-lgmp, [AC_MSG_ERROR(libgmp missing)])` - worked
