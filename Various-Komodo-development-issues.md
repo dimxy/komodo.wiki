@@ -528,7 +528,7 @@ The error resolved when I removed all libcurl.a files, including intermediate li
 (it is even simpler to recreate the repo)
 
 ### configure -lgmp AC_CHECK_LIB failed
-config.log shows that conftest file must be compiled with c++17 option. But changing the checked function __gmpn_sub_n fixed that:<br>
+config.log shows that conftest file must be compiled with c++17 option. Changing the test function __gmpn_sub_n fixed that:<br>
 old: `AC_CHECK_LIB([gmp],[[__gmpn_sub_n]],GMP_LIBS=-lgmp, [AC_MSG_ERROR(libgmp missing)])` - failed<br>
 fixed: `AC_CHECK_LIB([gmp],[__gmpn_sub_n],GMP_LIBS=-lgmp, [AC_MSG_ERROR(libgmp missing)])` - worked
 
@@ -536,3 +536,9 @@ fixed: `AC_CHECK_LIB([gmp],[__gmpn_sub_n],GMP_LIBS=-lgmp, [AC_MSG_ERROR(libgmp m
 the certificate  Digital Signature Trust expired on 30 Sept 2021
 remove it and update certs:
 https://stackoverflow.com/questions/69387175/git-for-windows-ssl-certificate-problem-certificate-has-expired
+
+### How cryptoconditions thresholds work with eval conditions
+I made 1of2 threshold with two simple eval conditions A and B. Condition A always returns false and B always returns true
+To spend such a 1of2 threshold you should construct the scriptSig fulfilment in the correct order: first you must put first the good condition in the fulfilment, in this case it is B. So the B would be a eval condition and A would be an anon condition (as this is 1of2 only one condition is needed in a not-anon state and at the beginning of the condition array)
+
+Note that I could not simply create 1of2 of two eval conditions: the lib did not allow to do this. I had to add at least one more secp256k1  condition
