@@ -6,7 +6,7 @@ Generic evalcodes are a set of cc eval modules with several params stored in con
 Eval 'must_pay_CC' provides that the spending tx has a cc output satisfying this eval 
 Params:
 * 'condition' (mandatory) - condition in json which must exist in the spending transaction. There is a special keyword 'self' denoting this output cc 
-* 'edit' (optional) - a json array with pairs 'path' and 'value' denoting which properties of the 'condition' must have which values. A 'path' is a json pointer which points to a property inside the condition. For 'values' it is allowed to use simple expressions with +,-,*,- on amounts.<br>
+* 'edit' (optional) - a json array with pairs 'path' and 'value' denoting which properties of the 'condition' must have which values. A 'path' is a json pointer which points to a property inside the condition. For 'values' it is allowed to use simple expressions with +,-,*,- operations on amounts.<br>
 There are some preloaded variables which may be used inside 'values':  
 ANY_INPUT_PUBKEY - any pubkey signing the spending tx<br>
 THIS_OUTPUT - this output, it is a structure with .nValue and .pubkey properties<br> 
