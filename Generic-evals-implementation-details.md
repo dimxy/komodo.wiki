@@ -8,10 +8,10 @@ Params:
 * 'condition' (mandatory) - condition in json which must exist in the spending transaction. There is a special keyword 'self' denoting this output cc 
 * 'edit' (optional) - a json array with pairs 'path' and 'value' denoting which properties of the 'condition' must have which values. A 'path' is a json pointer which points to a property inside the condition. For 'values' it is allowed to use simple expressions with +,-,*,- operations on amounts.<br>
 There are some preloaded variables which may be used inside 'values':  
-ANY_INPUT_PUBKEY - any pubkey signing the spending tx<br>
+ANY_INPUT_PUBKEY - any pubkey signed the spending tx<br>
 THIS_OUTPUT - this output, it is a structure with .nValue and .pubkey properties<br> 
 NEXT_OUTPUT - an output in the spending tx which is evalulated, it is a structure with .nValue and .pubkey properties<br> 
-* 'amount' (optional) - amount which must be in the spending tx P2PK output
+* 'amount' (optional) - amount which must be in the spending tx P2PK output. Allowed to have simple expressions on amounts
 
 ### Eval 'must_pay_p2pk'
 Eval 'must_pay_p2pk' provides that the spending tx must have a normal P2PK output satisfying this eval
@@ -41,7 +41,7 @@ This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens 
            edit: [ { 'path' : '/subfulfillments/2/pubkey', 'value' : 'ANY_INPUT_PUBKEY' }, { 'path': '/subfulfillments/2/amount', 'value' : 'THIS_OUTPUT.nValue + 10000' } ] },
 
        { type: threshold, 
-         threshold: 1,
+         threshold: 2,
          subfulfillments: [
            // recreate EvalAsk partially spent with same pk
            { type: eval, code: must_pay_CC, condition: 'self', 
