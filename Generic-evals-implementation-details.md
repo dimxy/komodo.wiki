@@ -1,0 +1,47 @@
+## Generic EvalCodes implementation details
+
+Generic evalcodes are a set of cc eval modules with several params stored in conditions.
+
+### Eval 'must_pay_CC'
+Eval 'must_pay_CC' provides that the spending tx has a cc output satisfying this eval 
+Params:
+* 'condition' (mandatory) - condition in json which must exist in the spending transaction. There is a special keyword 'self' denoting this output cc 
+* 'edit' (optional) - a json array with pairs 'path' and 'value' denoting which properties of the 'condition' must have which values. A 'path' is a json pointer which points to a property inside the condition. For 'values' it is allowed to use simple expressions with +,-,*,- on amounts.<br>
+There are some preloaded variables which may be used inside 'values':  
+ANY_INPUT_PUBKEY - any pubkey signing the spending tx<br>
+THIS_OUTPUT - this output, it is a structure with .nValue and .pubkey properties<br> 
+NEXT_OUTPUT - an output in the spending tx which is evalulated, it is a structure with .nValue and .pubkey properties<br> 
+* 'amount' (mandatory) - amount which must be in the spending tx P2PK output
+
+### Eval 'must_pay_p2pk'
+Eval 'must_pay_p2pk' provides that the spending tx must have a normal P2PK output satisfying this eval
+Params:
+* 'pubkey' (mandatory) - pubkey which must be in the spending tx P2PK output
+* 'amount' (mandatory) - amount which must be in the spending tx P2PK output
+
+### Examples
+Example of EvalAsk cc implemented with generic evalcodes
+(proposed expression syntax to edit must_pay_CC target condition
+
+```
+ {
+   type: threshold,
+   threshold: 2, 
+   subfulfillments: [
+     { type: eval, code: EvalTokens }, 
+     { type: threshold, 
+       threshold: 1,
+       subfulfillments: [
+         // recreate EvalAsk with another pk, the output not spent at all
+         // ANY_INPUT_PUBKEY, THIS_OUTPUT, NEXT_OUTPUT are preloaded variables
+         { type: eval, code: must_pay_CC, condition: 'self', 
+           edit: [ { 'path' : '/subfulfillments/2/pubkey', 'value' : 'ANY_INPUT_PUBKEY' }, { 'path': '/subfulfillments/2/amount', 'value' : 'THIS_OUTPUT.nValue + 10000' } ] },
+         // recreate EvalAsk partially spent with same pk
+         { type: eval, code: must_pay_CC, condition: 'self', 
+           edit: [ { 'path' : '/subfulfillments/2/amount', 'value' : '#/subfulfillments/2/amount - #/subfulfillments/2/amount / THIS_OUTPUT.nValue * NEXT_OUTPUT.nValue' } ] },
+         { type: eval, code: must_pay_p2pk, pubkey: 'somepk', amount: 500000  }
+       ]
+     }
+   ]
+ }
+```
