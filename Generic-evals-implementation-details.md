@@ -40,14 +40,15 @@ This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens 
          { type: eval, code: must_pay_CC, condition: 'self', 
            edit: [ { 'path' : '/subfulfillments/2/pubkey', 'value' : 'ANY_INPUT_PUBKEY' }, { 'path': '/subfulfillments/2/amount', 'value' : 'THIS_OUTPUT.nValue + 10000' } ] },
 
-       { type: threshold, 
-         threshold: 2,
-         subfulfillments: [
-           // recreate EvalAsk partially spent with same pk
-           { type: eval, code: must_pay_CC, condition: 'self', 
-             edit: [ { 'path' : '/subfulfillments/2/amount', 'value' : '#/subfulfillments/2/amount - #/subfulfillments/2/amount / THIS_OUTPUT.nValue * NEXT_OUTPUT.nValue' } ] },
-           { type: eval, code: must_pay_p2pk, amount: 500000  }
-         ] }
+         { type: threshold, 
+           threshold: 2,
+           subfulfillments: [
+             // recreate EvalAsk partially spent with same pk
+             { type: eval, code: must_pay_CC, condition: 'self', 
+               edit: [ { 'path' : '/subfulfillments/2/amount', 'value' : '#/subfulfillments/2/amount - #/subfulfillments/2/amount / THIS_OUTPUT.nValue * NEXT_OUTPUT.nValue' } ] },
+             { type: eval, code: must_pay_p2pk, amount: 500000  }
+           ] 
+         }
        ]
      }
    ]
@@ -57,4 +58,7 @@ This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens 
 ### How to implement
 we need:
 
-two new evals must_pay_p2pk and must_pay_CC
+modify lib cryptoconditions:
+ add two new evals must_pay_p2pk and must_pay_CC added as new condition types
+ to add params like that above. Those params must be added to fingerprinting
+ 
