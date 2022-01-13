@@ -12,6 +12,7 @@ ANY_INPUT_PUBKEY - any pubkey signed the spending tx<br>
 THIS_OUTPUT - this output, it is a structure with .nValue and .pubkey properties<br> 
 NEXT_OUTPUT - an output in the spending tx which is evalulated, it is a structure with .nValue and .pubkey properties<br> 
 * 'amount' (optional) - amount which must be in the spending tx P2PK output. Allowed to have simple expressions on amounts
+* 'custom' - any user defined value
 
 ### Eval 'must_pay_p2pk'
 Eval 'must_pay_p2pk' provides that the spending tx must have a normal P2PK output satisfying this eval
@@ -46,7 +47,7 @@ This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens 
              // recreate EvalAsk partially spent with same pk
              { type: eval, code: must_pay_CC, condition: 'self', 
                edit: [ { 'path' : '/subfulfillments/2/amount', 'value' : '#/subfulfillments/2/amount - #/subfulfillments/2/amount / THIS_OUTPUT.nValue * NEXT_OUTPUT.nValue' } ] },
-             { type: eval, code: must_pay_p2pk, amount: 500000  }
+             { type: eval, code: must_pay_p2pk, pubkey: MYPK, amount: NEXT_OUTPUT.nValue *  }
            ] 
          }
        ]
