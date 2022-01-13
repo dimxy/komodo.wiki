@@ -20,8 +20,8 @@ Params:
 * 'amount' (mandatory) - amount which must be in the spending tx P2PK output
 
 ### Examples
-Example of EvalAsk cc implemented with generic evalcodes
-(proposed expression syntax to edit must_pay_CC target condition
+Example of EvalAsk cc implemented with generic evalcodes<br>
+(proposed expression syntax to edit target condition in 'must_pay_CC')
 
 ```
  {
