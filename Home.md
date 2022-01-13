@@ -70,6 +70,8 @@
 
 [[Use of P2SH with cryptoconditions]]
 
+[[Generic evals implementation details]]
+
 
 ### Other notes
 [[Test task for cc developers]]
