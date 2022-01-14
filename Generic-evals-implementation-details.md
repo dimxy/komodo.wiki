@@ -47,7 +47,7 @@ This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens 
              // recreate EvalAsk partially spent with same pk
              { type: eval, code: must_pay_CC, condition: 'self', 
                edit: [ { 'path' : '/subfulfillments/2/amount', 'value' : '#/subfulfillments/2/amount - #/subfulfillments/2/amount / THIS_OUTPUT.nValue * NEXT_OUTPUT.nValue' } ] },
-             { type: eval, code: must_pay_p2pk, pubkey: MYPK, amount: NEXT_OUTPUT.nValue *  }
+             { type: eval, code: must_pay_p2pk, pubkey: MYPK, amount: NEXT_OUTPUT.nValue * custom }
            ] 
          }
        ]
