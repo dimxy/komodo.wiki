@@ -7,8 +7,8 @@ Eval 'must_pay_CC' provides that the spending tx has a cc output satisfying this
 Params:
 * 'condition' (mandatory) - condition in json which must exist in the spending transaction. There is a special keyword 'self' denoting this output cc 
 * 'edit' (optional) - a json array with pairs 'path' and 'value' denoting which properties of the 'condition' must have which values. A 'path' is a json pointer which points to a property inside the condition. For 'values' it is allowed to use simple expressions with +,-,*,- operations on amounts.<br>
-There are some preloaded variables which may be used inside 'values':  
-ANY_INPUT_PUBKEY - any pubkey signed the spending tx<br>
+There are some preloaded variables which may be used inside 'values' expressions:  
+NEXT_TX - the spending tx. It has nested properties like 'vin' and 'vout' arrays which in turn have properties (like the codebase transaction object has) <br>
 THIS_OUTPUT - this output, it is a structure with .nValue and .pubkey properties<br> 
 NEXT_OUTPUT - an output in the spending tx which is evalulated, it is a structure with .nValue and .pubkey properties<br> 
 * 'amount' (optional) - amount which must be in the spending tx P2PK output. Allowed to have simple expressions on amounts
@@ -23,9 +23,9 @@ Params:
 ### Examples
 Example of EvalAsk cc implemented with generic evalcodes<br>
 (to show a proposed expression syntax to edit target condition in 'must_pay_CC')
-This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens could be spend by one of two paths
-  either to the same cc condition with another pk, with the same amount (not spent at all)
-  
+This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens could be spent by one of two paths
+  either spent to the same cc condition with another pk, with the same amount (not spent at all)
+  partially spent, so the token remainder goes to the same condition and normal amount must exists paid for spent tokens
 
 ```
  {
@@ -36,18 +36,21 @@ This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens 
      { type: threshold, 
        threshold: 1,
        subfulfillments: [
-         // recreate EvalAsk with another pk, the output not spent at all
-         // ANY_INPUT_PUBKEY, THIS_OUTPUT, NEXT_OUTPUT are preloaded variables
+         // this path allows to recreate EvalAsk with another pk, the token output not spent at all
          { type: eval, code: must_pay_CC, condition: 'self', 
-           edit: [ { 'path' : '/subfulfillments/2/pubkey', 'value' : 'ANY_INPUT_PUBKEY' }, { 'path': '/subfulfillments/2/amount', 'value' : 'THIS_OUTPUT.nValue + 10000' } ] },
+           edit: [ { 'path' : '/subfulfillments/2/pubkey', 'value' : 'NEXT_TX.vin[0].scriptSig.pubkey' } ]
+           amount : 'THIS_OUTPUT.nValue' } ] },
 
+         // this path allows to spend token output
          { type: threshold, 
            threshold: 2,
            subfulfillments: [
              // recreate EvalAsk partially spent with same pk
              { type: eval, code: must_pay_CC, condition: 'self', 
-               edit: [ { 'path' : '/subfulfillments/2/amount', 'value' : '#/subfulfillments/2/amount - #/subfulfillments/2/amount / THIS_OUTPUT.nValue * NEXT_OUTPUT.nValue' } ] },
-             { type: eval, code: must_pay_p2pk, pubkey: MYPK, amount: NEXT_OUTPUT.nValue * custom }
+               amount : 'THIS_OUTPUT.nValue - #/subfulfillments/2/amount / THIS_OUTPUT.nValue * NEXT_OUTPUT.nValue' } ],
+               custom : 500000000 },   // token price
+             { type: eval, code: must_pay_p2pk, pubkey: MYPK, 
+               amount: NEXT_OUTPUT.nValue * #/subfulfillments/2/subfulfillments/2/subfulfillments/1/custom }
            ] 
          }
        ]
