@@ -38,7 +38,7 @@ This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens 
        subfulfillments: [
          // this path allows to recreate EvalAsk with another pk, the token output not spent at all
          { type: eval, code: must_pay_CC, condition: 'self', 
-           edit: [ { 'path' : '/subfulfillments/2/pubkey', 'value' : 'NEXT_TX.vin[0].scriptSig.pubkey' } ]
+           edit: [ { 'path' : '/subfulfillments/1/pubkey', 'value' : 'NEXT_TX.vin[0].scriptSig.pubkey' } ]
            amount : 'THIS_OUTPUT.nValue' } ] },
 
          // this path allows to spend token output
