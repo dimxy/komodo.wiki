@@ -23,9 +23,7 @@ Params:
 ### Examples
 Example of EvalAsk cc implemented with generic evalcodes<br>
 (to show a proposed expression syntax to edit target condition in 'must_pay_CC')
-This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens could be spent by one of two paths
-  either spent to the same cc condition with another pk, with the same amount (not spent at all)
-  partially spent, so the token remainder goes to the same condition and normal amount must exists paid for spent tokens
+This EvalAsk cc allows to lock tokens on a 2of2 condition one of which is token itself and another one is itself 2of2 condition defining swap coins for tokens.  
 
 ```
  {
@@ -34,26 +32,14 @@ This EvalAsk cc allows to lock tokens on a 1of2 condition from which the tokens 
    subfulfillments: [
      { type: eval, code: EvalTokens }, 
      { type: threshold, 
-       threshold: 1,
+       threshold: 2,
        subfulfillments: [
-         // this path allows to recreate EvalAsk with another pk, the token output not spent at all
          { type: eval, code: must_pay_CC, condition: 'self', 
-           edit: [ { 'path' : '/subfulfillments/1/pubkey', 'value' : 'NEXT_TX.vin[0].scriptSig.pubkey' } ]
-           amount : 'THIS_OUTPUT.nValue' } ] },
-
-         // this path allows to spend token output
-         { type: threshold, 
-           threshold: 2,
-           subfulfillments: [
-             // recreate EvalAsk partially spent with same pk
-             { type: eval, code: must_pay_CC, condition: 'self', 
-               amount : 'THIS_OUTPUT.nValue - #/subfulfillments/2/amount / THIS_OUTPUT.nValue * NEXT_OUTPUT.nValue' } ],
-               custom : 500000000 },   // token price
-             { type: eval, code: must_pay_p2pk, pubkey: MYPK, 
-               amount: NEXT_OUTPUT.nValue * #/subfulfillments/2/subfulfillments/2/subfulfillments/1/custom }
-           ] 
-         }
-       ]
+           validate : 'THIS_OUTPUT.nValue > NEXT_OUTPUT.nValue' } ],
+           custom : 500000000 },   // token price
+         { type: eval, code: must_pay_p2pk, 
+           validate: 'THIS_OUTPUT.nValue == #/subfulfillments/2/subfulfillments/1/NEXT_OUTPUT.nValue * #/subfulfillments/2/subfulfillments/1/custom && THIS_OUTPUT.scriptPubKey.pubkey == THIS_TX.vin[0].scriptPubKey.pubkey' }
+       ] 
      }
    ]
  }
