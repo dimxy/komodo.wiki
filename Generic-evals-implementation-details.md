@@ -1,6 +1,7 @@
-## Generic EvalCodes implementation details
+## Generic Evals implementation details
 
-Generic evalcodes are a set of cc eval modules with several params stored in conditions.
+Generic evals are a set of reusable eval conditions allowing to define spending rules inside eval params in the corresponding conditions. The idea of generic evals is to define new conditions inside cc transactions, without modifying the chain codebase.<br>
+Below there are generic eval descriptions.
 
 ### Eval 'must_pay_CC'
 Eval 'must_pay_CC' provides that the spending tx has a cc output satisfying this eval rules.<br>
