@@ -48,5 +48,5 @@ We need:
 * modify lib cryptoconditions:<br>
   add two new evals 'must_pay_p2pk' and 'must_pay_CC' added as new condition types<br>
   with params defined. Those params must be added to fingerprinting so the params cannot be changed from a tx to another tx<br>
-* implement a simple expression language with several operations defined on the preloaded variables 
+* implement a simple expression language with several operations defined on the preloaded variables.<br> 
 The generic eval is validated as true if the expression in the 'validate' param evaluates as 'true'. If it evaluates as 'false' or encounters an error the generic condition is considered are false.
