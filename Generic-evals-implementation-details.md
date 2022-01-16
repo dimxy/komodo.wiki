@@ -10,7 +10,7 @@ Params:
 NEXT_TX - the spending tx. It has nested properties like 'vin' and 'vout' arrays which in turn have properties (like the codebase transaction object has) <br>
 THIS_OUTPUT - this current output where this cryptocondition resides, it is a structure with 'nValue' and 'scriptPubKey' properties<br> 
 NEXT_OUTPUT - an output in the spending tx which is evalulated, it is also a structure with 'nValue' and 'scriptPubKey' properties<br> 
-
+It is possible to cross-refer in a 'validate' expression another subconditions preloaded variables by a path according to the json pointer standard (see the EvalAsk example)
 
 ### Eval 'must_pay_p2pk'
 Eval 'must_pay_p2pk' provides that the spending tx must have a normal P2PK output satisfying this eval rules.<br>
