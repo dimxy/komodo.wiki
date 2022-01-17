@@ -20,10 +20,10 @@ Params:
 * 'validate' (optional) - a simple validation expression that defines rules on the P2PK output. For example it allows to check the amount in the next output
 ### Examples
 
-Example of EvalAsk cc implemented with generic evalcodes<br>
-This EvalAsk cc allows to lock tokens on a 2of2 condition one of which is token itself and another one is itself 2of2 condition defining conditions to swap coins for tokens:
-* the first must_pay_CC condition provides that some token amount is spent (THIS_OUTPUT.nValue > NEXT_OUTPUT.nValue) and the spending tx has the same condition in one of its outputs 
-* the second must_pay_p2pk condition provides that mypk (a pk in vin[0]) must receive coins of value of multiply of spent tokens by token price (500000000 in the validation expression)
+Example of EvalAsk cc implemented with generic evalcodes<br> 
+EvalAsk cc allows to lock tokens on a 2of2 condition, one of which is token and another one is itself 2of2 condition defining two generic eval subconditions to swap coins for tokens:
+* the first must_pay_CC condition provides that some token amount is spent (THIS_OUTPUT.nValue > NEXT_OUTPUT.nValue) and the spending tx has an output with the same EvalAsk cryptocondition (this is to recreate the partially spent ask) 
+* the second must_pay_p2pk condition provides that my pubkey (a pk in vin[0]) must receive coins of multiply of the spent tokens by the token price (the price is set to 500000000 in the validation expression)
 
 ``` EvalAsk condition with generic evals 'must_pay_CC' and 'must_pay_p2pk'
  {
