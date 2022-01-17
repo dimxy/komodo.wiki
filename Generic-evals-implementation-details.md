@@ -16,7 +16,7 @@ It is possible to cross-refer in a 'validate' expression another subconditions p
 ### Eval 'must_pay_p2pk'
 Eval 'must_pay_p2pk' provides that the spending tx must have a normal P2PK output satisfying this eval rules.<br>
 Params:
-* 'pubkey' (optional) - pubkey which must be in the spending tx P2PK output
+* 'pubkey' (mandatory) - pubkey which must be in the spending tx P2PK output
 * 'validate' (optional) - a simple validation expression that defines rules on the P2PK output. For example it allows to check the amount in the next output
 ### Examples
 
