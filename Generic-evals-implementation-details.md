@@ -9,8 +9,8 @@ Params:
 * 'condition' (mandatory) - condition in json which must exist in one of the spending transaction's outputs. There is a special keyword 'self' meaning the condition in the current being spent output<br>
 * 'validate' (optional) - a simple validation expression that defines some rules on the output. Expressions are defined on several preloaded variables:<br>  
 NEXT_TX - the spending tx. It has nested properties like 'vin' and 'vout' arrays which in turn have properties (like the codebase transaction object has) <br>
-THIS_OUTPUT - this current output where this cryptocondition resides, it is a structure with 'nValue' and 'scriptPubKey' properties<br> 
-NEXT_OUTPUT - an output in the spending tx which is evalulated, it is also a structure with 'nValue' and 'scriptPubKey' properties<br> 
+THIS_OUTPUT - the current output where this cryptocondition resides, it is a structure with 'nValue' and 'scriptPubKey' properties<br> 
+NEXT_OUTPUT - an output in the spending tx which is currently validated, it is also a structure with 'nValue' and 'scriptPubKey' properties<br> 
 It is possible to cross-refer in a 'validate' expression another subconditions preloaded variables by a path according to the json pointer standard (see the EvalAsk example)
 
 ### Eval 'must_pay_p2pk'
@@ -22,8 +22,8 @@ Params:
 
 Example of EvalAsk cc implemented with generic evalcodes<br>
 This EvalAsk cc allows to lock tokens on a 2of2 condition one of which is token itself and another one is itself 2of2 condition defining conditions to swap coins for tokens:
-* the first must_pay_CC condition provides that some token is spent (THIS_OUTPUT.nValue > NEXT_OUTPUT.nValue) and the spending tx has the same condition in one of its outputs 
-* the second must_pay_p2pk condition provides that mypk (pk in vin[0]) must receive coins of value of multiply of spent tokens by token price (500000000 in the validation expression)
+* the first must_pay_CC condition provides that some token amount is spent (THIS_OUTPUT.nValue > NEXT_OUTPUT.nValue) and the spending tx has the same condition in one of its outputs 
+* the second must_pay_p2pk condition provides that mypk (a pk in vin[0]) must receive coins of value of multiply of spent tokens by token price (500000000 in the validation expression)
 
 ``` EvalAsk condition with generic evals 'must_pay_CC' and 'must_pay_p2pk'
  {
