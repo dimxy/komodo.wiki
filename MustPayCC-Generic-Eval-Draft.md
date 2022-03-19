@@ -4,10 +4,10 @@ MustPayCC generic eval allows to lock coins or token and spend them only if a sp
 MustPayCC allows to spend a cc vin by using the whole condition or a subset of conditions in the MustPayCC parameter.<br>
 
 How MustPayCC works:<br>
-when a vin with MustPayCC eval code is spent the validation code looks for a vout in the spending transaction which has a cryptocondition matches the condition in the MustPayCC param.<br>
-The condition is MustPayCC param is anonymised. When matching is performed the validation code is trying to compare the whole output condition  or its subcondition with the checked MustPayCC. To compare with the MustPayCC condition a condition in the output is also anonymised.
+when a vin with MustPayCC eval code is spent the validation code looks for a vout in the spending transaction which has a cryptocondition that matches the condition store in the MustPayCC eval parameter.<br>
+The condition in MustPayCC param is anonymised to preserve space. When matching is performed the MustPayCC validation code is trying to compare the whole output condition or its subcondition with the checked MustPayCC param condition. To compare with the MustPayCC checked condition conditions or subconditions in tx outputs are also anonymised.<br>
 
-There are couple of rpcs to help to create MustPayCC parameters and transactions with cryptoconditions including evals:
+There are couple of rpcs to help to create MustPayCC parameters and transactions with cryptoconditions including evals:<br>
 `komodo-cli -ac_name=MYCHAIN makemustpayccparam amount 'cc-json'` - requires amount and condition in json, both are put into MustPayCC parameter (the condition in the anonymous format)
 
 `komodo-cli -ac_name=MYCHAIN createccevaltx 'tx-json'` - allows to create and sign a transaction with cc vins and vouts. The rpc also will add necessary normal vins itself if total inputs is less than outputs.
