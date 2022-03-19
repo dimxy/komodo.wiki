@@ -72,6 +72,8 @@
 
 [[Generic evals implementation details]]
 
+[[Must-pay-cc Generic Eval draft]]
+
 
 ### Other notes
 [[Test task for cc developers]]
