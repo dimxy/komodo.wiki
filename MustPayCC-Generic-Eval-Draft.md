@@ -1,4 +1,4 @@
-### Description of Draft MustPayCC Generic Eval Version
+### Description of a MustPayCC Generic Eval Draft Version
 
 MustPayCC generic eval allows to lock coins or token and spend them only if a spending transaction has a cc vout satisfying a condition in the MustPayCC parameter and also has the required amount.<br>
 MustPayCC allows to spend a cc vin by using the whole condition or a subset of conditions in the MustPayCC parameter.<br>
