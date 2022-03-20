@@ -63,5 +63,5 @@ Now let's create a transaction to spend the above MustPayCC eval utxo, satisfyin
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 createccevaltx '{"vins":[{"hash":"fa0ff3be77881ba96dbd478253297b4b805fa7c296f6eb286be0c1b1c9bb45b6","n":0}],"vouts":[{"nValue":1,"cc":{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"eval-sha-256","codehex":"f5","param":"740150e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79"},{"type":"secp256k1-sha-256","publicKey":"035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db"}]}}],"vinccs":[{"cc":{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"eval-sha-256","codehex":"f5","param":"740150e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79"},{"type":"eval-sha-256","codehex":"86"}]},"sign":false}]}'
 ``` 
-We just made a cc tx with an added token vout having a secp256k1 condition with the same pubkey which was used in the MustPayCC param secp256k1 condition. You could try to use another pubkey to see whether the tx fails.
+We just made a cc tx with an added token vout having a secp256k1 condition with the same pubkey which was used in the MustPayCC param secp256k1 condition. You could try to use another pubkey to see whether such a transaction fails.
 
