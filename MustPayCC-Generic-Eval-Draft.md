@@ -80,21 +80,19 @@ The mustpayccparam now accepts a cc script instead of 'amount' parameter.<br>
 There is a helper makeccscript rpc to create cc scripts based on a more user friendly expression language:
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makeccscript
-error code: -1
-error message:
-makeccscript 'json'
-parses json with cc eval expression and returns a resulting btc-like script with extensions
-json structure:
+usage: makeccscript 'json'
+the rpc parses a json with a cc eval expression and user variables and returns a btc-like cc script.
+The json structure:
 {"vars":[val0,val1,..,val5], 
 "expr":"<expr>"}
-Available operations: +,-,/,*,!,<,>,<=,>=,()
+Currently available operations in expressions: +,-,/,*,!,<,>,<=,>=,()
 Keywords: VAR_0,...,VAR_5, EXT_0,...,EXT_5
-Also constants are enabled as operands
-Vars must be either integer amount or hex encoded data, no more than 5 elements
-Please note that a variable EXT_0 is preloaded with cc vin amount
+Also numeric constants are enabled as operands.
+Elements in "vars" array must be either integer amount or hex encoded data (hex data reserved for future for now), no more than 5 elements
+Please note that a variable EXT_0 is preloaded with cc vin amount.
 ```
-Example:
-Script to ensure that the cc output amount is decremented by a unit price of 5500 satoshi.
+Example:<br>
+A cc script to ensure that the cc output amount is decremented by a unit price of 5500 satoshi.
 Let's load a unit price into VAR_0 variable and use it in the expression (putting to "vars" array) together with the EXT_0 var which is preloaded with the cc vin amount and calculate the resulting amount as 'EXT_0 - VAR_0':
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makeccscript '{"vars":[ 5500 ], "expr":"EXT_0 - VAR_0"}'
