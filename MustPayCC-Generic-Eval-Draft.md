@@ -72,9 +72,10 @@ We just made a cc tx with an added token vout having a secp256k1 condition with 
 
 ### CC scripting extension just added
 A CC scripting extension has been added to the EASSETS01 chain.
-A CC script is a btc-like script extended for use to calculate the value of output amounts to provide more advanced logic for generic evals like MustPayToCC or MustPayToPKH evals.
-This is basically a BTC script which additionally allows to use preloaded variables like cc vin amount and use user-defined variables (like token price or whatever). The result of the cc script is an amount value which is used to validate the destination amount for the MustPayCC eval.<br>
+A CC script is a btc-like script extended for use to calculate and check the value of cc tx output amounts, this script is intended to provide more advanced logic for generic evals like MustPayToCC or MustPayToPKH evals.<br>
+A CC script is basically a BTC script which additionally allows to access several preloaded variables like 'cc vin amount' and user-defined variables (like token price or whatever) and make calculations with btc script math opcodes. The result of the cc script is always an amount value which is used by the MustPayCC eval to validate the destination output amount.<br>
 OP_MUL and OP_DIV opcodes are additionally enabled for cc scripts.<br>
+<br>
 How to work with cc scripts:
 The mustpayccparam now accepts a cc script instead of 'amount' parameter.<br>
 There is a helper makeccscript rpc to create cc scripts based on a more user friendly expression language:
