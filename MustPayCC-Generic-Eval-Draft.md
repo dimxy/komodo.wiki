@@ -105,3 +105,4 @@ The mustpayccparam now accepts a cc script instead of 'amount' parameter:
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makemustpayccparam  027c15eee0d094 '{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"eval-sha-256","code":"9Q","includeParamInFP":0,"param":"740150e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79"},{"type":"secp256k1-sha-256","publicKey":"035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db"}]}'
 010107027c15eee0d0940202022ea22c80208df5fd61b489c7f178c0feb4060cdeb4994d3e63e06c5a982a7ff828d58160ff81031208008203000401
 ```
+The resulting hex encoded data now can be used as MustPayCC eval parameter.
