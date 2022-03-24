@@ -76,8 +76,8 @@ A CC script is a btc-like script extended for use to calculate and check the val
 A CC script is basically a BTC script which additionally allows to access several preloaded variables like 'cc vin amount' and user-defined variables (like token price or whatever) and make calculations with btc script math opcodes. The result of the cc script is always an amount value which is used by the MustPayCC eval to validate the destination output amount.<br>
 OP_MUL and OP_DIV opcodes are additionally enabled for cc scripts.<br>
 <br>
-How to work with cc scripts:
-The mustpayccparam now accepts a cc script instead of 'amount' parameter.<br>
+How to work with cc scripts:<br>
+The mustpayccparam rpc now accepts a 'cc script' parameter instead of 'amount' parameter.<br>
 There is a helper makeccscript rpc to create cc scripts based on a more user friendly expression language:
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makeccscript
@@ -106,4 +106,4 @@ The mustpayccparam now accepts a cc script instead of 'amount' parameter:
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makemustpayccparam  027c15eee0d094 '{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"eval-sha-256","code":"9Q","includeParamInFP":0,"param":"740150e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79"},{"type":"secp256k1-sha-256","publicKey":"035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db"}]}'
 010107027c15eee0d0940202022ea22c80208df5fd61b489c7f178c0feb4060cdeb4994d3e63e06c5a982a7ff828d58160ff81031208008203000401
 ```
-The resulting hex encoded data now can be used as MustPayCC eval parameter.
+The resulting hex encoded data now can be used as the MustPayCC eval parameter.
