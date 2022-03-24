@@ -1,5 +1,9 @@
-### Description of a MustPayCC Generic Eval Draft Version
+## Description of a MustPayCC Generic Eval Draft Version
 
+### What's new
+Updated for cc script extensions (see below)
+
+### Concept
 MustPayCC generic eval allows to lock coins or token and spend them only if a spending transaction has a cc vout satisfying a condition in the MustPayCC parameter and also has the required amount.<br>
 MustPayCC allows to spend a cc vin by using the whole condition or a subset of conditions in the MustPayCC parameter.<br>
 
@@ -7,6 +11,7 @@ How MustPayCC works:<br>
 when a vin with MustPayCC eval code is spent, the validation code looks in the spending transaction for a vout which has a cryptocondition that matches the checked condition stored in the MustPayCC eval parameter.<br>
 The condition in MustPayCC param is anonymised to preserve space in the chain. When matching is performed the MustPayCC validation code is trying to compare the whole condition in the tx outputs or their subconditions with the checked condition in the MustPayCC eval param. To compare with the MustPayCC checked condition conditions or subconditions in tx outputs are also anonymised.<br>
 
+### Helpers RPCs
 There are couple of rpcs to help to create MustPayCC parameters and transactions with cryptoconditions including evals:<br>
 `komodo-cli -ac_name=MYCHAIN makemustpayccparam amount 'cc-json'` - requires amount and condition in json, both are put into MustPayCC parameter (the condition in the anonymous format)
 
@@ -42,7 +47,7 @@ To find a token utxo to spend use tokenv2indexkey to get a cc index key for a pu
 ]
 ```
 We found one token utxo.<br> 
-Now we need to create MustPayCC parameter. Use makemustpayccparam:
+Now we need to create MustPayCC parameter. Use makemustpayccparam (_please see below the update for makemustpayccparam_):
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makemustpayccparam 1 '{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"eval-sha-256","code":"9Q","param":"740150e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79"},{"type":"secp256k1-sha-256","publicKey":"035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db"}]}'
 010000000000000001010202022ea22c80208df5fd61b489c7f178c0feb4060cdeb4994d3e63e06c5a982a7ff828d58160ff81031208008203000401
@@ -65,3 +70,40 @@ Now let's create a transaction to spend the above MustPayCC eval utxo, satisfyin
 ``` 
 We just made a cc tx with an added token vout having a secp256k1 condition with the same pubkey which was used in the MustPayCC param secp256k1 condition. You could try to use another pubkey to see whether such a transaction fails.
 
+### CC scripting extension just added
+A CC scripting extension has been added to the EASSETS01 chain.
+A CC script is a btc-like script extended for use to calculate the value of output amounts to provide more advanced logic for generic evals like MustPayToCC or MustPayToPKH evals.
+This is basically a BTC script which additionally allows to use preloaded variables like cc vin amount and use user-defined variables (like token price or whatever). The result of the cc script is an amount value which is used to validate the destination amount for the MustPayCC eval.<br>
+OP_MUL and OP_DIV opcodes are additionally enabled for cc scripts.<br>
+How to work with cc scripts:
+The mustpayccparam now accepts a cc script instead of 'amount' parameter.<br>
+There is a helper makeccscript rpc to create cc scripts based on a more user friendly expression language:
+```
+~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makeccscript
+error code: -1
+error message:
+makeccscript 'json'
+parses json with cc eval expression and returns a resulting btc-like script with extensions
+json structure:
+{"vars":[val0,val1,..,val5], 
+"expr":"<expr>"}
+Available operations: +,-,/,*,!,<,>,<=,>=,()
+Keywords: VAR_0,...,VAR_5, EXT_0,...,EXT_5
+Also constants are enabled as operands
+Vars must be either integer amount or hex encoded data, no more than 5 elements
+Please note that a variable EXT_0 is preloaded with cc vin amount
+```
+Example:
+Script to ensure that the cc output amount is decremented by a unit price of 5500 satoshi.
+Let's load a unit price into VAR_0 variable and use it in the expression (putting to "vars" array) together with the EXT_0 var which is preloaded with the cc vin amount and calculate the resulting amount as 'EXT_0 - VAR_0':
+```
+~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makeccscript '{"vars":[ 5500 ], "expr":"EXT_0 - VAR_0"}'
+027c15eee0d094 (5500 OP_LOAD_VAR OP_PUSH_EXTERNAL_VAR_0 OP_PUSH_INTERNAL_VAR_0 OP_SUB)
+```
+The resulting script '027c15eee0d094' now could be used in makemustpayccparam
+
+The mustpayccparam now accepts a cc script instead of 'amount' parameter:
+```
+~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makemustpayccparam  027c15eee0d094 '{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"eval-sha-256","code":"9Q","includeParamInFP":0,"param":"740150e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79"},{"type":"secp256k1-sha-256","publicKey":"035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db"}]}'
+010107027c15eee0d0940202022ea22c80208df5fd61b489c7f178c0feb4060cdeb4994d3e63e06c5a982a7ff828d58160ff81031208008203000401
+```
