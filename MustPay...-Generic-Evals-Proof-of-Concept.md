@@ -27,18 +27,18 @@ Sample calls:<br>
 
 Create ask:
 ```
-python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS02/EASSETS02.conf" assetsask --numtokens=1 --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --price=0.00005
+python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS01/EASSETS01.conf" assetsask --numtokens=1 --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --price=0.00005
 ```
 Fill ask:
 ```
-python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS02/EASSETS02.conf" assetsfillask --numtokens=1 --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --txid=e39e111975bcd1032817d1d330fd99e0d39796ace9df735197cb5fdb4d21768a
+python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS01/EASSETS01.conf" assetsfillask --numtokens=1 --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --txid=e39e111975bcd1032817d1d330fd99e0d39796ace9df735197cb5fdb4d21768a
 ```
 Cancel ask:
 ```
-python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS02/EASSETS02.conf" assetscancelask --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --txid=26fbfa177eacde50a08d1d6a900035b3083a24d9d6997f04e8cccd20a8100dd0
+python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS01/EASSETS01.conf" assetscancelask --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --txid=26fbfa177eacde50a08d1d6a900035b3083a24d9d6997f04e8cccd20a8100dd0
 ```
 Use --help option to get info about eval_assets.py parameters (they are much the same as in the original tokenDEX rpc api)<br>
-Also see eval_assets.py source code to learn how to use generic evals for tokens.
+Also see the eval_assets.py source code to learn how to use generic evals for tokens and assets.
 
 ## Helper RPCs to work with MustPay... evals
 There are several of rpcs to help to create MustPay.. generic eval parameters and transactions with cryptoconditions with those generic evals:<br>
