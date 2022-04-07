@@ -10,8 +10,8 @@ Additionally, MustPayCC allows to spend a cc vin by using the whole or a subset 
 
 How MustPayCC eval works:<br>
 when a vin with MustPayCC eval code is being spent, its validation code looks in the spending transaction for a cc vout which has a cryptocondition that matches the rule condition stored in the MustPayCC eval parameter.<br>
-When matching is performed the MustPayCC validation code is trying to compare the whole condition in the tx outputs or their subconditions with the rule condition in the MustPayCC eval param. To compare with the MustPayCC checked condition conditions or subconditions in tx outputs are also anonymised.<br>
-MustPayPKH works almost in the same way apart from it searches for normal addresses in vouts, for cc vouts.
+When matching is performed the MustPayCC validation code is trying to compare the whole condition in the tx outputs or its subconditions with the rule condition in the MustPayCC eval param. (For comparison the MustPayCC rule condition and conditions or subconditions in tx outputs are converted to anonymous conditions according to the cryptocondition algorithm.<br>
+MustPayPKH works almost in the same way apart from it searches for normal addresses in vouts instead of cryptoconditions.
 
 ## CC scripting extension
 A CC scripting extension has been added to the EASSETS01 chain.
