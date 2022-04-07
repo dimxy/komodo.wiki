@@ -2,7 +2,7 @@
 
 ## What's new
 Updated for cc script extensions (see below)
-More updated for cc script shared variables, py eval_assets script added, MustPayPKH eval added 
+More updated for cc script shared variables, python eval_assets.py demo script added, MustPayPKH eval added 
 
 ## Concept
 MustPayCC and MustPayPKH generic evals allow to lock coins or token and spend them only if the spending transaction has a cc or normal vout satisfying the condition in the MustPay... eval parameter ('rule condition') and also has the amount denoted by the eval param script.<br>
@@ -24,12 +24,12 @@ There are two kinds of cc scripts used: 'LoadScript' and 'AmountScript': A LoadS
 
 ## Helpers RPCs
 There are several of rpcs to help to create MustPay.. generic eval parameters and transactions with cryptoconditions with those generic evals:<br>
-makeccscript
-makemustpayccparam makemustpaypkhparam  
-getccevalparam 
-parsemustpayccevalparam parsemustpaypkhevalparam 
-createccevaltx 
-tokenv2indexkey 
+makeccscript make a cc script from a more familiar expression and preloaded vars
+makemustpayccparam makemustpaypkhparam - make eval param from scripts and a destination
+getccevalparam get eval param for evalcode
+parsemustpayccevalparam parsemustpaypkhevalparam - parse mustpay... params and return scripts
+createccevaltx - create a tx with cc inputs and outputs 
+tokenv2getutxos - helper to get tokens inputs for a pubkey (like getaddressutxos)
 
 How to work with cc scripts:<br>
 The mustpayccparam rpc now accepts a 'cc script' parameter instead of 'amount' parameter.<br>
@@ -39,11 +39,10 @@ There is a helper makeccscript rpc to create cc scripts based on a more user fri
 usage: makeccscript 'json'
 this rpc parses a json with a cc eval expression and user variables and returns a btc-like 'LoadScript' and 'AmountScript' which are to be passed to makemustpayccparam or makemustpaypkhparam.
 The json structure:
-{"vars":[val0,val1,..,val5], 
-"expr":"<expr>"}
+{"vars":[VAR1, VAR2,..], "expr":"<expr>"}
 Currently available operations in expressions: +,-,/,*,!,<,>,<=,>=,()
-Keywords: VAR_0,...,VAR_5, EXT_0,...,EXT_5
-Also numeric constants are enabled as operands.
+Keywords: VAR1,VAR2...,VINAMOUNT,VOUTAMOUNT
+Also numeric constants are enabled as expression operands.
 Elements in "vars" array must be either integer amount or hex encoded data (hex data reserved for future for now), no more than 5 elements
 Please note that a variable EXT_0 is preloaded with cc vin amount.
 ```
@@ -51,15 +50,25 @@ Example:<br>
 A cc script to ensure that the cc output amount is decremented by a unit price of 5500 satoshi.
 Let's load a unit price into VAR_0 variable and use it in the expression (putting to "vars" array) together with the EXT_0 var which is preloaded with the cc vin amount and calculate the resulting amount as 'EXT_0 - VAR_0':
 ```
-~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makeccscript '{"vars":[ 5500 ], "expr":"EXT_0 - VAR_0"}'
-027c15eee0d094 (5500 OP_LOAD_VAR OP_PUSH_EXTERNAL_VAR_0 OP_PUSH_INTERNAL_VAR_0 OP_SUB)
-```
-The resulting script '027c15eee0d094' now could be used in makemustpayccparam
+~/repo/komodo/src/komodo-cli -ac_name=EASSETS01 makeccscript '{"vars":[{"VAR1":5500}, {"VAR2":"VINAMOUNT"} ], "expr":"VAR2 - VAR1"}'
+{
+  "LoadScript": "0101027c15ee0102eb",
+  "LoadScriptDecoded": "1 5500 OP_LOAD_VAR 2 OP_LOAD_INPUT_AMOUNT",
+  "AmountScript": "0102ef0101ef94",
+  "AmountScriptDecoded": "2 OP_PUSH_PRELOADED_VAR 1 OP_PUSH_PRELOADED_VAR OP_SUB"
+}```
+The resulting LoadScript and AmountScript now could be used in makemustpayccparam or makemustpaypkhparam
 
 
+### Make MustPayCC eval param
+`komodo-cli -ac_name=EASSETS01 makemustpayccparam load-script amount-script 'cc-json'` - requires load and amount scripts and condition in json, which are put into MustPayCC parameter
 
-`komodo-cli -ac_name=EASSETS01 makemustpayccparam amount 'cc-json'` - requires amount and condition in json, both are put into MustPayCC parameter (the condition in the anonymous format)
 
+### Make MustPayPKH eval param
+`komodo-cli -ac_name=EASSETS01 makemustpaypkhparam load-script amount-script address` - requires load and amount scripts and address, which are put into MustPayPKH parameter 
+
+
+### Create cc tx with evals
 `komodo-cli -ac_name=EASSETS01 createccevaltx 'tx-json'` - allows to create and sign a transaction with cc vins and vouts. The rpc also will add necessary normal vins (plus txfee) if total inputs is less than outputs.
 tx-json param:<br>
 '{ "vins": [...], "vouts": [...], "vinccs": [...] }'
