@@ -70,7 +70,7 @@
 
 [[Use of P2SH with cryptoconditions]]
 
-[[Generic evals implementation details]]
+[[Generic evals implementation details (outdated)]]
 
 [[MustPay... Generic Evals Proof-of-Concept]]
 
