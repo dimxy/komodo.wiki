@@ -72,7 +72,7 @@
 
 [[Generic evals implementation details]]
 
-[[MustPayCC Generic Eval Draft]]
+[[MustPay... Generic Evals Proof-of-Concept]]
 
 
 ### Other notes
