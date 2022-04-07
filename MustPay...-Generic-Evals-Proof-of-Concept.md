@@ -37,7 +37,8 @@ Cancel ask:
 python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS01/EASSETS01.conf" assetscancelask --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --txid=26fbfa177eacde50a08d1d6a900035b3083a24d9d6997f04e8cccd20a8100dd0
 ```
 Use --help option to get info about eval_assets.py parameters (they are much the same as in the original tokenDEX rpc api)<br>
-Also see the eval_assets.py source code to learn how to use generic evals for tokens and assets.
+Also see the eval_assets.py source code to learn how to use generic evals for tokens and assets.<br><br>
+There are some hints how to install the slickrpc python module required to connect to komodo rpc: see this.
 
 ## Helper RPCs to work with MustPay... evals
 There are several rpcs designed to help to make MustPay.. generic eval parameters and create transactions with cryptoconditions with those generic evals:<br>
@@ -152,3 +153,18 @@ We just made a cc transaction with a token vout having a secp256k1 condition wit
 ## Test Chain Parameters
 EASSETS01 params:<br>
 `./komodod -ac_name=EASSETS01 -ac_supply=1000000000 -ac_cbmaturity=1 -ac_reward=5000000000 -ac_decay=77700000 -ac_halving=525600 -ac_cc=1 -ac_adaptivepow=6 -addnode=95.213.159.69  &`
+
+## Installation of python modules to run eval_assets.py
+To connect to komodo rpc from python it is required to install these py packages (you may also install them into a py virtual environment):
+```
+python3 -m pip install setuptools 
+python3 -m pip install wheel 
+python3 -m pip install pycurl
+python3 -m pip install slick-bitcoinrpc
+```
+On ubuntu 18 I also had to install those libs before to allow the above modules to install and build:
+```
+sudo apt-get install libgnutls-dev
+sudo apt-get install libpython3.6-dev libnss3 libnss3-dev
+sudo apt-get install libgnutls28-dev 
+```
