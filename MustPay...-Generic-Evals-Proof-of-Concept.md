@@ -7,6 +7,7 @@ More updated for cc script shared variables, python eval_assets.py demo script a
 ## Concept
 MustPayCC and MustPayPKH generic evals allow to lock coins or token and spend them only if the spending transaction has a cc or normal vout satisfying the condition in the MustPay... eval parameter ('rule condition') and also has the amount denoted by the eval param script.<br>
 Additionally, MustPayCC allows to spend a cc vin by using the whole or a subset of the rule condition in the MustPayCC eval parameter.<br>
+The code is here: https://github.com/dimxy/komodo/tree/research-new-cc-param<br>
 
 How MustPayCC eval works:<br>
 when a vin with MustPayCC eval code is being spent, its validation code looks in the spending transaction for a cc vout which has a cryptocondition that matches the rule condition stored in the MustPayCC eval parameter.<br>
