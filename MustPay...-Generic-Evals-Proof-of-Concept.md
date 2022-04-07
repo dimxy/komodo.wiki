@@ -88,7 +88,7 @@ The resulting LoadScript and AmountScript now could be used in makemustpayccpara
 `komodo-cli -ac_name=EASSETS01 makemustpaypkhparam eval-id load-script amount-script address` - requires eval-id, load and amount scripts and address, which are put into MustPayPKH parameter 
 
 
-### RPC to create cc tx with evals
+### RPC to create cc transactions with conditions with generic evals
 `komodo-cli -ac_name=EASSETS01 createccevaltx 'tx-json'` - allows to create and sign a transaction with cc vins and vouts. The rpc also will add necessary normal vins (plus txfee) if total inputs is less than outputs.
 tx-json param:<br>
 '{ "vins": [...], "vouts": [...], "vinccs": [...] }'
@@ -140,7 +140,7 @@ result is tx in hex
 fa0ff3be77881ba96dbd478253297b4b805fa7c296f6eb286be0c1b1c9bb45b6
 ```
 Note the txid of the sent transaction. Also the vout number with the MustPayCC eval is 0. This will be used for the next transaction which will spend this cc output.<br>
-You could copy the json above into an online json formatter like https://jsonformatter.curiousconcept.com/ to see it formatted.<br>
+NOTE: you could copy the json above into an online json formatter like https://jsonformatter.curiousconcept.com/ to see it formatted.<br>
 
 Now let's create a transaction to spend the above MustPayCC eval utxo, satisfying to the condition in the eval param:
 ```
