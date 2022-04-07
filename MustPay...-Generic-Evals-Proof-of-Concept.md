@@ -69,7 +69,6 @@ Script to ensure that the cc output amount is divided by a unit price of 5500 sa
 Let's load unit price into VAR1 and use it in the expression together with VINAMOUNT var which is preloaded with vin amount:
 the script: '{"vars":[ {"VAR1": 5500}, {"VAR2": "VINAMOUNT"}  ], "expr":"VAR2 - VAR1"}'
 That is, this script will ensure that the output value must be not less than 'VINAMOUNT - 5000'
-```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS01 makeccscript '{"vars":[{"VAR1":5500}, {"VAR2":"VINAMOUNT"} ], "expr":"VAR2 - VAR1"}'
 {
   "LoadScript": "0101027c15ee0102eb",
@@ -112,14 +111,12 @@ To find a token utxo to spend use tokenv2getutxos to get token utxos for a token
     "script": "4c654ea262a035a003800102af2e8001f58129630121035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db0254320000a129a5278020c440145cd59b832e38e39ed5903a8a2f4d94b4059735a160d12b06219019cea58103020000cc280402f5010121035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db0075"
   }
 ]
-
 ```
 We found one token utxo.<br> 
 Now we need to create MustPayCC eval parameter.
 First, create a trivial script which simply allows the output amount as it is, use makeccscript rpc: 
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS01  makeccscript '{"vars":[{"VAR1":"VOUTAMOUNT"}], "expr":"VAR1"}'
-
 {
   "LoadScript": "0101ec",
   "LoadScriptDecoded": "1 OP_LOAD_OUTPUT_AMOUNT_BY_DEST",
@@ -132,8 +129,8 @@ Next step use makemustpayccparam with the scripts from above:
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS01 makemustpayccparam 1 0101ec 0101ef '{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"eval-sha-256","code":"9Q","param":"7401e4acbebdc5e287a4dc809d4ee60fbdaff5f0ebbd2cc27fb0cd1cbebf56418a6e"},{"type":"secp256k1-sha-256","publicKey":"035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db"}]}' false
 010101030101ec030101ef0201020202005da25ba02ea003800102af278001f581227401e4acbebdc5e287a4dc809d4ee60fbdaff5f0ebbd2cc27fb0cd1cbebf56418a6ea129a5278020c440145cd59b832e38e39ed5903a8a2f4d94b4059735a160d12b06219019cea58103020000
 ```
-We just created a MustPayCC parameter with a condition (anonymised) which requires that in the spending transaction there must be an output with a eval tokens condition and secp256k1 condition with some public key we would like to. The param also has an amount of 1 satoshi which must be the value of the destination utxo which satisfies the MustPayCC param. We will use this parameter in creation of a transaction to lock tokens on the eval condition. Basically this MustPayCC param requires that this the locked token can be sent to a specific pubkey.
-
+We just created a MustPayCC parameter with a condition (anonymised) which requires that in the spending transaction there must be an output with a eval tokens condition and secp256k1 condition with some public key we would like to. The param also has an amount of 1 satoshi which must be the value of the destination utxo which satisfies the MustPayCC param. We will use this parameter in creation of a transaction to lock tokens on the eval condition. Basically this MustPayCC param requires that this the locked token can be sent to a specific pubkey.<br>
+<br>
 Now let's create a cc transaction to send tokens to MustPayCC eval (0x86). Note the eval param we made on the previous step to pass in the MustPayCC condition (with codehex 0x86) eval param:
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS01 createccevaltx '{"vins":[{"hash":"e4acbebdc5e287a4dc809d4ee60fbdaff5f0ebbd2cc27fb0cd1cbebf56418a6e","n":1}],"vouts":[{"nValue":1,"cc":{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"eval-sha-256","codehex":"86","param":"010101030101ec030101ef0201020202005da25ba02ea003800102af278001f581227401e4acbebdc5e287a4dc809d4ee60fbdaff5f0ebbd2cc27fb0cd1cbebf56418a6ea129a5278020c440145cd59b832e38e39ed5903a8a2f4d94b4059735a160d12b06219019cea58103020000"},{"type":"eval-sha-256","codehex":"f5","param":"7401e4acbebdc5e287a4dc809d4ee60fbdaff5f0ebbd2cc27fb0cd1cbebf56418a6e"}]}}],"vinccs":[{"cc":{"type":"threshold-sha-256","threshold":2,"subfulfillments":[{"type":"secp256k1-sha-256","publicKey":"035d3b0f2e98cf0fba19f80880ec7c08d770c6cf04aa5639bc57130d5ac54874db"},{"type":"eval-sha-256","codehex":"f5","param":"7401e4acbebdc5e287a4dc809d4ee60fbdaff5f0ebbd2cc27fb0cd1cbebf56418a6e"}]},"sign":true}]}'
@@ -153,5 +150,5 @@ Now let's create a transaction to spend the above MustPayCC eval utxo, this tran
 We just made a cc transaction with a token vout having a secp256k1 condition with the same pubkey which is required in the MustPayCC param secp256k1 rule condition. You could first try to create another transaction with a different pubkey to see that such a transaction should fail.
 
 ## Test Chain Parameters
-EASSETS01 params:
+EASSETS01 params:<br>
 `./komodod -ac_name=EASSETS01 -ac_supply=1000000000 -ac_cbmaturity=1 -ac_reward=5000000000 -ac_decay=77700000 -ac_halving=525600 -ac_cc=1 -ac_adaptivepow=6 -addnode=95.213.159.69  &`
