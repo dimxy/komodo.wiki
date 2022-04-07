@@ -1,19 +1,21 @@
-## Description of a MustPayCC Generic Eval Draft Version
+## MustPayCC and MustPayPKH Generic Evals Description and Usage Sample
 
 ### What's new
 Updated for cc script extensions (see below)
+More updated for cc script shared variables, py eval_assets script added, MustPayPKH added 
 
 ### Concept
-MustPayCC generic eval allows to lock coins or token and spend them only if a spending transaction has a cc vout satisfying a condition in the MustPayCC parameter and also has the required amount.<br>
-MustPayCC allows to spend a cc vin by using the whole condition or a subset of conditions in the MustPayCC parameter.<br>
+MustPayCC and MustPayPKH generic evals allow to lock coins or token and spend them only if a spending transaction has a cc or normal vout satisfying a condition in the MustPay... eval parameter ('rule condition') and also has required amount denoted by the eval param script.<br>
+Additionally, MustPayCC allows to spend a cc vin by using the whole or a subset of the rule condition in the MustPayCC eval parameter.<br>
 
 How MustPayCC works:<br>
-when a vin with MustPayCC eval code is spent, the validation code looks in the spending transaction for a vout which has a cryptocondition that matches the checked condition stored in the MustPayCC eval parameter.<br>
-The condition in MustPayCC param is anonymised to preserve space in the chain. When matching is performed the MustPayCC validation code is trying to compare the whole condition in the tx outputs or their subconditions with the checked condition in the MustPayCC eval param. To compare with the MustPayCC checked condition conditions or subconditions in tx outputs are also anonymised.<br>
+when a vin with MustPayCC eval code is being spent, its validation code looks in the spending transaction for a cc vout which has a cryptocondition that matches the rule condition stored in the MustPayCC eval parameter.<br>
+When matching is performed the MustPayCC validation code is trying to compare the whole condition in the tx outputs or their subconditions with the rule condition in the MustPayCC eval param. To compare with the MustPayCC checked condition conditions or subconditions in tx outputs are also anonymised.<br>
+MustPayPKH works almost in the same way apart from it searches for normal addresses in vouts, for cc vouts.
 
 ### Helpers RPCs
-There are couple of rpcs to help to create MustPayCC parameters and transactions with cryptoconditions including evals:<br>
-`komodo-cli -ac_name=MYCHAIN makemustpayccparam amount 'cc-json'` - requires amount and condition in json, both are put into MustPayCC parameter (the condition in the anonymous format)
+There are several of rpcs to help to create MustPayCC parameters and transactions with cryptoconditions including evals:<br>
+`komodo-cli -ac_name=EASSETS01 makemustpayccparam amount 'cc-json'` - requires amount and condition in json, both are put into MustPayCC parameter (the condition in the anonymous format)
 
 `komodo-cli -ac_name=MYCHAIN createccevaltx 'tx-json'` - allows to create and sign a transaction with cc vins and vouts. The rpc also will add necessary normal vins itself if total inputs is less than outputs.
 tx-json param:<br>
