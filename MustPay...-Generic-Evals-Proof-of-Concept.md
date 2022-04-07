@@ -8,7 +8,7 @@ More updated for cc script shared variables, python eval_assets.py demo script a
 MustPayCC and MustPayPKH generic evals allow to lock coins or token and spend them only if the spending transaction has a cc or normal vout satisfying the condition in the MustPay... eval parameter ('rule condition') and also has the amount denoted by the eval param script.<br>
 Additionally, MustPayCC allows to spend a cc vin by using the whole or a subset of the rule condition in the MustPayCC eval parameter.<br>
 
-How MustPayCC works:<br>
+How MustPayCC eval works:<br>
 when a vin with MustPayCC eval code is being spent, its validation code looks in the spending transaction for a cc vout which has a cryptocondition that matches the rule condition stored in the MustPayCC eval parameter.<br>
 When matching is performed the MustPayCC validation code is trying to compare the whole condition in the tx outputs or their subconditions with the rule condition in the MustPayCC eval param. To compare with the MustPayCC checked condition conditions or subconditions in tx outputs are also anonymised.<br>
 MustPayPKH works almost in the same way apart from it searches for normal addresses in vouts, for cc vouts.
@@ -16,15 +16,14 @@ MustPayPKH works almost in the same way apart from it searches for normal addres
 ## CC scripting extension
 A CC scripting extension has been added to the EASSETS01 chain.
 A CC script is a btc-like script extended for use to calculate and check the value of cc tx output amounts. A cc script is intended to provide more advanced logic for generic evals like MustPayToCC or MustPayToPKH evals.<br>
-A CC script is basically a BTC script which additionally allows to access several preloaded variables like 'cc vin amount' and user-defined variables (like token price or whatever) and make calculations with btc script math opcodes. The result of the cc script is always an amount value which is used by the MustPayCC eval to validate the destination output amount.<br>
+A CC script is basically a BTC script which additionally allows to access several preloaded variables like 'cc vin amount', 'output amount' and user-defined variables (like token price or whatever) and make calculations with btc script math opcodes. The result of the cc script is always an amount value which is used by the MustPayCC eval to validate the destination output amount.<br>
 OP_MUL and OP_DIV opcodes are additionally enabled for cc scripts.<br>
-There are two kinds of cc scripts used: 'LoadScript' and 'AmountScript': A LoadScript preloads some user-defined or pre-defined variables into interpreter memory to make them accessible in a AmountScript. To create both scripts use makeccscript rpc.<br>
+There are two kinds of cc scripts used: 'LoadScript' and 'AmountScript': A LoadScript preloads some user-defined or pre-defined variables into cc script interpreter memory to make them accessible in an AmountScript. To create both scripts use makeccscript rpc.<br>
 <br>
 
-## Demo of 'Assets CC' implemented with MustPay... evals
-There is a sample python app to demonstrate how to use MustPay... evals to implement assets cc (aka tokenDEX). The app is src/tui/eval_assets.py. It currently implements assetsask, assetsfillask and assetscancelask scenarios.<br>
-Sample calls:<br>
-
+## Demo of 'Assets CC' implemented purely with MustPay... evals
+There is a sample python app to demonstrate how to use MustPay... evals to implement assets cc (aka tokenDEX). The app path is src/tui/eval_assets.py. It currently implements assetsask, assetsfillask and assetscancelask scenarios.<br>
+Supported calls:<br>
 Create ask:
 ```
 python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS01/EASSETS01.conf" assetsask --numtokens=1 --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --price=0.00005
@@ -41,33 +40,35 @@ Use --help option to get info about eval_assets.py parameters (they are much the
 Also see the eval_assets.py source code to learn how to use generic evals for tokens and assets.
 
 ## Helper RPCs to work with MustPay... evals
-There are several of rpcs to help to create MustPay.. generic eval parameters and transactions with cryptoconditions with those generic evals:<br>
-* makeccscript make a cc script from a more familiar expression and preloaded vars
+There are several rpcs designed to help to make MustPay.. generic eval parameters and create transactions with cryptoconditions with those generic evals:<br>
+* makeccscript make cc scripts from a more familiar infix-style expression and preloaded vars
 * makemustpayccparam makemustpaypkhparam - make eval param from scripts and a destination
-* getccevalparam get eval param for evalcode
-* parsemustpayccevalparam parsemustpaypkhevalparam - parse mustpay... params and return scripts
+* getccevalparam get eval param for evalcode from a tx output
+* parsemustpayccevalparam parsemustpaypkhevalparam - parse mustpay... params and return their scripts
 * createccevaltx - create a tx with cc inputs and outputs 
 * tokenv2getutxos - helper to get tokens inputs for a pubkey (like getaddressutxos)
-These rpc may be used in python script for example.
+These rpcs may be used in python scripts to create transactions with generic evals.
 
-### How to work with cc scripts:<br>
-The mustpayccparam rpc now accepts a 'cc script' parameter instead of 'amount' parameter.<br>
-There is a helper makeccscript rpc to create cc scripts based on a more user friendly expression language:
+### How to create cc scripts:<br>
+The makemustpayccparam and makemustpaypkhparam rpcs accept a pair of 'cc script' parameters. To make such scripts there is a helper makeccscript rpc to create cc scripts based on a more user friendly expression language:
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makeccscript
 usage: makeccscript 'json'
-this rpc parses a json with a cc eval expression and user variables and returns a btc-like 'LoadScript' and 'AmountScript' which are to be passed to makemustpayccparam or makemustpaypkhparam.
-The json structure:
-{"vars":[VAR1, VAR2,..], "expr":"<expr>"}
-Currently available operations in expressions: +,-,/,*,!,<,>,<=,>=,()
-Keywords: VAR1,VAR2...,VINAMOUNT,VOUTAMOUNT
-Also numeric constants are enabled as expression operands.
-Elements in "vars" array must be either integer amount or hex encoded data (hex data reserved for future for now), no more than 5 elements
-Please note that a variable EXT_0 is preloaded with cc vin amount.
-```
+parses a json containing a list of variables accessible in the script and a cc eval expression and returns two btc-like load-variables and amount-calculation scripts
+json structure: {"vars":[ {"VAR<id>":<value>}], "expr":"<expr>"}
+"vars" are preloaded variables to use in the expression
+"expr" the expression itself
+Operations currently available in expressions: +,-,/,*,!,<,>,<=,>=,()
+User defined variables are in the format: VAR<id>, <id> must be unique for all eval params in the same scriptPubKey
+Variables must be either integer amount or hex encoded data (hex data not supported yet)
+VINAMOUT - preloaded value with input amount. 
+VOUTAMOUT - preloaded value with output amount. 
+Numeric constants are enabled as operands
 Example:<br>
-A cc script to ensure that the cc output amount is decremented by a unit price of 5500 satoshi.
-Let's load a unit price into VAR_0 variable and use it in the expression (putting to "vars" array) together with the EXT_0 var which is preloaded with the cc vin amount and calculate the resulting amount as 'EXT_0 - VAR_0':
+Script to ensure that the cc output amount is divided by a unit price of 5500 satoshi.
+Let's load unit price into VAR1 and use it in the expression together with VINAMOUNT var which is preloaded with vin amount:
+the script: '{"vars":[ {"VAR1": 5500}, {"VAR2": "VINAMOUNT"}  ], "expr":"VAR2 - VAR1"}'
+That is, this script will ensure that the output value must be not less than 'VINAMOUNT - 5000'
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS01 makeccscript '{"vars":[{"VAR1":5500}, {"VAR2":"VINAMOUNT"} ], "expr":"VAR2 - VAR1"}'
 {
@@ -77,7 +78,7 @@ Let's load a unit price into VAR_0 variable and use it in the expression (puttin
   "AmountScriptDecoded": "2 OP_PUSH_PRELOADED_VAR 1 OP_PUSH_PRELOADED_VAR OP_SUB"
 }
 ```
-The resulting LoadScript and AmountScript now could be used in makemustpayccparam or makemustpaypkhparam
+The created LoadScript and AmountScript now could be used in makemustpayccparam or makemustpaypkhparam
 
 
 ### RPC to make MustPayCC eval param
