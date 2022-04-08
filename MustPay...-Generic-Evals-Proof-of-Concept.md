@@ -69,10 +69,10 @@ VOUTAMOUT - preloaded value with output amount.
 Numeric constants are enabled as operands
 ```
 Example:<br>
-Script to ensure that the cc output amount is divided by a unit price of 5500 satoshi.
-Let's load unit price into VAR1 and use it in the expression together with VINAMOUNT var which is preloaded with vin amount:
+Script to ensure that the cc output amount is subtracted by some value of 5500 satoshi.
+Let's load this into VAR1 and load VINAMOUNT var into VAR2 and use both in the output calculation expression:
 the script: '{"vars":[ {"VAR1": 5500}, {"VAR2": "VINAMOUNT"}  ], "expr":"VAR2 - VAR1"}'
-That is, this script will ensure that the output value must be not less than 'VINAMOUNT - 5000'
+By this, the amount script will ensure that the output value must be not less than 'VINAMOUNT - 5500'
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS01 makeccscript '{"vars":[{"VAR1":5500}, {"VAR2":"VINAMOUNT"} ], "expr":"VAR2 - VAR1"}'
 {
