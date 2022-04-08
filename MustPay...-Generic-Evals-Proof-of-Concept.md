@@ -49,7 +49,7 @@ There are several rpcs designed to help to make MustPay.. generic eval parameter
 * getccevalparam get eval param for evalcode from a tx output
 * parsemustpayccevalparam parsemustpaypkhevalparam - parse mustpay... params and return their scripts
 * createccevaltx - create a tx with cc inputs and outputs 
-* tokenv2getutxos - helper to get tokens inputs for a pubkey (like getaddressutxos)
+* tokenv2getutxos - helper to get tokens cc utxos for a pubkey (like getaddressutxos)
 These rpcs may be used in python scripts to create transactions with generic evals.
 
 ### How to create cc scripts:<br>
