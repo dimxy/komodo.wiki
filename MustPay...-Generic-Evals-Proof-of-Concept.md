@@ -24,6 +24,7 @@ There are two kinds of cc scripts used: 'LoadScript' and 'AmountScript': A LoadS
 
 ## Demo of 'Assets CC' implemented purely with MustPay... evals
 There is a sample python app to demonstrate how to use MustPay... evals to implement assets cc (aka tokenDEX). The app path is src/tui/eval_assets.py. It currently implements assetsask, assetsfillask and assetscancelask scenarios.<br>
+To run a sample create your tokens to use in ask and replace the path to the node config file with your own path.<br> 
 Supported calls:<br>
 Create ask:
 ```
