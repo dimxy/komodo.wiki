@@ -10,16 +10,16 @@ Additionally, MustPayCC allows to spend a cc vin by using the whole or a subset 
 The code is here: https://github.com/dimxy/komodo/tree/research-new-cc-param<br>
 
 How MustPayCC eval works:<br>
-when a vin with MustPayCC eval code is being spent, its validation code looks in the spending transaction for a cc vout which has a cryptocondition that matches the rule condition stored in the MustPayCC eval parameter.<br>
+when a vin with MustPayCC eval code is being spent, its validation code looks into the spending transaction for a cc vout which has a cryptocondition that matches the rule condition stored in the MustPayCC eval parameter.<br>
 When matching is performed the MustPayCC validation code is trying to compare the whole condition in the tx outputs or its subconditions with the rule condition in the MustPayCC eval param. (For comparison the MustPayCC rule condition and conditions or subconditions in tx outputs are converted to anonymous conditions according to the cryptocondition algorithm.<br>
-MustPayPKH works almost in the same way apart from it searches for normal addresses in vouts instead of cryptoconditions.
+MustPayPKH works almost in the same way apart from that it searches for normal addresses in vouts instead of cryptoconditions.
 
 ## CC scripting extension
 A CC scripting extension has been added to the EASSETS01 chain.
-A CC script is a btc-like script extended for use to calculate and check the value of cc tx output amounts. A cc script is intended to provide more advanced logic for generic evals like MustPayToCC or MustPayToPKH evals.<br>
+A CC script is a BTC-like script extended to calculate the value of cc tx output amounts. Usage of CC scripts is intended to provide more advanced logic for generic evals like MustPayToCC or MustPayToPKH.<br>
 A CC script is basically a BTC script which additionally allows to access several preloaded variables like 'cc vin amount', 'output amount' and user-defined variables (like token price or whatever) and make calculations with btc script math opcodes. The result of the cc script is always an amount value which is used by the MustPayCC eval to validate the destination output amount.<br>
 OP_MUL and OP_DIV opcodes are additionally enabled for cc scripts.<br>
-There are two kinds of cc scripts used: 'LoadScript' and 'AmountScript': A LoadScript preloads some user-defined or pre-defined variables into cc script interpreter memory to make them accessible in an AmountScript. To create both scripts use makeccscript rpc.<br>
+There are two kinds of cc scripts used: 'LoadScript' and 'AmountScript': A LoadScript preloads some user-defined or pre-defined variables into the cc script interpreter memory to make them accessible in the AmountScript. To create both scripts makeccscript rpc is used.<br>
 <br>
 
 ## Demo of 'Assets CC' implemented purely with MustPay... evals
@@ -38,7 +38,7 @@ Cancel ask:
 python3 ./eval_assets.py "/Users/dimxy/Library/Application Support/Komodo/EASSETS01/EASSETS01.conf" assetscancelask --tokenid='50e728d6952e949997426158ab92f4a5b67d4f2949ebb1b9c80d91f4a875cd79' --txid=26fbfa177eacde50a08d1d6a900035b3083a24d9d6997f04e8cccd20a8100dd0
 ```
 Use --help option to get info about eval_assets.py parameters (they are much the same as in the original tokenDEX rpc api)<br>
-Also see the eval_assets.py source code to learn how to use generic evals for tokens and assets.<br><br>
+Also see the [eval_assets.py](https://github.com/dimxy/komodo/blob/research-new-cc-param/src/tui/eval_assets.py) source code to learn how to use generic evals for tokens and assets.<br><br>
 There are some hints how to install the slickrpc python module required to connect to komodo rpc: [see this](https://github.com/dimxy/komodo/wiki/MustPay...-Generic-Evals-Proof-of-Concept/_edit#installation-of-python-modules-to-run-eval_assetspy).
 
 ## Helper RPCs to work with MustPay... evals
@@ -52,14 +52,14 @@ There are several rpcs designed to help to make MustPay.. generic eval parameter
 These rpcs may be used in python scripts to create transactions with generic evals.
 
 ### How to create cc scripts:<br>
-The makemustpayccparam and makemustpaypkhparam rpcs accept a pair of 'cc script' parameters. To make such scripts there is a helper makeccscript rpc to create cc scripts based on a more user friendly expression language:
+The makemustpayccparam and makemustpaypkhparam rpcs accept a pair of 'cc script' parameters (namely LoadScript and AmountScript). There is a helper makeccscript rpc to create such cc scripts based on a more user friendly expression language:
 ```
 ~/repo/komodo/src/komodo-cli -ac_name=EASSETS02 makeccscript
 usage: makeccscript 'json'
 parses a json containing a list of variables accessible in the script and a cc eval expression and returns two btc-like load-variables and amount-calculation scripts
 json structure: {"vars":[ {"VAR<id>":<value>}], "expr":"<expr>"}
 "vars" are preloaded variables to use in the expression
-"expr" the expression itself
+"expr" is the expression itself
 Operations currently available in expressions: +,-,/,*,!,<,>,<=,>=,()
 User defined variables are in the format: VAR<id>, <id> must be unique for all eval params in the same scriptPubKey
 Variables must be either integer amount or hex encoded data (hex data not supported yet)
