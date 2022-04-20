@@ -542,3 +542,16 @@ I made 1of2 threshold with two simple eval conditions A and B. Condition A alway
 To spend such a 1of2 threshold you should construct the scriptSig fulfilment in the correct order: first you must put first the good condition in the fulfilment, in this case it is B. So the B would be a eval condition and A would be an anon condition (as this is 1of2 only one condition is needed in a not-anon state and at the beginning of the condition array)
 
 Note that I could not simply create 1of2 of two eval conditions: the lib did not allow to do this. I had to add at least one more secp256k1  condition
+
+### komodod build error with lib cryptoconditions
+When I changed cryptocondtions sources and ran ./zcutils/build-mac.sh (in tokel repo)
+I got a error 'g++-8: error: cryptoconditions/.libs/libcryptoconditions_core.a: No such file or directory'
+I could not find such directory though in any Makefiles.
+It looks like this directory is used as a default directory when makefile.am subdir is defined.
+The problem was cured by moving 'cryptoconditions' from DIST_SUBDIRS to SUBDIRS this in Makefile.am (I found this fix in komodo research-new branch):
+```
+DIST_SUBDIRS = secp256k1 univalue
+SUBDIRS = cryptoconditions
+```
+(Seems DIST_SUBDIRS does not invoke rebuild in some cases and SUBDIRS does this better)
+
