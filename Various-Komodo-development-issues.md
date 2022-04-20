@@ -547,7 +547,7 @@ Note that I could not simply create 1of2 of two eval conditions: the lib did not
 When I changed cryptocondtions sources and ran ./zcutils/build-mac.sh (in tokel repo)
 I got a error 'g++-8: error: cryptoconditions/.libs/libcryptoconditions_core.a: No such file or directory'
 I could not find such directory though in any Makefiles.
-It looks like this directory is used as a default directory when makefile.am subdir is defined.
+It looks like this '/.libs/' subdirectory is used as a default when a subdir is defined in Makefile.am so it tries to look there for .la files (maybe --prefix can change this)
 The problem was cured by moving 'cryptoconditions' from DIST_SUBDIRS to SUBDIRS this in Makefile.am (I found this fix in komodo research-new branch):
 ```
 DIST_SUBDIRS = secp256k1 univalue
