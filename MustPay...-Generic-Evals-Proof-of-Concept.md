@@ -169,6 +169,7 @@ python3 -m pip install slick-bitcoinrpc
 On ubuntu 18 I also had to install those libs before to allow the above modules to install and build:
 ```
 sudo apt-get install libgnutls-dev
-sudo apt-get install libpython3.6-dev libnss3 libnss3-dev
+sudo apt-get install libpython3.8-dev libnss3 libnss3-dev
+sudo apt install libcurl4-openssl-dev libssl-dev
 sudo apt-get install libgnutls28-dev 
 ```
