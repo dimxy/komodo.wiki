@@ -157,7 +157,7 @@ We just made a cc transaction with a token vout having a secp256k1 condition wit
 
 ## Test Chain Parameters
 EASSETS03 params (updated):<br>
-`./komodod -ac_name=EASSETS03 -ac_supply=1000000000 -ac_cbmaturity=1 -ac_cc=1 -dnsseed=0 &  &`
+`./komodod -ac_name=EASSETS03 -ac_supply=1000000000 -ac_cbmaturity=1 -ac_cc=1 -dnsseed=0 -addnode=65.21.181.77`
 
 ## <a name="head1234">Installation of python modules to run eval_assets.py
 To connect to komodo rpc from python it is required to install these py packages (you may also install them into a py virtual environment):
