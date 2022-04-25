@@ -1,9 +1,9 @@
 # MustPayCC and MustPayPKH Generic Evals Description and Sample Usage
 
 ## What's new
-Updated for cc script extensions (see below)
-More updates for cc script shared variables, python eval_assets.py demo script added, MustPayPKH eval added 
-New test chain params
+* Updated for cc script extensions (see below)
+* More updates for cc script shared variables, python eval_assets.py demo script added, MustPayPKH eval added 
+* New test chain params
 
 ## Concept
 MustPayCC and MustPayPKH generic evals allow to lock coins or token and spend them only if the spending transaction has a cc or normal vout satisfying the condition in the MustPay... eval parameter ('rule condition') and also has the amount denoted by the eval param script.<br>
