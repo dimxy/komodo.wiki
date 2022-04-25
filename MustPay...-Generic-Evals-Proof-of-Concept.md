@@ -10,6 +10,8 @@ MustPayCC and MustPayPKH generic evals allow to lock coins or token and spend th
 Additionally, MustPayCC allows to spend a cc vin by using the whole or a subset of the rule condition in the MustPayCC eval parameter.<br>
 The code is here: https://github.com/dimxy/komodo/tree/research-new-cc-param<br>
 
+The whole 'Generic Evals' concept is devised by Alright, a lead komodo blockchain developer.
+
 How MustPayCC eval works:<br>
 when a vin with MustPayCC eval code is being spent, its validation code looks into the spending transaction for a cc vout which has a cryptocondition that matches the rule condition stored in the MustPayCC eval parameter.<br>
 When matching is performed the MustPayCC validation code is trying to compare the whole condition in the tx outputs or its subconditions with the rule condition in the MustPayCC eval param. (For comparison the MustPayCC rule condition and conditions or subconditions in tx outputs are converted to anonymous conditions according to the cryptocondition algorithm.<br>
