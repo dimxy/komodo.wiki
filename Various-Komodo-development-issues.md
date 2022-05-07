@@ -555,3 +555,35 @@ SUBDIRS = cryptoconditions
 ```
 (Seems DIST_SUBDIRS does not invoke rebuild in some cases and SUBDIRS does this better)
 
+### transactions sent to one non-mining node mempool did not relay to other nodes mempool
+When I started a chain of three nodes, I ran mining on node1 and ran a test which sent txns to node3 mempool. For some reason the txns did not come to other nodes mempool. Excerpt from the log: 
+```
+DNS seeding disabled
+net thread start
+addcon thread start
+opencon thread start
+init message: Done loading
+msghand thread start
+nLocalServices 70000005 1, 1
+receive version message: /komodod:0.6.0(tokeld:0.3.1)/: version 170010, blocks=489, us=0.0.0.0:0, peer=1
+Added time data, samples 1, offset +0 (+0 minutes)
+AddToWallet 6a29b8dd9388011d64fdbbd2566134633dcac26bbe4f2ea8e14735fffda25f16  new
+AddToWallet 68e1b0da5d2f5df0020c5dce07bbc1ea872102cbe748078b879e967124274953  new
+AddToWallet a2e8dcc633cc605dd901362430c62d076f9aa00f5210babfdf49336ae3e02c7f  new
+AddToWallet fc47d0080279772d67c80e88ee641038419891cf4141dd658ce2d1a37098ac92  new
+AddToWallet c5a7a92ec3a263672c816d3a8cdb73eab9ccbb6e0021718aee2c548f9bb303cd  new
+AddToWallet 72146a7ff7373cf78e78f1e2637304e6152fe28275703555b7da526bd13070fa  new
+UpdateTip: new best=c136efb58aee7afbb4df8d76944f0f19bc142ffaa50b84cc70da20af8b9ef7ce  height=490  log2_work=9.0416592  log2_stake=-inf  tx=1124  date=2022-05-07 11:51:54 progress=1.000000  cache=0.0MiB(17tx)
+Leaving InitialBlockDownload (latching to false)
+AddToWallet 6a29b8dd9388011d64fdbbd2566134633dcac26bbe4f2ea8e14735fffda25f16  
+AddToWallet 68e1b0da5d2f5df0020c5dce07bbc1ea872102cbe748078b879e967124274953  
+AddToWallet a2e8dcc633cc605dd901362430c62d076f9aa00f5210babfdf49336ae3e02c7f  
+AddToWallet fc47d0080279772d67c80e88ee641038419891cf4141dd658ce2d1a37098ac92  
+AddToWallet c5a7a92ec3a263672c816d3a8cdb73eab9ccbb6e0021718aee2c548f9bb303cd  
+AddToWallet 72146a7ff7373cf78e78f1e2637304e6152fe28275703555b7da526bd13070fa  
+Adding fixed seed nodes.
+``` 
+This is unclear bcz even resendwallettransactions did not trigger tx propagation. Only node3 restart triggered the propagation
+Maybe the reason was that the txns came before InitialBlockDownload (so this status was checked somewhere in SendMessages and this prevented sending inv messages)? But why did later called resendwallettransaction not help? Strange...
+Repeating the test with InitialBlockDownload that never occurred also did not help.
+Also could not reproduce this.
