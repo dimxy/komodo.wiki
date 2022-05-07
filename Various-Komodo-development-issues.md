@@ -585,6 +585,7 @@ Adding fixed seed nodes.
 ``` 
 We can see that at least one node had sent its version, so it was connected. 
 This is unclear bcz even resendwallettransactions did not trigger tx propagation. Only after the node3 restart it was triggered.
-Maybe the reason was that the txns came before InitialBlockDownload (so this status was checked somewhere in SendMessages and this prevented sending inv messages)? But why did later called resendwallettransaction not help? Strange...
-Repeating the test with InitialBlockDownload that never occurred also did not help.
-Also could not reproduce this.
+Maybe the reason was that the txns came before InitialBlockDownload (so this status was checked somewhere in SendMessages and this prevented sending inv messages)? But why did later called resendwallettransactions not help? Strange...
+Trying repeating the test with InitialBlockDownload that never occurred also did not help (txns were propagated).
+Trying to send txns while a node was not connected and then calling resendwallettransactions after the node reconnection worked well (in the failed test resendwallettransactions did not trigger relaying)
+That is, I could not reproduce this, probably a bug or some complex node state was the reason...
