@@ -583,7 +583,8 @@ AddToWallet c5a7a92ec3a263672c816d3a8cdb73eab9ccbb6e0021718aee2c548f9bb303cd
 AddToWallet 72146a7ff7373cf78e78f1e2637304e6152fe28275703555b7da526bd13070fa  
 Adding fixed seed nodes.
 ``` 
-This is unclear bcz even resendwallettransactions did not trigger tx propagation. Only node3 restart triggered the propagation
+We can see that at least one node had sent its version, so it was connected. 
+This is unclear bcz even resendwallettransactions did not trigger tx propagation. Only after the node3 restart it was triggered.
 Maybe the reason was that the txns came before InitialBlockDownload (so this status was checked somewhere in SendMessages and this prevented sending inv messages)? But why did later called resendwallettransaction not help? Strange...
 Repeating the test with InitialBlockDownload that never occurred also did not help.
 Also could not reproduce this.
