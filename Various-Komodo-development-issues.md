@@ -589,3 +589,27 @@ Maybe the reason was that the txns came before InitialBlockDownload (so this sta
 Trying repeating the test with InitialBlockDownload that never occurred also did not help (txns were propagated).
 Trying to send txns while a node was not connected and then calling resendwallettransactions after the node reconnection worked well (in the failed test resendwallettransactions did not trigger relaying)
 That is, I could not reproduce this, probably a bug or some complex node state was the reason...
+
+### Iguana split coins issue
+When I once ran my split.sh on the 3p node it received an error 'couldnt create duplicates tx' from iguana splitting "splitfunds" rpc. This was on the MCL chain.
+What I discovered from that:
+* It happened at the beginning when initially I had only one utxo of 0.5 MCL in the wallet (txid="381a13", nvout=4).
+* I called my split3p.sh and got the error 'couldnt create duplicates tx'
+* checked mempool and found hundreds of txns in it
+* among them there was a tx with txid="7dcece" which spent uxto 381a13/4
+* at this moment listunspent showed an empty list and listaddressgroupings showed 0.49980000 amount
+* I restarted the komodod to clear the mempool. After the restart mempool became empty and I could run splitting for MCL. It created a tx with txid=62730a
+* The tx with txid="62730a" in mempool eventually never was mined. This tx spent 381a13/4 utxo. (Apparently it had an 'inputs already spent' error on other nodes as 7dcece spent the same utxo).
+* Again split3p.sh made a 'duplicates error' for marmara.
+* A yet anotherfter komodod restart the tx 62730a cleared and I could again execute split3p.sh for marmara without an error. However this needs to be resolved as it was blocking notarisation and required manual intervention to clear.
+* Study revealed that 7dcece was in the chain and 62730a was not.
+Question is why 7dcece stayed in mempool (although it must have been removed by the coming block on the sync) and after the 1st restart this tx probably was not in the chain as it did not prevent from creating another 62730a tx spending the same utxo.
+Maybe it was sync issues on the node?
+Happily I called getinfo before the 1st restart. It showed the value "blocks": 1262788,    
+and for the tx 7dcece "height": 1265400,
+So indeed the node was not fully synced.
+Apparently we have sync problems in marmara. But I think I had the same situation on RICK or MORTY chain so it was not just on marmara.
+Also, marmara debug.log contains many records like that:
+`ERROR: ContextualCheckBlockHeader: forked chain 1266463 older than last notarized (height 1266846) vs `
+So maybe the reason was in that not all peers were properly upgraded?
+
