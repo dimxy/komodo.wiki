@@ -1,4 +1,4 @@
-
+I collect here various complex situations related to komodod (and iguana)
 
 ### Errors 'tx inputs not found' on komodod start:
 Error in console or debug log:
