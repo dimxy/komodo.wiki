@@ -625,4 +625,4 @@ Obvious recommendation: try to build before you use 'Mark as resolved' for a fil
 
 ### Why komodod delays on shutdown?
 When komodod is stopped by 'komodo-cli stop' it often delays for maybe a few minutes before the process actually leaves memory
-Tracing showed that the delay occurs even after the final message 'Shutdown: done' in debug.log. Debugging and adding printing showed the delay happens in ~CMainCleanup() destructor cleaning big mapBlockIndex object (3 mln size at the present moment)
+Tracing showed that the delay occurs even after the final message 'Shutdown: done' in debug.log. Debugging and adding printing showed the delay happens in ~CMainCleanup() destructor cleaning big mapBlockIndex object (3 mln size at the present moment). I think it would be even a bigger delay if the PC was in sleeping mode when komodod was running.
