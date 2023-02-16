@@ -610,7 +610,8 @@ and for the tx 7dcece "height": 1265400,
 So indeed the node was not fully synced.
 Apparently we have sync problems in marmara. But I think I had the same situation on RICK or MORTY chain so it was not just on marmara.
 Also, marmara debug.log contains many records like that:
-`ERROR: ContextualCheckBlockHeader: forked chain 1266463 older than last notarized (height 1266846) vs `<br>
+`ERROR: ContextualCheckBlockHeader: forked chain 1266463 older than last notarized (height 1266846) vs `
+
 So maybe the reason was in that not all peers were properly upgraded?<br>
 Update: in RICK and MORTY I could see 'forked chain error' only on MORTY and the reason is one and the same node sending bad headers.
 
