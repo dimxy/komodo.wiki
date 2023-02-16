@@ -600,8 +600,8 @@ What I discovered from that:
 * at this moment listunspent showed an empty list and listaddressgroupings showed 0.49980000 amount
 * I restarted the komodod to clear the mempool. After the restart mempool became empty and I could run splitting for MCL. It created a tx with txid=62730a
 * The tx with txid="62730a" in mempool eventually never was mined. This tx spent 381a13/4 utxo. (Apparently it had an 'inputs already spent' error on other nodes as 7dcece spent the same utxo).
-* Again split3p.sh made a 'duplicates error' for marmara.
-* A yet anotherfter komodod restart the tx 62730a cleared and I could again execute split3p.sh for marmara without an error. However this needs to be resolved as it was blocking notarisation and required manual intervention to clear.
+* Again split3p.sh run produced a 'duplicates error' for marmara.
+* After yet another komodod restart the tx 62730a was cleared and I could again execute split3p.sh for marmara without an error. However this needs to be resolved as it was blocking notarisation and required manual intervention to clear.
 * Study revealed that 7dcece was in the chain and 62730a was not.
 Question is why 7dcece stayed in mempool (although it must have been removed by the coming block on the sync) and after the 1st restart this tx probably was not in the chain as it did not prevent from creating another 62730a tx spending the same utxo.
 Maybe it was sync issues on the node?
@@ -610,8 +610,9 @@ and for the tx 7dcece "height": 1265400,
 So indeed the node was not fully synced.
 Apparently we have sync problems in marmara. But I think I had the same situation on RICK or MORTY chain so it was not just on marmara.
 Also, marmara debug.log contains many records like that:
-`ERROR: ContextualCheckBlockHeader: forked chain 1266463 older than last notarized (height 1266846) vs `
-So maybe the reason was in that not all peers were properly upgraded?
+`ERROR: ContextualCheckBlockHeader: forked chain 1266463 older than last notarized (height 1266846) vs `<br>
+So maybe the reason was in that not all peers were properly upgraded?<br>
+Update: in RICK and MORTY I could see 'forked chain error' only on MORTY and the reason is one and the same node sending bad headers.
 
 ### Hints for sources merging with SourceTree
 Some hints how to do merging outdated branches with conflicts, using SourceTree:<br>
