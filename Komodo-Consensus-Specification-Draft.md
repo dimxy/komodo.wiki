@@ -21,7 +21,7 @@ if block hash is over the Target the block is invalid.
 Target is calculated according to zcash rules.
 This rule is activated after block 792000
 
-
+#### KMD0003 Check Equihash Solution
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
