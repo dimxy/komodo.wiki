@@ -25,7 +25,7 @@ This rule is activated after block 792000
 
 #### KMD0004 For height 0 PoW is not checked
 
-#### KMD0005 
+#### KMD0005 Fail known block with BLOCK_FAILED_MASK set
 Fail already known block with BLOCK_FAILED_MASK set
 
 
