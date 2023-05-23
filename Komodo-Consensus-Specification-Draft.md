@@ -28,6 +28,7 @@ This rule is activated after block 792000
 #### KMD0005 Fail known block with BLOCK_FAILED_MASK set
 Fail already known block with BLOCK_FAILED_MASK set
 
+#### KMD0006 Already known block is accepted
 
 
 
