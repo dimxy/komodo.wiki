@@ -33,6 +33,8 @@ Fail already known block with BLOCK_FAILED_MASK set
 #### KMD0007 Block too far in future
 If block time >= current time + 300 sec the block is invalid 
 
+#### KMD0008 Block version too low
+For height > 0 if block version less than 4 the block is invalid
 
 
 
