@@ -8,7 +8,7 @@ The rules in this section are for PoW KMD Main network (excluding rules for PoS 
 
 #### KMD0001 Target is valid
 ```
-if ASSETCHAINS_ALGO is ASSETCHAINS_EQUIHASH then  
+if ASSETCHAINS_ALGO is ASSETCHAINS_EQUIHASH or height is 0 then  
   Limit is set to params.powLimit
 else  
   Limit is set to params.powAlternate
@@ -22,6 +22,9 @@ Target is calculated according to zcash rules.
 This rule is activated after block 792000
 
 #### KMD0003 Check Equihash Solution
+
+#### KMD0004 For height 0 PoW is not checked
+
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
