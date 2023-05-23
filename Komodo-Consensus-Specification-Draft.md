@@ -30,6 +30,10 @@ Fail already known block with BLOCK_FAILED_MASK set
 
 #### KMD0006 Already known block is accepted
 
+#### KMD0007 Block too far in future
+If block time >= current time + 300 sec the block is invalid 
+
+
 
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
