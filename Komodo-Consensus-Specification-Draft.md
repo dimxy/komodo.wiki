@@ -25,7 +25,9 @@ This rule is activated after block 792000
 
 #### KMD0004 For height 0 PoW is not checked
 
-#### 
+#### KMD0005 Fail block with BLOCK_FAILED_MASK set
+
+
 
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
