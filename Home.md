@@ -74,6 +74,8 @@
 
 [[MustPay... Generic Evals Proof-of-Concept]]
 
+### My Komodo Doc Development
+[[Komodo Consensus Specification Draft]]
 
 ### Other notes
 [[Test task for cc developers]]
