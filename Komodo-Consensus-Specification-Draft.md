@@ -38,18 +38,19 @@ If block time >= current time + 300 sec the block is invalid
 For height > 0 if block version less than 4 the block is invalid
 
 #### KMD-0009 Check Merkle Root
-Calculate the merkle root and check it is equal to the value in the block header
+Calculate the Merkle Root and check it is equal to the value in the block header
 
-#### KMD-0010 Check Merkle Tree Malleability
-While calculating the merkle root get the mutated flag. If it is true the block is invalid (CVE-2012-2459)
+#### KMD-0010 Check Merkle Tree malleability
+While calculating the Merkle Root get the mutated flag. If it is true the block is invalid (CVE-2012-2459)
 
-#### KMD-0011 Block Size Limits
+#### KMD-0011 Block size limits
 Check that the block transaction count is not zero or over MAX_BLOCK_SIZE. Check that the block serialised size is not over MAX_BLOCK_SIZE. MAX_BLOCK_SIZE is set for block height. Note that this rule must be checked before transaction validations.
 
-#### KMD-0012 Check First Transaction is Coinbase
+#### KMD-0012 First transaction is coinbase
 
-#### KMD-0013 Check Second Transaction and Next are not Coinbase
+#### KMD-0013 Second transaction and next are not coinbase
 
+#### KMD-0014 
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
