@@ -83,6 +83,13 @@ Transaction serialised size must not be over MAX_TX_SIZE_AFTER_SAPLING
 #### KMD-0025 Transaction total output value is within money range
 For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within money range (positive and lower or equal to MAX_MONEY)
 
+#### KMD-0026 valueBalance should be zero if vShieldedSpend and vShieldedOutput are empty  
+
+#### KMD-0027 vShieldedSpend and vShieldedOutput should be empty for public chain
+vShieldedSpend and vShieldedOutput should be empty for public asset chains (acpublic is not zero). KMD Mainnet is set to public since blocktime is KOMODO_SAPLING_DEADLINE.
+
+
+
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
 to be continued...
