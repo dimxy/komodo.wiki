@@ -46,7 +46,7 @@ While calculating the merkle root get the mutated flag. If it is true the block 
 #### KMD-0011 Block Size Limits
 Check that the block transaction count is not zero or over MAX_BLOCK_SIZE. Check that the block serialised size is not over MAX_BLOCK_SIZE. MAX_BLOCK_SIZE is set for block height. Note that this rule must be checked before transaction validations.
 
-#### KMD-0011 Check First Transaction is Coinbase
+#### KMD-0012 Check First Transaction is Coinbase
 
 
 
