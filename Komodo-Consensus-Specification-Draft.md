@@ -50,7 +50,9 @@ Check that the block transaction count is not zero or over MAX_BLOCK_SIZE. Check
 
 #### KMD-0013 Second transaction and next are not coinbase
 
-#### KMD-0014 
+#### KMD-0014 Block transactions do not spend banned transactions
+Check every transaction in the block does not spend any transaction from the banned set.
+
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
