@@ -48,7 +48,7 @@ Check that the block transaction count is not zero or over MAX_BLOCK_SIZE. Check
 
 #### KMD-0012 Check First Transaction is Coinbase
 
-#### KMD-0012 Check Second Transaction and Next are not Coinbase
+#### KMD-0013 Check Second Transaction and Next are not Coinbase
 
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
