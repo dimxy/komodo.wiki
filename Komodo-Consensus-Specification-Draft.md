@@ -50,8 +50,8 @@ Check that the block transaction count is not zero or over MAX_BLOCK_SIZE. Check
 
 #### KMD-0013 Second transaction and next in block are not coinbase
 
-#### KMD-0014 Block transactions do not spend banned transactions
-Check every transaction in the block does not spend any transaction from the banned set.
+#### KMD-0014 Transaction does not spend banned transactions
+Check that transaction does not spend any transaction from the banned set.
 
 #### KMD-0015 No-overwinter transaction version is not too low
 For transaction with fOverwintered false its version is not less than SPROUT_MIN_TX_VERSION
@@ -65,7 +65,7 @@ Overwinter transaction version Group Id is OVERWINTER_VERSION_GROUP_ID or SAPLIN
 #### KMD-0018 Transaction expiry height is not too high
 Transaction expiry height is not equal or more than TX_EXPIRY_HEIGHT_THRESHOLD
 
-
+#### KMD-0019 Transaction does not
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
