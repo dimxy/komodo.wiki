@@ -94,7 +94,7 @@ Transaction's valueBalance must be equal or over -MAX_MONEY and equal or below M
 #### KMD-0029 Transaction total output value is within money range with account of valueBalance
 If transaction's valueBalance is less or equal than zero then transaction's total value plus -valueBalance must be within the money range (see above)
 
-#### KMD-0030 Transaction non empty vjoinsplit is disabled for public chains
+#### KMD-0030 Transaction non-empty vjoinsplit is disabled for public chains
 Transaction vjoinsplit should be empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime is KOMODO_SAPLING_DEADLINE. (Looks like this rule disables private transactions).
 
 
