@@ -53,6 +53,19 @@ Check that the block transaction count is not zero or over MAX_BLOCK_SIZE. Check
 #### KMD-0014 Block transactions do not spend banned transactions
 Check every transaction in the block does not spend any transaction from the banned set.
 
+#### KMD-0015 No-overwinter transaction version is not too low
+For transaction with fOverwintered false its version is not less than SPROUT_MIN_TX_VERSION
+
+#### KMD-0016 Overwinter transaction version is not too low
+For transaction with fOverwintered true its version is not less than OVERWINTER_MIN_TX_VERSION
+
+#### KMD-0017 Overwinter transaction version Group Id is valid
+Overwinter transaction version Group Id is OVERWINTER_VERSION_GROUP_ID or SAPLING_VERSION_GROUP_ID
+
+#### KMD-0018 Transaction expiry height is not too high
+Transaction expiry height is not equal or more than TX_EXPIRY_HEIGHT_THRESHOLD
+
+
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
@@ -61,7 +74,7 @@ to be continued...
 ### KMD Network DPoW Block-Level Rules
 
 #### KMD-DPOW-0001 Check special block OpReturn
-Check special block OpReturn: it should contain the merkle root for the previous block hash and all transactions in the current block (this is to prevent special block notarisation tx reuse). This rule is activated since Season5.
+Check special block OpReturn: it should contain the Merkle Root for the previous block hash and all transactions in the current block (this is to prevent special block notarisation transaction reuse). This rule is activated since Season5.
 
 ### KMD Network PoS Block-Level Rules
 
