@@ -44,8 +44,9 @@ Calculate the merkle root and check it is equal to the value in the block header
 While calculating the merkle root get the mutated flag. If it is true the block is invalid (CVE-2012-2459)
 
 #### KMD-0011 Block Size Limits
-Check block transaction count is not zero or over MAX_BLCK_SIZE. Check block serialised size is not MAX_BLOCK_SIZE. MAX_BLOCK_SIZE is set for block height. Note that this rule must be checked before transaction validations.
+Check that the block transaction count is not zero or over MAX_BLOCK_SIZE. Check that the block serialised size is not over MAX_BLOCK_SIZE. MAX_BLOCK_SIZE is set for block height. Note that this rule must be checked before transaction validations.
 
+#### KMD-0011 Check First Transaction is Coinbase
 
 
 
