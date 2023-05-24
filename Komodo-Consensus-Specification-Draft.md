@@ -45,7 +45,7 @@ to be continued...
 
 ### KMD Network DPoW Block-Level Rules
 
-### KMD-DPOW-0001 Check special block OpReturn
+#### KMD-DPOW-0001 Check special block OpReturn
 Check special block OpReturn: it should contain the merkle root for the previous block hash and all transactions in the current block (this is to prevent special block notarisation tx reuse). This rule is activated since Season5.
 
 ### KMD Network PoS Block-Level Rules
