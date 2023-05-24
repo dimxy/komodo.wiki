@@ -37,6 +37,15 @@ If block time >= current time + 300 sec the block is invalid
 #### KMD-0008 Block version too low
 For height > 0 if block version less than 4 the block is invalid
 
+#### KMD-0009 Check Merkle Root
+Calculate the merkle root and check it is equal to the value in the block header
+
+#### KMD-0010 Check Merkle Tree Malleability
+While calculating the merkle root get the mutated flag. If it is true the block is invalid (CVE-2012-2459)
+
+
+
+
 
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
