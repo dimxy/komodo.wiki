@@ -71,6 +71,11 @@ Transaction does not have empty vins and empty vjoinsplit and vShieldedSpend.
 #### KMD-0020 Transaction does not have empty vouts
 Transaction does not have empty vouts and empty vjoinsplit and vShieldedOutput.
 
+#### KMD-0021 Transaction size limits
+Transaction serialised size must not be over MAX_TX_SIZE_AFTER_SAPLING
+
+
+
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
 to be continued...
