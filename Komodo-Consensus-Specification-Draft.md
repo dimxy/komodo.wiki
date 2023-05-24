@@ -74,7 +74,14 @@ Transaction does not have empty vouts and empty vjoinsplit and vShieldedOutput.
 #### KMD-0021 Transaction size limits
 Transaction serialised size must not be over MAX_TX_SIZE_AFTER_SAPLING
 
+#### KMD-0022 Transaction output value is not negative
 
+#### KMD-0023 Transaction output value is not over MAX_MONEY
+
+#### KMD-0024 Transaction output script pubkey size is not over IGUANA_MAXSCRIPTSIZE
+
+#### KMD-0025 Transaction total output value is within money range
+For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within money range (positive and lower or equal to MAX_MONEY)
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
