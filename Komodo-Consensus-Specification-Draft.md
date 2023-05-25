@@ -86,7 +86,7 @@ For each transaction output total value for this output and outputs with lower i
 #### KMD-0026 Transaction valueBalance should be zero if vShieldedSpend and vShieldedOutput are empty  
 
 #### KMD-0027 Disable Sapling shielded spends and outputs for public chain
-Transaction's vShieldedSpend and vShieldedOutput should be empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime is KOMODO_SAPLING_DEADLINE. (Looks like this rule disables Sapling shielded transactions).
+Transaction's vShieldedSpend and vShieldedOutput list should be both empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime is KOMODO_SAPLING_DEADLINE. (Looks like this rule disables Sapling shielded transactions).
 
 #### KMD-0028 Transaction valueBalance must be within MAX_MONEY
 Transaction's valueBalance must be equal or over -MAX_MONEY and equal or below MAX_MONEY
