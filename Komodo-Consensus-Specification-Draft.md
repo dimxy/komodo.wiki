@@ -104,6 +104,7 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 
 #### KMD-0033 Non-minted transaction inputs are not null
 
+#### KMD-0034 Legacy signature count does not exceed MAX_BLOCK_SIGOPS
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
