@@ -102,7 +102,7 @@ Transaction vjoinsplit list should be empty for public chains (var acpublic is n
 #### KMD-0032 Minted transaction input 0 ScriptSig size is valid
 Minted transaction is either coinbase or coin import transaction. For such transactions input 0 ScriptSig size must be greater or equal to 2 and less or equal to 100 bytes
 
-
+#### KMD-0033 Non-minted transaction inputs are not null
 
 
 ### KMD Network Legacy Z-transaction Block-Level Rules
