@@ -120,6 +120,7 @@ The second and next coinbase output values should not be negative or exceed MAX_
 
 #### KMD-DPOW-0003 Do not allow total of second and next coinbase output values over zero for min diff blocks
 If block nBits is KOMODO_MINDIFF_NBITS total of 2nd+ coinbase output values must be zero. Activated since height 814000.
+Also, this is activated only if the total is not overflowed (see rule [KMD-DPOW-0002](#KMD-DPOW-0002)).
 
 ### KMD Network PoS Block-Level Rules
 
