@@ -2,9 +2,11 @@
 
 The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based zebra (Kebra) codebase.
 
-## KMD Main Network Rules
-### KMD Network PoW Block-level Rules
-The rules in this section are for PoW KMD Main network (excluding rules for PoS and asset chain) 
+## KMD main network rules
+The rules in this section are for KMD main network (excluding rules specific for dPoW, PoS and asset chains).
+
+### Block rules
+Block rules for KMD mainnet
 
 #### KMD-0001 Target is valid
 ```
@@ -107,13 +109,21 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 #### KMD-0034 Legacy signature count does not exceed MAX_BLOCK_SIGOPS
 
 #### KMD-0035 Do not add blocks after KOMODO_STOPAT
-If KOMODO_STOPAT is set and height is over then do not add block is invalid.
+If KOMODO_STOPAT is set and height is over then the block is invalid.
 
-### KMD Network Legacy Z-transaction Block-Level Rules
+### Block-level contextual transaction rules
+Rules for each transaction in the block in context with other transactions in the chain
+
+#### KMD-0036 Transaction lock time is within komodo limits
+Transaction lock time must be not too old to prevent cheating with interest value.
+
+
+### Legacy Z-transaction block-Level rules
 
 to be continued...
 
-### KMD Network DPoW Block-Level Rules
+### DPoW Block-Level Rules
+Block-level rules specific for DPoW protocol
 
 #### KMD-DPOW-0001 Check special block OpReturn
 Check special block OpReturn: it should contain the Merkle Root for the previous block hash and all transactions in the current block (this is to prevent special block notarisation transaction reuse). This rule is activated since Season5.
