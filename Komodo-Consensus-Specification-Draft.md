@@ -114,13 +114,16 @@ If KOMODO_STOPAT is set and height is over then the block is invalid.
 ### Block-level contextual rules
 Rules for the block in context with the chain
 
-#### KMD-0036 Transaction lock time is within komodo limits
+#### KMD-0036 Fix komodo limit lock time calculation
+The limiting var cmptime is increased by 777 secs. Activated since S6 Hardfork.
+
+#### KMD-0037 Transaction lock time is within komodo limits
 For each transaction in the block transaction lock time must be not too old to prevent cheating with interest value.
 
-#### KMD-0037 Transaction is final
+#### KMD-0038 Transaction is final
 Transaction is final if its lock time is set to 0, or its lock time is less than the current block height or tip block time, or its inputs marked as final, or if some inputs are not marked as final then the transaction lock time must not exceed the current block height or tip block time.
 
-#### KMD-0038 Coinbase input scriptSig is valid
+#### KMD-0039 Coinbase input scriptSig is valid
 Coinbase input 0 must contain serialised this block height. Activated since height 1.
 
 ### Block-level contextual transaction rules
