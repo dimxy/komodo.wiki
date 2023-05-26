@@ -129,7 +129,31 @@ Coinbase input 0 must contain serialised this block height. Activated since heig
 ### Block-level contextual transaction rules
 Rules for each transaction in the block in context with other transactions in the chain
 
-#### KMD-0040 
+#### KMD-0040 Disable overwinter transactions for Sprout upgrade
+
+#### KMD-0041 Min transaction version and Overwintered flag must be valid for Sapling
+For transaction version set for Sapling upgrade the Overwintered flag should be set
+
+#### KMD-0042 Transaction Overwintered flag and version GroupId must be valid for Sapling
+For Overwintered flag set the transaction version GroupId must be set to SAPLING_VERSION_GROUP_ID for Sapling upgrade
+
+#### KMD-0043 Transaction version must not be too low when Overwintered flag is on for Sapling
+
+#### KMD-0044 Transaction version must not be too high when Overwintered flag is on for Sapling
+
+#### KMD-0045 When transaction version is valid Overwintered flag must be on for Overwinter
+
+#### KMD-0046 When transaction Overwintered flag is on transaction version GroupId must be valid for Overwinter
+
+#### KMD-0047 When transaction Overwintered flag is on transaction version must be valid for Overwinter
+
+#### KMD-0048 Transaction Overwintered flag must be on for Overwinter
+
+#### KMD-0049 Transaction must not expire for Overwinter
+
+#### KMD-0050 If Sapling not active transaction size must be within limits
+If Sapling not active transaction size must not be over MAX_TX_SIZE_BEFORE_SAPLING
+
 
 
 ### Legacy Z-transaction block-Level rules
