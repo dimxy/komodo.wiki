@@ -106,6 +106,9 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 
 #### KMD-0034 Legacy signature count does not exceed MAX_BLOCK_SIGOPS
 
+#### KMD-0035 Do not add blocks after KOMODO_STOPAT
+If KOMODO_STOPAT is set and height is over then do not add block is invalid.
+
 ### KMD Network Legacy Z-transaction Block-Level Rules
 
 to be continued...
