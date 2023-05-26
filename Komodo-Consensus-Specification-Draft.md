@@ -111,11 +111,17 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 #### KMD-0035 Do not add blocks after KOMODO_STOPAT
 If KOMODO_STOPAT is set and height is over then the block is invalid.
 
-### Block-level contextual transaction rules
-Rules for each transaction in the block in context with other transactions in the chain
+### Block-level contextual rules
+Rules for the block in context with the chain
 
 #### KMD-0036 Transaction lock time is within komodo limits
-Transaction lock time must be not too old to prevent cheating with interest value.
+For each transaction in the block transaction lock time must be not too old to prevent cheating with interest value.
+
+#### KMD-0037 Transaction is final
+Transaction is final if it has lock time set 0, or its lock time is less than the current block height or tip time, or its inputs marked as final, or if some inputs are not marked as final then the transaction lock time must not exceed the current block height or tip time.
+
+### Block-level contextual transaction rules
+Rules for each transaction in the block in context with other transactions in the chain
 
 
 ### Legacy Z-transaction block-Level rules
