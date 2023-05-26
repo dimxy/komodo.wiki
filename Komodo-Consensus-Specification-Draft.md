@@ -122,6 +122,9 @@ The second and next coinbase output values should not be negative or exceed MAX_
 If block nBits is KOMODO_MINDIFF_NBITS total of 2nd+ coinbase output values must be zero. Activated since height 814000.
 Also, this is activated only if the total is not overflowed (see rule KMD-DPOW-0002).
 
+#### KMD-DPOW-0004 No strange coinbase outputs for block with possible notary proof
+If the block coinbase pays to the same script pubkey as the block last transaction vin 0 this is block has possibly notary proof. For such coinbases we do not allow outputs with an OpReturn and small amount less 5000 sat, for output indexes > 1. This is activated since height 1000000.
+
 ### KMD Network PoS Block-Level Rules
 
 to be continued...
