@@ -125,9 +125,8 @@ Also, this is activated only if the total is not overflowed (see rule KMD-DPOW-0
 #### KMD-DPOW-0004 No strange coinbase outputs for block with possible notary proof
 If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof. For such coinbase we do not allow outputs with an OpReturn and small amount less 5000 sat, for output indexes > 1. This is activated since height 1000000.
 
-#### KMD-DPOW-0005 If coinbase pays to notary then notary proof must be valid
-If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof.
-Then coinbase scriptPubKey must pay to a valid notary and if height is over 1000000. If not the block is invalid. This rule is activated since height 814000
+#### KMD-DPOW-0005 If notary proof is invalid then coinbase must not pay to notary
+If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof. If it does not, then coinbase scriptPubKey must not pay to a valid notary and if height is over 1000000. If this condition is not true the block is invalid. This rule is activated since height 814000.
 
 ### KMD Network PoS Block-Level Rules
 
