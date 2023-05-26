@@ -118,7 +118,10 @@ Rules for the block in context with the chain
 For each transaction in the block transaction lock time must be not too old to prevent cheating with interest value.
 
 #### KMD-0037 Transaction is final
-Transaction is final if it has lock time set 0, or its lock time is less than the current block height or tip time, or its inputs marked as final, or if some inputs are not marked as final then the transaction lock time must not exceed the current block height or tip time.
+Transaction is final if its lock time is set to 0, or its lock time is less than the current block height or tip block time, or its inputs marked as final, or if some inputs are not marked as final then the transaction lock time must not exceed the current block height or tip block time.
+
+#### KMD-0038 Coinbase input scriptSig is valid
+Coinbase input 0 must contain serialised this block height. Activated since height 1.
 
 ### Block-level contextual transaction rules
 Rules for each transaction in the block in context with other transactions in the chain
