@@ -73,8 +73,8 @@ Transaction does not have empty vins and empty vjoinsplit and vShieldedSpend.
 #### KMD-0020 Transaction does not have empty vouts
 Transaction does not have empty vouts and empty vjoinsplit and vShieldedOutput.
 
-#### KMD-0021 Transaction size limits
-Transaction serialised size must not be over MAX_TX_SIZE_AFTER_SAPLING
+#### KMD-0021 Transaction size limits after Sapling
+Transaction serialised size after Sapling upgrade must not be over MAX_TX_SIZE_AFTER_SAPLING
 
 #### KMD-0022 Transaction output value is not negative
 
@@ -128,6 +128,8 @@ Coinbase input 0 must contain serialised this block height. Activated since heig
 
 ### Block-level contextual transaction rules
 Rules for each transaction in the block in context with other transactions in the chain
+
+#### KMD-0040 
 
 
 ### Legacy Z-transaction block-Level rules
