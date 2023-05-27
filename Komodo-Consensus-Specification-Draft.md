@@ -186,7 +186,8 @@ There are several paths to calculate the komodo interest depending on the spent 
 #### KMD-0061 Protect coinbase if enabled
 If this option enabled for a network, disable spending coinbase outputs to transparent outputs. This rule is disabled for the KMD Mainnet.
 
-#### KMD-0062 Transaction input value, including komodo interest, within Money Range
+#### KMD-0062 Transaction input value with interest within Money Range
+Transaction each input value and current total input value, including komodo interest, is within Money Range
 
 ### Mempool-level transaction rules
 
