@@ -175,6 +175,8 @@ Transactions, to which a block non-coinbase transaction refers to, must exist in
 
 #### KMD-0058 Komodo transaction output value valid
 
+#### KMD-0059 Add komodo interest to transaction input value
+
 
 ### Mempool-level transaction rules
 
