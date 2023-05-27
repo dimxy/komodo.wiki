@@ -189,6 +189,9 @@ If this option enabled for a network, disable spending coinbase outputs to trans
 #### KMD-0062 Transaction input value with interest within Money Range
 Transaction each input value and current total input value, including komodo interest, is within Money Range
 
+#### KMD-0063 Transaction input value with interest and shielded value within Money Range
+Transaction total input value, with added komodo interest and shielded value, is within Money Range
+
 ### Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
