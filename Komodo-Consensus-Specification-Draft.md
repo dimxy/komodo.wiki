@@ -175,11 +175,13 @@ This rules is seemed to duplicate rule KMD-0034.
 Transactions, to which a block non-coinbase transaction refers to, must exist in the chain
 
 #### KMD-0058 Komodo transaction output value valid
+Check komodo rules for max output value.
 
 #### KMD-0059 Add komodo interest to transaction input value
 If a transaction is not a coinbase then calculate the komodo interest value and add it to the transaction input value.
 There are several paths to calculate the komodo interest depending on the spent utxo's height and value.
 
+#### KMD-0060 Validate coinbase maturity
 
 
 
