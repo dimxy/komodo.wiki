@@ -157,7 +157,7 @@ If the Sapling upgrade is not active the transaction size must not be over MAX_T
 #### KMD-0051 If private transfers not empty signature hash must be valid
 If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput are not empty the signature hash must be valid
 
-#### KMD-0053 If JoinSplit signature must be valid
+#### KMD-0052 If JoinSplit signature must be valid
 If transaction is not minted and JoinSplit is not empty the signature must be valid
 
 
