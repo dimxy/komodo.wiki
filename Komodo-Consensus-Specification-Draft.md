@@ -173,7 +173,7 @@ If a block transaction already existed and was not pruned such block is invalid
 #### KMD-0057 Transaction must have inputs in chain
 Transactions, to which a block non-coinbase transaction refers to, must exist in the chain
 
-
+#### KMD-0058 Komodo transaction output value valid
 
 
 ### Mempool-level transaction rules
