@@ -195,6 +195,9 @@ Transaction total input value, with added komodo interest and shielded value, is
 #### KMD-0064 Transaction input value not less output value
 Transaction total input value, with added komodo interest and shielded value, is not less than total output value
 
+#### KMD-0065 Transaction fee is not negative
+Transaction fee, equal to total input minus total output value, is not negative. Seems duplicate the previous rule.
+
 ### Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
