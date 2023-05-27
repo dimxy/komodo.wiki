@@ -183,7 +183,8 @@ There are several paths to calculate the komodo interest depending on the spent 
 
 #### KMD-0060 Validate coinbase maturity
 
-
+#### KMD-0061 Protect coinbase if enabled
+If this option enabled for a network, disable spending coinbase outputs to transparent outputs. Disabled for the KMD Mainnet.
 
 ### Mempool-level transaction rules
 
