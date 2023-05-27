@@ -170,6 +170,8 @@ If a block transaction already existed and was not pruned such block is invalid
 
 #### KMD-0056 Legacy SigOps count must not exceed MAX_BLOCK_SIGOPS
 
+#### KMD-0057 Transaction must have inputs in chain
+Transactions to which a block transaction refers to must exist in the chain
 
 ### Mempool-level transaction rules
 
