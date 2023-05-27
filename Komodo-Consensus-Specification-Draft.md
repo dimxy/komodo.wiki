@@ -162,7 +162,7 @@ If transaction is not minted and JoinSplit is not empty the signature must be va
 
 #### KMD-0053 Contextual Block Rules are active after time 1547510400
 
-#### KMD-0054 When best chain activated prev block must point to current best block
+#### KMD-0054 When best chain activated previous block hash must point to current best block
 Not sure if this is a consensus rule or a sanity check
 
 #### KMD-0055 Do not allow to overwrite older transactions
@@ -180,8 +180,8 @@ Transactions, to which a block non-coinbase transaction refers to, must exist in
 If a transaction is not a coinbase then calculate the komodo interest value and add it to the transaction input value.
 There are several paths to calculate the komodo interest depending on the spent utxo's height and value.
 
-#### KMD-0060 Transaction inputs must exist in chain
-This rule seems to duplicate KMD-0057
+
+
 
 ### Mempool-level transaction rules
 
