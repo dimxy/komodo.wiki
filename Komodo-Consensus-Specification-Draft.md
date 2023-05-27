@@ -192,6 +192,9 @@ Transaction each input value and current total input value, including komodo int
 #### KMD-0063 Transaction input value with interest and shielded value within Money Range
 Transaction total input value, with added komodo interest and shielded value, is within Money Range
 
+#### KMD-0064 Transaction input value not less output value
+Transaction total input value, with added komodo interest and shielded value, is not less than total output value
+
 ### Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
