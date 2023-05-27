@@ -200,9 +200,9 @@ Transaction fee, equal to total input minus total output value, is not negative.
 
 #### KMD-0066 Transaction fee within money range
 
-#### KMD-0067 Script SCRIPT_VERIFY_P2SH enabled
+#### KMD-0067 SCRIPT_VERIFY_P2SH enabled
 
-#### KMD-0068 Script SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY enabled
+#### KMD-0068 SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY enabled
 
 
 
