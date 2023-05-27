@@ -164,9 +164,21 @@ If transaction is not minted and JoinSplit is not empty the signature must be va
 
 Rules when a transaction is placed to mempool
 
-### Legacy Z-transaction block-Level rules
+### Legacy Z-transaction rules
 
-to be continued...
+Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
+
+#### KMD-ZK-0001 Sapling Spend description valid
+If Sapling Spend are non empty Sapling Spend descriptions must be valid
+
+#### KMD-ZK-0002 Sapling Output descriptions valid
+If Sapling Outputs are non empty Sapling Output descriptions must be valid
+
+#### KMD-ZK-0003 Sapling binding signature valid
+If Sapling Spend or Outputs are non empty Sapling binding signature must be valid
+
+
+
 
 ### DPoW Block-Level Rules
 Block-level rules specific for DPoW protocol
