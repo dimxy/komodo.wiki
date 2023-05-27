@@ -200,6 +200,13 @@ Transaction fee, equal to total input minus total output value, is not negative.
 
 #### KMD-0066 Transaction fee within money range
 
+#### KMD-0067 Script SCRIPT_VERIFY_P2SH enabled
+
+#### KMD-0068 Script SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY enabled
+
+
+
+
 ### Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
