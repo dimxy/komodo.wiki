@@ -67,8 +67,8 @@ Overwinter transaction version Group Id is OVERWINTER_VERSION_GROUP_ID or SAPLIN
 #### KMD-0018 Transaction expiry height is not too high
 Transaction expiry height is not equal or more than TX_EXPIRY_HEIGHT_THRESHOLD
 
-#### KMD-0019 Transaction does not have empty vins
-Transaction does not have empty vins and empty vjoinsplit and vShieldedSpend.
+#### KMD-0019 Transaction cannot not have empty vins and private spends
+If transaction has empty vins it cannot have empty both vjoinsplit and vShieldedSpend.
 
 #### KMD-0020 Transaction does not have empty vouts
 Transaction does not have empty vouts and empty vjoinsplit and vShieldedOutput.
