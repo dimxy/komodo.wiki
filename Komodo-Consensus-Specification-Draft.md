@@ -165,6 +165,10 @@ If transaction is not minted and JoinSplit is not empty the signature must be va
 #### KMD-0054 When best chain activated prev block must point to current best block
 Not sure if this is a consensus rule or a sanity check
 
+#### KMD-0055 Do not allow overwrite older transactions
+If a block transaction already existed and is not pruned such block is invalid 
+
+
 ### Mempool-level transaction rules
 
 Rules when a transaction is placed to mempool
