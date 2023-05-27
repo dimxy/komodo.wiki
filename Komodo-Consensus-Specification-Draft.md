@@ -112,7 +112,7 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 If KOMODO_STOPAT is set and height is over then the block is invalid.
 
 ### Block-level contextual rules
-Rules for the block in context with the chain
+Rules for the block in context with the whole chain
 
 #### KMD-0036 Fix komodo limit lock time calculation
 The limiting var cmptime is increased by 777 secs. Activated since S6 Hardfork.
