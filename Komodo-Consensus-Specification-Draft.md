@@ -115,7 +115,7 @@ If KOMODO_STOPAT is set and height is over then the block is invalid.
 Rules for the block in context with the whole chain
 
 #### KMD-0036 Fix komodo limit lock time calculation
-The limiting var cmptime is increased by 777 secs. Activated since S6 Hardfork.
+The var cmptime, limiting the lock time, is increased by 777 secs. Activated since S6 Hardfork.
 
 #### KMD-0037 Transaction lock time is within komodo limits
 For each transaction in the block transaction lock time must be not too old to prevent cheating with interest value.
