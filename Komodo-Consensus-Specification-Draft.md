@@ -2,11 +2,11 @@
 
 The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based zebra (Kebra) codebase.
 
-## KMD main network rules
+## KMD Main network rules
 The rules in this section are for KMD main network (excluding rules specific for dPoW, PoS and asset chains).
 
 ### Block rules
-Block rules for KMD mainnet
+Block rules for the KMD Mainnet
 
 #### KMD-0001 Target is valid
 ```
@@ -16,7 +16,7 @@ else
   Limit is set to params.powAlternate
 ```
 If Target is negative or zero or target is over limit the block is invalid.
-Note: using ASSETCHAINS_ALGO for KMD mainnet probably was not intended but anyway this parameter should not be changed in the komodo.config or cmd line.
+Note: using ASSETCHAINS_ALGO var for KMD mainnet probably was not intended but anyway this parameter should not be changed in the komodo.config or cmd line.
 
 #### KMD-0002 Block Hash is below Target
 if block hash is over the Target the block is invalid. 
@@ -160,6 +160,9 @@ If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput ar
 #### KMD-0052 If JoinSplit signature must be valid
 If transaction is not minted and JoinSplit is not empty the signature must be valid
 
+### Mempool-level transaction rules
+
+Rules when a transaction is placed to mempool
 
 ### Legacy Z-transaction block-Level rules
 
@@ -190,4 +193,8 @@ to be continued...
 
 
 ### Non-consensus checks in P2P Message Processing
+Checks are made when a message with a block or header or transaction is received. In progress..
+
+## Asset Chains Rules
+Rules for asset chains. In progress...
 
