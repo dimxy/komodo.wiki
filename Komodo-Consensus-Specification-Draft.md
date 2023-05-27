@@ -67,7 +67,7 @@ Overwinter transaction version Group Id is OVERWINTER_VERSION_GROUP_ID or SAPLIN
 #### KMD-0018 Transaction expiry height is not too high
 Transaction expiry height is not equal or more than TX_EXPIRY_HEIGHT_THRESHOLD
 
-#### KMD-0019 Transaction cannot not have empty vins and private spends
+#### KMD-0019 Transaction cannot have empty vins and private spends
 If transaction has empty vins it cannot have empty both vjoinsplit and vShieldedSpend.
 
 #### KMD-0020 Transaction does not have empty vouts
@@ -184,7 +184,7 @@ There are several paths to calculate the komodo interest depending on the spent 
 #### KMD-0060 Validate coinbase maturity
 
 #### KMD-0061 Protect coinbase if enabled
-If this option enabled for a network, disable spending coinbase outputs to transparent outputs. Disabled for the KMD Mainnet.
+If this option enabled for a network, disable spending coinbase outputs to transparent outputs. This rule is disabled for the KMD Mainnet.
 
 ### Mempool-level transaction rules
 
