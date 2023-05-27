@@ -162,6 +162,9 @@ If transaction is not minted and JoinSplit is not empty the signature must be va
 
 #### KMD-0053 Contextual Block Rules are active after time 1547510400
 
+#### KMD-0054 When best chain activated prev block must point to current best block
+Not sure if this is a consensus rule or a sanity check
+
 ### Mempool-level transaction rules
 
 Rules when a transaction is placed to mempool
