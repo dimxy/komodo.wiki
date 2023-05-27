@@ -70,8 +70,8 @@ Transaction expiry height is not equal or more than TX_EXPIRY_HEIGHT_THRESHOLD
 #### KMD-0019 Transaction cannot have empty vins and private spends
 If transaction has empty vins it cannot have empty both vjoinsplit and vShieldedSpend.
 
-#### KMD-0020 Transaction does not have empty vouts
-Transaction does not have empty vouts and empty vjoinsplit and vShieldedOutput.
+#### KMD-0020 Transaction cannot have empty vouts and private spends
+If transaction has empty vouts it cannot have empty vjoinsplit and vShieldedOutput.
 
 #### KMD-0021 Transaction size limits after Sapling
 Transaction serialised size after Sapling upgrade must not be over MAX_TX_SIZE_AFTER_SAPLING
