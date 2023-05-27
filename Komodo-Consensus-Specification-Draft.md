@@ -171,7 +171,10 @@ If a block transaction already existed and was not pruned such block is invalid
 #### KMD-0056 Legacy SigOps count must not exceed MAX_BLOCK_SIGOPS
 
 #### KMD-0057 Transaction must have inputs in chain
-Transactions to which a block transaction refers to must exist in the chain
+Transactions, to which a block non-coinbase transaction refers to, must exist in the chain
+
+
+
 
 ### Mempool-level transaction rules
 
@@ -190,7 +193,9 @@ If Sapling Outputs are non empty Sapling Output descriptions must be valid
 #### KMD-ZK-0003 Sapling binding signature valid
 If Sapling Spend or Outputs are non empty Sapling binding signature must be valid
 
-
+#### KMD-ZK-0004 Sprout and Sapling transaction spends valid
+Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist to prevent double spends, anchors exists
+This rule is deactivated after KOMODO_SAPLING_DEADLINE.
 
 
 ### DPoW Block-Level Rules
