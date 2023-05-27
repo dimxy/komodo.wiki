@@ -152,7 +152,10 @@ For Overwintered flag set the transaction version GroupId must be set to SAPLING
 #### KMD-0049 Transaction must not expire for Overwinter
 
 #### KMD-0050 If Sapling not active transaction size must be within limits
-If Sapling not active transaction size must not be over MAX_TX_SIZE_BEFORE_SAPLING
+If the Sapling upgrade is not active the transaction size must not be over MAX_TX_SIZE_BEFORE_SAPLING
+
+#### KMD-0051 If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput not empty signature hash must be valid
+
 
 
 
