@@ -169,6 +169,7 @@ Not sure if this is a consensus rule or a sanity check
 If a block transaction already existed and was not pruned such block is invalid 
 
 #### KMD-0056 Legacy SigOps count must not exceed MAX_BLOCK_SIGOPS
+This rules is seemed to duplicate rule KMD-0034.
 
 #### KMD-0057 Transaction must have inputs in chain
 Transactions, to which a block non-coinbase transaction refers to, must exist in the chain
@@ -176,11 +177,15 @@ Transactions, to which a block non-coinbase transaction refers to, must exist in
 #### KMD-0058 Komodo transaction output value valid
 
 #### KMD-0059 Add komodo interest to transaction input value
+If a transaction is not a coinbase then calculate the komodo interest value and add it to the transaction input value.
+There are several paths to calculate the komodo interest depending on the spent utxo's height and value.
 
+#### KMD-0060 Transaction inputs must exist in chain
+This rule seems to duplicate KMD-0057
 
 ### Mempool-level transaction rules
 
-Rules when a transaction is placed to mempool
+Rules to evaluate when a transaction is placed to the mempool.
 
 ### Legacy Z-transaction rules
 
