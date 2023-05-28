@@ -204,7 +204,7 @@ Transaction fee, equal to total input minus total output value, is not negative.
 
 #### KMD-0068 SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY enabled
 
-
+#### KMD-0069 Execute standard script
 
 
 ### Mempool-level transaction rules
