@@ -205,6 +205,7 @@ Transaction fee, equal to total input minus total output value, is not negative.
 #### KMD-0068 SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY enabled
 
 #### KMD-0069 Execute standard script
+If transaction is not a coinbase run the standard script (with passed option flags) for each transaction input
 
 
 ### Mempool-level transaction rules
