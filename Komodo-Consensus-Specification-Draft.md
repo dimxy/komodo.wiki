@@ -208,7 +208,7 @@ Transaction fee, equal to total input minus total output value, is not negative.
 If transaction is not a coinbase run the standard script (with passed option flags) for each transaction input
 
 #### KMD-0070 Block header Final Sapling Tree Root hash is valid
-
+Activated in the Sapling upgrade
 
 
 
