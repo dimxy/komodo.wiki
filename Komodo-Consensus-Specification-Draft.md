@@ -213,7 +213,11 @@ Activated in the Sapling upgrade
 #### KMD-0071 Remove komodo interest from block reward
 Remove komodo interest from block reward, apparently added by mistake. Activated since KOMODO_NOTARIES_HEIGHT2
  
-
+#### KMD-0072 Coinbase does not pay too much
+The block is invalid if the coinbase total value is greater than calculated block reward plus extra satoshi and any of the following is true:<br>
+the block height is greater or equal to KOMODO_NOTARIES_HEIGHT1,<br>
+the coinbase output 0 value is greater that the calculated block reward.<br>
+ 
 
 ### Mempool-level transaction rules
 
