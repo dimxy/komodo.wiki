@@ -210,6 +210,9 @@ If transaction is not a coinbase run the standard script (with passed option fla
 #### KMD-0070 Block header Final Sapling Tree Root hash is valid
 Activated in the Sapling upgrade
 
+#### KMD-0071 Remove komodo interest from block reward
+Remove komodo interest from block reward, apparently added by mistake. Activated since KOMODO_NOTARIES_HEIGHT2
+ 
 
 
 ### Mempool-level transaction rules
