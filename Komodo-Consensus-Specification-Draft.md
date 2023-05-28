@@ -217,7 +217,7 @@ Remove komodo interest from block reward, apparently added by mistake. Activated
 The block is invalid if the coinbase total value is greater than calculated block reward plus extra satoshi and any of the following is true:<br>
 the block height is greater or equal to KOMODO_NOTARIES_HEIGHT1,<br>
 the coinbase output 0 value is greater that the calculated block reward.<br>
- 
+It looks like before KOMODO_NOTARIES_HEIGHT1 it was allowed to generate extra unchecked reward in coinbase outputs with indexes over 0. 
 
 ### Mempool-level transaction rules
 
