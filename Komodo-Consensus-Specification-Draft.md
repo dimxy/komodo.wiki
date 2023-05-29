@@ -108,8 +108,6 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 
 #### KMD-0034 Legacy signature count does not exceed MAX_BLOCK_SIGOPS
 
-#### KMD-0035 Do not add blocks after KOMODO_STOPAT
-If KOMODO_STOPAT is set and height is over then the block is invalid.
 
 ### Block-level contextual rules
 Rules for the block in context with the whole chain
@@ -276,6 +274,16 @@ to be continued...
 ### Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
+## Non-consensus run chain rules
+
+#### KMD-RUN-0001 Do not add blocks after KOMODO_STOPAT
+If KOMODO_STOPAT is set and height is over then the block is invalid.
+
+#### KMD-RUN-0002 Chain deprecates at height
+For non-upgraded nodes they will deprecate and stop after a certain height
+
 ## Asset Chains Rules
 Rules for asset chains. In progress...
+
+
 
