@@ -260,6 +260,14 @@ If the block coinbase pays to the same scriptPubKey as the block last transactio
 #### KMD-DPOW-0005 If notary proof is invalid then coinbase must not pay to notary
 If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof. If it does not, then coinbase scriptPubKey must not pay to a valid notary and if height is over 1000000. If this condition is not true the block is invalid. This rule is activated since height 814000.
 
+#### KMD-DPOW-0006 Update last notarisation if found valid
+Find the notarisation in transaction outputs by making sure the following checks are true:
+* the output is an opreturn
+* if opreturn data in position 68 contains "KMD\0" then this is a back notarisation. The output index is 1 and the opreturn data size is sufficient to have the source txid and the destination txid (if this is a back notarisation) and last notarised height
+* the number of signed notaries is calculated as a mask (var 'signedmask'). If the current height < 91400 'signedmask is initialised to 1 otherwise 0. The 'signedmask' is equal or greater than KOMODO_MINRATIFY. KOMODO_MINRATIFY is 7 if the current height < 90000 or 9
+* If  the opreturn data length is sufficient to have the source txid, destination chain name if it fits 
+If a notarisation is found and valid then collect the notarisation data: is this a back notarisation, source txid, destination chain, destination txid (if a back notarisation), last notarised height and update it in the memory as the current last notarisation.
+
 ### KMD Network PoS Block-Level Rules
 
 to be continued...
