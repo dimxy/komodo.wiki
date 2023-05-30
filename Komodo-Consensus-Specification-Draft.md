@@ -266,6 +266,9 @@ Find the notarisation in transaction outputs by making sure the following checks
 * the opreturn data length must be sufficient to include the MoM (merkle of merkle roots) and MoM depth 
 If a notarisation is found and valid then collect the notarisation data: is this a back notarisation, source txid, destination chain, destination txid (if a back notarisation), last notarised height, MoM and MoM depth, and update it in the memory as the current last notarisation.
 
+#### KMD-DPOW-0007 Prevent forks below last notarised height
+Komodo dPoW protocol requires that in case of chain reorganisation forks are not allowed below the last notarised height stored in the current last notarisation, signed by current season notaries (at least of MIN_RATIFY quantity)
+
 ### KMD Network PoS Block-Level Rules
 
 to be continued...
