@@ -218,6 +218,7 @@ The block is invalid if the coinbase total value is greater than calculated bloc
 It looks like before KOMODO_NOTARIES_HEIGHT1 it was allowed to generate extra unchecked reward in coinbase outputs with indexes over 0. 
 
 #### KMD-0073 Prevent chain reorganisation over 99 blocks
+If the chain reorganises for the depth more than MAX_REORG_LENGTH (99 blocks) stop the chain
 
 
 ### Mempool-level transaction rules
