@@ -233,6 +233,8 @@ This rule actually does not work as the KMD-0007 rule is more restrictive
 #### KMD-0077 Block hash validated by built-in checkpoint
 If for the block height a checkpoint is found the block hash must be equal to the checkpoint hash.   
 
+#### KMD-0078 Do not allow to change block of height 1 
+
 ### Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
