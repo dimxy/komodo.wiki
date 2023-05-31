@@ -230,6 +230,9 @@ Block header blocktime field must be greater than the median time past
 Yet another rule for the block time that should not be greater than current time plus nMaxFutureBlockTime (7 * 60)
 This rule actually does not work as the KMD-0007 rule is more restrictive
 
+#### KMD-0077 Block hash validated by built-in checkpoint
+If for the block height a checkpoint is found the block hash must be equal to the checkpoint hash.   
+
 ### Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
