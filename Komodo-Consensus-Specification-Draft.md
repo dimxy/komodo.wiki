@@ -273,6 +273,9 @@ If a notarisation is found and valid then collect the notarisation data: is this
 #### KMD-DPOW-0007 Prevent forks below last notarised height
 Komodo dPoW protocol requires that in case of chain reorganisation forks are not allowed below the last notarised height stored in the current last notarisation, signed by current season notaries (at least of MIN_RATIFY quantity)
 
+#### KMD-DPOW-0008 Disable disconnect block if its hash equals to last notarised block hash
+
+
 ### KMD Network PoS Block-Level Rules
 
 to be continued...
