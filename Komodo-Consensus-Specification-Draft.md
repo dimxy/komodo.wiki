@@ -293,6 +293,15 @@ Komodo dPoW protocol requires that in case of chain reorganisation forks are not
 #### KMD-DPOW-0008 Disable to disconnect block if its hash equals to last notarised block hash
 This rule appears to be always valid because the KMD-DPOW-0007 rule would not allow forks below the last notarised height
 
+#### KMD-DPOW-0009 Invalidate block connected below last notarised height
+Blocks could not be connected to heights below the last notarised height. To check this:
+* ensure that the last notarised height equals to the height of the block index element found by the last notarised block hash (I am not sure how this could not be true). If that is not true stop the validation with the result of true
+* if the block height is below the last notarised height the block is invalid
+* if the block height equals to the last notarised height check that the block hash equals to the last notarised hash. If that is not true the block is invalid<br>
+This rule complements the KMD-DPOW-0007 rule:<br>
+the KMD-DPOW-0007 rule rule prevents activation of a longest chain fork if it does not have the last notarisation (if a chain with the last notarisation was received after the longest chain was created)<br>
+this rule prevents connecting new blocks to heights below the last notarised height.
+
 ### KMD Network PoS Block-Level Rules
 
 to be continued...
