@@ -238,6 +238,8 @@ If checkpoints are enabled check that new block's hash at height 1 is not change
 
 #### KMD-0079 Invalidate block of height less than last checkpoint height 
 
+#### KMD-0080 Block version is not less than 4
+
 ### Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
