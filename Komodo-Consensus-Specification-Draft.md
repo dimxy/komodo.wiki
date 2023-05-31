@@ -234,6 +234,9 @@ This rule actually does not work as the KMD-0007 rule is more restrictive
 If for the block height a checkpoint is found the block hash must be equal to the checkpoint hash.   
 
 #### KMD-0078 Do not allow to change block of height 1 
+If checkpoints are enabled check that new block's hash at height 1 is not changed
+
+#### KMD-0079 Invalidate block of height less than last checkpoint height 
 
 ### Mempool-level transaction rules
 
