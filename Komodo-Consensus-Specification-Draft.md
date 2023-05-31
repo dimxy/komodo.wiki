@@ -221,8 +221,10 @@ It looks like before KOMODO_NOTARIES_HEIGHT1 it was allowed to generate extra un
 If the chain reorganises for the depth more than MAX_REORG_LENGTH (99 blocks) stop the chain
 
 #### KMD-0074 Header nBits field valid
-Header nBits field must be equal to the calculated next work required
+Block header nBits field must be equal to the calculated next work required
 
+#### KMD-0075 BlockTime not too early
+Block header blocktime field could not be less than the median time past
 
 ### Mempool-level transaction rules
 
