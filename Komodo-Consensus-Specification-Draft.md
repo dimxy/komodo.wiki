@@ -224,7 +224,11 @@ If the chain reorganises for the depth more than MAX_REORG_LENGTH (99 blocks) st
 Block header nBits field must be equal to the calculated next work required
 
 #### KMD-0075 BlockTime not too early
-Block header blocktime field could not be less than the median time past
+Block header blocktime field must be greater than the median time past
+
+#### KMD-0076 BlockTime not too far in future 2
+Yet another rule for the block time that should not be greater than current time plus nMaxFutureBlockTime (7 * 60)
+This rule actually does not work as the KMD-0007 rule is more restrictive
 
 ### Mempool-level transaction rules
 
