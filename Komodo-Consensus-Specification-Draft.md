@@ -297,7 +297,8 @@ This rule appears to be always valid because the KMD-DPOW-0007 rule would not al
 Blocks could not be connected to heights below the last notarised height. To check this:
 * ensure that the last notarised height equals to the height of the block index element found by the last notarised block hash (I am not sure how this could not be true). If that is not true stop the validation with the result of true
 * if the block height is below the last notarised height the block is invalid
-* if the block height equals to the last notarised height check that the block hash equals to the last notarised hash. If that is not true the block is invalid<br>
+* if the block height equals to the last notarised height check that the block hash equals to the last notarised hash. If that is not true the block is invalid.
+
 This rule complements the KMD-DPOW-0007 rule:<br>
 the KMD-DPOW-0007 rule rule prevents activation of a longest chain fork if it does not have the last notarisation (if a chain with the last notarisation was received after the longest chain was created)<br>
 this rule prevents connecting new blocks to heights below the last notarised height.
