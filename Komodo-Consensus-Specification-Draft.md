@@ -25,6 +25,9 @@ This rule is activated after block 792000
 
 #### KMD-0003 Check Equihash Solution
 
+#### KMD-0003-2 Check Equihash Solution 2
+This rule duplicates the rule KMD-0003 but this check may be skipped (see rule KMD-0007). May be eliminated.
+
 #### KMD-0004 For height 0 PoW is not checked
 
 #### KMD-0005 Fail known block with BLOCK_FAILED_MASK set
@@ -34,10 +37,13 @@ Fail already known block with BLOCK_FAILED_MASK set
 TODO: seems, this is not a consensus rule but optimisation
 
 #### KMD-0007 Block too far in future
-If block time >= current time + 300 sec the block is invalid 
+If block time is equal or greater than the current time + 300 sec the block is invalid 
+If block time is equal or greater than the current time + 60 sec and less than current time + 300 then skip rules KMD-0008 and KMD-0003-2
 
 #### KMD-0008 Block version too low
 For height > 0 if block version less than 4 the block is invalid
+Note that this check may be skipped - see rule KMD-0007 
+Duplicates KMD-0080 and may be eliminated
 
 #### KMD-0009 Check Merkle Root
 Calculate the Merkle Root and check it is equal to the value in the block header
@@ -239,6 +245,7 @@ If checkpoints are enabled check that new block's hash at height 1 is not change
 #### KMD-0079 Invalidate block of height less than last checkpoint height 
 
 #### KMD-0080 Block version is not less than 4
+This rule duplicates the rule KMD-0008.
 
 ### Mempool-level transaction rules
 
