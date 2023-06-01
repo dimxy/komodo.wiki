@@ -2,11 +2,11 @@
 
 The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based zebra (Kebra) codebase.
 
-## KMD Main network rules
+## KMD Main Network Rules
 The rules in this section are for KMD main network (excluding rules specific for dPoW, PoS and asset chains).
 
-### Block rules
-Block rules for the KMD Mainnet
+### KMD Main Network Block Rules
+Non-contextual block rules for the KMD Mainnet
 
 #### KMD-0001 Target is valid
 ```
@@ -115,7 +115,7 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 #### KMD-0034 Legacy signature count does not exceed MAX_BLOCK_SIGOPS
 
 
-### Block-level contextual rules
+### KMD Main Network Block-level contextual rules
 Rules for the block in context with the whole chain
 
 #### KMD-0036 Fix komodo limit lock time calculation
@@ -130,7 +130,7 @@ Transaction is final if its lock time is set to 0, or its lock time is less than
 #### KMD-0039 Coinbase input scriptSig is valid
 Coinbase input 0 must contain serialised this block height. Activated since height 1.
 
-### Block-level contextual transaction rules
+### KMD Main Network Block-level Contextual Transaction Rules
 Rules for each transaction in the block in context with other transactions in the chain
 
 #### KMD-0040 Disable overwinter transactions for Sprout upgrade
@@ -163,6 +163,9 @@ If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput ar
 
 #### KMD-0052 JoinSplit signature must be valid
 If transaction is not minted and JoinSplit is not empty the signature must be valid
+
+### KMD Main Network Block Connect Rules
+Additional rules applied when a block is connected
 
 #### KMD-0053 Contextual Block Rules are active after time 1547510400
 
@@ -250,11 +253,12 @@ This rule duplicates the rule KMD-0008.
 #### KMD-0081 Execute KOMODO_REWIND
 If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect blocks until KOMODO_REWIND. It is not completely clear how this option is used though.
 
-### Mempool-level transaction rules
+### KMD Main Network Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
 
-### Legacy Z-transaction rules
+
+### KMD Main Network Legacy Z-transaction rules
 
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
 
@@ -272,7 +276,7 @@ Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist
 This rule is deactivated after KOMODO_SAPLING_DEADLINE.
 
 
-### DPoW Block-Level Rules
+### KMD Main Network DPoW Block-Level Rules
 Block-level rules specific for DPoW protocol
 
 #### KMD-DPOW-0001 Check special block OpReturn
