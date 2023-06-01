@@ -247,6 +247,9 @@ If checkpoints are enabled check that new block's hash at height 1 is not change
 #### KMD-0080 Block version is not less than 4
 This rule duplicates the rule KMD-0008.
 
+#### KMD-0081 Execute KOMODO_REWIND
+If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect blocks until KOMODO_REWIND. It is not completely clear how this option is used though.
+
 ### Mempool-level transaction rules
 
 Rules to evaluate when a transaction is placed to the mempool.
