@@ -317,11 +317,34 @@ this rule prevents connecting new blocks to heights below the last notarised hei
 ### KMD Mainnet Mempool-level transaction rules
 Rules to evaluate when a transaction is placed to the mempool.
 
+#### KMD-MEM-0001 Transaction inputs quantity within limits
+If the limit is set the transaction inputs quantity should not exceed it
 
-### KMD Mainnet PoS Block-Level Rules
+#### KMD-MEM-0002 Transaction lock time is within komodo limits
+The transaction lock time must be not too old to prevent cheating with interest value.
+This rule is slightly different from analogous rule in the block level rule list
 
-to be continued...
-
+#### Evaluate Check Transaction Rules:
+* [kmd-0014-transaction-does-not-spend-banned-transactions](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0014-transaction-does-not-spend-banned-transactions)
+* [kmd-0015-no-overwinter-transaction-version-is-not-too-low](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0015-no-overwinter-transaction-version-is-not-too-low)
+* [kmd-0016-overwinter-transaction-version-is-not-too-low](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0016-overwinter-transaction-version-is-not-too-low)
+* [kmd-0017-overwinter-transaction-version-group-id-is-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0017-overwinter-transaction-version-group-id-is-valid)
+* [kmd-0018-transaction-expiry-height-is-not-too-high](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0018-transaction-expiry-height-is-not-too-high)
+* [kmd-0019-transaction-cannot-have-empty-vins-and-private-spends](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0019-transaction-cannot-have-empty-vins-and-private-spends)
+* [kmd-0020-transaction-cannot-have-empty-vouts-and-private-spends](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0020-transaction-cannot-have-empty-vouts-and-private-spends)
+* [kmd-0021-transaction-size-limits-after-sapling](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0021-transaction-size-limits-after-sapling)
+* [kmd-0022-transaction-output-value-is-not-negative](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0022-transaction-output-value-is-not-negative)
+* [kmd-0023-transaction-output-value-is-not-over-max_money](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0023-transaction-output-value-is-not-over-max_money)
+* [kmd-0024-transaction-output-script-pubkey-size-is-not-over-iguana_maxscriptsize](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0024-transaction-output-script-pubkey-size-is-not-over-iguana_maxscriptsize)
+* [kmd-0025-transaction-total-output-value-is-within-money-range](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0025-transaction-total-output-value-is-within-money-range)
+* [kmd-0026-transaction-valuebalance-should-be-zero-if-vshieldedspend-and-vshieldedoutput-are-empty](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0026-transaction-valuebalance-should-be-zero-if-vshieldedspend-and-vshieldedoutput-are-empty)
+* [kmd-0027-disable-sapling-shielded-spends-and-outputs-for-public-chain](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0027-disable-sapling-shielded-spends-and-outputs-for-public-chain)
+* [kmd-0028-transaction-valuebalance-must-be-within-max_money](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0028-transaction-valuebalance-must-be-within-max_money)
+* [kmd-0029-transaction-total-output-value-is-within-money-range-with-account-of-valuebalance](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0029-transaction-total-output-value-is-within-money-range-with-account-of-valuebalance)
+* [kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains)
+* [kmd-0031-transaction-does-not-have-duplicate-inputs](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0031-transaction-does-not-have-duplicate-inputs)
+* [kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid)
+* [kmd-0033-non-minted-transaction-inputs-are-not-null](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0033-non-minted-transaction-inputs-are-not-null)
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
@@ -336,8 +359,13 @@ If KOMODO_STOPAT is set and height is over then the block is invalid.
 #### KMD-RUN-0002 Chain deprecates at height
 For non-upgraded nodes they will deprecate and stop after a certain height
 
+
+### PoS Block-Level Rules
+to be continued...
+
 ## Asset Chains Rules
-Rules for asset chains. In progress...
+to be continued...
+
 
 
 
