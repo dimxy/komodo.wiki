@@ -375,6 +375,8 @@ Define the next block time and height as the Median Time Past and tip height plu
 
 #### KMD-MEM-0008 Transaction does not exist already in mempool
 
+#### KMD-MEM-0009 Disable transaction replacement in mempool
+
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
