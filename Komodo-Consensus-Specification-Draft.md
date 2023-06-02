@@ -267,8 +267,7 @@ If Sapling Outputs are non empty Sapling Output descriptions must be valid
 If Sapling Spend or Outputs are non empty Sapling binding signature must be valid
 
 #### KMD-ZK-0004 Sprout and Sapling transaction spends valid
-Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist to prevent double spends, anchors exists
-This rule is deactivated after KOMODO_SAPLING_DEADLINE.
+Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist to prevent double spends, anchors exists. This rule is deactivated after KOMODO_SAPLING_DEADLINE.
 
 
 ### KMD Mainnet DPoW Block-Level Rules
@@ -387,6 +386,10 @@ For all transaction inputs check if the previous output is not spent
 #### KMD-MEM-0013 Previous outputs exist in chain or mempool
 
 #### KMD-MEM-0014 Previous outputs are not spent already in chain or mempool
+
+#### KMD-MEM-0015 Sprout and Sapling transaction spends valid
+
+
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
