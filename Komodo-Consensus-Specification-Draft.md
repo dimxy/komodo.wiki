@@ -324,7 +324,8 @@ If the limit is set the transaction inputs quantity should not exceed it
 The transaction lock time must be not too old to prevent cheating with interest value.
 This rule is slightly different from analogous rule in the block level rule list
 
-#### Evaluate Check Transaction Rules:
+#### Evaluate Transaction Rules
+Evaluate rules implemented in CheckTransaction function:
 * [kmd-0014-transaction-does-not-spend-banned-transactions](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0014-transaction-does-not-spend-banned-transactions)
 * [kmd-0015-no-overwinter-transaction-version-is-not-too-low](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0015-no-overwinter-transaction-version-is-not-too-low)
 * [kmd-0016-overwinter-transaction-version-is-not-too-low](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0016-overwinter-transaction-version-is-not-too-low)
@@ -345,6 +346,27 @@ This rule is slightly different from analogous rule in the block level rule list
 * [kmd-0031-transaction-does-not-have-duplicate-inputs](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0031-transaction-does-not-have-duplicate-inputs)
 * [kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid)
 * [kmd-0033-non-minted-transaction-inputs-are-not-null](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0033-non-minted-transaction-inputs-are-not-null)
+
+### Evaluate Contextual Transaction Rules
+Evaluate rules implemented in ContextualCheckTransaction function:
+* [kmd-0040-disable-overwinter-transactions-for-sprout-upgrade](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0040-disable-overwinter-transactions-for-sprout-upgrade)
+* [kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling)
+* [kmd-0042-transaction-overwintered-flag-and-version-groupid-must-be-valid-for-sapling](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0042-transaction-overwintered-flag-and-version-groupid-must-be-valid-for-sapling)
+* [kmd-0043-transaction-version-must-not-be-too-low-when-overwintered-flag-is-on-for-sapling](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0043-transaction-version-must-not-be-too-low-when-overwintered-flag-is-on-for-sapling)
+* [kmd-0044-transaction-version-must-not-be-too-high-when-overwintered-flag-is-on-for-sapling](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0044-transaction-version-must-not-be-too-high-when-overwintered-flag-is-on-for-sapling)
+* [kmd-0045-when-transaction-version-is-valid-overwintered-flag-must-be-on-for-overwinter](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0045-when-transaction-version-is-valid-overwintered-flag-must-be-on-for-overwinter)
+* [kmd-0046-when-transaction-overwintered-flag-is-on-transaction-version-groupid-must-be-valid-for-overwinter](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0046-when-transaction-overwintered-flag-is-on-transaction-version-groupid-must-be-valid-for-overwinter)
+* [kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter)
+* [kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter)
+* [kmd-0049-transaction-must-not-expire-for-overwinter](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0049-transaction-must-not-expire-for-overwinter)
+* [kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits)
+* [kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid)
+* [kmd-0052-if-joinsplit-signature-must-be-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0052-if-joinsplit-signature-must-be-valid)
+* [kmd-zk-0001-sapling-spend-description-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-zk-0001-sapling-spend-description-valid)
+* [kmd-zk-0002-sapling-output-descriptions-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-zk-0002-sapling-output-descriptions-valid)
+* [kmd-zk-0003-sapling-binding-signature-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-zk-0003-sapling-binding-signature-valid)
+
+
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
