@@ -378,9 +378,9 @@ Define the next block time and height as the Median Time Past and tip height plu
 #### KMD-MEM-0009 Disable transaction replacement in mempool
 For all transaction inputs check if the previous output is not spent
 
-#### KMD-MEM-0010 Sprout nullifiers do not exist
+#### KMD-MEM-0010 Transaction Sprout nullifiers do not exist already
 
-#### KMD-MEM-0011 Sapling nullifiers do not exist
+#### KMD-MEM-0011 Transaction Sapling nullifiers do not exist already
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
