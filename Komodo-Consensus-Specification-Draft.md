@@ -382,6 +382,12 @@ For all transaction inputs check if the previous output is not spent
 
 #### KMD-MEM-0011 Transaction Sapling nullifiers do not exist already
 
+#### KMD-MEM-0012 Transaction does not exist in chain and mempool
+
+#### KMD-MEM-0013 Previous outputs exist in chain or mempool
+
+#### KMD-MEM-0014 Previous outputs are not spent already in chain or mempool
+
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
