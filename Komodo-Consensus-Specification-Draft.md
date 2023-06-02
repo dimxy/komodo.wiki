@@ -212,7 +212,7 @@ Transaction fee, equal to total input minus total output value, is not negative.
 #### KMD-0068 SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY enabled
 
 #### KMD-0069 Execute standard script
-If transaction is not a coinbase run the standard script (with passed option flags) for each transaction input
+If transaction is not a coinbase run the standard script (with passed option flags) for each transaction input. This rule is evaluated if expensive checks are enables.
 
 #### KMD-0070 Block header Final Sapling Tree Root hash is valid
 Activated in the Sapling upgrade
@@ -254,7 +254,7 @@ This rule duplicates the rule [KMD-0008](#kmd-0008-block-version-too-low).
 If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect blocks until KOMODO_REWIND. It is not completely clear how this option is used though.
 
 #### KMD-0082 Disable expensive checks
-Disable expensive checks if the block is an ancestor of the last checkpoint block.
+Disable expensive checks if the block is an ancestor of the last checkpoint block. By default expensive checks are enabled.
 
 ### KMD Mainnet Legacy Z-transaction rules
 
