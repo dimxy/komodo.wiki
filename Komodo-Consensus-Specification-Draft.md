@@ -324,7 +324,7 @@ If the limit is set the transaction inputs quantity should not exceed it
 The transaction lock time must be not too old to prevent cheating with interest value.
 This rule is slightly different from analogous rule in the block level rule list
 
-#### Evaluate Transaction Rules
+#### KMD-MEM-0003 Evaluate Transaction Rules
 Evaluate rules implemented in CheckTransaction function:
 * [kmd-0014-transaction-does-not-spend-banned-transactions](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0014-transaction-does-not-spend-banned-transactions)
 * [kmd-0015-no-overwinter-transaction-version-is-not-too-low](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0015-no-overwinter-transaction-version-is-not-too-low)
@@ -347,7 +347,7 @@ Evaluate rules implemented in CheckTransaction function:
 * [kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid)
 * [kmd-0033-non-minted-transaction-inputs-are-not-null](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0033-non-minted-transaction-inputs-are-not-null)
 
-### Evaluate Contextual Transaction Rules
+#### KMD-MEM-0004 Evaluate Contextual Transaction Rules
 Evaluate rules implemented in ContextualCheckTransaction function:
 * [kmd-0040-disable-overwinter-transactions-for-sprout-upgrade](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0040-disable-overwinter-transactions-for-sprout-upgrade)
 * [kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling)
@@ -366,7 +366,7 @@ Evaluate rules implemented in ContextualCheckTransaction function:
 * [kmd-zk-0002-sapling-output-descriptions-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-zk-0002-sapling-output-descriptions-valid)
 * [kmd-zk-0003-sapling-binding-signature-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-zk-0003-sapling-binding-signature-valid)
 
-
+#### KMD-MEM-0004 Do not allow coinbase in mempool
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
