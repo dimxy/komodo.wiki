@@ -253,6 +253,9 @@ This rule duplicates the rule [KMD-0008](#kmd-0008-block-version-too-low).
 #### KMD-0081 Execute KOMODO_REWIND
 If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect blocks until KOMODO_REWIND. It is not completely clear how this option is used though.
 
+#### KMD-0082 Disable expensive checks
+Disable expensive checks if the block is an ancestor of the last checkpoint block.
+
 ### KMD Mainnet Legacy Z-transaction rules
 
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
