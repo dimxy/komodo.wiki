@@ -373,6 +373,8 @@ Evaluate rules implemented in ContextualCheckTransaction function:
 #### KMD-MEM-0007 Check if Transaction is Final
 Define the next block time and height as the Median Time Past and tip height plus one and performs the validation as in the [KMD-0038 Transaction is final](#kmd-0038-transaction-is-final)
 
+#### KMD-MEM-0008 Transaction does not exist already in mempool
+
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
