@@ -366,7 +366,7 @@ Evaluate rules implemented in ContextualCheckTransaction function:
 * [kmd-zk-0002-sapling-output-descriptions-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-zk-0002-sapling-output-descriptions-valid)
 * [kmd-zk-0003-sapling-binding-signature-valid](https://github.com/dimxy/komodo/wiki/Komodo-Consensus-Specification-Draft#kmd-zk-0003-sapling-binding-signature-valid)
 
-#### KMD-MEM-0004 Do not allow coinbase in mempool
+#### KMD-MEM-0005 Do not allow coinbase in mempool
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
