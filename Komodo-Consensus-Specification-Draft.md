@@ -391,6 +391,9 @@ For all transaction inputs check if the previous output is not spent
 
 #### KMD-MEM-0016 Do not allow non-standard transaction inputs
 
+#### KMD-MEM-0017 Legacy signature count does not exceed MAX_BLOCK_SIGOPS
+
+
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
