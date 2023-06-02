@@ -112,7 +112,7 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 
 #### KMD-0033 Non-minted transaction inputs are not null
 
-#### KMD-0034 Legacy signature count does not exceed MAX_BLOCK_SIGOPS
+#### KMD-0034 Transaction Legacy signature count does not exceed MAX_BLOCK_SIGOPS
 
 
 ### KMD Mainnet Block-level contextual rules
@@ -391,7 +391,11 @@ For all transaction inputs check if the previous output is not spent
 
 #### KMD-MEM-0016 Do not allow non-standard transaction inputs
 
-#### KMD-MEM-0017 Legacy signature count does not exceed MAX_BLOCK_SIGOPS
+#### KMD-MEM-0017 Transaction legacy signature count does not exceed MAX_BLOCK_SIGOPS
+
+#### KMD-MEM-0018 Transaction total output value within komodo limits
+The transaction total output value does not exceed 777,777 multiplied by COIN satoshi
+For difference of the transaction total output value and 777,777 multiplied by COIN the KOMODO_VALUETOOBIG condition is not true
 
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
