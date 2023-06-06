@@ -400,7 +400,7 @@ For all transaction inputs check if the previous output is not spent
 The transaction total output value does not exceed 777,777 multiplied by COIN satoshi
 For difference of the transaction total output value and 777,777 multiplied by COIN the KOMODO_VALUETOOBIG condition is not true
 
-#### KMD-MEM-0019 Transaction fee is not less than minimum if it does not fit priority size
+#### KMD-MEM-0019 If transaction does not fit priority size it has minimum tx fee 
 If transaction does not fit the block priority size or has zero user priority the transaction fee must not be less that the minimum relay tx fee
 
 #### KMD-MEM-0020 Low fee transaction has sufficient calculated priority
