@@ -412,6 +412,21 @@ If limiting transactions with low fee is on use a rate limiter to constrain thro
 #### KMD-MEM-0022 Transactions with absurd fee rejected
 If rejecting absurd tx fee is on then reject transactions which have too big tx fee, when the tx fee is greater than the minimum relay tx fee multiplied by 1000 and total tx outputs value divided by 19
 
+#### KMD-MEM-0023 Evaluate Contextual Transaction Inputs Rules
+Evaluate the following rules for contextual transaction inputs:
+* [kmd-0057-transaction-must-have-inputs-in-chain](#kmd-0057-transaction-must-have-inputs-in-chain)
+* [kmd-zk-0004-sprout-and-sapling-transaction-spends-valid](#kmd-zk-0004-sprout-and-sapling-transaction-spends-valid)
+* [kmd-0060-validate-coinbase-maturity](#kmd-0060-validate-coinbase-maturity)
+* [kmd-0061-protect-coinbase-if-enabled](#kmd-0061-protect-coinbase-if-enabled)
+* [kmd-0059-add-komodo-interest-to-transaction-input-value](#kmd-0059-add-komodo-interest-to-transaction-input-value)
+* [kmd-0062-transaction-input-value-with-interest-within-money-range](#kmd-0062-transaction-input-value-with-interest-within-money-range)
+* [kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range](#kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range)
+* [kmd-0064-transaction-input-value-not-less-output-value](#kmd-0064-transaction-input-value-not-less-output-value)
+* [kmd-0065-transaction-fee-is-not-negative](#kmd-0065-transaction-fee-is-not-negative)
+* [kmd-0066-transaction-fee-within-money-range](#kmd-0066-transaction-fee-within-money-range)
+
+
+
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
