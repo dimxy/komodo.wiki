@@ -409,6 +409,9 @@ If the relay priority option is on and the transaction fee is less than the mini
 #### KMD-MEM-0021 Low fee transaction rate constrained
 If limiting transactions with low fee is on use a rate limiter to constrain throughput of low fee transactions data.
 
+#### KMD-MEM-0022 Transactions with absurd fee rejected
+If rejecting absurd tx fee is on then reject transactions which have too big tx fee, when the tx fee is greater than the minimum relay tx fee multiplied by 1000 and total tx outputs value divided by 19
+
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
