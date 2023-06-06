@@ -425,7 +425,8 @@ Evaluate the following rules for contextual transaction inputs:
 * [kmd-0065-transaction-fee-is-not-negative](#kmd-0065-transaction-fee-is-not-negative)
 * [kmd-0066-transaction-fee-within-money-range](#kmd-0066-transaction-fee-within-money-range)
 
-
+#### KMD-MEM-0024 Evaluate mandatory transaction scripts
+Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
