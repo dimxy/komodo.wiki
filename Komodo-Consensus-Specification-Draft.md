@@ -400,7 +400,7 @@ For all transaction inputs check if the previous output is not spent
 The transaction total output value does not exceed 777,777 multiplied by COIN satoshi
 For difference of the transaction total output value and 777,777 multiplied by COIN the KOMODO_VALUETOOBIG condition is not true
 
-#### KMD-MEM-0019 Transaction fee is not less than minimum
+#### KMD-MEM-0019 Transaction fee is not less than minimum if not priority 
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
