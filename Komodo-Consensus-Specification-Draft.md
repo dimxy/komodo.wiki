@@ -41,7 +41,8 @@ Note for Komodo Zebra this rule is not implemented yet and KMD-0076 rule is impl
 #### KMD-0008 Block version too low
 For height > 0 if block version less than 4 the block is invalid<br>
 Note that this check may be skipped - see rule KMD-0007<br>
-Duplicates KMD-0080 and may be eliminated.
+Duplicates KMD-0080 and may be eliminated.<br>
+Not for Komodo Zebra: not implemented, see KMD-0080.
 
 #### KMD-0009 Check Merkle Root
 Calculate the Merkle Root and check it is equal to the value in the block header
@@ -247,6 +248,7 @@ If checkpoints are enabled check that new block's hash at height 1 is not change
 
 #### KMD-0080 Block version is not less than 4
 This rule duplicates the rule [KMD-0008](#kmd-0008-block-version-too-low).
+Note for Komodo Zebra: only partially implemented, on block deserialisation, needs to be added at the consensus
 
 #### KMD-0081 Execute KOMODO_REWIND
 If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect blocks until KOMODO_REWIND. It is not completely clear how this option is used though.
