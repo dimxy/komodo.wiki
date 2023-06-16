@@ -314,7 +314,14 @@ Blocks could not be connected to heights below the last notarised height. To che
 
 This rule complements the KMD-DPOW-0007 rule:<br>
 the KMD-DPOW-0007 rule rule prevents activation of a longest chain fork if it does not have the last notarisation (if a chain with the last notarisation was received after the longest chain was created)<br>
-this rule prevents connecting new blocks to heights below the last notarised height.
+this rule prevents connecting new blocks at heights below the last notarised height.
+
+#### KMD-DPOW-0010 Notary special block is valid
+If block is created by a valid notary and there was no any blocks already created by this notary within recent 65 blocks, then the block target is allowed to be minimal (easy mining).  
+
+#### KMD-DPOW-0011 Notary second special block is allowed 
+If there is a big time gap after the last ordinary block then notary is allowed to create a second special block.
+The rule is activated since S6 season.
 
 ### KMD Mainnet Mempool-level transaction rules
 Rules to evaluate when a transaction is placed to the mempool.
