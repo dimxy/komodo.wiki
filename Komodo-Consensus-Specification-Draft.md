@@ -16,7 +16,7 @@ else
   Limit is set to params.powAlternate
 ```
 If Target is negative or zero or target is over limit the block is invalid.
-Note: using ASSETCHAINS_ALGO var for KMD mainnet probably was not intended but anyway this parameter should not be changed in the komodo.config or cmd line.
+Note: using ASSETCHAINS_ALGO var for KMD mainnet probably was not intended but anyway this parameter should not be changed in the komodo.conf or komodod start command line.
 
 #### KMD-0002 Block Hash is below Target
 if block hash is over the Target the block is invalid. 
