@@ -1,6 +1,7 @@
 ## Draft Inventory for Komodo Consensus Rules and Non-consensus P2P Message Checks
 
-The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based zebra (Kebra) codebase.
+The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based zebra (Kebra) codebase.<br>
+Look for links by rule ids in the komodod C++ or zebra code.
 
 ## KMD Mainnet Rules
 The rules in this section are for KMD Main network chain (excluding rules specific for dPoW, PoS and asset chains).
@@ -34,6 +35,7 @@ TODO: check if this is a consensus part. Looks like this is not a consensus rule
 #### KMD-0007 Block too far in future
 If block time is equal or greater than the current time + 300 sec the block is invalid<br> 
 If block time is equal or greater than the current time + 60 sec and less than current time + 300 then skip rules KMD-0008 and KMD-0003-2
+Note for Komodo Zebra: not implemented yet, the rule KMD-0076 is implemented
 
 #### KMD-0008 Block version too low
 For height > 0 if block version less than 4 the block is invalid<br>
@@ -231,8 +233,8 @@ Block header nBits field must be equal to the calculated next work required
 Block header blocktime field must be greater than the median time past
 
 #### KMD-0076 BlockTime not too far in future 2
-Yet another rule for the block time that should not be greater than current time plus nMaxFutureBlockTime (7 * 60)
-This rule actually does not work as the KMD-0007 rule is more restrictive
+Yet another rule for the block time that should not be greater than current time plus nMaxFutureBlockTime (7 * 60).<br>
+This rule actually does not work as the KMD-0007 rule is more restrictive.
 
 #### KMD-0077 Block hash validated by built-in checkpoint
 If for the block height a checkpoint is found the block hash must be equal to the checkpoint hash.   
