@@ -176,7 +176,7 @@ Not sure if this is a consensus rule or a sanity check
 If a block transaction already existed and was not pruned such block is invalid 
 
 #### KMD-0056 Legacy SigOps count must not exceed MAX_BLOCK_SIGOPS
-This rules is seemed to duplicate rule KMD-0034.
+This rule seems to duplicate the KMD-0034 rule.
 
 #### KMD-0057 Transaction must have inputs in chain
 Transactions, to which a block non-coinbase transaction refers to, must exist in the chain
@@ -323,6 +323,13 @@ If block is created by a valid notary and there was no any blocks already create
 #### KMD-DPOW-0011 Notary second special block is allowed 
 If there is a big time gap after the last ordinary block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
 The rule is activated since S6 season.
+
+### Seemed Zebra-only Rules
+These rules are found in the zebra code but they look like not implemented in Komodod. 
+TODO: study implementation and disable them in Zebra, if needed.
+
+#### KMD-ZEBRA-0001 Block time not too early
+In zebra there is a rule that checks that block time is not less than the median time past. 
 
 ### KMD Mainnet Checkpoint Level rules
 Rules that are evaluated when blocks are within the static checkpoint range.<br>
