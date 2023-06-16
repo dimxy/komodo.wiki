@@ -649,3 +649,15 @@ AcceptToMemoryPool port=18881 case2 nFees=0 ::minRelayTxFee.GetFee(nSize)=19 fLi
 AcceptToMemoryPool port=18881 case2.1 dFreeCount=185.042 GetArg("-limitfreerelay", 15)*10*1000=150000 fLimitFree=1
 ```
 
+### Komodo Rate limiter Explanation
+In komodod AcceptToMemoryPool function a rate limiter is added to limit low fee transaction data bytes throughput.
+The rate limiter is implemented by a function that is close to exponential decay function.
+Exponential decay function decreases on any time period in the same rate, f.e. P(t0+600sec) = P(t9+60sec), where P(t9+60sec) = F(P(t9),60), P(t9) = F(P(t8),60)),... t0.
+The rate is set by 10 min window ('tau' const) that means that P(t0+10 min) is P(t0) / 2,71, where 2,71 is the Euler const.
+By default the rate limiter throughput param is set to 15 what means 15kb/min.
+The actual formula is approximate to the decay function and is P(t) = (1 - r)^t (which is close to the real decay function P(t) = e^-lt, where l is 'lambda' and means the decay rate and equals 1/'tau').
+In our formula r is 1/600sec.
+The rate limiter uses difference between consecutive zero transaction attempts as t (time) value in the formula.
+The rate limiter code calculates upper limit for P(t) as 15 * 10 * 1000 = 150,000 of transaction size in bytes and drops transaction if the current P(t) is over that number.<br>
+How is this related to the throughput of 15kb/sec?<br> 
+Let's calculate P1(t+1 sec) for P0 = 150,000. It is equal to 149,750 what makes the difference between P1-P0 as 250 what means 250bytes/sec, which also equals to our param of 15kbytes/min
