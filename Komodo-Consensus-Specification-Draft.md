@@ -12,9 +12,9 @@ Non-contextual block rules for the KMD Mainnet
 If the difficulty target is negative or zero or is over the PoW limit the block is invalid.
 The PoW limit is set to either the chain parameters' powLimit (if height <= 1 or ASSETCHAINS_ALGO is equal to ASSETCHAINS_EQUIHASH) or to the powLimitAlternate value. Note that using ASSETCHAINS_ALGO var probably was not intended for KMD mainnet (it is asset chain param actually) but nonetheless this parameter should not be changed in the komodo.conf or komodod start command line.
 
-#### KMD-0002 Block Hash is below Target
+#### KMD-0002 Block Hash is not over Target
 if block hash is over the Target the block is invalid. 
-Target is calculated according to zcash rules.
+The Target is calculated according to zcash rules.
 This rule is activated after block 792000
 
 #### KMD-0003 Check Equihash Solution
