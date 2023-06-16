@@ -36,7 +36,7 @@ TODO: check if this is a consensus part. Looks like this is not a consensus rule
 #### KMD-0007 Block too far in future
 If block time is equal or greater than the current time + 300 sec the block is invalid<br> 
 If block time is equal or greater than the current time + 60 sec and less than current time + 300 then skip rules KMD-0008 and KMD-0003-2
-Note for Komodo Zebra this rule is not implemented yet and KMD-0076 rule is implemented instead. Probably just change of the max future time to 300 sec would suffice.
+Note for Komodo Zebra: this rule is not implemented yet and KMD-0076 rule is implemented instead. Probably just change of the max future time to 300 sec would suffice to fix it in Zebra.
 
 #### KMD-0008 Block version too low
 For height > 0 if block version less than 4 the block is invalid<br>
