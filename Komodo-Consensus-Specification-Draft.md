@@ -323,6 +323,10 @@ If block is created by a valid notary and there was no any blocks already create
 If there is a big time gap after the last ordinary block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
 The rule is activated since S6 season.
 
+### KMD Mainnet Checkpoint Level rules
+Rules that are evaluated when blocks are within the static checkpoint range.<br>
+TODO... 
+
 ### KMD Mainnet Mempool-level transaction rules
 Rules to evaluate when a transaction is placed to the mempool.
 
