@@ -29,7 +29,7 @@ This rule duplicates the rule KMD-0003 but this check can be skipped (see the ru
 Fail already known block with BLOCK_FAILED_MASK set
 
 #### KMD-0006 Already known block is accepted
-TODO: seems, this is not a consensus rule but optimisation
+TODO: check if this is a consensus part. Looks like this is not a consensus rule but block processing optimisation
 
 #### KMD-0007 Block too far in future
 If block time is equal or greater than the current time + 300 sec the block is invalid<br> 
