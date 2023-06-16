@@ -27,7 +27,8 @@ This rule duplicates the rule KMD-0003 but this check can be skipped (see the ru
 #### KMD-0004 For height 0 PoW is not checked
 
 #### KMD-0005 Fail known block with BLOCK_FAILED_MASK set
-Fail already known block with BLOCK_FAILED_MASK set
+Fail already known block with BLOCK_FAILED_MASK set.<br>
+TODO: check if this is probably not a part of the consensus but validation optimisation.
 
 #### KMD-0006 Already known block is accepted
 TODO: check if this is a consensus part. Looks like this is not a consensus rule but block processing optimisation
