@@ -661,3 +661,7 @@ The rate limiter uses difference between consecutive low fee transaction attempt
 The rate limiter code calculates upper limit for P(t) as 15 * 10 * 1000 = 150,000 of transaction size in bytes and drops transaction if the current P(t) is over that number.<br>
 How is this related to the throughput of 15kb/sec?<br> 
 Let's calculate P1(t+1 sec) for P0 = 150,000. It is equal to 149,750 what makes the difference between P1-P0 as 250 what means 250bytes/sec, which also equals to our param of 15kbytes/min<br>
+
+### How to compact wallet for chain with no cleanwallettransactions rpc 
+If you need to remove spent transactions from your wallet (for performance reasons) but your blockchain does not have cleanwallettransactions rpc see this note:
+https://gist.github.com/DeckerSU/e94386556a7a175f77063e2a73963742
