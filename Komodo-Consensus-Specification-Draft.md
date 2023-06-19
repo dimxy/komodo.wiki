@@ -62,13 +62,16 @@ Note for Komodo Zebra: this rule is not correctly implemented yet. See the lates
 Check that transaction does not spend any transaction from the banned set. Take into account that first 15 txns from the banned set have only vout1 banned and the rest 2 txns have all vouts banned.
 
 #### KMD-0015 No-overwinter transaction version is not too low
-For transaction with fOverwintered false its version is not less than SPROUT_MIN_TX_VERSION
+For transaction with fOverwintered false its version is not less than SPROUT_MIN_TX_VERSION.<br>
+Note for Komodo zebra: this rule is not implemented at the consensus level (transactions before Sapling are not supported and should be covered with checkpoints). However version check is done at serialization: see zcash_deserialize for Transaction
 
 #### KMD-0016 Overwinter transaction version is not too low
-For transaction with fOverwintered true its version is not less than OVERWINTER_MIN_TX_VERSION
+For transaction with fOverwintered true its version is not less than OVERWINTER_MIN_TX_VERSION.<br>
+Note for Komodo zebra: this rule is not implemented at the consensus level (transactions before Sapling are not supported and should be covered with checkpoints). However version check is done at serialization: see zcash_deserialize for Transaction
 
 #### KMD-0017 Overwinter transaction version Group Id is valid
-Overwinter transaction version Group Id is OVERWINTER_VERSION_GROUP_ID or SAPLING_VERSION_GROUP_ID
+Overwinter transaction version Group Id is OVERWINTER_VERSION_GROUP_ID or SAPLING_VERSION_GROUP_ID.<br>
+Note for Komodo zebra: this rule is not implemented at the consensus level (transactions before Sapling are not supported and should be covered with checkpoints). However version check is done at serialization: see zcash_deserialize for Transaction
 
 #### KMD-0018 Transaction expiry height is not too high
 Transaction expiry height is not equal or more than TX_EXPIRY_HEIGHT_THRESHOLD
