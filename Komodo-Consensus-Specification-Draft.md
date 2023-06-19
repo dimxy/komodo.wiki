@@ -87,13 +87,17 @@ Transaction serialised size after Sapling upgrade must not be over MAX_TX_SIZE_A
 Note for Komodo Zebra: this rule is not implemented yet
 
 #### KMD-0022 Transaction output value is not negative
+Note for Komodo Zebra: implemented at serialization: see zcash_deserialize for Transaction
 
 #### KMD-0023 Transaction output value is not over MAX_MONEY
+Note for Komodo Zebra: implemented at serialization: see zcash_deserialize for Transaction
 
 #### KMD-0024 Transaction output script pubkey size is not over IGUANA_MAXSCRIPTSIZE
+Note for Komodo Zebra: apparently not implemented yet
 
 #### KMD-0025 Transaction total output value is within money range
 For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within the money range (positive and lower or equal to MAX_MONEY)
+
 
 #### KMD-0026 Transaction valueBalance should be zero if vShieldedSpend and vShieldedOutput are empty  
 
