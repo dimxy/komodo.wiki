@@ -71,7 +71,7 @@ Note for Komodo zebra: this rule is not implemented at the consensus level (tran
 
 #### KMD-0017 Overwinter transaction version Group Id is valid
 Overwinter transaction version Group Id is OVERWINTER_VERSION_GROUP_ID or SAPLING_VERSION_GROUP_ID.<br>
-Note that this rule is overridden by KMD-0046<br>
+Note that this rule is overridden by KMD-0042 and KMD-0046<br>
 
 #### KMD-0018 Transaction expiry height is not too high
 Transaction expiry height is not equal or more than TX_EXPIRY_HEIGHT_THRESHOLD
@@ -143,7 +143,9 @@ Rules for each transaction in the block in context with other transactions in th
 For transaction version set for Sapling upgrade the Overwintered flag should be set
 
 #### KMD-0042 Transaction Overwintered flag and version GroupId must be valid for Sapling
-For Overwintered flag set the transaction version GroupId must be set to SAPLING_VERSION_GROUP_ID for Sapling upgrade
+For Overwintered flag set the transaction version GroupId must be set to SAPLING_VERSION_GROUP_ID if Sapling upgrade is active
+Overrides KMD-0017.<br>
+Note for Komodo zebra: this rule is implemented at serialization: see impl ZcashDeserialize for Transaction
 
 #### KMD-0043 Transaction version must not be too low when Overwintered flag is on for Sapling
 
