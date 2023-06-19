@@ -84,6 +84,7 @@ If transaction has empty vouts it cannot have empty vjoinsplit and vShieldedOutp
 
 #### KMD-0021 Transaction size limits after Sapling
 Transaction serialised size after Sapling upgrade must not be over MAX_TX_SIZE_AFTER_SAPLING
+Note for Komodo Zebra: this rule is not implemented yet
 
 #### KMD-0022 Transaction output value is not negative
 
