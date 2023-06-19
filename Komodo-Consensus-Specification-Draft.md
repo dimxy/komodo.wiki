@@ -96,7 +96,7 @@ Note for Komodo Zebra: implemented at serialization: see zcash_deserialize for T
 Note for Komodo Zebra: apparently not implemented yet
 
 #### KMD-0025 Transaction total output value is within money range
-For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within the money range (positive and lower or equal to MAX_MONEY)
+For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within the money range (non-negative and not greater than MAX_MONEY)
 
 
 #### KMD-0026 Transaction valueBalance should be zero if vShieldedSpend and vShieldedOutput are empty  
