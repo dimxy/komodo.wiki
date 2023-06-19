@@ -76,10 +76,10 @@ Note for Komodo zebra: this rule is not implemented at the consensus level (tran
 #### KMD-0018 Transaction expiry height is not too high
 Transaction expiry height is not equal or more than TX_EXPIRY_HEIGHT_THRESHOLD
 
-#### KMD-0019 Transaction cannot have empty vins and private spends
+#### KMD-0019 Transaction cannot have empty transparent inputs and private spends
 If transaction has empty vins it cannot have empty both vjoinsplit and vShieldedSpend.
 
-#### KMD-0020 Transaction cannot have empty vouts and private spends
+#### KMD-0020 Transaction cannot have empty transparent and private outputs
 If transaction has empty vouts it cannot have empty vjoinsplit and vShieldedOutput.
 
 #### KMD-0021 Transaction size limits after Sapling
