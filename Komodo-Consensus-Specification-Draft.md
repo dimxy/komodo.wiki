@@ -106,10 +106,10 @@ Transaction's vShieldedSpend and vShieldedOutput list should be both empty for p
 Notes for Komodo zebra: TODO: to be implemented
 
 #### KMD-0028 Transaction valueBalance must be within MAX_MONEY
-Transaction's valueBalance must be equal or over -MAX_MONEY and equal or below MAX_MONEY
+Transaction's shielded valueBalance must be equal or over -MAX_MONEY and equal or below MAX_MONEY
 
 #### KMD-0029 Transaction total output value is within money range with account of valueBalance
-If transaction's valueBalance is less or equal than zero then transaction's total value plus -valueBalance must be within the money range (see above)
+If transaction's shielded valueBalance is less or equal than zero then transaction's total value plus -valueBalance must be within the money range (see above)
 
 #### KMD-0030 Disable Sprout non-empty JoinSplits for public chains
 Transaction vjoinsplit list should be empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime reaches KOMODO_SAPLING_DEADLINE. (This rule disables Sprout transfers in transactions. Note that we cannot also spend Sprout commitments created before this deadline).
