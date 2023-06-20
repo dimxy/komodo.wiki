@@ -103,6 +103,7 @@ Note for Komodo Zebra: I did not find any dedicated code for this rule but I bel
 
 #### KMD-0027 Disable Sapling shielded spends and outputs for public chain
 Transaction's vShieldedSpend and vShieldedOutput list should be both empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime is KOMODO_SAPLING_DEADLINE. (This rule disables Sapling shielded transactions. Note that we cannot also spend Sapling commitments created before this deadline).
+Notes for Komodo zebra: TODO: to be implemented
 
 #### KMD-0028 Transaction valueBalance must be within MAX_MONEY
 Transaction's valueBalance must be equal or over -MAX_MONEY and equal or below MAX_MONEY
@@ -268,6 +269,8 @@ If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect 
 
 #### KMD-0082 Disable expensive checks
 Disable expensive checks if the block is an ancestor of the last checkpoint block. By default expensive checks are enabled.
+
+#### KMD-0083 Current upgrade is Sapling
 
 ### KMD Mainnet Legacy Z-transaction rules
 
