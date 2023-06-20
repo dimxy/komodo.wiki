@@ -98,8 +98,8 @@ Note for Komodo Zebra: apparently not implemented yet
 #### KMD-0025 Transaction total output value is within money range
 For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within the money range (non-negative and not greater than MAX_MONEY)
 
-
 #### KMD-0026 Transaction valueBalance should be zero if vShieldedSpend and vShieldedOutput are empty  
+Note for Komodo Zebra: I did not find any dedicated code for this rule but I believe it should be checked in the general sapling shield data validation (see the link in the zebra code)
 
 #### KMD-0027 Disable Sapling shielded spends and outputs for public chain
 Transaction's vShieldedSpend and vShieldedOutput list should be both empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime is KOMODO_SAPLING_DEADLINE. (This rule disables Sapling shielded transactions. Note that we cannot also spend Sapling commitments created before this deadline).
