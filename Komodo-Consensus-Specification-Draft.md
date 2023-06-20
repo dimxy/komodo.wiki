@@ -270,7 +270,7 @@ If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect 
 #### KMD-0082 Disable expensive checks
 Disable expensive checks if the block is an ancestor of the last checkpoint block. By default expensive checks are enabled.
 
-#### KMD-0083 Current upgrade is Sapling
+#### KMD-0083 Active network upgrade is Sapling
 
 ### KMD Mainnet Legacy Z-transaction rules
 
