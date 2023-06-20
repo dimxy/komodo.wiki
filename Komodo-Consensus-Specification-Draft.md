@@ -108,7 +108,7 @@ Notes for Komodo zebra: TODO: to be implemented
 #### KMD-0028 Transaction valueBalance must be within MAX_MONEY
 Transaction's shielded valueBalance must be equal or over -MAX_MONEY and equal or below MAX_MONEY
 
-#### KMD-0029 Transaction total output value is within money range with account of valueBalance
+#### KMD-0029 Transaction total output value including valueBalance is within money range
 If transaction's shielded valueBalance is less or equal than zero then transaction's total value plus -valueBalance must be within the money range (see above)
 
 #### KMD-0030 Disable Sprout non-empty JoinSplits for public chains
