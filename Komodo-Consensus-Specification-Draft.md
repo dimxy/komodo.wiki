@@ -291,6 +291,9 @@ Disable expensive checks if the block is an ancestor of the last checkpoint bloc
 A transaction is coinbase if it has 1 input and the input's previous tx hash is null
 
 
+
+***
+
 ### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
 
@@ -489,6 +492,7 @@ If KOMODO_STOPAT is set and height is over then the block is invalid.
 For non-upgraded nodes they will deprecate and stop after a certain height
 
 
+
 ### Zebra-only rules
 These rules are found in the zebra code but they look like not implemented in Komodod. 
 TODO: study their implementation and disable them in Zebra, if needed.
@@ -500,8 +504,14 @@ In zebra there is a rule that checks that block time is not less than the median
 I did not find if this is checked in Komodo codebase. 
 
 
+
+
+
 ## PoS Chain Block-Level Rules
 to be continued...
+
+
+
 
 
 ## Asset Chains Rules
