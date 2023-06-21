@@ -665,3 +665,13 @@ Let's calculate P1(t+1 sec) for P0 = 150,000. It is equal to 149,750 what makes 
 ### How to compact wallet for chain with no cleanwallettransactions rpc 
 If you need to remove spent transactions from your wallet (for performance reasons) but your blockchain does not have cleanwallettransactions rpc see this note:
 https://gist.github.com/DeckerSU/e94386556a7a175f77063e2a73963742
+
+### How IsFinalTx() function works with OP_CHECKLOCKTIMEVERIFY (OP_CLTV)
+The IsFinalTx() function ensures that the tx could be placed to the chain. This is true if:
+* tx.nLocktime == 0
+* or, tx.nLockTime <= current tip height or tx.nLockTime <= current tip blocktime
+* or, all tx inputs are final, that is, their nSequence == UINT32_MAX (0xFFFFFFFF). 
+Now we can have OP_CLTV in some tx1 scriptPubKey which has param nLockTime. OP_CLTV provides that the spending tx2 is not placed into the chain before nLockTime.
+That is, for OP_CLTV the interpreter checks that tx2.nLockTime is greater than nLockTime in OP_CLTV.
+Also, when the tx2 is placed in that chain the ContextualCheckBlock() function checks that tx2 is final (that is tx2.nLockTime <= tip height or tip blocktime). But IsFinalTx may also be true if all tx2.vin[i].nSequence are set to 0xFFFFFFFF. In the latter case OP_CLTV would be bypassed. To fix this the interpreter code for OP_CLTV also checks that current tx2 input nSequence IS NOT set to 0xFFFFFFFF
+
