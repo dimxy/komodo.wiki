@@ -345,12 +345,15 @@ If block is created by a valid notary and there was no any blocks already create
 If there is a big time gap after the last ordinary block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
 The rule is activated since S6 season.
 
-### Seemed Zebra-only Rules
+### Zebra-only rules
 These rules are found in the zebra code but they look like not implemented in Komodod. 
-TODO: study implementation and disable them in Zebra, if needed.
+TODO: study their implementation and disable them in Zebra, if needed.
 
 #### KMD-ZEBRA-0001 Block time not too early
 In zebra there is a rule that checks that block time is not less than the median time past. 
+
+#### KMD-ZEBRA-0002 Coinbase nSequence equals to 0xffffffff
+I did not find that this is checked in Komodo codebase. 
 
 ### KMD Mainnet Checkpoint Level rules
 Rules that are evaluated when blocks are within the static checkpoint range.<br>
