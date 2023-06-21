@@ -3,8 +3,20 @@
 The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based zebra (Kebra) codebase.<br>
 Look for links by rule ids in the komodod C++ or zebra code.
 
+---
 ## KMD Mainnet Rules
-The rules in this section are for KMD Main network chain (excluding rules specific for dPoW, PoS and asset chains).
+The rules in this section are for KMD Main network chain (excluding rules specific for dPoW, PoS and asset chains).<br>
+Categories:<br>
+[KMD Mainnet Block Rules](kmd-mainnet-block-rules)<br>
+[KMD Mainnet Block-level contextual rules](kmd-mainnet-block-level-contextual-rules)<br>
+[KMD Mainnet Block Connect Rules](kmd-mainnet-block-connect-rules)
+[KMD Mainnet Legacy Z-transaction rules](kmd-mainnet-legacy-z-transaction-rules)
+[KMD Mainnet DPoW Block-Level Rules](kmd-mainnet-dpow-block-Level-rules)
+[KMD Mainnet Checkpoint Level rules](kmd-mainnet-checkpoint-level-rules)
+[KMD Mainnet Mempool-level transaction rules](kmd-mainnet-mempool-level-transaction-rules)
+[KMD Mainnet Non-consensus checks in P2P Message Processing](kmd-mainnet-non-consensus-checks-in-p2p-message-processing)
+[KMD Mainnet Non-consensus run chain rules](kmd-mainnet-non-consensus-run-chain-rules)
+[Zebra-only rules](zebra-only-rules)
 
 ### KMD Mainnet Block Rules
 Non-contextual block rules for the KMD Mainnet
@@ -278,8 +290,8 @@ Disable expensive checks if the block is an ancestor of the last checkpoint bloc
 #### KMD-0084 Check if transaction is coinbase
 A transaction is coinbase if it has 1 input and the input's previous tx hash is null
 
-### KMD Mainnet Legacy Z-transaction rules
 
+### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
 
 #### KMD-ZK-0001 Sapling Spend description valid
@@ -332,7 +344,7 @@ This rule appears to be always valid because the KMD-DPOW-0007 rule would not al
 Blocks could not be connected to heights below the last notarised height. To check this:
 * ensure that the last notarised height equals to the height of the block index element found by the last notarised block hash (I am not sure how this could not be true). If that is not true stop the validation with the result of true
 * if the block height is below the last notarised height the block is invalid
-* if the block height equals to the last notarised height check that the block hash equals to the last notarised hash. If that is not true the block is invalid.
+* if the block height equals to the last notarised height check that the block hash equals to the last notarised hash. If that is not true the block is invalid.<br>
 
 This rule complements the KMD-DPOW-0007 rule:<br>
 the KMD-DPOW-0007 rule rule prevents activation of a longest chain fork if it does not have the last notarisation (if a chain with the last notarisation was received after the longest chain was created)<br>
@@ -345,19 +357,11 @@ If block is created by a valid notary and there was no any blocks already create
 If there is a big time gap after the last ordinary block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
 The rule is activated since S6 season.
 
-### Zebra-only rules
-These rules are found in the zebra code but they look like not implemented in Komodod. 
-TODO: study their implementation and disable them in Zebra, if needed.
-
-#### KMD-ZEBRA-0001 Block time not too early
-In zebra there is a rule that checks that block time is not less than the median time past. 
-
-#### KMD-ZEBRA-0002 Coinbase nSequence equals to 0xffffffff
-I did not find that this is checked in Komodo codebase. 
 
 ### KMD Mainnet Checkpoint Level rules
 Rules that are evaluated when blocks are within the static checkpoint range.<br>
 TODO... 
+
 
 ### KMD Mainnet Mempool-level transaction rules
 Rules to evaluate when a transaction is placed to the mempool.
@@ -485,9 +489,21 @@ If KOMODO_STOPAT is set and height is over then the block is invalid.
 For non-upgraded nodes they will deprecate and stop after a certain height
 
 
-### PoS Block-Level Rules
+### Zebra-only rules
+These rules are found in the zebra code but they look like not implemented in Komodod. 
+TODO: study their implementation and disable them in Zebra, if needed.
+
+#### KMD-ZEBRA-0001 Block time not too early
+In zebra there is a rule that checks that block time is not less than the median time past. 
+
+#### KMD-ZEBRA-0002 Coinbase nSequence equals to 0xffffffff
+I did not find that this is checked in Komodo codebase. 
+
+---
+## PoS Chain Block-Level Rules
 to be continued...
 
+---
 ## Asset Chains Rules
 to be continued...
 
