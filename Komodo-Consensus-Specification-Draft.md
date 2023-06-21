@@ -292,7 +292,6 @@ A transaction is coinbase if it has 1 input and the input's previous tx hash is 
 
 
 
-***
 
 ### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
