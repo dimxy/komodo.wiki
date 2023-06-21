@@ -163,7 +163,7 @@ Rules for each transaction in the block in context with other transactions in th
 For transaction version set for Sapling upgrade the Overwintered flag should be set
 
 #### KMD-0042 Transaction Overwintered flag and version GroupId must be valid for Sapling
-For Overwintered flag set the transaction version GroupId must be set to SAPLING_VERSION_GROUP_ID if Sapling upgrade is active
+For Overwintered flag set the transaction version GroupId must be set to SAPLING_VERSION_GROUP_ID if Sapling upgrade is active.
 Overrides KMD-0017.<br>
 Note for Komodo zebra: this rule is implemented at serialization: see impl ZcashDeserialize for Transaction
 
