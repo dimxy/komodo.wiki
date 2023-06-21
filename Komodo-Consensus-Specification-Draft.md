@@ -275,6 +275,9 @@ Disable expensive checks if the block is an ancestor of the last checkpoint bloc
 
 #### KMD-0083 Active network upgrade is Sapling
 
+#### KMD-0084 Check if transaction is coinbase
+A transaction is coinbase if it has 1 input and the input's previous tx hash is null
+
 ### KMD Mainnet Legacy Z-transaction rules
 
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
