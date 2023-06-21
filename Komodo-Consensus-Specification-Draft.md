@@ -7,16 +7,16 @@ Look for links by rule ids in the komodod C++ or zebra code.
 ## KMD Mainnet Rules
 The rules in this section are for KMD Main network chain (excluding rules specific for dPoW, PoS and asset chains).<br>
 Categories:<br>
-[KMD Mainnet Block Rules](kmd-mainnet-block-rules)<br>
-[KMD Mainnet Block-level contextual rules](kmd-mainnet-block-level-contextual-rules)<br>
-[KMD Mainnet Block Connect Rules](kmd-mainnet-block-connect-rules)<br>
-[KMD Mainnet Legacy Z-transaction rules](kmd-mainnet-legacy-z-transaction-rules)<br>
-[KMD Mainnet DPoW Block-Level Rules](kmd-mainnet-dpow-block-Level-rules)<br>
-[KMD Mainnet Checkpoint Level rules](kmd-mainnet-checkpoint-level-rules)<br>
-[KMD Mainnet Mempool-level transaction rules](kmd-mainnet-mempool-level-transaction-rules)<br>
-[KMD Mainnet Non-consensus checks in P2P Message Processing](kmd-mainnet-non-consensus-checks-in-p2p-message-processing)<br>
-[KMD Mainnet Non-consensus run chain rules](kmd-mainnet-non-consensus-run-chain-rules)<br>
-[Zebra-only rules](zebra-only-rules)<br>
+[KMD Mainnet Block Rules](#kmd-mainnet-block-rules)<br>
+[KMD Mainnet Block-level contextual rules](#kmd-mainnet-block-level-contextual-rules)<br>
+[KMD Mainnet Block Connect Rules](#kmd-mainnet-block-connect-rules)<br>
+[KMD Mainnet Legacy Z-transaction rules](#kmd-mainnet-legacy-z-transaction-rules)<br>
+[KMD Mainnet DPoW Block-Level Rules](#kmd-mainnet-dpow-block-Level-rules)<br>
+[KMD Mainnet Checkpoint Level rules](#kmd-mainnet-checkpoint-level-rules)<br>
+[KMD Mainnet Mempool-level transaction rules](#kmd-mainnet-mempool-level-transaction-rules)<br>
+[KMD Mainnet Non-consensus checks in P2P Message Processing](#kmd-mainnet-non-consensus-checks-in-p2p-message-processing)<br>
+[KMD Mainnet Non-consensus run chain rules](#kmd-mainnet-non-consensus-run-chain-rules)<br>
+[Zebra-only rules](#zebra-only-rules)<br>
 
 ### KMD Mainnet Block Rules
 Non-contextual block rules for the KMD Mainnet
