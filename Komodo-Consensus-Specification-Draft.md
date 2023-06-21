@@ -117,6 +117,7 @@ Transaction vjoinsplit list should be empty for public chains (var acpublic is n
 Note for Komodo zebra: TODO: to be implemented
 
 #### KMD-0031 Transaction does not have duplicate inputs
+Note for Komodo Zebra: I did not find this rule implementation. There is the check_for_duplicates helper fn that may be used for that but it's not.
 
 #### KMD-0032 Minted transaction input 0 ScriptSig size is valid
 Minted transaction is either coinbase or coin import transaction. For such transactions input 0 ScriptSig size must be greater or equal to 2 and less or equal to 100 bytes
