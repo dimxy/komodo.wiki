@@ -671,6 +671,7 @@ The IsFinalTx() function ensures that the tx could be placed to the chain. This 
 * tx.nLocktime == 0
 * or, tx.nLockTime <= current tip height or tx.nLockTime <= current tip blocktime
 * or, all tx inputs are final, that is, their nSequence == UINT32_MAX (0xFFFFFFFF).<br> 
+
 Now we can have OP_CLTV in some tx1 scriptPubKey which has param nLockTime. OP_CLTV provides that the spending tx2 is not placed into the chain before nLockTime.<br>
 That is, for OP_CLTV the interpreter checks that tx2.nLockTime is greater than nLockTime in OP_CLTV.
 Also, when the tx2 is placed in that chain the ContextualCheckBlock() function checks that tx2 is final (that is tx2.nLockTime <= tip height or tip blocktime). But IsFinalTx may also be true if all tx2 inputs nSequence are set to 0xFFFFFFFF. In this latter case OP_CLTV would be bypassed. To fix this, the interpreter code for OP_CLTV also checks that current tx2 input nSequence IS NOT set to 0xFFFFFFFF, so tx2 won't be let to the chain if tx2.nLockTime has unsatisfying value
