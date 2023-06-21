@@ -102,19 +102,19 @@ For each transaction output total value for this output and outputs with lower i
 Note for Komodo Zebra: I did not find any dedicated code for this rule but I believe it should be checked in the general sapling shield data validation (see the link in the zebra code)
 
 #### KMD-0027 Disable Sapling shielded spends and outputs for public chain
-Transaction's vShieldedSpend and vShieldedOutput list should be both empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime is KOMODO_SAPLING_DEADLINE. (This rule disables Sapling shielded transactions. Note that we cannot also spend Sapling commitments created before this deadline).
+Transaction's vShieldedSpend and vShieldedOutput list should be both empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime is KOMODO_SAPLING_DEADLINE. (This rule disables Sapling shielded transactions. Note that we cannot also spend Sapling commitments created before this deadline).<br>
 Notes for Komodo zebra: TODO: to be implemented
 
 #### KMD-0028 Transaction valueBalance must be within MAX_MONEY
 Transaction's shielded valueBalance must be equal or over -MAX_MONEY and below or equal to MAX_MONEY
 
 #### KMD-0029 Transaction total output value is within money range with account of valueBalance
-If transaction's shielded valueBalance is less or equal than zero (takes money from the tx transparent value pool) then transaction's total value plus -valueBalance must be within the 'money range' (non negative and not greater than MAX_MONEY)
+If transaction's shielded valueBalance is less or equal than zero (takes money from the tx transparent value pool) then transaction's total value plus -valueBalance must be within the 'money range' (non negative and not greater than MAX_MONEY).<br>
 Note for Komodo Zebra: it looks like there is no such dedicated rule in zebra code. Similar to the conversion to ValueBalance<NonNegative> but not exactly. TODO: to be implemented  
 
 #### KMD-0030 Disable Sprout non-empty JoinSplits for public chains
 Transaction vjoinsplit list should be empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime reaches KOMODO_SAPLING_DEADLINE. (This rule disables Sprout transfers in transactions. Note that we also cannot spend Sprout commitments created before this deadline).<br>
-Notes for Komodo zebra: TODO: to be implemented
+Note for Komodo zebra: TODO: to be implemented
 
 #### KMD-0031 Transaction does not have duplicate inputs
 
