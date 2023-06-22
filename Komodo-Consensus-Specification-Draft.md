@@ -199,9 +199,11 @@ Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgr
 
 #### KMD-0051 If private transfers not empty signature hash must be valid
 If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput are not empty the signature hash must be valid
+Note for Komodo Zebra: the implementation is different: in komodo cpp this rule is checked for non-minted txns
 
 #### KMD-0052 JoinSplit signature must be valid
 If transaction is not minted and JoinSplit is not empty the signature must be valid
+Note for Komodo Zebra: the implementation is different: in komodo cpp this rule is checked for non-minted txns
 
 ### KMD Mainnet Block Connect Rules
 Additional rules applied when a block is connected
