@@ -144,6 +144,7 @@ Rules for the block in context with the whole chain
 
 #### KMD-0036 Fix komodo limit lock time calculation
 The var cmptime, limiting the lock time, is increased by 777 secs. Activated since S6 Hardfork.
+Note for Komodo Zebra: cmp_time is calculated only by after S6 rules
 
 #### KMD-0037 Transaction lock time is within komodo limits
 For each transaction in the block transaction lock time must be not too old to prevent cheating with interest value.
