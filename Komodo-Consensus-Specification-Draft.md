@@ -75,11 +75,11 @@ Check that transaction does not spend any transaction from the banned set. Take 
 
 #### KMD-0015 No-overwinter transaction version is not too low
 For transaction with fOverwintered false its version is not less than SPROUT_MIN_TX_VERSION.<br>
-Note for Komodo zebra: this rule is not implemented at the consensus level (transactions before Sapling are not supported and should be covered with checkpoints). However version check is done at serialization: see zcash_deserialize for Transaction
+Note for Komodo zebra: this rule is not implemented at the consensus level (transactions before Sapling are not supported and should be covered with checkpoints). However version check is done at serialization: see ZcashDeserialize for Transaction
 
 #### KMD-0016 Overwinter transaction version is not too low
 For transaction with fOverwintered true its version is not less than OVERWINTER_MIN_TX_VERSION.<br>
-Note for Komodo zebra: this rule is not implemented at the consensus level (transactions before Sapling are not supported and should be covered with checkpoints). However version check is done at serialization: see zcash_deserialize for Transaction
+Note for Komodo zebra: this rule is not implemented at the consensus level (transactions before Sapling are not supported and should be covered with checkpoints). However version check is done at serialization: see ZcashDeserialize for Transaction
 
 #### KMD-0017 Overwinter transaction version Group Id is valid
 Overwinter transaction version Group Id is OVERWINTER_VERSION_GROUP_ID or SAPLING_VERSION_GROUP_ID.<br>
@@ -99,10 +99,10 @@ Transaction serialised size after Sapling upgrade must not be over MAX_TX_SIZE_A
 Note for Komodo Zebra: this rule is not implemented yet
 
 #### KMD-0022 Transaction output value is not negative
-Note for Komodo Zebra: implemented at serialization: see zcash_deserialize for Transaction
+Note for Komodo Zebra: implemented at serialization: see ZcashDeserialize for Transaction
 
 #### KMD-0023 Transaction output value is not over MAX_MONEY
-Note for Komodo Zebra: implemented at serialization: see zcash_deserialize for Transaction
+Note for Komodo Zebra: implemented at serialization: see ZcashDeserialize for Transaction
 
 #### KMD-0024 Transaction output script pubkey size is not over IGUANA_MAXSCRIPTSIZE
 Note for Komodo Zebra: apparently not implemented yet
