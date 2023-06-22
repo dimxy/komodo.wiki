@@ -525,7 +525,11 @@ I did not find if this is checked in Komodo codebase.
 When a tx input spends another tx output and both txns are in the same block and the spent tx index in the block is greater than the first tx index, such spends are invalid.<br>
 I did not find such a rule in the komodod code.
 
-TODO: there is many zebra rules regarding Canopy+ upgrade. Currently Canopy height is set to max height but better to remove these rules at all. 
+#### KMD-ZEBRA-0004 Total chain transparent unspent value within Money Range
+Zebra maintains the transparent chain value pool which must be within the Money Range. Apparently we do not have such a rule in Komodo and this pool should be disabled.
+
+
+TODO: there is a certain number of zebra rules regarding Canopy+ upgrade. Currently Canopy height is set to max height but better to remove these rules at all. 
 
 
 ## PoS Chain Block-Level Rules
