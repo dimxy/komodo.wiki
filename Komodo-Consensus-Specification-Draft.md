@@ -224,7 +224,7 @@ Note for Komodo Zebra: I did not find code for this rule. Apparently it is cover
 This rule seems to duplicate the KMD-0034 rule.
 
 #### KMD-0057 Transaction must have inputs in chain
-Transactions, to which a block non-coinbase transaction refers to, must exist in the chain
+Transactions, to which a block non-coinbase transaction refers to, must exist in the chain and be unspent
 
 #### KMD-0058 Komodo transaction output value valid
 Check komodo rules for max output value.
