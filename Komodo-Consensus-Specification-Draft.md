@@ -227,11 +227,13 @@ This rule seems to duplicate the KMD-0034 rule.
 Transactions, to which a block non-coinbase transaction refers to, must exist in the chain and be unspent
 
 #### KMD-0058 Komodo transaction output value valid
-Check komodo rules for max output value.
+Check komodo rules for max output value (not greater than 10000000001*COIN).<br>
+Note for Komodo Zebra: not implemented yet
 
 #### KMD-0059 Add komodo interest to transaction input value
 If a transaction is not a coinbase then calculate the komodo interest value and add it to the transaction input value.
 There are several paths to calculate the komodo interest depending on the spent utxo's height and value.
+
 
 #### KMD-0060 Validate coinbase maturity
 
