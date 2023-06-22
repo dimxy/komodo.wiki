@@ -140,7 +140,7 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 
 
 ### KMD Mainnet Block-level contextual rules
-Rules for the block in context with the whole chain
+In this section there are rules for the block in context with the whole chain
 
 #### KMD-0036 Fix komodo limit lock time calculation
 The var cmptime, limiting the lock time, is increased by 777 secs. Activated since S6 Hardfork.<br>
@@ -217,7 +217,8 @@ Note for Komodo Zebra: not implemented yet
 TODO: not sure if this is a consensus rule or a sanity check
 
 #### KMD-0055 Do not allow to overwrite older transactions
-If a block transaction already existed and was not pruned such block is invalid 
+If a new block's transaction already exists in the chain and was not pruned such block is invalid<br>
+Note for Komodo Zebra: I did not find code for this rule. Apparently it is covered by the double-spend rule. It looks like it is possible to have another tx with the same txid if the first tx was pruned (in such a case the double-spend rule would not cover this rule), but I did not find possibility of tx pruning in zebra.
 
 #### KMD-0056 Legacy SigOps count must not exceed MAX_BLOCK_SIGOPS
 This rule seems to duplicate the KMD-0034 rule.
