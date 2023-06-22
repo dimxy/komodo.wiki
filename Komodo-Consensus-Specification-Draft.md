@@ -108,7 +108,7 @@ Note for Komodo Zebra: implemented at serialization: see ZcashDeserialize for Tr
 Note for Komodo Zebra: apparently not implemented yet
 
 #### KMD-0025 Transaction total transparent output value is within Money Range
-For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within the 'Money Range' (non-negative and not greater than MAX_MONEY)
+For each transaction transparent output, the total value of this output and outputs with lower indexes is calculated and checked that it is within the 'Money Range' (non-negative and not greater than MAX_MONEY)
 
 #### KMD-0026 Transaction valueBalance should be zero if vShieldedSpend and vShieldedOutput are empty  
 Note for Komodo Zebra: I did not find any dedicated code for this rule but I believe it should be checked in the general sapling shield data validation (see the link in the zebra code)
