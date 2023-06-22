@@ -244,7 +244,8 @@ If this option enabled for a network, disable spending coinbase outputs to trans
 Transaction each input value and current total input value, including komodo interest, is within Money Range
 
 #### KMD-0063 Transaction input value with interest and shielded value within Money Range
-Transaction total input value, with added komodo interest and shielded value, is within Money Range
+Transaction total input value, with added komodo interest and shielded value, is within Money Range.<br>
+Note for Komodo Zebra: I could not find such rule in zebra code. 
 
 #### KMD-0064 Transaction input value not less output value
 Transaction total input value, with added komodo interest and shielded value, is not less than total output value
