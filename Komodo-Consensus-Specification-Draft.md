@@ -159,11 +159,11 @@ Coinbase input 0 must contain serialised this block height. Activated since heig
 Rules for each transaction in the block in context with other transactions in the chain
 
 #### KMD-0040 Disable overwinter transactions for Sprout upgrade
-For the Sprout upgrade it is too early for transactions with overwinter flag
+For the Sprout upgrade it is too early for transactions with overwinter flag.<br>
 Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade)
 
 #### KMD-0041 Min transaction version and Overwintered flag must be valid for Sapling
-For transaction version set for Sapling upgrade the Overwintered flag should be set
+For transaction version set for Sapling upgrade the Overwintered flag should be set.<br>
 Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade)
 
 #### KMD-0042 Transaction Overwintered flag and version GroupId must be valid for Sapling
@@ -194,24 +194,27 @@ Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgr
 Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0050 If Sapling not active transaction size must be within limits
-If the Sapling upgrade is not active the transaction size must not be over MAX_TX_SIZE_BEFORE_SAPLING
+If the Sapling upgrade is not active the transaction size must not be over MAX_TX_SIZE_BEFORE_SAPLING.<br>
 Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0051 If private transfers not empty signature hash must be valid
-If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput are not empty the signature hash must be valid
-Note for Komodo Zebra: the implementation is different: in komodo cpp this rule is checked for non-minted txns
+If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput are not empty the signature hash must be valid.<br>
+Note for Komodo Zebra: the implementation is different with the komodo cpp: in the komodo cpp this rule is checked for non-minted txns.
 
 #### KMD-0052 JoinSplit signature must be valid
 If transaction is not minted and JoinSplit is not empty the signature must be valid
-Note for Komodo Zebra: the implementation is different: in komodo cpp this rule is checked for non-minted txns
+Note for Komodo Zebra: the implementation is different: 
+* in komodo cpp this rule is checked for non-minted txns
+* apparently in zebra a different signature algo is used for sapling (RedJubPub vs ED25519)
 
 ### KMD Mainnet Block Connect Rules
 Additional rules applied when a block is connected
 
 #### KMD-0053 Contextual Block Rules are active after time 1547510400
+Note for Komodo Zebra: not implemented yet
 
 #### KMD-0054 When best chain activated previous block hash must point to current best block
-Not sure if this is a consensus rule or a sanity check
+TODO: not sure if this is a consensus rule or a sanity check
 
 #### KMD-0055 Do not allow to overwrite older transactions
 If a block transaction already existed and was not pruned such block is invalid 
@@ -515,8 +518,11 @@ In zebra there is a rule that checks that block time is not less than the median
 #### KMD-ZEBRA-0002 Coinbase nSequence equals to 0xffffffff
 I did not find if this is checked in Komodo codebase. 
 
+#### KMD-ZEBRA-0003 Early transparent spend invalid
+When a tx input spends another tx output and both txns are in the same block and the spent tx index in the block is greater than the first tx index, such spends are invalid.<br>
+I did not find such a rule in the komodod code.
 
-
+TODO: there is many zebra rules regarding Canopy+ upgrade. Currently Canopy height is set to max height but better to remove these rules at all. 
 
 
 ## PoS Chain Block-Level Rules
