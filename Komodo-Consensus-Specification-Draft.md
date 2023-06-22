@@ -208,7 +208,7 @@ Note for Komodo Zebra: the implementation is different:
 * apparently in zebra a different signature algo is used for sapling (RedJubPub vs ED25519)
 
 ### KMD Mainnet Block Connect Rules
-Additional rules applied when a block is connected
+Additional consensus rules applied when a block is connected
 
 #### KMD-0053 Contextual Block Rules are active after time 1547510400
 Note for Komodo Zebra: not implemented yet
@@ -310,7 +310,7 @@ Disable expensive checks if the block is an ancestor of the last checkpoint bloc
 A transaction is coinbase if it has 1 input and the input's previous tx hash is null
 
 #### KMD-0085 Transaction total output with account of sprout value within Money Range
-
+This rule is deactivated is the Komodo codebase after KOMODO_SAPLING_DEADLINE
 
 ### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
