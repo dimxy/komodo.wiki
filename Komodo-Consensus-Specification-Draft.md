@@ -107,8 +107,8 @@ Note for Komodo Zebra: implemented at serialization: see ZcashDeserialize for Tr
 #### KMD-0024 Transaction output script pubkey size is not over IGUANA_MAXSCRIPTSIZE
 Note for Komodo Zebra: apparently not implemented yet
 
-#### KMD-0025 Transaction total output value is within money range
-For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within the 'money range' (non-negative and not greater than MAX_MONEY)
+#### KMD-0025 Transaction total output value is within Money Range
+For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within the 'Money Range' (non-negative and not greater than MAX_MONEY)
 
 #### KMD-0026 Transaction valueBalance should be zero if vShieldedSpend and vShieldedOutput are empty  
 Note for Komodo Zebra: I did not find any dedicated code for this rule but I believe it should be checked in the general sapling shield data validation (see the link in the zebra code)
@@ -120,8 +120,8 @@ Notes for Komodo zebra: TODO: to be implemented
 #### KMD-0028 Transaction valueBalance must be within MAX_MONEY
 Transaction's shielded valueBalance must be equal or over -MAX_MONEY and below or equal to MAX_MONEY
 
-#### KMD-0029 Transaction total output value is within money range with account of valueBalance
-If transaction's shielded valueBalance is less or equal than zero (takes money from the tx transparent value pool) then transaction's total value plus -valueBalance must be within the 'money range' (non negative and not greater than MAX_MONEY).<br>
+#### KMD-0029 Transaction total output value is within Money Range with account of valueBalance
+If transaction's shielded valueBalance is less or equal than zero (takes money from the tx transparent value pool) then transaction's total value plus -valueBalance must be within the 'Money Range' (non negative and not greater than MAX_MONEY).<br>
 Note for Komodo Zebra: it looks like there is no such dedicated rule in zebra code. Similar to the conversion to ValueBalance<NonNegative> but not exactly. TODO: to be implemented  
 
 #### KMD-0030 Disable Sprout non-empty JoinSplits for public chains
@@ -252,7 +252,7 @@ Transaction total input value, with added komodo interest and shielded value, is
 #### KMD-0065 Transaction fee is not negative
 Transaction fee, equal to total input minus total output value, is not negative. Seems duplicate the previous rule.
 
-#### KMD-0066 Transaction fee within money range
+#### KMD-0066 Transaction fee within Money Range
 
 #### KMD-0067 SCRIPT_VERIFY_P2SH enabled
 
@@ -309,7 +309,7 @@ Disable expensive checks if the block is an ancestor of the last checkpoint bloc
 #### KMD-0084 Check if transaction is coinbase
 A transaction is coinbase if it has 1 input and the input's previous tx hash is null
 
-
+#### KMD-0085 Transaction total output with account of sprout value within Money Range
 
 
 ### KMD Mainnet Legacy Z-transaction rules
