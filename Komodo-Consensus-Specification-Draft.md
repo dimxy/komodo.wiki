@@ -107,7 +107,7 @@ Note for Komodo Zebra: implemented at serialization: see ZcashDeserialize for Tr
 #### KMD-0024 Transaction output script pubkey size is not over IGUANA_MAXSCRIPTSIZE
 Note for Komodo Zebra: apparently not implemented yet
 
-#### KMD-0025 Transaction total output value is within Money Range
+#### KMD-0025 Transaction total transparent output value is within Money Range
 For each transaction output total value for this output and outputs with lower index is calculated and checked that it is within the 'Money Range' (non-negative and not greater than MAX_MONEY)
 
 #### KMD-0026 Transaction valueBalance should be zero if vShieldedSpend and vShieldedOutput are empty  
