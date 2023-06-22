@@ -143,7 +143,7 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 Rules for the block in context with the whole chain
 
 #### KMD-0036 Fix komodo limit lock time calculation
-The var cmptime, limiting the lock time, is increased by 777 secs. Activated since S6 Hardfork.
+The var cmptime, limiting the lock time, is increased by 777 secs. Activated since S6 Hardfork.<br>
 Note for Komodo Zebra: cmp_time is calculated only by after S6 rules
 
 #### KMD-0037 Transaction lock time is within komodo limits
