@@ -1,7 +1,7 @@
 ## Draft Inventory for Komodo Consensus Rules and Non-consensus P2P Message Checks
 
-The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based zebra (Kebra) codebase.<br>
-Look for links by rule ids in the komodod C++ or zebra code.
+The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based Komodo Zebra (Kebra) codebase.<br>
+Look for links to rules in the komodod C++ or Komodo Zebra code by using search by rule identifiers (like 'kmd-0001', in lowercase).
 
 
 ## KMD Mainnet Rules
