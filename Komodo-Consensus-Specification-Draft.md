@@ -160,33 +160,42 @@ Rules for each transaction in the block in context with other transactions in th
 
 #### KMD-0040 Disable overwinter transactions for Sprout upgrade
 For the Sprout upgrade it is too early for transactions with overwinter flag
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade)
 
 #### KMD-0041 Min transaction version and Overwintered flag must be valid for Sapling
 For transaction version set for Sapling upgrade the Overwintered flag should be set
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade)
 
 #### KMD-0042 Transaction Overwintered flag and version GroupId must be valid for Sapling
 For Overwintered flag set the transaction version GroupId must be set to SAPLING_VERSION_GROUP_ID if Sapling upgrade is active.
 Overrides KMD-0017.<br>
-Note for Komodo zebra: this rule is implemented at serialization: see impl ZcashDeserialize for Transaction
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade)
 
 #### KMD-0043 Transaction version must not be too low when Overwintered flag is on for Sapling
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0044 Transaction version must not be too high when Overwintered flag is on for Sapling
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0045 When transaction version is valid Overwintered flag must be on for Overwinter
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0046 When transaction Overwintered flag is on transaction version GroupId must be valid for Overwinter
 Overrides KMD-0017.<br>
 Note for Komodo zebra: this rule is implemented at serialization: see impl ZcashDeserialize for Transaction
 
 #### KMD-0047 When transaction Overwintered flag is on transaction version must be valid for Overwinter
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0048 Transaction Overwintered flag must be on for Overwinter
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0049 Transaction must not expire for Overwinter
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0050 If Sapling not active transaction size must be within limits
 If the Sapling upgrade is not active the transaction size must not be over MAX_TX_SIZE_BEFORE_SAPLING
+Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgrade). The transaction version is checked in zcash_deserialize but current network upgrade is not checked
 
 #### KMD-0051 If private transfers not empty signature hash must be valid
 If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput are not empty the signature hash must be valid
