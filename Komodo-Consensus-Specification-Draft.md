@@ -159,6 +159,7 @@ Coinbase input 0 must contain serialised this block height. Activated since heig
 Rules for each transaction in the block in context with other transactions in the chain
 
 #### KMD-0040 Disable overwinter transactions for Sprout upgrade
+For the Sprout upgrade it is too early for transactions with overwinter flag
 
 #### KMD-0041 Min transaction version and Overwintered flag must be valid for Sapling
 For transaction version set for Sapling upgrade the Overwintered flag should be set
