@@ -529,9 +529,6 @@ For non-upgraded nodes they will deprecate and stop after a certain height
 These rules are found in the zebra code but they look like not implemented in Komodod. 
 TODO: study their implementation and disable them in Zebra, if needed.
 
-#### KMD-ZEBRA-0001 Block time not too early
-In zebra there is a rule that checks that block time is not less than the median time past. 
-
 #### KMD-ZEBRA-0002 Coinbase nSequence equals to 0xffffffff
 I did not find if this is checked in Komodo codebase. 
 
