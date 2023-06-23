@@ -543,11 +543,9 @@ Zebra maintains the transparent chain value pool which must be within the Money 
 #### KMD-ZEBRA-0005 Block Time is valid future 2 hours
 Block time should be go for more than 2 h in future
 
-#### KMD-ZEBRA-0006 Duplicate transaction in block
-If a block contains two transactions with the same hash this block is invalid.<br>
-I did not find such a rule in the Komodo C++ code. I believe the double-spend rule covers this.  
+ 
 
-TODO: there is a certain number of zebra rules regarding Canopy+ upgrade. Currently Canopy height is set to max height but better to remove these rules at all. 
+TODO: there is a certain number of more zebra rules regarding Canopy+ upgrade. Currently the Canopy height is set to the max height in our Komodo Zebra code but better to remove these rules at all. 
 
 
 ## PoS Chain Block-Level Rules
