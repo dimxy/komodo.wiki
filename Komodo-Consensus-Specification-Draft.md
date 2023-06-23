@@ -307,8 +307,10 @@ Note for Komodo Zebra: not implemented
 #### KMD-0082 Disable expensive checks
 Disable expensive checks if the block is an ancestor of the last checkpoint block. By default expensive checks are enabled.<br>
 Apparently this is an optimisation feature and not a consensus rule
+Note for Komodo Zebra: checkpoint-based block validation is executed by a different code path, with only minimum checks 
 
 #### KMD-0083 Active network upgrade is Sapling
+Note for Komodo Zebra: the current upgrade set to Sapling, but in Zebra most rules for private txns are fully implemented only for Canopy+ upgrades (lower upgrades are covered by checkpoints). In Komodo we disabled private txns since Dec 2019, so only minimum private txns rules are actually needed (like to ensure tx integrity for empty private transfers)
 
 #### KMD-0084 Check if transaction is coinbase
 A transaction is coinbase if it has 1 input and the input's previous tx hash is null
