@@ -291,7 +291,8 @@ Note for Komodo Zebra: currently only this rule is implemented although the acti
 If for the block height a checkpoint is found the block hash must be equal to the checkpoint hash.   
 
 #### KMD-0078 Do not allow to change block of height 1 
-If checkpoints are enabled check that new block's hash at height 1 is not changed
+If checkpoints are enabled check that new block's hash at height 1 is not changed.<br>
+Note for Komodo Zebra: there is no such a rule found, it looks like it is not needed and covered by checkpoints.
 
 #### KMD-0079 Invalidate block of height less than last checkpoint height 
 
@@ -304,7 +305,8 @@ If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect 
 Note for Komodo Zebra: not implemented
 
 #### KMD-0082 Disable expensive checks
-Disable expensive checks if the block is an ancestor of the last checkpoint block. By default expensive checks are enabled.
+Disable expensive checks if the block is an ancestor of the last checkpoint block. By default expensive checks are enabled.<br>
+Apparently this is an optimisation feature and not a consensus rule
 
 #### KMD-0083 Active network upgrade is Sapling
 
