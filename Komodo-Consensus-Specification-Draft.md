@@ -330,7 +330,9 @@ Transaction Sapling old pub value (taken from the tx transparent value pool) is 
 
 #### KMD-0090 Calculate Komodo Subsidy
 
-#### KMD-0091 Transaction Sprout vpub_old and vpub_new cannot be both non-zero
+#### KMD-0091 Transaction Sprout vpub_old and vpub_new must be within Money Range
+
+#### KMD-0092 Transaction Sprout vpub_old and vpub_new cannot be both non-zero
 
 ### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
