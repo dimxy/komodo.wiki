@@ -333,6 +333,7 @@ Transaction Sapling old pub value (taken from the tx transparent value pool) is 
 #### KMD-0091 Transaction Sprout vpub_old and vpub_new must be within Money Range
 
 #### KMD-0092 Transaction Sprout vpub_old and vpub_new cannot be both non-zero
+<br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
@@ -348,7 +349,7 @@ If Sapling Spend or Outputs are non empty Sapling binding signature must be vali
 
 #### KMD-ZK-0004 Sprout and Sapling transaction spends valid
 Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist to prevent double spends, anchors exists. This rule is deactivated after KOMODO_SAPLING_DEADLINE.
-
+<br><br>
 
 ### KMD Mainnet DPoW Block-Level Rules
 Block-level rules specific for DPoW protocol
@@ -399,12 +400,12 @@ If block is created by a valid notary and there was no any blocks already create
 #### KMD-DPOW-0011 Notary second special block is allowed 
 If there is a big time gap after the last ordinary block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
 The rule is activated since S6 season.
-
+<br><br>
 
 ### KMD Mainnet Checkpoint Level rules
 Rules that are evaluated when blocks are within the static checkpoint range.<br>
 TODO... 
-
+<br><br>
 
 ### KMD Mainnet Mempool-level transaction rules
 Rules to evaluate when a transaction is placed to the mempool.
@@ -520,13 +521,14 @@ Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS
 
 #### KMD-MEM-0025 Transaction locktime is within komodo limits for mempool
 Similar to KMD-0037 but for mempool
-
+<br><br>
 
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
 to be continued...
+<br><br>
 
 ### KMD Mainnet Non-consensus run chain rules
 
@@ -535,7 +537,7 @@ If KOMODO_STOPAT is set and height is over then the block is invalid.
 
 #### KMD-RUN-0002 Chain deprecates at height
 For non-upgraded nodes they will deprecate and stop after a certain height
-
+<br><br>
 
 
 ### Zebra-only rules
@@ -554,15 +556,14 @@ Zebra maintains the transparent chain value pool which must be within the Money 
 
 #### KMD-ZEBRA-0005 Block Time is valid future 2 hours
 Block time should be go for more than 2 h in future
-
+<br><br>
  
-
 TODO: there is a certain number of more zebra rules regarding Canopy+ upgrade. Currently the Canopy height is set to the max height in our Komodo Zebra code but better to remove these rules at all. 
-
+<br><br>
 
 ## PoS Chain Block-Level Rules
 to be continued...
-
+<br><br>
 
 
 
