@@ -518,6 +518,11 @@ Evaluate the following rules for contextual transaction inputs:
 #### KMD-MEM-0024 Evaluate mandatory transaction scripts
 Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS
 
+#### KMD-MEM-0025 Transaction locktime is within komodo limits for mempool
+Similar to KMD-0037 but for mempool
+
+
+
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
 
