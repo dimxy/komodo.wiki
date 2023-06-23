@@ -1,7 +1,7 @@
 ## Draft Inventory for Komodo Consensus Rules and Non-consensus P2P Message Checks
 
 The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based Komodo Zebra (Kebra) codebase.<br>
-Look for links to rules in the komodod C++ or Komodo Zebra code by using search by rule identifiers (like 'kmd-0001', in lowercase).
+Look for links to rules in the Komodod C++ or Komodo Zebra code by using search by rule identifiers (like 'kmd-0001', in lowercase).
 
 
 ## KMD Mainnet Rules
@@ -312,7 +312,7 @@ Disable expensive checks if the block is an ancestor of the last checkpoint bloc
 A transaction is coinbase if it has 1 input and the input's previous tx hash is null
 
 #### KMD-0085 Transaction total output with account of sprout value within Money Range
-This rule is deactivated is the Komodo codebase after KOMODO_SAPLING_DEADLINE
+This rule is deactivated in the Komodo C++ codebase after KOMODO_SAPLING_DEADLINE
 
 #### KMD-0086 Transaction Sprout value balance is within Money Range
 
@@ -527,21 +527,25 @@ For non-upgraded nodes they will deprecate and stop after a certain height
 
 
 ### Zebra-only rules
-These rules are found in the zebra code but they look like not implemented in Komodod. 
+These rules are found in the zebra code but they look like not implemented in Komodod C++. 
 TODO: study their implementation and disable them in Zebra, if needed.
 
 #### KMD-ZEBRA-0002 Coinbase nSequence equals to 0xffffffff
-I did not find if this is checked in Komodo codebase. 
+I did not find if this is checked in the Komodo C++ codebase. 
 
 #### KMD-ZEBRA-0003 Early transparent spend invalid
 When a tx input spends another tx output and both txns are in the same block and the spent tx index in the block is greater than the first tx index, such spends are invalid.<br>
-I did not find such a rule in the komodod code.
+I did not find such a rule in the Komodo C++ code.
 
 #### KMD-ZEBRA-0004 Total chain transparent unspent value within Money Range
 Zebra maintains the transparent chain value pool which must be within the Money Range. Apparently we do not have such a rule in Komodo and this pool should be disabled.
 
 #### KMD-ZEBRA-0005 Block Time is valid future 2 hours
 Block time should be go for more than 2 h in future
+
+#### KMD-ZEBRA-0006 Duplicate transaction in block
+If a block contains two transactions with the same hash this block is invalid.<br>
+I did not find such a rule in the Komodo C++ code. I believe the double-spend rule covers this.  
 
 TODO: there is a certain number of zebra rules regarding Canopy+ upgrade. Currently Canopy height is set to max height but better to remove these rules at all. 
 
