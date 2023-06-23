@@ -313,6 +313,10 @@ A transaction is coinbase if it has 1 input and the input's previous tx hash is 
 #### KMD-0085 Transaction total output with account of sprout value within Money Range
 This rule is deactivated is the Komodo codebase after KOMODO_SAPLING_DEADLINE
 
+#### KMD-0086 Transaction Sprout value balance is within Money Range
+
+#### KMD-0087 Transaction Sapling value balance is within Money Range
+
 ### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
 
