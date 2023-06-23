@@ -234,7 +234,6 @@ Note for Komodo Zebra: not implemented yet
 If a transaction is not a coinbase then calculate the komodo interest value and add it to the transaction input value.
 There are several paths to calculate the komodo interest depending on the spent utxo's height and value.
 
-
 #### KMD-0060 Validate coinbase maturity
 
 #### KMD-0061 Protect coinbase if enabled
@@ -322,6 +321,8 @@ Transaction Sprout old pub value (taken from the tx transparent value pool) is w
 
 #### KMD-0089 Transaction Sapling pub value is within Money Range
 Transaction Sapling old pub value (taken from the tx transparent value pool) is within the Money Range
+
+#### KMD-0090 Calculate Komodo Subsidy
 
 
 ### KMD Mainnet Legacy Z-transaction rules
