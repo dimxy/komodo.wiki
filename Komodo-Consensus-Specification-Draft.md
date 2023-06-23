@@ -295,11 +295,12 @@ If checkpoints are enabled check that new block's hash at height 1 is not change
 #### KMD-0079 Invalidate block of height less than last checkpoint height 
 
 #### KMD-0080 Block version is not less than 4
-This rule duplicates the rule [KMD-0008](#kmd-0008-block-version-too-low).
-Note for Komodo Zebra: only partially implemented, on block deserialisation, needs to be added at the consensus
+This rule duplicates the rule [KMD-0008](#kmd-0008-block-version-too-low).<br>
+Note for Komodo Zebra: implemented at block deserialisation
 
 #### KMD-0081 Execute KOMODO_REWIND
-If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect blocks until KOMODO_REWIND. It is not completely clear how this option is used though.
+If KOMODO_REWIND is set, when the previous best chain is deactivated disconnect blocks until KOMODO_REWIND. It is not completely clear how this option is used though.<br>
+Note for Komodo Zebra: not implemented
 
 #### KMD-0082 Disable expensive checks
 Disable expensive checks if the block is an ancestor of the last checkpoint block. By default expensive checks are enabled.
