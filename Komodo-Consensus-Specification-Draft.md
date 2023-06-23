@@ -6,17 +6,18 @@ Look for links to rules in the Komodod C++ or Komodo Zebra code by using search 
 
 ## KMD Mainnet Rules
 The rules in this section are for KMD Main network chain (excluding rules specific for dPoW, PoS and asset chains).<br>
-Categories:<br>
-[KMD Mainnet Block Rules](#kmd-mainnet-block-rules)<br>
-[KMD Mainnet Block-level contextual rules](#kmd-mainnet-block-level-contextual-rules)<br>
-[KMD Mainnet Block Connect Rules](#kmd-mainnet-block-connect-rules)<br>
-[KMD Mainnet Legacy Z-transaction rules](#kmd-mainnet-legacy-z-transaction-rules)<br>
-[KMD Mainnet DPoW Block-Level Rules](#kmd-mainnet-dpow-block-Level-rules)<br>
-[KMD Mainnet Checkpoint Level rules](#kmd-mainnet-checkpoint-level-rules)<br>
-[KMD Mainnet Mempool-level transaction rules](#kmd-mainnet-mempool-level-transaction-rules)<br>
-[KMD Mainnet Non-consensus checks in P2P Message Processing](#kmd-mainnet-non-consensus-checks-in-p2p-message-processing)<br>
-[KMD Mainnet Non-consensus run chain rules](#kmd-mainnet-non-consensus-run-chain-rules)<br>
-[Zebra-only rules](#zebra-only-rules)<br>
+The rule categories:<br>
+> [KMD Mainnet Block Rules](#kmd-mainnet-block-rules)<br>
+> [KMD Mainnet Block-level contextual rules](#kmd-mainnet-block-level-contextual-rules)<br>
+> [KMD Mainnet Block Connect Rules](#kmd-mainnet-block-connect-rules)<br>
+> [KMD Mainnet Legacy Z-transaction rules](#kmd-mainnet-legacy-z-transaction-rules)<br>
+> [KMD Mainnet DPoW Block-Level Rules](#kmd-mainnet-dpow-block-Level-rules)<br>
+> [KMD Mainnet Checkpoint Level rules](#kmd-mainnet-checkpoint-level-rules)<br>
+> [KMD Mainnet Mempool-level transaction rules](#kmd-mainnet-mempool-level-transaction-rules)<br>
+> [KMD Mainnet Non-consensus checks in P2P Message Processing](#kmd-mainnet-non-consensus-checks-in-p2p-message-processing)<br>
+> [KMD Mainnet Non-consensus run chain rules](#kmd-mainnet-non-consensus-run-chain-rules)<br>
+> [Zebra-only rules](#zebra-only-rules)<br>
+<br><br>
 
 ### KMD Mainnet Block Rules
 Non-contextual block rules for the KMD Mainnet
@@ -137,7 +138,7 @@ Minted transaction is either coinbase or coin import transaction. For such trans
 #### KMD-0033 Non-minted transaction inputs are not null
 
 #### KMD-0034 Transaction Legacy signature count does not exceed MAX_BLOCK_SIGOPS
-
+<br><br>
 
 ### KMD Mainnet Block-level contextual rules
 In this section there are rules for the block in context with the whole chain
@@ -154,6 +155,7 @@ Transaction is final if its lock time is set to 0, or its lock time is less than
 
 #### KMD-0039 Coinbase input scriptSig is valid
 Coinbase input 0 must contain serialised this block height. Activated since height 1.
+<br><br>
 
 ### KMD Mainnet Block-level Contextual Transaction Rules
 Rules for each transaction in the block in context with other transactions in the chain
@@ -206,6 +208,7 @@ If transaction is not minted and JoinSplit is not empty the signature must be va
 Note for Komodo Zebra: the implementation is different: 
 * in komodo cpp this rule is checked for non-minted txns
 * apparently in zebra a different signature algo is used for sapling (RedJubJub vs ED25519)
+<br><br>
 
 ### KMD Mainnet Block Connect Rules
 Additional consensus rules applied when a block is connected
