@@ -315,7 +315,14 @@ This rule is deactivated is the Komodo codebase after KOMODO_SAPLING_DEADLINE
 
 #### KMD-0086 Transaction Sprout value balance is within Money Range
 
-#### KMD-0087 Transaction Sapling value balance is within Money Range
+#### KMD-0087 Transaction Sprout pub value is within Money Range
+Transaction Sprout old pub value (taken from the tx transparent value pool) is within the Money Range
+
+#### KMD-0088 Transaction Sapling value balance is within Money Range
+
+#### KMD-0089 Transaction Sapling pub value is within Money Range
+Transaction Sapling old pub value (taken from the tx transparent value pool) is within the Money Range
+
 
 ### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
