@@ -306,7 +306,7 @@ Note for Komodo Zebra: not implemented
 
 #### KMD-0082 Disable expensive checks
 Disable expensive checks if the block is an ancestor of the last checkpoint block. By default expensive checks are enabled.<br>
-Apparently this is an optimisation feature and not a consensus rule
+Apparently this is an optimisation feature and not a consensus rule.<br>
 Note for Komodo Zebra: checkpoint-based block validation is executed by a different code path, with only minimum checks 
 
 #### KMD-0083 Active network upgrade is Sapling
