@@ -541,6 +541,8 @@ I did not find such a rule in the komodod code.
 #### KMD-ZEBRA-0004 Total chain transparent unspent value within Money Range
 Zebra maintains the transparent chain value pool which must be within the Money Range. Apparently we do not have such a rule in Komodo and this pool should be disabled.
 
+#### KMD-ZEBRA-0005 Block Time is valid future 2 hours
+Block time should be go for more than 2 h in future
 
 TODO: there is a certain number of zebra rules regarding Canopy+ upgrade. Currently Canopy height is set to max height but better to remove these rules at all. 
 
