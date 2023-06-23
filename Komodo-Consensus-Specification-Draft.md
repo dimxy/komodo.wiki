@@ -17,6 +17,7 @@ The rule categories:<br>
 > [KMD Mainnet Non-consensus checks in P2P Message Processing](#kmd-mainnet-non-consensus-checks-in-p2p-message-processing)<br>
 > [KMD Mainnet Non-consensus run chain rules](#kmd-mainnet-non-consensus-run-chain-rules)<br>
 > [Zebra-only rules](#zebra-only-rules)<br>
+
 <br><br>
 
 ### KMD Mainnet Block Rules
