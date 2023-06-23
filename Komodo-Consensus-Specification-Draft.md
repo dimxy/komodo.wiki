@@ -205,7 +205,7 @@ Note for Komodo Zebra: the implementation is different with the komodo cpp: in t
 If transaction is not minted and JoinSplit is not empty the signature must be valid
 Note for Komodo Zebra: the implementation is different: 
 * in komodo cpp this rule is checked for non-minted txns
-* apparently in zebra a different signature algo is used for sapling (RedJubPub vs ED25519)
+* apparently in zebra a different signature algo is used for sapling (RedJubJub vs ED25519)
 
 ### KMD Mainnet Block Connect Rules
 Additional consensus rules applied when a block is connected
