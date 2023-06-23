@@ -284,7 +284,8 @@ Block header blocktime field must be greater than the median time past
 
 #### KMD-0076 BlockTime not too far in future 2
 Yet another rule for the block time that should not be greater than current time plus nMaxFutureBlockTime (7 * 60).<br>
-This rule actually does not work as the KMD-0007 rule is more restrictive.
+This rule actually does not work as the KMD-0007 rule is more restrictive.<br>
+Note for Komodo Zebra: currently only this rule is implemented although the acting rule is KMD-0007
 
 #### KMD-0077 Block hash validated by built-in checkpoint
 If for the block height a checkpoint is found the block hash must be equal to the checkpoint hash.   
