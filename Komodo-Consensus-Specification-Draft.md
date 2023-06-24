@@ -523,9 +523,9 @@ The same code for several rules is called when tx in a block is validated and wh
 |---|---|---|
 |[kmd-0057-transaction-must-have-inputs-in-chain](#kmd-0057-transaction-must-have-inputs-in-chain)|yes|yes|
 |[kmd-zk-0004-sprout-and-sapling-transaction-spends-valid](#kmd-zk-0004-sprout-and-sapling-transaction-spends-valid)|yes|yes|
+|[kmd-0059-add-komodo-interest-to-transaction-input-value](#kmd-0059-add-komodo-interest-to-transaction-input-value)|yes|yes|
 |[kmd-0060-validate-coinbase-maturity](#kmd-0060-validate-coinbase-maturity)|yes|yes|
 |[kmd-0061-protect-coinbase-if-enabled](#kmd-0061-protect-coinbase-if-enabled)|yes|yes|
-|[kmd-0059-add-komodo-interest-to-transaction-input-value](#kmd-0059-add-komodo-interest-to-transaction-input-value)|yes|yes|
 |[kmd-0062-transaction-input-value-with-interest-within-money-range](#kmd-0062-transaction-input-value-with-interest-within-money-range)|yes|yes|
 |[kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range](#kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range)|yes|yes|
 |[kmd-0064-transaction-input-value-not-less-output-value](#kmd-0064-transaction-input-value-not-less-output-value)|yes|yes|
