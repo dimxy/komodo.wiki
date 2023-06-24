@@ -491,6 +491,8 @@ For all transaction inputs check if any previous output is not spent already in 
 #### KMD-MEM-0011 Transaction Sapling nullifiers do not exist already in mempool
 
 #### KMD-MEM-0012 Transaction does not exist in chain and mempool
+Check if a transaction does not exists in both the mempool and coin cache.
+Partially overlaps with KMD-MEM-0008
 
 #### KMD-MEM-0013 Previous outputs exist in chain or mempool
 
