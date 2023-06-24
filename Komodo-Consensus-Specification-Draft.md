@@ -478,7 +478,7 @@ If any rule is not implemented see the rule description.
 Note for Komodo Zebra: TODO: check if deserialize function does this right
 
 #### KMD-MEM-0007 Check if Transaction is Final
-Define the next block time and height as the Median Time Past and tip height plus one and performs the validation as in the [KMD-0038 Transaction is final](#kmd-0038-transaction-is-final)
+Defines the next block time as the Median Time Past and the next height as the tip height plus one and performs the validation as in the [KMD-0038 Transaction is final](#kmd-0038-transaction-is-final) rule.<br>
 Note for Komodo Zebra: not implemented
 
 #### KMD-MEM-0008 Transaction does not exist already in mempool
