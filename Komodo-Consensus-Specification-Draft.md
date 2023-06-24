@@ -445,7 +445,8 @@ Evaluate rules implemented in CheckTransaction function when a tx is placed in m
 |[kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains](h#kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains)|yes|no|
 |[kmd-0031-transaction-does-not-have-duplicate-inputs](#kmd-0031-transaction-does-not-have-duplicate-inputs)|yes|no|
 |[kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid](#kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid)|yes|yes|
-|[kmd-0033-non-minted-transaction-inputs-are-not-null](#kmd-0033-non-minted-transaction-inputs-are-not-null)|yes|yes|
+|[kmd-0033-non-minted-transaction-inputs-are-not-null](#kmd-0033-non-minted-transaction-inputs-are-not-null)|yes|yes|<br>
+If any rule is not implemented see the rule description.
 
 #### KMD-MEM-0004 Evaluate Contextual Transaction Rules
 Evaluate rules implemented in ContextualCheckTransaction function. Those rules are used both for tx in mempool and block validation. Here there is a list whether those rules are called in Komodo C++ and Zebra for tx in mempool validation:<br><br>
@@ -466,7 +467,8 @@ Evaluate rules implemented in ContextualCheckTransaction function. Those rules a
 |[kmd-0052-if-joinsplit-signature-must-be-valid](#kmd-0052-if-joinsplit-signature-must-be-valid)|yes|no|
 |[kmd-zk-0001-sapling-spend-description-valid](#kmd-zk-0001-sapling-spend-description-valid)|yes|?|
 |[kmd-zk-0002-sapling-output-descriptions-valid](#kmd-zk-0002-sapling-output-descriptions-valid)|yes|?|
-|[kmd-zk-0003-sapling-binding-signature-valid](#kmd-zk-0003-sapling-binding-signature-valid)|yes|?|
+|[kmd-zk-0003-sapling-binding-signature-valid](#kmd-zk-0003-sapling-binding-signature-valid)|yes|?|<br>
+If any rule is not implemented see the rule description.
 
 #### KMD-MEM-0005 Do not allow coinbase in mempool
 
