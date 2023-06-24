@@ -550,17 +550,17 @@ For non-upgraded nodes they will deprecate and stop after a certain height
 These rules are found in the zebra code but they look like not implemented in Komodod C++. 
 TODO: study their implementation and disable them in Zebra, if needed.
 
-#### KMD-ZEBRA-0002 Coinbase nSequence equals to 0xffffffff
+#### ZEBRA-0002 Coinbase nSequence equals to 0xffffffff
 I did not find if this is checked in the Komodo C++ codebase. 
 
-#### KMD-ZEBRA-0003 Early transparent spend invalid
+#### ZEBRA-0003 Early transparent spend invalid
 When a tx input spends another tx output and both txns are in the same block and the spent tx index in the block is greater than the first tx index, such spends are invalid.<br>
 I did not find such a rule in the Komodo C++ code.
 
-#### KMD-ZEBRA-0004 Total chain transparent unspent value within Money Range
+#### ZEBRA-0004 Total chain transparent unspent value within Money Range
 Zebra maintains the transparent chain value pool which must be within the Money Range. Apparently we do not have such a rule in Komodo and this pool should be disabled.
 
-#### KMD-ZEBRA-0005 Block Time is valid future 2 hours
+#### ZEBRA-0005 Block Time is valid future 2 hours
 Block time should be go for more than 2 h in future
 <br><br>
  
