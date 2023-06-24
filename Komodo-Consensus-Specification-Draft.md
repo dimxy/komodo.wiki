@@ -424,7 +424,7 @@ Similar to KMD-0037 but changed for mempool
 
 #### KMD-MEM-0003 Evaluate Transaction Rules
 Evaluate rules implemented in CheckTransaction function when a tx is placed in mempool. The same code for several rules is called when tx in a block is validated and when a transaction is placed in mempool. So there is a list of those rules here with a mark whether it is called in Komodo C++ and Zebra for mempool validation:<br><br>
-|Rule for mempool|Komodo|Zebra|
+|Rule used for mempool|Komodo|Zebra|
 |---|---|---|
 |[kmd-0014-transaction-does-not-spend-banned-transactions](#kmd-0014-transaction-does-not-spend-banned-transactions)|yes|yes|
 |[kmd-0015-no-overwinter-transaction-version-is-not-too-low](#kmd-0015-no-overwinter-transaction-version-is-not-too-low)|yes|yes|
@@ -449,7 +449,7 @@ Evaluate rules implemented in CheckTransaction function when a tx is placed in m
 
 #### KMD-MEM-0004 Evaluate Contextual Transaction Rules
 Evaluate rules implemented in ContextualCheckTransaction function. Those rules are used both for tx in mempool and block validation. Here there is a list whether those rules are called in Komodo C++ and Zebra for tx in mempool validation:<br><br>
-|Rule for mempool|Komodo|Zebra|
+|Rule used for mempool|Komodo|Zebra|
 |---|---|---|
 |[kmd-0040-disable-overwinter-transactions-for-sprout-upgrade](#kmd-0040-disable-overwinter-transactions-for-sprout-upgrade)|yes|yes|
 |[kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling](#kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling)|yes|yes|
