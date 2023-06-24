@@ -18,7 +18,7 @@ The rule categories:<br>
 > [KMD Mainnet Non-consensus run chain rules](#kmd-mainnet-non-consensus-run-chain-rules)<br>
 > [Zebra-only rules](#zebra-only-rules)<br>
 
-<br><br>
+<br>
 
 ### KMD Mainnet Block Rules
 Non-contextual block rules for the KMD Mainnet
