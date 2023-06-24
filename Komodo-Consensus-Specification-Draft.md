@@ -486,9 +486,9 @@ Note for Komodo Zebra: not implemented
 #### KMD-MEM-0009 Disable transaction replacement in mempool
 For all transaction inputs check if any previous output is not spent already in mempool
 
-#### KMD-MEM-0010 Transaction Sprout nullifiers do not exist already
+#### KMD-MEM-0010 Transaction Sprout nullifiers do not exist already in mempool
 
-#### KMD-MEM-0011 Transaction Sapling nullifiers do not exist already
+#### KMD-MEM-0011 Transaction Sapling nullifiers do not exist already in mempool
 
 #### KMD-MEM-0012 Transaction does not exist in chain and mempool
 
