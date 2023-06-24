@@ -342,7 +342,7 @@ Transaction Sapling old pub value (taken from the tx transparent value pool) is 
 ### KMD Mainnet Legacy Z-transaction rules
 Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
 
-#### KMD-ZK-0001 Sapling Spend description valid
+#### KMD-ZK-0001 Sapling Spend descriptions valid
 If Sapling Spend are non empty Sapling Spend descriptions must be valid
 
 #### KMD-ZK-0002 Sapling Output descriptions valid
