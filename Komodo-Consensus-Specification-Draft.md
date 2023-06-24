@@ -415,11 +415,12 @@ TODO...
 Rules to evaluate when a transaction is placed to the mempool.
 
 #### KMD-MEM-0001 Transaction inputs quantity within limits
-If the limit is set the transaction inputs quantity should not exceed it
+If the limit is set the transaction inputs quantity should not exceed it<br>
+This is not a consensus rule as any node may not set this limit
 
-#### KMD-MEM-0002 Transaction lock time is within komodo limits
+#### KMD-MEM-0002 Transaction locktime is within komodo limits for mempool
 The transaction lock time must be not too old to prevent cheating with interest value.
-This rule is slightly different from analogous rule in the block level rule list
+Similar to KMD-0037 but changed for mempool
 
 #### KMD-MEM-0003 Evaluate Transaction Rules
 Evaluate rules implemented in CheckTransaction function:
@@ -522,9 +523,6 @@ Evaluate the following rules for contextual transaction inputs:
 
 #### KMD-MEM-0024 Evaluate mandatory transaction scripts
 Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS
-
-#### KMD-MEM-0025 Transaction locktime is within komodo limits for mempool
-Similar to KMD-0037 but for mempool
 <br><br>
 
 
