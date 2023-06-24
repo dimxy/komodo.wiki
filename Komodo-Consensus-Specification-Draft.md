@@ -459,7 +459,7 @@ Evaluate rules implemented in ContextualCheckTransaction function. Those rules a
 |[kmd-0045-when-transaction-version-is-valid-overwintered-flag-must-be-on-for-overwinter](#kmd-0045-when-transaction-version-is-valid-overwintered-flag-must-be-on-for-overwinter)|yes|yes|
 |[kmd-0046-when-transaction-overwintered-flag-is-on-transaction-version-groupid-must-be-valid-for-overwinter](#kmd-0046-when-transaction-overwintered-flag-is-on-transaction-version-groupid-must-be-valid-for-overwinter)|yes|yes|
 |[kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter](#kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter)|yes|yes|
-|[kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter](#kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter)
+|[kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter](#kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter)|yes|yes|
 |[kmd-0049-transaction-must-not-expire-for-overwinter](#kmd-0049-transaction-must-not-expire-for-overwinter)|yes|yes|
 |[kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits](#kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits)|yes|yes|
 |[kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid](#kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid)|yes|yes|
