@@ -202,7 +202,7 @@ Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgr
 
 #### KMD-0051 If private transfers not empty signature hash must be valid
 If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput are not empty the signature hash must be valid.<br>
-Note for Komodo Zebra: the implementation is different with the komodo cpp: in the komodo cpp this rule is checked for non-minted txns.
+Note for Komodo Zebra: the implementation is different with the Komodo C++: in the Komodo C++ this rule is checked for non-minted txns.
 
 #### KMD-0052 JoinSplit signature must be valid
 If transaction is not minted and JoinSplit is not empty the signature must be valid
@@ -462,9 +462,9 @@ Evaluate rules implemented in ContextualCheckTransaction function. Those rules a
 |[kmd-0046-when-transaction-overwintered-flag-is-on-transaction-version-groupid-must-be-valid-for-overwinter](#kmd-0046-when-transaction-overwintered-flag-is-on-transaction-version-groupid-must-be-valid-for-overwinter)|yes|yes|
 |[kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter](#kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter)|yes|no|
 |[kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter](#kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter)|yes|no|
-|[kmd-0049-transaction-must-not-expire-for-overwinter](#kmd-0049-transaction-must-not-expire-for-overwinter)|yes|partially|
+|[kmd-0049-transaction-must-not-expire-for-overwinter](#kmd-0049-transaction-must-not-expire-for-overwinter)|partially|partially|
 |[kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits](#kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits)|yes|no|
-|[kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid](#kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid)|yes|different|
+|[kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid](#kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid)|different|different|
 |[kmd-0052-if-joinsplit-signature-must-be-valid](#kmd-0052-if-joinsplit-signature-must-be-valid)|yes|no|
 |[kmd-zk-0001-sapling-spend-description-valid](#kmd-zk-0001-sapling-spend-description-valid)|yes|?|
 |[kmd-zk-0002-sapling-output-descriptions-valid](#kmd-zk-0002-sapling-output-descriptions-valid)|yes|?|
@@ -475,9 +475,11 @@ If any rule is not implemented see the rule description.
 #### KMD-MEM-0005 Do not allow coinbase in mempool
 
 #### KMD-MEM-0006 Do not allow non-standard transactions in mempool
+Note for Komodo Zebra: TODO: check if deserialize function does this right
 
 #### KMD-MEM-0007 Check if Transaction is Final
 Define the next block time and height as the Median Time Past and tip height plus one and performs the validation as in the [KMD-0038 Transaction is final](#kmd-0038-transaction-is-final)
+Note for Komodo Zebra: not implemented
 
 #### KMD-MEM-0008 Transaction does not exist already in mempool
 
@@ -536,7 +538,7 @@ If any rule is not implemented see the rule description.
 
 #### KMD-MEM-0024 Evaluate mandatory transaction scripts
 Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS.<br>
-This is probably not a consensus-important call but error determination, because there is another script executing call with all needed flags.
+This is probably not a consensus-important call but error determination, because there is another script executing call with all needed flags.<br>
 Note for Komodo Zebra: there is no a separate call to script interpreter with MANDATORY_SCRIPT_VERIFY_FLAGS only.<br><br>
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
