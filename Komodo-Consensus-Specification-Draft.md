@@ -535,8 +535,9 @@ The same code for several rules is called when tx in a block is validated and wh
 If any rule is not implemented see the rule description.
 
 #### KMD-MEM-0024 Evaluate mandatory transaction scripts
-Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS
-<br><br>
+Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS.<br>
+This is probably not a consensus-important call but error determination, because there is another script executing call with all needed flags.
+Note for Komodo Zebra: there is no a separate call to script interpreter with MANDATORY_SCRIPT_VERIFY_FLAGS only.<br><br>
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
