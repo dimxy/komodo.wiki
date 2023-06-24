@@ -423,7 +423,7 @@ The transaction lock time must be not too old to prevent cheating with interest 
 Similar to KMD-0037 but changed for mempool
 
 #### Evaluate Transaction Rules in Mempool
-Evaluate rules implemented in CheckTransaction function when a tx is placed in mempool. The same code for several rules is called when tx in a block is validated and when a transaction is placed in mempool. So there is a list of those rules here with a mark whether it is called in Komodo C++ and Zebra for mempool validation:<br>
+Evaluate rules implemented in CheckTransaction function when a tx is placed in mempool. The same code for several rules is called when tx in a block is validated and when a transaction is placed in mempool. There is no special links in the code for these rules for mempool so here is a list of those rules here with a mark whether it is called in Komodo C++ and Zebra for mempool validation:<br>
 |Rule used for mempool|Komodo|Zebra|
 |---|---|---|
 |[kmd-0014-transaction-does-not-spend-banned-transactions](#kmd-0014-transaction-does-not-spend-banned-transactions)|yes|yes|
@@ -450,7 +450,7 @@ Evaluate rules implemented in CheckTransaction function when a tx is placed in m
 If any rule is not implemented see the rule description.
 
 #### Evaluate Contextual Transaction Rules in Mempool
-Evaluate rules implemented in ContextualCheckTransaction function. Those rules are used both for tx in mempool and block validation. Here there is a list whether those rules are called in Komodo C++ and Zebra for tx in mempool validation:<br>
+Evaluate rules implemented in ContextualCheckTransaction function. Those rules are used both for tx in mempool and block validation. There is no special links in the code for these rules for mempool so here is a list whether those rules are called in Komodo C++ and Zebra for tx in mempool validation:<br>
 |Rule used for mempool|Komodo|Zebra|
 |---|---|---|
 |[kmd-0040-disable-overwinter-transactions-for-sprout-upgrade](#kmd-0040-disable-overwinter-transactions-for-sprout-upgrade)|yes|no|
@@ -520,7 +520,7 @@ If rejecting absurd tx fee is on then reject transactions which have too big tx 
 
 #### Evaluate Contextual Transaction Inputs Rules in Mempool
 Evaluate the following rules for contextual transaction inputs when a tx is placed in mempool
-The same code for several rules is called when tx in a block is validated and when a transaction is placed in mempool. So there is a list of those rules here with a mark whether it is called in Komodo C++ and Zebra for mempool validation:<br>
+The same code for several rules is called when tx in a block is validated and when a transaction is placed in mempool. There is no special links in the code for these rules for mempool so here is a list of those rules here with a mark whether it is called in Komodo C++ and Zebra for mempool validation:<br>
 |Rule used for mempool|Komodo|Zebra|
 |---|---|---|
 |[kmd-0057-transaction-must-have-inputs-in-chain](#kmd-0057-transaction-must-have-inputs-in-chain)|yes|yes|
