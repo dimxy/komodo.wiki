@@ -2,7 +2,7 @@
 
 The purpose of this doc is to list all Komodo chain consensus rules to refer to them in code and docs, f.e. to help to find out missed or unimplemented rules in new rust-based Komodo Zebra (Kebra) codebase.<br>
 Look for links to rules in the Komodod C++ or Komodo Zebra code by using search by rule identifiers (like 'kmd-0001', in lowercase).
-
+<br><br>
 
 ## KMD Mainnet Rules
 The rules in this section are for KMD Main network chain (excluding rules specific for dPoW, PoS and asset chains).<br>
