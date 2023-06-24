@@ -527,18 +527,16 @@ The same code for several rules is called when tx in a block is validated and wh
 |[kmd-0060-validate-coinbase-maturity](#kmd-0060-validate-coinbase-maturity)|yes|yes|
 |[kmd-0061-protect-coinbase-if-enabled](#kmd-0061-protect-coinbase-if-enabled)|yes|yes|
 |[kmd-0062-transaction-input-value-with-interest-within-money-range](#kmd-0062-transaction-input-value-with-interest-within-money-range)|yes|yes|
-|[kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range](#kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range)|yes|yes|
+|[kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range](#kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range)|yes|no|
 |[kmd-0064-transaction-input-value-not-less-output-value](#kmd-0064-transaction-input-value-not-less-output-value)|yes|yes|
-|[kmd-0065-transaction-fee-is-not-negative](#kmd-0065-transaction-fee-is-not-negative)|yes|yes|
+|[kmd-0065-transaction-fee-is-not-negative](#kmd-0065-transaction-fee-is-not-negative)|yes|no|
 |[kmd-0066-transaction-fee-within-money-range](#kmd-0066-transaction-fee-within-money-range)|yes|yes|
 
 If any rule is not implemented see the rule description.
 
-
 #### KMD-MEM-0024 Evaluate mandatory transaction scripts
 Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS
 <br><br>
-
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
 Checks are made when a message with a block or header or transaction is received. In progress..
