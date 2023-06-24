@@ -422,7 +422,7 @@ This is not a consensus rule as any node may not set this limit
 The transaction lock time must be not too old to prevent cheating with interest value.
 Similar to KMD-0037 but changed for mempool
 
-#### KMD-MEM-0003 Evaluate Transaction Rules
+#### Evaluate Transaction Rules in Mempool
 Evaluate rules implemented in CheckTransaction function when a tx is placed in mempool. The same code for several rules is called when tx in a block is validated and when a transaction is placed in mempool. So there is a list of those rules here with a mark whether it is called in Komodo C++ and Zebra for mempool validation:<br><br>
 |Rule used for mempool|Komodo|Zebra|
 |---|---|---|
@@ -445,10 +445,11 @@ Evaluate rules implemented in CheckTransaction function when a tx is placed in m
 |[kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains](h#kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains)|yes|no|
 |[kmd-0031-transaction-does-not-have-duplicate-inputs](#kmd-0031-transaction-does-not-have-duplicate-inputs)|yes|no|
 |[kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid](#kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid)|yes|yes|
-|[kmd-0033-non-minted-transaction-inputs-are-not-null](#kmd-0033-non-minted-transaction-inputs-are-not-null)|yes|yes|<br>
+|[kmd-0033-non-minted-transaction-inputs-are-not-null](#kmd-0033-non-minted-transaction-inputs-are-not-null)|yes|yes|
+
 If any rule is not implemented see the rule description.
 
-#### KMD-MEM-0004 Evaluate Contextual Transaction Rules
+#### Evaluate Contextual Transaction Rules in Mempool
 Evaluate rules implemented in ContextualCheckTransaction function. Those rules are used both for tx in mempool and block validation. Here there is a list whether those rules are called in Komodo C++ and Zebra for tx in mempool validation:<br><br>
 |Rule used for mempool|Komodo|Zebra|
 |---|---|---|
@@ -467,7 +468,8 @@ Evaluate rules implemented in ContextualCheckTransaction function. Those rules a
 |[kmd-0052-if-joinsplit-signature-must-be-valid](#kmd-0052-if-joinsplit-signature-must-be-valid)|yes|no|
 |[kmd-zk-0001-sapling-spend-description-valid](#kmd-zk-0001-sapling-spend-description-valid)|yes|?|
 |[kmd-zk-0002-sapling-output-descriptions-valid](#kmd-zk-0002-sapling-output-descriptions-valid)|yes|?|
-|[kmd-zk-0003-sapling-binding-signature-valid](#kmd-zk-0003-sapling-binding-signature-valid)|yes|?|<br>
+|[kmd-zk-0003-sapling-binding-signature-valid](#kmd-zk-0003-sapling-binding-signature-valid)|yes|?|
+
 If any rule is not implemented see the rule description.
 
 #### KMD-MEM-0005 Do not allow coinbase in mempool
@@ -514,18 +516,24 @@ If limiting transactions with low fee is on use a rate limiter to constrain thro
 #### KMD-MEM-0022 Transactions with absurd fee rejected
 If rejecting absurd tx fee is on then reject transactions which have too big tx fee, when the tx fee is greater than the minimum relay tx fee multiplied by 1000 and total tx outputs value divided by 19
 
-#### KMD-MEM-0023 Evaluate Contextual Transaction Inputs Rules
-Evaluate the following rules for contextual transaction inputs:
-* [kmd-0057-transaction-must-have-inputs-in-chain](#kmd-0057-transaction-must-have-inputs-in-chain)
-* [kmd-zk-0004-sprout-and-sapling-transaction-spends-valid](#kmd-zk-0004-sprout-and-sapling-transaction-spends-valid)
-* [kmd-0060-validate-coinbase-maturity](#kmd-0060-validate-coinbase-maturity)
-* [kmd-0061-protect-coinbase-if-enabled](#kmd-0061-protect-coinbase-if-enabled)
-* [kmd-0059-add-komodo-interest-to-transaction-input-value](#kmd-0059-add-komodo-interest-to-transaction-input-value)
-* [kmd-0062-transaction-input-value-with-interest-within-money-range](#kmd-0062-transaction-input-value-with-interest-within-money-range)
-* [kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range](#kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range)
-* [kmd-0064-transaction-input-value-not-less-output-value](#kmd-0064-transaction-input-value-not-less-output-value)
-* [kmd-0065-transaction-fee-is-not-negative](#kmd-0065-transaction-fee-is-not-negative)
-* [kmd-0066-transaction-fee-within-money-range](#kmd-0066-transaction-fee-within-money-range)
+#### Evaluate Contextual Transaction Inputs Rules in Mempool
+Evaluate the following rules for contextual transaction inputs when a tx is placed in mempool
+The same code for several rules is called when tx in a block is validated and when a transaction is placed in mempool. So there is a list of those rules here with a mark whether it is called in Komodo C++ and Zebra for mempool validation:<br><br>
+|Rule used for mempool|Komodo|Zebra|
+|---|---|---|
+|[kmd-0057-transaction-must-have-inputs-in-chain](#kmd-0057-transaction-must-have-inputs-in-chain)|yes|yes|
+|[kmd-zk-0004-sprout-and-sapling-transaction-spends-valid](#kmd-zk-0004-sprout-and-sapling-transaction-spends-valid)|yes|yes|
+|[kmd-0060-validate-coinbase-maturity](#kmd-0060-validate-coinbase-maturity)|yes|yes|
+|[kmd-0061-protect-coinbase-if-enabled](#kmd-0061-protect-coinbase-if-enabled)|yes|yes|
+|[kmd-0059-add-komodo-interest-to-transaction-input-value](#kmd-0059-add-komodo-interest-to-transaction-input-value)|yes|yes|
+|[kmd-0062-transaction-input-value-with-interest-within-money-range](#kmd-0062-transaction-input-value-with-interest-within-money-range)|yes|yes|
+|[kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range](#kmd-0063-transaction-input-value-with-interest-and-shielded-value-within-money-range)|yes|yes|
+|[kmd-0064-transaction-input-value-not-less-output-value](#kmd-0064-transaction-input-value-not-less-output-value)|yes|yes|
+|[kmd-0065-transaction-fee-is-not-negative](#kmd-0065-transaction-fee-is-not-negative)|yes|yes|
+|[kmd-0066-transaction-fee-within-money-range](#kmd-0066-transaction-fee-within-money-range)|yes|yes|
+
+If any rule is not implemented see the rule description.
+
 
 #### KMD-MEM-0024 Evaluate mandatory transaction scripts
 Evaluate transaction scripts with MANDATORY_SCRIPT_VERIFY_FLAGS
