@@ -427,23 +427,23 @@ Evaluate rules implemented in CheckTransaction function when a tx is placed in m
 |Rule used for mempool|Komodo|Zebra|
 |---|---|---|
 |[kmd-0014-transaction-does-not-spend-banned-transactions](#kmd-0014-transaction-does-not-spend-banned-transactions)|yes|yes|
-|[kmd-0015-no-overwinter-transaction-version-is-not-too-low](#kmd-0015-no-overwinter-transaction-version-is-not-too-low)|yes|yes|
-|[kmd-0016-overwinter-transaction-version-is-not-too-low](#kmd-0016-overwinter-transaction-version-is-not-too-low)|yes|yes|
-|[kmd-0017-overwinter-transaction-version-group-id-is-valid](#kmd-0017-overwinter-transaction-version-group-id-is-valid)|yes|yes|
+|[kmd-0015-no-overwinter-transaction-version-is-not-too-low](#kmd-0015-no-overwinter-transaction-version-is-not-too-low)|yes|no|
+|[kmd-0016-overwinter-transaction-version-is-not-too-low](#kmd-0016-overwinter-transaction-version-is-not-too-low)|yes|no|
+|[kmd-0017-overwinter-transaction-version-group-id-is-valid](#kmd-0017-overwinter-transaction-version-group-id-is-valid)|yes|no|
 |[kmd-0018-transaction-expiry-height-is-not-too-high](#kmd-0018-transaction-expiry-height-is-not-too-high)|yes|yes|
 |[kmd-0019-transaction-cannot-have-empty-vins-and-private-spends](#kmd-0019-transaction-cannot-have-empty-vins-and-private-spends)|yes|yes|
 |[kmd-0020-transaction-cannot-have-empty-vouts-and-private-spends](#kmd-0020-transaction-cannot-have-empty-vouts-and-private-spends)|yes|yes|
-|[kmd-0021-transaction-size-limits-after-sapling](#kmd-0021-transaction-size-limits-after-sapling)|yes|yes|
+|[kmd-0021-transaction-size-limits-after-sapling](#kmd-0021-transaction-size-limits-after-sapling)|yes|no|
 |[kmd-0022-transaction-output-value-is-not-negative](#kmd-0022-transaction-output-value-is-not-negative)|yes|yes|
 |[kmd-0023-transaction-output-value-is-not-over-max_money](#kmd-0023-transaction-output-value-is-not-over-max_money)|yes|yes|
-|[kmd-0024-transaction-output-script-pubkey-size-is-not-over-iguana_maxscriptsize](#kmd-0024-transaction-output-script-pubkey-size-is-not-over-iguana_maxscriptsize)|yes|yes|
+|[kmd-0024-transaction-output-script-pubkey-size-is-not-over-iguana_maxscriptsize](#kmd-0024-transaction-output-script-pubkey-size-is-not-over-iguana_maxscriptsize)|yes|no|
 |[kmd-0025-transaction-total-output-value-is-within-money-range](#kmd-0025-transaction-total-output-value-is-within-money-range)|yes|yes|
 |[kmd-0026-transaction-valuebalance-should-be-zero-if-vshieldedspend-and-vshieldedoutput-are-empty](#kmd-0026-transaction-valuebalance-should-be-zero-if-vshieldedspend-and-vshieldedoutput-are-empty)|yes|yes|
-|[kmd-0027-disable-sapling-shielded-spends-and-outputs-for-public-chain](#kmd-0027-disable-sapling-shielded-spends-and-outputs-for-public-chain)|yes|yes|
+|[kmd-0027-disable-sapling-shielded-spends-and-outputs-for-public-chain](#kmd-0027-disable-sapling-shielded-spends-and-outputs-for-public-chain)|yes|no|
 |[kmd-0028-transaction-valuebalance-must-be-within-max_money](#kmd-0028-transaction-valuebalance-must-be-within-max_money)|yes|yes|
-|[kmd-0029-transaction-total-output-value-is-within-money-range-with-account-of-valuebalance](#kmd-0029-transaction-total-output-value-is-within-money-range-with-account-of-valuebalance)|yes|yes|
-|[kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains](h#kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains)|yes|yes|
-|[kmd-0031-transaction-does-not-have-duplicate-inputs](#kmd-0031-transaction-does-not-have-duplicate-inputs)|yes|yes|
+|[kmd-0029-transaction-total-output-value-is-within-money-range-with-account-of-valuebalance](#kmd-0029-transaction-total-output-value-is-within-money-range-with-account-of-valuebalance)|yes|no|
+|[kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains](h#kmd-0030-disable-sprout-non-empty-joinsplits-for-public-chains)|yes|no|
+|[kmd-0031-transaction-does-not-have-duplicate-inputs](#kmd-0031-transaction-does-not-have-duplicate-inputs)|yes|no|
 |[kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid](#kmd-0032-minted-transaction-input-0-scriptsig-size-is-valid)|yes|yes|
 |[kmd-0033-non-minted-transaction-inputs-are-not-null](#kmd-0033-non-minted-transaction-inputs-are-not-null)|yes|yes|
 
@@ -451,22 +451,22 @@ Evaluate rules implemented in CheckTransaction function when a tx is placed in m
 Evaluate rules implemented in ContextualCheckTransaction function. Those rules are used both for tx in mempool and block validation. Here there is a list whether those rules are called in Komodo C++ and Zebra for tx in mempool validation:<br><br>
 |Rule used for mempool|Komodo|Zebra|
 |---|---|---|
-|[kmd-0040-disable-overwinter-transactions-for-sprout-upgrade](#kmd-0040-disable-overwinter-transactions-for-sprout-upgrade)|yes|yes|
-|[kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling](#kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling)|yes|yes|
-|[kmd-0042-transaction-overwintered-flag-and-version-groupid-must-be-valid-for-sapling](#kmd-0042-transaction-overwintered-flag-and-version-groupid-must-be-valid-for-sapling)|yes|yes|
-|[kmd-0043-transaction-version-must-not-be-too-low-when-overwintered-flag-is-on-for-sapling](#kmd-0043-transaction-version-must-not-be-too-low-when-overwintered-flag-is-on-for-sapling)|yes|yes|
-|[kmd-0044-transaction-version-must-not-be-too-high-when-overwintered-flag-is-on-for-sapling](#kmd-0044-transaction-version-must-not-be-too-high-when-overwintered-flag-is-on-for-sapling)|yes|yes|
-|[kmd-0045-when-transaction-version-is-valid-overwintered-flag-must-be-on-for-overwinter](#kmd-0045-when-transaction-version-is-valid-overwintered-flag-must-be-on-for-overwinter)|yes|yes|
+|[kmd-0040-disable-overwinter-transactions-for-sprout-upgrade](#kmd-0040-disable-overwinter-transactions-for-sprout-upgrade)|yes|no|
+|[kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling](#kmd-0041-min-transaction-version-and-overwintered-flag-must-be-valid-for-sapling)|yes|no|
+|[kmd-0042-transaction-overwintered-flag-and-version-groupid-must-be-valid-for-sapling](#kmd-0042-transaction-overwintered-flag-and-version-groupid-must-be-valid-for-sapling)|yes|no|
+|[kmd-0043-transaction-version-must-not-be-too-low-when-overwintered-flag-is-on-for-sapling](#kmd-0043-transaction-version-must-not-be-too-low-when-overwintered-flag-is-on-for-sapling)|yes|no|
+|[kmd-0044-transaction-version-must-not-be-too-high-when-overwintered-flag-is-on-for-sapling](#kmd-0044-transaction-version-must-not-be-too-high-when-overwintered-flag-is-on-for-sapling)|yes|no|
+|[kmd-0045-when-transaction-version-is-valid-overwintered-flag-must-be-on-for-overwinter](#kmd-0045-when-transaction-version-is-valid-overwintered-flag-must-be-on-for-overwinter)|yes|no|
 |[kmd-0046-when-transaction-overwintered-flag-is-on-transaction-version-groupid-must-be-valid-for-overwinter](#kmd-0046-when-transaction-overwintered-flag-is-on-transaction-version-groupid-must-be-valid-for-overwinter)|yes|yes|
-|[kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter](#kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter)|yes|yes|
-|[kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter](#kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter)|yes|yes|
-|[kmd-0049-transaction-must-not-expire-for-overwinter](#kmd-0049-transaction-must-not-expire-for-overwinter)|yes|yes|
-|[kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits](#kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits)|yes|yes|
-|[kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid](#kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid)|yes|yes|
-|[kmd-0052-if-joinsplit-signature-must-be-valid](#kmd-0052-if-joinsplit-signature-must-be-valid)|yes|yes|
-|[kmd-zk-0001-sapling-spend-description-valid](#kmd-zk-0001-sapling-spend-description-valid)|yes|yes|
-|[kmd-zk-0002-sapling-output-descriptions-valid](#kmd-zk-0002-sapling-output-descriptions-valid)|yes|yes|
-|[kmd-zk-0003-sapling-binding-signature-valid](#kmd-zk-0003-sapling-binding-signature-valid)|yes|yes|
+|[kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter](#kmd-0047-when-transaction-overwintered-flag-is-on-transaction-version-must-be-valid-for-overwinter)|yes|no|
+|[kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter](#kmd-0048-transaction-overwintered-flag-must-be-on-for-overwinter)|yes|no|
+|[kmd-0049-transaction-must-not-expire-for-overwinter](#kmd-0049-transaction-must-not-expire-for-overwinter)|yes|partially|
+|[kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits](#kmd-0050-if-sapling-not-active-transaction-size-must-be-within-limits)|yes|no|
+|[kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid](#kmd-0051-if-private-transfers-not-empty-signature-hash-must-be-valid)|yes|different|
+|[kmd-0052-if-joinsplit-signature-must-be-valid](#kmd-0052-if-joinsplit-signature-must-be-valid)|yes|no|
+|[kmd-zk-0001-sapling-spend-description-valid](#kmd-zk-0001-sapling-spend-description-valid)|yes|?|
+|[kmd-zk-0002-sapling-output-descriptions-valid](#kmd-zk-0002-sapling-output-descriptions-valid)|yes|?|
+|[kmd-zk-0003-sapling-binding-signature-valid](#kmd-zk-0003-sapling-binding-signature-valid)|yes|?|
 
 #### KMD-MEM-0005 Do not allow coinbase in mempool
 
