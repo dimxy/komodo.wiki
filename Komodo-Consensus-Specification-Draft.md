@@ -420,7 +420,7 @@ This is not a consensus rule as any node may not set this limit
 
 #### KMD-MEM-0002 Transaction locktime is within komodo limits for mempool
 The transaction lock time must be not too old to prevent cheating with interest value.
-Similar to KMD-0037 but changed for mempool
+Similar to the KMD-0037 rule but adjusted for mempool
 
 #### Evaluate Transaction Rules in Mempool
 Evaluate rules implemented in CheckTransaction function when a tx is placed in mempool. The same code for several rules is called when tx in a block is validated and when a transaction is placed in mempool. There is no special links in the code for these rules for mempool so here is a list of those rules here with a mark whether it is called in Komodo C++ and Zebra for mempool validation:<br>
@@ -491,8 +491,9 @@ For all transaction inputs check if any previous output is not spent already in 
 #### KMD-MEM-0011 Transaction Sapling nullifiers do not exist already in mempool
 
 #### KMD-MEM-0012 Transaction does not exist in chain and mempool
-Check if a transaction does not exists in both the mempool and coin cache.
-Partially overlaps with KMD-MEM-0008
+Check if a transaction does not exists in both the mempool and coin cache.<br>
+Partially overlaps with KMD-MEM-0008.<br>
+Note for Komodo Zebra: apparently there is no check if a transaction hash exists in the chain in Zebra but the rule that prevents double-spends (KMD-0057) should cover it.
 
 #### KMD-MEM-0013 Previous outputs exist in chain or mempool
 
