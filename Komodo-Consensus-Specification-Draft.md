@@ -341,6 +341,8 @@ Transaction Sapling old pub value (taken from the tx transparent value pool) is 
 #### KMD-0095 PayToScriptHash script supported 
 
 #### KMD-0096 MultiSig script supported
+
+#### KMD-0097 OpReturn script supported
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
