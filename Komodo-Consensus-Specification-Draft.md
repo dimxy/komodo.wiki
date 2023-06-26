@@ -517,7 +517,7 @@ Note for Komodo Zebra: apparently there is no check if a transaction hash exists
 #### KMD-MEM-0016 Do not allow non-standard transaction inputs
 Note for Komodo Zebra: there is no similar function like AreInputsStandard in Komodo C++. TODO: check if the script interpreter covers this rule
 
-#### KMD-MEM-0017 Transaction legacy signature count does not exceed MAX_BLOCK_SIGOPS
+#### KMD-MEM-0017 Transaction legacy signature count does not exceed MAX_STANDARD_TX_SIGOPS
 
 #### KMD-MEM-0018 Transaction total output value within komodo limits
 The transaction total output value does not exceed 777,777 multiplied by COIN satoshi
