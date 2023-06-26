@@ -351,8 +351,6 @@ If Sapling Spend or Outputs are non empty Sapling binding signature must be vali
 
 #### KMD-ZK-0005 Sprout and Sapling transaction spends valid
 Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist to prevent double spends, anchors exists. This rule is deactivated after KOMODO_SAPLING_DEADLINE.
-
-
 <br><br>
 
 ### KMD Mainnet DPoW Block-Level Rules
