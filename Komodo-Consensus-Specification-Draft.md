@@ -560,6 +560,10 @@ Note for Komodo Zebra: there is no a separate call to script interpreter with MA
 #### KMD-MEM-0025 Max input script size
 Max input scriptSig size is no more than 1560 bytes.<br>
 Note for Komodo Zebra: not implemented
+
+#### KMD-MEM-0026 Only One OpReturn
+Multiple OpReturns are not permitted.<br>
+Note for Komodo Zebra: not implemented
 <br><br>
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
