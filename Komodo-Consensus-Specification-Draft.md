@@ -348,7 +348,7 @@ Transaction Sapling old pub value (taken from the tx transparent value pool) is 
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
-Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.
+Rules for zcash private transactions. Those rules are currently disabled in the KMD Mainnet.<br>
 WARNING: we probably should never use those rules in Komodo Zebra as we are going to cover the chain part, where those rules were used, with checkpoints. But if we want to use them (f.e. for the PIRATE chain or else), be aware of that: for the original Zebra code it is claimed that the private transaction rules are fully implemented only since the Canopy upgrade, so we cannot be sure that the Zebra code for the Sapling upgrade or before (periods in Komodo mainnet when private txns were used) is valid and fully implements the same rules in Komodo C++.  
 
 #### KMD-ZK-0001 Sapling Spend descriptions valid
