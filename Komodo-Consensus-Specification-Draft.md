@@ -342,15 +342,17 @@ If Sapling Spend are non empty Sapling Spend descriptions must be valid
 #### KMD-ZK-0002 Sapling Output descriptions valid
 If Sapling Outputs are non empty Sapling Output descriptions must be valid
 
-#### KMD-ZK-0003 Sapling binding signature valid
-If Sapling Spend or Outputs are non empty Sapling binding signature must be valid
-
-#### KMD-ZK-0004 Sprout and Sapling transaction spends valid
-Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist to prevent double spends, anchors exists. This rule is deactivated after KOMODO_SAPLING_DEADLINE.
-
-#### KMD-ZK-0005 JoinSplit signature must be valid
+#### KMD-ZK-0003 JoinSplit signature must be valid
 If transaction is not minted and JoinSplit is not empty the signature must be valid
 Note for Komodo Zebra: the implementation is different: in komodo cpp this rule is checked for non-minted txns
+
+#### KMD-ZK-0004 Sapling binding signature valid
+If Sapling Spend or Outputs are non empty Sapling binding signature must be valid
+
+#### KMD-ZK-0005 Sprout and Sapling transaction spends valid
+Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist to prevent double spends, anchors exists. This rule is deactivated after KOMODO_SAPLING_DEADLINE.
+
+
 <br><br>
 
 ### KMD Mainnet DPoW Block-Level Rules
