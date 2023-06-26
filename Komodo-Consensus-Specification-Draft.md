@@ -110,6 +110,7 @@ Note for Komodo Zebra: implemented at serialization: see ZcashDeserialize for Tr
 Note for Komodo Zebra: implemented at serialization: see ZcashDeserialize for Transaction
 
 #### KMD-0024 Transaction output script pubkey size is not over IGUANA_MAXSCRIPTSIZE
+Every transaction output script pubkey size (including opreturn and non-opreturn) cannot exceed IGUANA_MAXSCRIPTSIZE
 Note for Komodo Zebra: apparently not implemented yet
 
 #### KMD-0025 Transaction total transparent output value is within Money Range
@@ -563,6 +564,9 @@ Note for Komodo Zebra: not implemented
 
 #### KMD-MEM-0026 Only One OpReturn
 Multiple OpReturns are not permitted.<br>
+Note for Komodo Zebra: not implemented
+
+#### KMD-MEM-0027 OpReturn size no more than IGUANA_MAXSCRIPTSIZE
 Note for Komodo Zebra: not implemented
 <br><br>
 
