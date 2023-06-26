@@ -487,7 +487,7 @@ If any rule is not implemented see the rule description.
 #### KMD-MEM-0005 Do not allow coinbase in mempool
 
 #### KMD-MEM-0006 Do not allow non-standard transactions in mempool
-Note for Komodo Zebra: TODO: check if deserialize function does this right
+Note for Komodo Zebra: there is no similar function like IsStandardTx in Komodo C++. TODO: check if deserialize function does this right
 
 #### KMD-MEM-0007 Check if Transaction is Final
 Defines the next block time as the Median Time Past and the next height as the tip height plus one and performs the validation as in the [KMD-0038 Transaction is final](#kmd-0038-transaction-is-final) rule.<br>
@@ -514,6 +514,7 @@ Note for Komodo Zebra: apparently there is no check if a transaction hash exists
 #### KMD-MEM-0015 Sprout and Sapling transaction spends valid
 
 #### KMD-MEM-0016 Do not allow non-standard transaction inputs
+Note for Komodo Zebra: there is no similar function like AreInputsStandard in Komodo C++. TODO: check if the script interpreter covers this rule
 
 #### KMD-MEM-0017 Transaction legacy signature count does not exceed MAX_BLOCK_SIGOPS
 
