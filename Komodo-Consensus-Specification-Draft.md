@@ -18,6 +18,7 @@ The rule categories:<br>
 > [KMD Mainnet Non-consensus run chain rules](#kmd-mainnet-non-consensus-run-chain-rules)<br>
 > [Zebra-only rules](#zebra-only-rules)<br>
 
+NOTE: Cryptoconditions framework (disabled in the Komodo Mainnet) currently is not supported in Zebra.
 <br>
 
 ### KMD Mainnet Block Rules
