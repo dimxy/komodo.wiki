@@ -333,6 +333,14 @@ Transaction Sapling old pub value (taken from the tx transparent value pool) is 
 #### KMD-0091 Transaction Sprout vpub_old and vpub_new must be within Money Range
 
 #### KMD-0092 Transaction Sprout vpub_old and vpub_new cannot be both non-zero
+
+#### KMD-0093 PayToPubKey script supported 
+
+#### KMD-0094 PayToPubKeyHash script supported 
+
+#### KMD-0095 PayToScriptHash script supported 
+
+#### KMD-0096 MultiSig script supported
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
