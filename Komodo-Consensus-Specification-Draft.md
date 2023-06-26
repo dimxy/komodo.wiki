@@ -202,14 +202,7 @@ Note for Komodo Zebra: not implemented (there is no rules before the Canopy upgr
 
 #### KMD-0051 If private transfers not empty signature hash must be valid
 If transaction is not minted and JoinSplit or ShieldedSpend or ShieldedOutput are not empty the signature hash must be valid.<br>
-Note for Komodo Zebra: the implementation is different with the Komodo C++: in the Komodo C++ this rule is checked for non-minted txns.
-
-#### KMD-0052 JoinSplit signature must be valid
-If transaction is not minted and JoinSplit is not empty the signature must be valid
-Note for Komodo Zebra: the implementation is different: 
-* in komodo cpp this rule is checked for non-minted txns
-* apparently in zebra a different signature algo is used for sapling (RedJubJub vs ED25519)
-<br><br>
+Note for Komodo Zebra: the implementation is different with the Komodo C++: in the Komodo C++ this rule is checked for non-minted txns.<br><br>
 
 ### KMD Mainnet Block Connect Rules
 Additional consensus rules applied when a block is connected
@@ -354,6 +347,10 @@ If Sapling Spend or Outputs are non empty Sapling binding signature must be vali
 
 #### KMD-ZK-0004 Sprout and Sapling transaction spends valid
 Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist to prevent double spends, anchors exists. This rule is deactivated after KOMODO_SAPLING_DEADLINE.
+
+#### KMD-ZK-0005 JoinSplit signature must be valid
+If transaction is not minted and JoinSplit is not empty the signature must be valid
+Note for Komodo Zebra: the implementation is different: in komodo cpp this rule is checked for non-minted txns
 <br><br>
 
 ### KMD Mainnet DPoW Block-Level Rules
