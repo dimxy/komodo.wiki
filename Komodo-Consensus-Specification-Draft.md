@@ -373,7 +373,7 @@ Note for Komodo Zebra: this check is not implemented. This rule should be covere
 
 #### KMD-0106 Sprout input value and transaction total input within Money Range
 
-#### KMD-0107 Sapling value balance and transaction total input within Money Range
+#### KMD-0107 Sapling value balance non negative and transaction total input within Money Range
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
