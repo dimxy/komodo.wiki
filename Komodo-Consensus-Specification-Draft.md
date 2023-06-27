@@ -128,7 +128,7 @@ Transaction's shielded valueBalance must be equal or over -MAX_MONEY and below o
 
 #### KMD-0029 Transaction total output value is within Money Range with account of valueBalance
 If transaction's shielded valueBalance is less or equal than zero (takes money from the tx transparent value pool) then transaction's total value plus -valueBalance must be within the 'Money Range' (non negative and not greater than MAX_MONEY).<br>
-Note for Komodo Zebra: it looks like there is no such dedicated rule in zebra code. Similar to the conversion to ValueBalance<NonNegative> but not exactly. TODO: to be implemented  
+Note for Komodo Zebra: it looks like there is no such dedicated rule in zebra code. It is similar to the conversion to ValueBalance<NonNegative> but not exactly. TODO: to be implemented  
 
 #### KMD-0030 Disable Sprout non-empty JoinSplits for public chains
 Transaction vjoinsplit list should be empty for public chains (var acpublic is not zero). For KMD Mainnet var acpublic is set to 1 since blocktime reaches KOMODO_SAPLING_DEADLINE. (This rule disables Sprout transfers in transactions. Note that we also cannot spend Sprout commitments created before this deadline).<br>
@@ -373,7 +373,8 @@ Note for Komodo Zebra: this check is not implemented. This rule should be covere
 
 #### KMD-0106 Sprout input value and transaction total input within Money Range
 
-#### KMD-0107 Sapling value balance non negative and transaction total input within Money Range
+#### KMD-0107 Sapling value balance non-negative and transaction total input within Money Range
+This rule is similar or identical to KMD-0029
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
