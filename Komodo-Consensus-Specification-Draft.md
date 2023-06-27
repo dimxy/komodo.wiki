@@ -359,6 +359,13 @@ Note for Komodo Zebra: not implemented (but for Komodo Mainnet the rule KMD-0030
 
 #### KMD-0100 Cryptoconditions scriptPubKey well-formed
 Note for Komodo Zebra: this check is not implemented
+
+#### KMD-0101 Coinbase cannot have JoinSplits
+
+#### KMD-0102 Coinbase cannot have ShieldedSpends
+
+#### KMD-0103 Coinbase cannot have ShieldedOutputs
+Note for Komodo Zebra: this check is not implemented. This rule should be covered for Mainnet if we disable z-transactions and use checkpoints for earlier blocks
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
