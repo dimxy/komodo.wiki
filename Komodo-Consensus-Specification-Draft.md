@@ -345,6 +345,9 @@ Transaction Sapling old pub value (taken from the tx transparent value pool) is 
 #### KMD-0096 MultiSig script supported
 
 #### KMD-0097 OpReturn script supported
+
+#### KMD-0098 Disable Sprout joinsplits for all chains
+
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
