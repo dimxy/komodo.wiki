@@ -245,7 +245,7 @@ Transaction each input value and current total input value, including komodo int
 
 #### KMD-0063 Transaction input value with interest and shielded value within Money Range
 Transaction total input value, with added komodo interest and shielded value, is within Money Range.<br>
-Note for Komodo Zebra: I could not find such rule in zebra code. 
+Note for Komodo Zebra: I could not find exactly such a rule in the zebra code (which calculates the tx total input value and checks it against the Money Range, i.e. 0..MAX_MONEY) but value_balance() gets the tx total input value and places it into Amount<NegativeAllowed> which validates against -MAX_MONEY..MAX_MONEY what should suffice
 
 #### KMD-0064 Transaction input value not less than output value
 Transaction total input value, with added komodo interest and shielded value, is not less than total output value
