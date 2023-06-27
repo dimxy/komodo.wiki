@@ -336,22 +336,22 @@ Transaction Sapling old pub value (taken from the tx transparent value pool) is 
 
 #### KMD-0092 Transaction Sprout vpub_old and vpub_new cannot be both non-zero
 
-#### KMD-0093 PayToPubKey script well-formed 
+#### KMD-0093 PayToPubKey scriptPubKey well-formed 
 Note for Komodo Zebra: this check is not implemented but scripts will be checked when executed 
 
-#### KMD-0094 PayToPubKeyHash script well-formed 
+#### KMD-0094 PayToPubKeyHash scriptPubKey well-formed 
 Note for Komodo Zebra: this check is not implemented but scripts will be checked when executed 
 
-#### KMD-0095 PayToScriptHash script well-formed 
+#### KMD-0095 PayToScriptHash scriptPubKey well-formed 
 Note for Komodo Zebra: this check is not implemented but scripts will be checked when executed 
 
-#### KMD-0096 MultiSig script well-formed
+#### KMD-0096 MultiSig scriptPubKey well-formed
 Note for Komodo Zebra: this check is not implemented but scripts will be checked when executed 
 
-#### KMD-0097 OpReturn script well-formed
+#### KMD-0097 OpReturn scriptPubKey well-formed
 Note for Komodo Zebra: this check is not implemented but scripts will be checked when executed 
 
-#### KMD-0098 Non-standard scripts disabled
+#### KMD-0098 Non-standard scriptPubKey disabled
 Note for Komodo Zebra: this check is not implemented but scripts will be checked when executed 
 
 #### KMD-0099 Disable Sprout joinsplits for all chains
