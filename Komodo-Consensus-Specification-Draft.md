@@ -366,6 +366,10 @@ Note for Komodo Zebra: this check is not implemented
 
 #### KMD-0103 Coinbase cannot have ShieldedOutputs
 Note for Komodo Zebra: this check is not implemented. This rule should be covered for Mainnet if we disable z-transactions and use checkpoints for earlier blocks
+
+#### KMD-0104 Duplicate joinsplits nullifiers in transaction
+
+#### KMD-0105 Duplicate sapling nullifiers in transaction
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
