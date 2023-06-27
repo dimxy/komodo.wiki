@@ -356,6 +356,9 @@ Note for Komodo Zebra: this check is not implemented but scripts will be checked
 
 #### KMD-0099 Disable Sprout joinsplits for all chains
 Note for Komodo Zebra: not implemented (but for Komodo Mainnet the rule KMD-0030 would suffice)
+
+#### KMD-0100 Cryptoconditions scriptPubKey well-formed
+Note for Komodo Zebra: this check is not implemented
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
