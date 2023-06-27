@@ -351,7 +351,10 @@ Note for Komodo Zebra: this check is not implemented but scripts will be checked
 #### KMD-0097 OpReturn script well-formed
 Note for Komodo Zebra: this check is not implemented but scripts will be checked when executed 
 
-#### KMD-0098 Disable Sprout joinsplits for all chains
+#### KMD-0098 Non-standard scripts disabled
+Note for Komodo Zebra: this check is not implemented but scripts will be checked when executed 
+
+#### KMD-0099 Disable Sprout joinsplits for all chains
 Note for Komodo Zebra: not implemented (but for Komodo Mainnet the rule KMD-0030 would suffice)
 <br><br>
 
