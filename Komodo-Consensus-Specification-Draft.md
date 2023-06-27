@@ -525,10 +525,12 @@ The transaction total output value does not exceed 777,777 multiplied by COIN sa
 For difference of the transaction total output value and 777,777 multiplied by COIN the KOMODO_VALUETOOBIG condition is not true
 
 #### KMD-MEM-0019 If transaction does not fit priority size it has minimum tx fee 
-If limiting transactions with low fee is on and the transaction does not fit the block priority size or has zero user priority the transaction fee must not be less that the minimum relay tx fee
+If limiting transactions with low fee is on and the transaction does not fit the block priority size or has zero user priority the transaction fee must not be less that the minimum relay tx fee.<br>
+Note for Komodo Zebra: not implemented
 
 #### KMD-MEM-0020 Low fee transaction has sufficient calculated priority
-If the relay priority option is on and the transaction fee is less than the minimum relay tx fee the transaction calculated priority should be greater than the free tx priority threshold. The calculated priority is obtained from transaction inputs and transaction output values increased by the tx depth. For private transactions it is always set to the max priority value.
+If the relay priority option is on and the transaction fee is less than the minimum relay tx fee the transaction calculated priority should be greater than the free tx priority threshold. The calculated priority is obtained from transaction inputs and transaction output values increased by the tx depth. For private transactions it is always set to the max priority value.<br>
+Note for Komodo Zebra: not implemented
 
 #### KMD-MEM-0021 Low fee transaction rate constrained
 If limiting transactions with low fee is on use a rate limiter to constrain throughput of low fee transactions data.
