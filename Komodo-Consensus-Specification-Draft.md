@@ -515,7 +515,7 @@ Note for Komodo Zebra: apparently there is no check if a transaction hash exists
 #### KMD-MEM-0015 Sprout and Sapling transaction spends valid
 
 #### KMD-MEM-0016 Do not allow non-standard transaction inputs
-Note for Komodo Zebra: there is no similar function like AreInputsStandard in Komodo C++. TODO: check if the script interpreter covers this rule
+Note for Komodo Zebra: there is no similar function like AreInputsStandard() in Komodo C++. TODO: check maybe the script interpreter covers this rule
 
 #### KMD-MEM-0017 Transaction legacy signature count does not exceed MAX_STANDARD_TX_SIGOPS
 Note for Komodo Zebra: not implemented
@@ -523,6 +523,7 @@ Note for Komodo Zebra: not implemented
 #### KMD-MEM-0018 Transaction total output value within komodo limits
 The transaction total output value does not exceed 777,777 multiplied by COIN satoshi
 For difference of the transaction total output value and 777,777 multiplied by COIN the KOMODO_VALUETOOBIG condition is not true
+Note for Komodo Zebra: not implemented
 
 #### KMD-MEM-0019 If transaction does not fit priority size it has minimum tx fee 
 If limiting transactions with low fee is on and the transaction does not fit the block priority size or has zero user priority the transaction fee must not be less that the minimum relay tx fee.<br>
