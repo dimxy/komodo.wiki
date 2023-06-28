@@ -311,8 +311,10 @@ Disable expensive checks if the block is an ancestor of the last checkpoint bloc
 Apparently this is an optimisation feature and not a consensus rule.<br>
 Note for Komodo Zebra: checkpoint-based block validation is executed by a different code path, with only minimum checks 
 
-#### KMD-0083 Active network upgrade is Sapling
-Note for Komodo Zebra: the current upgrade set to Sapling, but in Zebra most rules for private txns are fully implemented only for Canopy+ upgrades (lower upgrades are covered by checkpoints). In Komodo we disabled private txns since Dec 2019, so only minimum private txns rules are actually needed (like to ensure tx integrity for empty private transfers)
+#### KMD-0083 Activate Sapling network upgrade
+Note for Komodo Zebra: the current upgrade set to Sapling, but in Zebra most rules for private txns are fully implemented only for Canopy+ upgrades (lower upgrades are covered by checkpoints). In Komodo we disabled private txns since Dec 2019, so only minimum private txns rules are actually needed (like to ensure tx integrity for empty private transfers).<br>
+In Komodo C++ the Sapling upgrade is activated for the Mainnet by KOMODO_SAPLING_ACTIVATION timestamp (15 Dec 2018).<br<
+Note for Komodo Zebra: the Sapling upgrade is activated by Zebra's standard NetworkUpgrade object, by setting the Sapling block height at which it was activated in the KMD Mainnet 
 
 #### KMD-0084 Check if transaction is coinbase
 A transaction is coinbase if it has 1 input and the input's previous tx hash is null
@@ -377,10 +379,6 @@ Note for Komodo Zebra: I could not find exactly the same rule which checks for t
 #### KMD-0107 Sapling value balance non-negative and transaction total input value within Money Range
 This rule is similar or identical to KMD-0029.<br>
 Note for Komodo Zebra: I could not find exactly the same rule but I think the value_balance constraint Amount<NegativeAllowed> should suffice
-
-#### KMD-0108 Activate Sapling in Komodo chain
-In Komodo C++ the Sapling upgrade is activated for the Mainnet by KOMODO_SAPLING_ACTIVATION timestamp (15 Dec 2018)
-Note for Komodo Zebra: the Sapling upgrade is activated by Zebra's standard NetworkUpgrade object, by setting the Sapling block height at which it was activated in the KMD Mainnet 
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
