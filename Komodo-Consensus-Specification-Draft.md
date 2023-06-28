@@ -379,6 +379,8 @@ This rule is similar or identical to KMD-0029.<br>
 Note for Komodo Zebra: I could not find exactly the same rule but I think the value_balance constraint Amount<NegativeAllowed> should suffice
 
 #### KMD-0108 Activate Sapling in Komodo chain
+In Komodo C++ the Sapling upgrade is activated for the Mainnet by KOMODO_SAPLING_ACTIVATION timestamp (15 Dec 2018)
+Note for Komodo Zebra: the Sapling upgrade is activated by Zebra's standard NetworkUpgrade object, by setting the Sapling block height at which it was activated in the KMD Mainnet 
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
