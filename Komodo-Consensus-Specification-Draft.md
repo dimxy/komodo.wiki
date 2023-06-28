@@ -464,7 +464,7 @@ If the limit is set the transaction inputs quantity should not exceed it<br>
 This is not a consensus rule as any node may not set this limit
 
 #### KMD-MEM-0002 Transaction locktime is within komodo limits for mempool
-The transaction lock time must be not too old to prevent cheating with interest value.
+The transaction locktime value must be not too old to prevent cheating with interest value.
 Similar to the KMD-0037 rule but adjusted for mempool
 
 #### Evaluate Transaction Rules in Mempool
@@ -604,6 +604,12 @@ Note for Komodo Zebra: not implemented
 
 #### KMD-MEM-0027 OpReturn size no more than IGUANA_MAXSCRIPTSIZE
 Note for Komodo Zebra: not implemented
+
+#### KMD-MEM-0028 Remove transactions added in block
+Remove from mempool transactions that were just added to the new connected block
+
+#### KMD-MEM-0029 Remove expired transactions
+Remove from mempool transactions whose nExpiryHeight value became less than the new connected block height. Also remove transactions which locktime value violates the too-long-in-mempool rule (KMD-MEM-0002) 
 <br><br>
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
