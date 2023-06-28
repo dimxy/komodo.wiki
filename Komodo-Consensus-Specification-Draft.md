@@ -375,8 +375,10 @@ Note for Komodo Zebra: this check is not implemented. This rule should be covere
 Note for Komodo Zebra: I could not find exactly the same rule which checks for the Money Range but value_balance places the total tx input value into Amount<NegativeAllowed> which checks for -MAX_MONEY..MOX_MONEY what should suffice
 
 #### KMD-0107 Sapling value balance non-negative and transaction total input value within Money Range
-This rule is similar or identical to KMD-0029
-Note for Komodo Zebra: I could not find exactly the same rule but value_balance should suffice
+This rule is similar or identical to KMD-0029.<br>
+Note for Komodo Zebra: I could not find exactly the same rule but I think the value_balance constraint Amount<NegativeAllowed> should suffice
+
+#### KMD-0108 Activate Sapling in Komodo chain
 <br><br>
 
 ### KMD Mainnet Legacy Z-transaction rules
