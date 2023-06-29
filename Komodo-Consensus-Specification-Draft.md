@@ -611,7 +611,7 @@ Note for Komodo Zebra: not implemented
 Remove from mempool transactions that were just added to the new connected block
 
 #### KMD-MEM-0029 Remove expired transactions
-Remove from mempool transactions whose nExpiryHeight value became less than the new connected block height. Also remove transactions which locktime value violates the too-long-in-mempool rule (KMD-MEM-0002) 
+Remove from mempool transactions whose nExpiryHeight value became less than the new connected block height. Also remove transactions whose locktime value violates the too-long-in-mempool rule (KMD-MEM-0002) 
 <br><br>
 
 ### KMD Mainnet Non-consensus checks in P2P Message Processing
