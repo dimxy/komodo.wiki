@@ -646,6 +646,8 @@ Zebra maintains the transparent chain value pool which must be within the Money 
 
 #### ZEBRA-0005 Block Time is valid future 2 hours
 Block time should be go for more than 2 h in future
+
+#### ZEBRA-0006 Evict mempool transaction by zip-0401
 <br><br>
  
 TODO: there is a certain number of more zebra rules regarding Canopy+ upgrade. Currently the Canopy height is set to the max height in our Komodo Zebra code but better to remove these rules at all. 
