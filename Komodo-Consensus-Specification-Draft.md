@@ -642,7 +642,7 @@ When a tx input spends another tx output and both txns are in the same block and
 I did not find such a rule in the Komodo C++ code.
 
 #### ZEBRA-0004 Total chain transparent unspent value within Money Range
-Zebra maintains the transparent chain value pool which must be within the Money Range. Apparently we do not have such a rule in Komodo and this pool should be disabled.
+Zebra maintains the transparent chain value pool which must be within the Money Range. Apparently we do not have such a rule in Komodo and this pool should be disabled. This transparent value pool in zcash may potentially go negative as value from it may be taken to private value pool. In Komodo we disabled private transactions and this is not an issue anymore. 
 
 #### ZEBRA-0005 Block Time is valid future 2 hours
 Block time should be go for more than 2 h in future
