@@ -406,13 +406,13 @@ Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist
 Block-level rules specific for DPoW protocol
 
 #### KMD-DPOW-0001 Check special block OpReturn
-Check special block last transaction OpReturn: it should contain the Merkle Root for the previous block hash and all transactions in the current block (this is to prevent special block last transaction reuse). This rule is activated since Season5.
+Check that a special block (easy mined by a notary) must have the correct OpReturn output in the last transaction: it should contain the Merkle Root for the previous block hash and all transactions in the current block (this is to prevent special block last transaction reuse). This rule is activated since Season5.
 
 #### KMD-DPOW-0002 Second and next coinbase output values do not overflow
-The second and next coinbase output values should not be negative or exceed MAX_MONEY. Total of second and next coinbase output values should not exceed COIN/10. Activated since height 235300.
+The block's second and next coinbase output values should not be negative or exceed MAX_MONEY. Total of second and next coinbase output values should not exceed COIN/10. Activated since height 235300.
 
 #### KMD-DPOW-0003 Do not allow total of second and next coinbase output values over zero for min diff blocks
-If block nBits is KOMODO_MINDIFF_NBITS total of 2nd+ coinbase output values must be zero. Activated since height 814000.
+If the block's nBits is KOMODO_MINDIFF_NBITS total of 2nd+ coinbase output values must be zero. Activated since height 814000.
 Also, this is activated only if the total is not overflowed (see rule KMD-DPOW-0002).
 
 #### KMD-DPOW-0004 No strange coinbase outputs for block with possible notary proof
