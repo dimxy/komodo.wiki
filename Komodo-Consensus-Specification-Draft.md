@@ -11,7 +11,7 @@ The rule categories:<br>
 > [KMD Mainnet Block-level contextual rules](#kmd-mainnet-block-level-contextual-rules)<br>
 > [KMD Mainnet Block Connect Rules](#kmd-mainnet-block-connect-rules)<br>
 > [KMD Mainnet Legacy Z-transaction rules](#kmd-mainnet-legacy-z-transaction-rules)<br>
-> [KMD Mainnet DPoW Block-Level Rules](#kmd-mainnet-dpow-block-Level-rules)<br>
+> [KMD Mainnet DPoW Block-Level Rules](#kmd-mainnet-dpow-block-level-rules)<br>
 > [KMD Mainnet Checkpoint Level rules](#kmd-mainnet-checkpoint-level-rules)<br>
 > [KMD Mainnet Mempool-level transaction rules](#kmd-mainnet-mempool-level-transaction-rules)<br>
 > [KMD Mainnet Non-consensus checks in P2P Message Processing](#kmd-mainnet-non-consensus-checks-in-p2p-message-processing)<br>
