@@ -406,7 +406,7 @@ Several rules are evaluated both for Sprout and Sapling: nullifiers do not exist
 Block-level rules specific for DPoW protocol
 
 #### KMD-DPOW-0001 Check special block OpReturn
-Check special block OpReturn: it should contain the Merkle Root for the previous block hash and all transactions in the current block (this is to prevent special block notarisation transaction reuse). This rule is activated since Season5.
+Check special block last transaction OpReturn: it should contain the Merkle Root for the previous block hash and all transactions in the current block (this is to prevent special block last transaction reuse). This rule is activated since Season5.
 
 #### KMD-DPOW-0002 Second and next coinbase output values do not overflow
 The second and next coinbase output values should not be negative or exceed MAX_MONEY. Total of second and next coinbase output values should not exceed COIN/10. Activated since height 235300.
@@ -419,15 +419,15 @@ Also, this is activated only if the total is not overflowed (see rule KMD-DPOW-0
 If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof. For such coinbase we do not allow outputs with an OpReturn and small amount less 5000 sat, for output indexes > 1. This is activated since height 1000000.
 
 #### KMD-DPOW-0005 If notary proof is invalid then coinbase must not pay to notary
-If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof. If it does not, then coinbase scriptPubKey must not pay to a valid notary and if height is over 1000000. If this condition is not true the block is invalid. This rule is activated since height 814000.
+If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof. If it does not, then coinbase scriptPubKey must not pay to a valid notary and if height is over 1000000. If this condition is not true the special block is invalid. This rule is activated since height 814000.
 
 #### KMD-DPOW-0006 Update last notarisation if found valid
-Find the notarisation in transaction outputs by making sure the following checks are true:
-* the output must be an opreturn
+Find a notarisation transaction by making sure all of the following checks are true for a transaction:
+* the tx output must be an opreturn
 * if the opreturn data in position 68 contains "KMD\0" then this is a back notarisation. The output index must be 1 and the opreturn data size must be sufficient to have the source txid and the destination txid (if this is a back notarisation) and last notarised height
 * the number of signed notaries is calculated as a mask (var 'signedmask'). If the current height < 91400 'signedmask is initialised to 1 otherwise 0. The 'signedmask' must be equal or greater than KOMODO_MINRATIFY. KOMODO_MINRATIFY is 7 if the current height < 90000 or 11
 * the opreturn data length must be sufficient to include the MoM (merkle of merkle roots) and MoM depth 
-If a notarisation is found and valid then collect the notarisation data: is this a back notarisation, source txid, destination chain, destination txid (if a back notarisation), last notarised height, MoM and MoM depth, and update it in the memory as the current last notarisation.
+If a notarisation tx is found and valid then collect the notarisation data: flag if this is a back notarisation, source txid, destination chain, destination txid (if a back notarisation), last notarised height, MoM and MoM depth, and update it in the memory as the current last notarisation.
 
 #### KMD-DPOW-0007 Prevent forks below last notarised height
 Komodo dPoW protocol requires that in case of chain reorganisation forks are not allowed below the last notarised height stored in the current last notarisation, signed by current season notaries (at least of MIN_RATIFY quantity)
