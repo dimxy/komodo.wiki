@@ -442,14 +442,14 @@ Blocks could not be connected to heights below the last notarised height. To che
 * if the block height equals to the last notarised height check that the block hash equals to the last notarised hash. If that is not true the block is invalid.<br>
 
 This rule complements the KMD-DPOW-0007 rule:<br>
-the KMD-DPOW-0007 rule rule prevents activation of a longest chain fork if it does not have the last notarisation (if a chain with the last notarisation was received after the longest chain was created)<br>
+the KMD-DPOW-0007 rule prevents activation of a longest chain fork if it does not have the last notarisation (if a chain with the last notarisation was received after the longest chain was created)<br>
 this rule prevents connecting new blocks at heights below the last notarised height.
 
 #### KMD-DPOW-0010 Notary special block is valid
-If block is created by a valid notary and there was no any blocks already created by this notary within recent 65 blocks, then the block target is allowed to be minimal (easy mining).  
+If block is created by a valid notary, has a valid last special block transaction and there was no any blocks already created by this notary within recent 65 blocks, then the block target is allowed to be minimal (easy mining). Otherwise the block target must be for the normal pow block
 
 #### KMD-DPOW-0011 Notary second special block is allowed 
-If there is a big time gap after the last ordinary block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
+If there is a big time gap after the last mined normal pow block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
 The rule is activated since S6 season.
 <br><br>
 
