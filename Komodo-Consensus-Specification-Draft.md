@@ -416,18 +416,18 @@ If block nBits is KOMODO_MINDIFF_NBITS total of 2nd+ coinbase output values must
 Also, this is activated only if the total is not overflowed (see rule KMD-DPOW-0002).
 
 #### KMD-DPOW-0004 No strange coinbase outputs for block with possible notary proof
-If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof. For such coinbase we do not allow outputs with an OpReturn and small amount less 5000 sat, for output indexes > 1. This is activated since height 1000000.
+If the block coinbase pays to the same scriptPubKey as the block's last transaction vin 0 then this block possibly has a notary proof (a special block). For such coinbase we do not allow outputs with an OpReturn and small amount less 5000 sat, for output indexes > 1. This is activated since height 1000000.
 
 #### KMD-DPOW-0005 If notary proof is invalid then coinbase must not pay to notary
-If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof. If it does not, then coinbase scriptPubKey must not pay to a valid notary and if height is over 1000000. If this condition is not true the special block is invalid. This rule is activated since height 814000.
+If the block coinbase pays to the same scriptPubKey as the block last transaction vin 0 then this block possibly has a notary proof (a special block). If it does not, then coinbase scriptPubKey must not pay to a valid notary and if height is over 1000000. If this condition is not true the special block is invalid. This rule is activated since height 814000.
 
 #### KMD-DPOW-0006 Update last notarisation if found valid
-Find a notarisation transaction by making sure all of the following checks are true for a transaction:
+Looks for a notarisation transaction by making sure all of the following checks are true for a transaction:
 * the tx output must be an opreturn
 * if the opreturn data in position 68 contains "KMD\0" then this is a back notarisation. The output index must be 1 and the opreturn data size must be sufficient to have the source txid and the destination txid (if this is a back notarisation) and last notarised height
 * the number of signed notaries is calculated as a mask (var 'signedmask'). If the current height < 91400 'signedmask is initialised to 1 otherwise 0. The 'signedmask' must be equal or greater than KOMODO_MINRATIFY. KOMODO_MINRATIFY is 7 if the current height < 90000 or 11
 * the opreturn data length must be sufficient to include the MoM (merkle of merkle roots) and MoM depth 
-If a notarisation tx is found and valid then collect the notarisation data: flag if this is a back notarisation, source txid, destination chain, destination txid (if a back notarisation), last notarised height, MoM and MoM depth, and update it in the memory as the current last notarisation.
+If a notarisation tx is found and valid then collect the notarisation data from it: flag if this is a back notarisation, source txid, destination chain, destination txid (if a back notarisation), last notarised height, MoM and MoM depth, and update it in the memory as the current last notarisation.
 
 #### KMD-DPOW-0007 Prevent forks below last notarised height
 Komodo dPoW protocol requires that in case of chain reorganisation forks are not allowed below the last notarised height stored in the current last notarisation, signed by current season notaries (at least of MIN_RATIFY quantity)
@@ -446,7 +446,7 @@ the KMD-DPOW-0007 rule prevents activation of a longest chain fork if it does no
 this rule prevents connecting new blocks at heights below the last notarised height.
 
 #### KMD-DPOW-0010 Notary special block is valid
-If block is created by a valid notary, has a valid last special block transaction and there was no any blocks already created by this notary within recent 65 blocks, then the block target is allowed to be minimal (easy mining). Otherwise the block target must be for the normal pow block
+If block is created by a valid notary, has the valid last special block transaction (see rules KMD-DPOW-0001, KMD-DPOW-0004, KMD-DPOW-0005) and there was no any blocks already created by this notary within recent 65 blocks, then the block target is allowed to be minimal (easy mining). Otherwise the block target must be for the normal pow block
 
 #### KMD-DPOW-0011 Notary second special block is allowed 
 If there is a big time gap after the last mined normal pow block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
