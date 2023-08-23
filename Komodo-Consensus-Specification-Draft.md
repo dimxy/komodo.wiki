@@ -451,9 +451,10 @@ If block is created by a valid notary, has the valid last special block transact
 If there is a big time gap after the last mined normal pow block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
 The rule is activated since S6 season.
 
-#### KMD-DPOW-0012 Notary special block difficulty must be over the target limit 
-Special block hash must be over the network target limit.<br>
-Note that special block's target (block header field nBits) must conform to the current PoW difficulty although special block hash does not need to conform to this rule. 
+#### KMD-DPOW-0012 Notary special block difficulty must be over KOMODO_MINDIFF_NBITS 
+Special block hash must be over KOMODO_MINDIFF_NBITS.<br>
+Note that KOMODO_MINDIFF_NBITS is the Mainnet target limit.<br>
+Note that special block's target (block header field nBits) must also conform to the calculated PoW difficulty for this block, although the special block hash does not need to conform to this rule. 
 <br><br>
 
 ### KMD Mainnet Checkpoint Level rules
