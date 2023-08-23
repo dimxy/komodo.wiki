@@ -440,17 +440,20 @@ Blocks could not be connected to heights below the last notarised height. To che
 * ensure that the last notarised height equals to the height of the block index element found by the last notarised block hash (I am not sure how this could not be true). If that is not true stop the validation with the result of true
 * if the block height is below the last notarised height the block is invalid
 * if the block height equals to the last notarised height check that the block hash equals to the last notarised hash. If that is not true the block is invalid.<br>
-
 This rule complements the KMD-DPOW-0007 rule:<br>
 the KMD-DPOW-0007 rule prevents activation of a longest chain fork if it does not have the last notarisation (if a chain with the last notarisation was received after the longest chain was created)<br>
 this rule prevents connecting new blocks at heights below the last notarised height.
 
 #### KMD-DPOW-0010 Notary special block is valid
-If block is created by a valid notary, has the valid last special block transaction (see rules KMD-DPOW-0001, KMD-DPOW-0004, KMD-DPOW-0005) and there was no any blocks already created by this notary within recent 65 blocks, then the block target is allowed to be minimal (easy mining). Otherwise the block target must be for the normal pow block
+If block is created by a valid notary, has the valid last special block transaction (see rules KMD-DPOW-0001, KMD-DPOW-0004, KMD-DPOW-0005, KMD-DPOW-0012) and there was no any blocks already created by this notary within recent 65 blocks, then the block target is allowed to be minimal (easy mining). Otherwise the block target must be for the normal PoW block
 
 #### KMD-DPOW-0011 Notary second special block is allowed 
 If there is a big time gap after the last mined normal pow block then notary is allowed to create a second special block. Notaries allowed to create a second special block are ordered in a priority list according to their first created special block order.
 The rule is activated since S6 season.
+
+#### KMD-DPOW-0012 Notary special block difficulty must be over the target limit 
+Special block hash must be over the network target limit.<br>
+Note that special block's target (block header field nBits) must conform to the current PoW difficulty although special block hash does not need to conform to this rule. 
 <br><br>
 
 ### KMD Mainnet Checkpoint Level rules
