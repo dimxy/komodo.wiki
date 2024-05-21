@@ -77,6 +77,9 @@
 ### My Komodo Doc Development
 [[Komodo Consensus Specification Draft]]
 
+### Komodo DPoW
+[[My Notary Node notes]]
+
 ### Other notes
 [[Test task for cc developers]]
 
