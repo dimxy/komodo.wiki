@@ -9,13 +9,13 @@ Most probably you just do not have sufficient funds on your NN address (although
 **Funds migrated to new addresses**. The insufficient funds problem may be due to funds migrating to other addresses in the wallet. I have not found yet why this may happen but for sometimes I noticed that for coins KMD, AYA, MIL, EINSTEINEUM the NN address had too low amount and new addresses appeared in the wallet which had the rest amount. By the way, I do not do any funds movement for coins like MIL and AYA and I think maybe iguana uses `sendfunds` rpc to move funds what causes the change to go to new address (TODO: check this).
 How to fix: periodically send all funds to the NN address.<br>
 **Funds are on coinbase P2PK output**. The insufficient funds issue may be also due to all fund being on the coinbase P2PK address. Check with listunspent if you have most of the funds on P2PK address. How to fix: use sendtoaddress to send all funds to P2PKH NN address than use splitfunds rpc.<br>
-**Empty listunspent**. Another case with the insufficient funds issue happened in coins like AYA, MIL and EINSTEINEUM. When the 'couldnt create duplicates tx' appeared in those coins I again noticed several new addresses in the wallet. But I also noticed that for MIL listunspent showed a empty list at the same time. Nevertheless I managed to use sendtoaddress to send all funds to the NN address. After that to recover listunspent on AYA I used rescanblockchain. For MIL I needed to rebuild the wallet by stopping the chain, moving wallet.dat and importing the privkey after MIL restarting.
+**Empty listunspent**. Another case with the insufficient funds issue happened in coins like AYA, MIL and EINSTEINEUM. When the 'couldnt create duplicates tx' appeared in those coins I again noticed several new addresses in the wallet. But I also noticed that for MIL listunspent showed a empty list at the same time. Nevertheless I managed to use sendtoaddress to send all funds to the NN address. After that to recover listunspent on AYA I used `rescanblockchain` rpc. For MIL I needed to rebuild the wallet by stopping the chain, moving wallet.dat and importing the privkey after MIL restarting.
 
 To diagnose more you may restart iguana with redirected stdout and stderr into files like iguana.log and error.log to have more info in files. Additionally you may enable various printf in the iguana code (for this specific error printfs of interest are in iguana_utxoduplicates() iguana_calcrawtx() iguana_signrawtx()) and rebuild it.
-If look into iguana logs, the 'insufficient funds' issue may expose as several log messages:
-'error signing raw <coin> utxoduplicates' log message. 
-The created tx may have no vins (you may enable a printf to print vins in iguana_calcrawtx()).
-Also the log "avail %.8f satoshis %.8f, txfee %.8f burnamount %.8f vin0.scriptlen %d num.%d" may show less 'avail' value than needed 'satoshi + txfee' 
+If look into iguana logs, the 'insufficient funds' issue may expose itself as log messages like these:
+* There is 'error signing raw <coin> utxoduplicates' log message.<br> 
+* The created tx may have no vins (you may enable a printf() to print vins in iguana_calcrawtx()).<br>
+* Also the log printf("avail %.8f satoshis %.8f, txfee %.8f burnamount %.8f vin0.scriptlen %d num.%d",...) may show less 'avail' value than needed 'satoshi + txfee' 
 
 ### How to find pubkey for address in aryacoin 
 Normally we use `validateaddress address` for that but for AYA this command does not show pubkey. They have `getaddressinfo address` instead.
