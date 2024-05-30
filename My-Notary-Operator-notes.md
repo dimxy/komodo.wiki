@@ -14,11 +14,11 @@ How to fix: use `sendtoaddress` rpc to send all funds to P2PKH NN address, then 
 **NOTE:** `listunspent` rpc may temporarily show an empty list or may miss some unspents if some transactions are not yet confirmed. So wait until all txns are confirmed or use listunspent with minconf param set to -1 to show unconfirmed too.<br>
 **Chain is not progressing.** For MIL I also had the `splitfunds` error and I noticed that `listunspent` also showed an empty list. It turned out this chain had not been progressed in months. Apparently I forgot about a notification that it had gone to hibernation.
 
-To diagnose more you may restart iguana with redirected stdout and stderr into files like iguana.log and error.log to have more info in files. Additionally you may enable various printf in the iguana code (for this specific error printfs of interest are in iguana_utxoduplicates() iguana_calcrawtx() iguana_signrawtx() functions) and rebuild it.
-If look into iguana logs, the 'insufficient funds' issue may expose itself as log messages like these:
+To diagnose more you may restart iguana with stdout and stderr output streams redirected into files like iguana.log and error.log for convenience (`iguana ... 1>iguana.log 2>error.log`). Additionally you may enable extra printf in the iguana C code (for this splitfunds error printfs of interest are in iguana_utxoduplicates() iguana_calcrawtx() iguana_signrawtx() functions) and rebuild it.
+If to look into iguana logs, the 'insufficient funds' issue may expose itself as log messages like these:
 * There is 'error signing raw <coin> utxoduplicates' log message.<br> 
-* The created tx may have no vins (you may enable a printf() to print vins in iguana_calcrawtx()).<br>
-* Also the log printf("avail %.8f satoshis %.8f, txfee %.8f burnamount %.8f vin0.scriptlen %d num.%d",...) may show less 'avail' value than needed 'satoshi + txfee' (if you have most of amount on P2PK f.e.)
+* The created tx may have no vins (to see this you may enable a printf() to print vins in iguana_calcrawtx()).<br>
+* Also the log printf("avail %.8f satoshis %.8f, txfee %.8f burnamount %.8f vin0.scriptlen %d num.%d",...) may show less 'avail' value than needed 'satoshi + txfee' (f.e. if you have most of amount on P2PK)
 
 ### How to find pubkey for address in aryacoin 
 Normally we use `validateaddress address` for that but for AYA this command does not show pubkey. They have `getaddressinfo address` instead.
