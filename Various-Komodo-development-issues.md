@@ -677,3 +677,23 @@ Now we can have OP_CLTV in some tx1 scriptPubKey which has param nLockTime. OP_C
 That is, for OP_CLTV the interpreter checks that tx2.nLockTime is greater than nLockTime in OP_CLTV.
 Also, when the tx2 is placed in that chain the ContextualCheckBlock() function checks that tx2 is final (that is tx2.nLockTime <= tip height or tip blocktime). But IsFinalTx may also be true for whatever tx.nLockTime if all tx2 inputs nSequence are set to 0xFFFFFFFF (txin.IsFinal() returns true). In this latter case OP_CLTV would be bypassed. To fix this, the interpreter code for OP_CLTV also checks that current tx2 input nSequence IS NOT set to 0xFFFFFFFF (not txTo->vin[nIn].IsFinal()), so tx2 won't be let go to the chain if tx2.nLockTime has unsatisfying value
 
+
+### Iguana crash in nanomsg
+I experienced iguana crash in nanomsg:
+```
+crash:
+/usr/local/lib/libnanomsg.so.6(+0x17338)[0x7f63d72d4338]
+/usr/local/lib/libnanomsg.so.6(nn_usock_start+0x5b)[0x7f63d72d42a6]
+/usr/local/lib/libnanomsg.so.6(+0x36cd2)[0x7f63d72f3cd2]
+/usr/local/lib/libnanomsg.so.6(+0x35e36)[0x7f63d72f2e36]
+/usr/local/lib/libnanomsg.so.6(nn_fsm_feed+0x42)[0x7f63d72d2cde]
+/usr/local/lib/libnanomsg.so.6(nn_fsm_event_process+0x67)[0x7f63d72d2c99]
+/usr/local/lib/libnanomsg.so.6(nn_ctx_leave+0x5c)[0x7f63d72d2a3c]
+/usr/local/lib/libnanomsg.so.6(+0x1af15)[0x7f63d72d7f15]
+/usr/local/lib/libnanomsg.so.6(+0x1df53)[0x7f63d72daf53]
+/lib/x86_64-linux-gnu/libpthread.so.0(+0x76db)[0x7f63d66ca6db]
+/lib/x86_64-linux-gnu/libc.so.6(clone+0x3f)[0x7f63d5be761f]
+Assertion failed: self->state == NN_USOCK_STATE_IDLE || self->state == NN_USOCK_STATE_BEING_ACCEPTED (/home/ubuntu/nanomsg/src/aio/usock_posix.inc:196)
+```
+At least one reason for this was that I was running zcoin wallet db sync (in zcoin_native_tests) what apparently created high pressure on the TCP stack of the dev node with iguana
+
