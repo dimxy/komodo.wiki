@@ -3,7 +3,7 @@
 Here is my notes and hints how to diagnose and fix issues with running iguana and providing necessary environment for it, collected while being a NN operator.
 
 ### Error 'couldnt create duplicates tx' in iguana
-NN operator's wallet should have several unspent utxos of 10,000 sat (or 100,000 for some coins) to create notarisations. To maintain those utxos user usually periodically calls iguana `splitfunds` rpc which sometimes may fail with 'couldnt create duplicates tx', so you eventually may run out of utxos needed for dPoW<br>
+NN operator's wallet should have several (20+) unspent P2PK utxos of 10,000 sat (or 100,000 for some coins) to create notarisations. To maintain those utxos user usually periodically calls iguana `splitfunds` rpc which sometimes may fail with 'couldnt create duplicates tx', so you eventually may run out of utxos needed for dPoW<br>
 I found out several possible reasons why such an error may begin to appear (although `splitfunds` may have worked well until a certain moment). See them below.<br>
 
 **Your notary address amount is too low.** Most probably you just do not have sufficient funds on your NN address. If this is the case you need just top up your address. (The address may run out of coins because it transacted too often and spend coins on miner fees.)<br> 
@@ -12,7 +12,7 @@ However, sometimes it may look that you have sufficient amount in the whole wall
 **Funds migrated to other addresses.** The 'insufficient funds' problem may be also due to funds migrated to other addresses in the wallet. I have not found yet why this may happen but I noticed that for coins KMD, AYA, MIL, EMC2 the primary NN address had too low amount and new addresses appeared in the wallet which had the most of my amount. By the way, I believe I have not done any funds movement for coins like MIL and AYA and EMC2 myself and I think maybe iguana sometimes uses `sendtoaddress` rpc or some other rpc to move funds what causes the 'change' to go to a new address (**TODO** to myself: investigate why new addresses appear in the wallet).<br>
 How to fix: periodically send all funds to the NN address.<br>
 
-**Funds are on coinbase P2PK output.** The insufficient funds issue may be also due to most of your funds being on the coinbase P2PK address. Iguana `splitfunds` rpc does not use P2PK outputs to create 10000 sat utxos for notarisation (as it may think of them as utxos created for notarisations?). Check with `listunspent` rpc - maybe you have most of the funds on P2PK address.<br> 
+**Funds are on coinbase P2PK output.** The insufficient funds issue may be also due to most of your funds being on the coinbase P2PK address. Iguana `splitfunds` rpc does not use P2PK outputs to create 10000 sat utxos for notarisation (as it may think of them as P2PK utxos already created for notarisations?). Check with `listunspent` rpc - maybe you have most of the funds on P2PK address.<br> 
 How to fix: use `sendtoaddress` rpc to send all funds to P2PKH NN address, then use `splitfunds` rpc.<br>
 
 **Empty listunspent.** Another case with the insufficient funds issue happened in coins like AYA and EMC2. When the 'couldnt create duplicates tx' error appeared in those coins I again noticed several new addresses in the wallet. Nevertheless I managed to use `sendtoaddress` to send all funds to the actual NN address. After that to recover listunspent results on AYA I used its `rescanblockchain` rpc.<br>
