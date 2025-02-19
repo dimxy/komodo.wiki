@@ -698,6 +698,6 @@ Assertion failed: self->state == NN_USOCK_STATE_IDLE || self->state == NN_USOCK_
 At least one reason for this was that I was running zcoin wallet db sync (in zcoin_native_tests) what apparently created high pressure on the TCP stack of the dev node with iguana
 
 ### get blocktime from blockchain
-call `getchaintxstats` rpc
-blocktime = window_interval / window_block_count
+call `getchaintxstats` rpc<br>
+blocktime = window_interval / window_block_count<br>
 window_interval is 1 month by default
