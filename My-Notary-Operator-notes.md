@@ -33,3 +33,149 @@ If to look into iguana logs, the 'insufficient funds' issue may expose itself as
 ### How to find pubkey for address in aryacoin 
 Normally we use `validateaddress address` for that but for AYA this command does not show pubkey. They have `getaddressinfo address` instead.
  
+
+### Added extra printing to komodod getNotarisationsForBlock rpc
+Now printing txhash, MoMoM, MoMoMDepth, ccId.
+Sample output:
+```
+komodo-cli getNotarisationsForBlock 2999993    
+KMD is a STAKED chain in era 2 
+{
+  "KMD": [
+    {
+      "txid": "f0c31b9a8a8dbc167bcfe60b6b57cc0471c9805e4ca5d1bb7e65c215f891adaf",
+      "chain": "KMD",
+      "height": 2999980,
+      "blockhash": "0b914c8f977dcc55c8653391a42d2147e4bb114272cd470181c64eeae95ba96f",
+      "txhash": "9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740",  // This is notarisation tx from LTC
+      "IsBackNotarisation": 2,
+      "ccId": 0,
+      "MoMoM": "0000000000000000000000000000000000000000000000000000000000000000",
+      "MoMoMDepth": 0,
+      "notaries": [
+        11,
+        12,
+        19,
+        20,
+        39,
+        47,
+        49,
+        50,
+        51,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "txid": "a3b9737a9417c164af8542dfea5ea0ebb2540ea618e476498bb097f5ae4f2c76",
+      "chain": "THC",
+      "height": 1587728,
+      "blockhash": "09bdb75901127a98fb178d2008751daaa16bc36f66efa00b5c5b0911cef5e290",
+      "txhash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "IsBackNotarisation": 2,
+      "ccId": 2,
+      "MoMoM": "0000000000000000000000000000000000000000000000000000000000000000",
+      "MoMoMDepth": 0,
+      "notaries": [
+        12,
+        16,
+        19,
+        20,
+        30,
+        31,
+        43,
+        46,
+        50,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "txid": "a27ccfd073fb701d46e3c72393c2cad8622eb5a8d61a7567fe4c12b39fe6b822",
+      "chain": "JUMBLR",
+      "height": 2177554,
+      "blockhash": "0007897422ef9029275e287740f40b5299039bb608026b56c9e4e23c903c20d6",
+      "txhash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "IsBackNotarisation": 2,
+      "ccId": 0,
+      "MoMoM": "0000000000000000000000000000000000000000000000000000000000000000",
+      "MoMoMDepth": 0,
+      "notaries": [
+        2,
+        3,
+        6,
+        12,
+        18,
+        32,
+        43,
+        46,
+        47,
+        50,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "txid": "10560c114a60bb96c92e212f381e662994fe60abe5278b804bade82b98bcb72d",
+      "chain": "NINJA",
+      "height": 954932,
+      "blockhash": "025b5abf46a8eb9dd61ab2f8a6a6d5a87dcc65c001907a6706c65310614d3b58",
+      "txhash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "IsBackNotarisation": 2,
+      "ccId": 0,
+      "MoMoM": "0000000000000000000000000000000000000000000000000000000000000000",
+      "MoMoMDepth": 0,
+      "notaries": [
+        2,
+        6,
+        15,
+        18,
+        20,
+        25,
+        32,
+        39,
+        43,
+        46,
+        47,
+        58,
+        60
+      ]
+    }
+  ],
+  "LABS": [
+  ]
+}
+```
+
+In the notarisation for 'KMD' chain there is "txhash": "9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740" - this is notarisation tx from LTC.
+Here its opreturn:
+```
+litecoin-cli getrawtransaction 9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740 true
+...
+    {
+      "value": 0.00000000,
+      "n": 1,
+      "scriptPubKey": {
+        "asm": "OP_RETURN 6fa95be9ea4ec6810147cd724211bbe447212da4913365c855cc7d978f4c910bacc62d004b4d4400",
+        "hex": "6a286fa95be9ea4ec6810147cd724211bbe447212da4913365c855cc7d978f4c910bacc62d004b4d4400",
+        "type": "nulldata"
+      }
+    }
+...
+```
+The opreturn 6a286fa95be9ea4ec6810147cd724211bbe447212da4913365c855cc7d978f4c910bacc62d004b4d4400 decoded as:
+```
+Coin: KMD
+Notarised Block: 2999980
+Notarised Blockhash: 0b914c8f977dcc55c8653391a42d2147e4bb114272cd470181c64eeae95ba96f // same blockhash that is in the notarisation tx in the KMD chain
+```
+
+
+
+
+Note that IsBackNotarisation == 2 does not mean anything. 2 is a default value that just requests calling DetectIsBackNotarisation function.
