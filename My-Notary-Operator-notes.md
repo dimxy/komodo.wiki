@@ -152,7 +152,7 @@ KMD is a STAKED chain in era 2  // I guess this is incorrect output
 }
 ```
 
-In the first notarisation for the 'KMD' chain is a back notarisation: we can see a "txhash": "9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740" - this is notarisation tx from LTC.
+The first notarisation for the 'KMD' chain is a back notarisation: we can see a "txhash": "9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740" - this is notarisation tx from LTC.
 
 Other notarisations are direct for the THC, JUMBLR, NINJA asset chains.
 
