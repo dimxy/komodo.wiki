@@ -152,8 +152,9 @@ KMD is a STAKED chain in era 2
 }
 ```
 
-In the notarisation for 'KMD' chain there is "txhash": "9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740" - this is notarisation tx from LTC.
-Here its opreturn:
+In the first notarisation for the 'KMD' chain we can see now a "txhash": "9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740" - this is notarisation tx from LTC.
+
+Here opreturn from the LTC notarisation tx:
 ```
 litecoin-cli getrawtransaction 9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740 true
 ...
