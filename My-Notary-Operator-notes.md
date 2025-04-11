@@ -39,7 +39,7 @@ Now printing txhash, MoMoM, MoMoMDepth, ccId.
 Sample output:
 ```
 komodo-cli getNotarisationsForBlock 2999993    
-KMD is a STAKED chain in era 2 
+KMD is a STAKED chain in era 2  // I guess this is incorrect output
 {
   "KMD": [
     {
