@@ -152,9 +152,11 @@ KMD is a STAKED chain in era 2
 }
 ```
 
-In the first notarisation for the 'KMD' chain we can see now a "txhash": "9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740" - this is notarisation tx from LTC.
+In the first notarisation for the 'KMD' chain is a back notarisation: we can see a "txhash": "9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740" - this is notarisation tx from LTC.
 
-Here opreturn from the LTC notarisation tx:
+Other notarisations are direct for the THC, JUMBLR, NINJA asset chains.
+
+Here is the opreturn from the LTC notarisation tx (for the KMD back nota):
 ```
 litecoin-cli getrawtransaction 9f45e4b706e327357622e53b4edfc7e0964d5f30e1e1debc777a961b00941740 true
 ...
@@ -175,8 +177,5 @@ Coin: KMD
 Notarised Block: 2999980
 Notarised Blockhash: 0b914c8f977dcc55c8653391a42d2147e4bb114272cd470181c64eeae95ba96f // same blockhash that is in the notarisation tx in the KMD chain
 ```
-
-
-
 
 Note that IsBackNotarisation == 2 does not mean anything. 2 is a default value that just requests calling DetectIsBackNotarisation function.
