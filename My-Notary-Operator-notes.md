@@ -9,6 +9,8 @@ I found out several possible reasons why such an error may begin to appear (alth
 **Your notary address amount is too low.** Most probably you just do not have sufficient funds on your NN address. If this is the case you need just top up your address. (The address may run out of coins because it transacted too often and spend coins on miner fees.)<br> 
 However, sometimes it may look that you have sufficient amount in the whole wallet but splitfunds returns the above error. I collected several cases that may lead to this issue:<br>
 
+Sample: min amount for KMD for 20 utxos is 20 * 10,000 + 10,000 txfee = 0,0021 KMD
+
 **Funds migrated to other addresses.** The 'insufficient funds' problem may be also due to funds migrated to other addresses in the wallet. I have not found yet why this may happen but I noticed that for coins KMD, AYA, MIL, EMC2 the primary NN address had too low amount and new addresses appeared in the wallet which had the most of my amount. By the way, I believe I have not done any funds movement for coins like MIL and AYA and EMC2 myself and I think maybe iguana sometimes uses `sendtoaddress` rpc or some other rpc to move funds what causes the 'change' to go to a new address (**TODO** to myself: investigate why new addresses appear in the wallet).<br>
 How to fix: periodically send all funds to the NN address.<br>
 
@@ -24,7 +26,7 @@ How to fix: use `sendtoaddress` rpc to send all funds to P2PKH NN address, then 
 
 **Chain is not progressing.** For MIL I also had the `splitfunds` error and I noticed that `listunspent` also showed an empty list. It turned out this chain had not been progressed in months. Apparently I forgot about a notification that it had gone to hibernation.
 
-To diagnose more you may restart iguana with stdout and stderr output streams redirected into files like iguana.log and error.log for convenience (`iguana ... 1>iguana.log 2>error.log`). Additionally you may enable extra printf in the iguana C code (for this splitfunds error printfs of interest are in iguana_utxoduplicates() iguana_calcrawtx() iguana_signrawtx() functions) and rebuild it.
+**Other possible issues.** To diagnose more you may restart iguana with stdout and stderr output streams redirected into files like iguana.log and error.log for convenience (`iguana ... 1>iguana.log 2>error.log`). Additionally you may enable extra printf in the iguana C code (for this splitfunds error printfs of interest are in iguana_utxoduplicates() iguana_calcrawtx() iguana_signrawtx() functions) and rebuild it.
 If to look into iguana logs, the 'insufficient funds' issue may expose itself as log messages like these:
 * There is 'error signing raw <coin> utxoduplicates' log message.<br> 
 * The created tx may have no vins (to see this you may enable a printf() to print vins in iguana_calcrawtx()).<br>
