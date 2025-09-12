@@ -701,3 +701,7 @@ At least one reason for this was that I was running zcoin wallet db sync (in zco
 call `getchaintxstats` rpc<br>
 blocktime = window_interval / window_block_count<br>
 window_interval is 1 month by default
+
+### What are -ac_public and -ac_private komodod params?
+If -ac_public == 0 private txns are enabled in the chain (if the chain is not "KMD").<br>
+If -ac_private == 1 non-private tx outputs are disabled (totally private chain). Allowed only for PIRATE and ZOMBIE symbols
