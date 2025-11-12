@@ -26,6 +26,13 @@ How to fix: use `sendtoaddress` rpc to send all funds to P2PKH NN address, then 
 
 **Chain is not progressing.** For MIL I also had the `splitfunds` error and I noticed that `listunspent` also showed an empty list. It turned out this chain had not been progressed in months. Apparently I forgot about a notification that it had gone to hibernation.
 
+** Corrupt wallet.dat
+check for wallet errors, check if balance for your address is valid (matches to kmdexplorer)
+
+** Wallet.dat may miss non-whitelisted transactions
+There is a "-whitelistaddress" param (see komodo.conf or chain params). If this param is set then transactions from non-whitelisted addresses may not be added to your wallet. (This may affect your wallet balance if you topped up your wallet from other addresses). 
+Check for 'is NOT passed wallet filter' log messages in debug.log.
+
 **Other possible issues.** To diagnose more you may restart iguana with stdout and stderr output streams redirected into files like iguana.log and error.log for convenience (`iguana ... 1>iguana.log 2>error.log`). Additionally you may enable extra printf in the iguana C code (for this splitfunds error printfs of interest are in iguana_utxoduplicates() iguana_calcrawtx() iguana_signrawtx() functions) and rebuild it.
 If to look into iguana logs, the 'insufficient funds' issue may expose itself as log messages like these:
 * There is 'error signing raw <coin> utxoduplicates' log message.<br> 
