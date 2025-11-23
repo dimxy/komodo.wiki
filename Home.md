@@ -84,3 +84,6 @@
 [[Test task for cc developers]]
 
 [[BIP47 informal technical description]]
+
+[[Gulden auto checkpoints notes]]
+
