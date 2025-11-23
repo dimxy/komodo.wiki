@@ -85,5 +85,3 @@
 
 [[BIP47 informal technical description]]
 
-[[Gulden auto checkpoints notes]]
-
