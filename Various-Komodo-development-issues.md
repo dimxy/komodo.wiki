@@ -719,4 +719,4 @@ So basically a node collects all headers from active chains of all nodes in the 
 
 Nodes receive blocks by two ways (if not in IBD node):
 - When a node mines a block it broadcasts it to other nodes with "block" message. When another node receives such a block it stores it in the blockindex and block db. Note that this block is not necessary in the receiving node's active chain and may be even isolated (not connected to any fork on this node).
-- A node also periodically queries other nodes for new blocks for which this node has headers (with "getdata" message). Note that a node would query other nodes for blocks if their chain work > that this node active chain work (see FindNextBlocksToDownload function).
+- A node also periodically queries other nodes for new blocks for which this node has headers (the request is "getdata" message and response in "block" message). Note that a node would query other nodes for blocks if their chain work > this node active chain work (see FindNextBlocksToDownload function).
