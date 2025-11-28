@@ -715,7 +715,7 @@ Nodes periodically ask peers for headers with "getheaders" message, which has a 
 Locator is a set of block hashes from tip to genesis.
 When a node responds to "getheaders" is searches the latest ancestor in its active chain for a block hash in the received locator (for a fork of locator block hash).
 
-So basically a node collects all headers from active chains of all nodes in the blockchain (but not all blocks!).
+So basically any node collects all block headers from active chains of all nodes in the blockchain (but not all blocks themselves!).
 
 Nodes receive blocks by two ways (if not in IBD node):
 - When a node mines a block it broadcasts it to other nodes with "block" message. When another node receives such a block it stores it in the blockindex and block db. Note that this block is not necessary in the receiving node's active chain and may be even isolated (not connected to any fork on this node).
