@@ -705,3 +705,18 @@ window_interval is 1 month by default
 ### What are -ac_public and -ac_private komodod params?
 If -ac_public == 0 then both private and non-private txns are enabled. Also private txns are disabled if the chain is "KMD".<br>
 If -ac_private == 1 then non-private tx outputs are disabled (a totally private chain). This option is allowed only for PIRATE and ZOMBIE symbols.
+
+
+### Some moments about block syncing in komodo
+
+Comments below are when nodes are not in the IDB (initial block download) state:
+Nodes periodically ask peers for headers with "getheaders" message, which has a locator list (blockhashes since which headers are requester) and there is a "hashStop" block hash indicating that no headers below hashStop should be sent.
+
+Locator is a set of block hashes from tip to genesis.
+When a node responds to "getheaders" is searches the latest ancestor in its active chain for a block hash in the received locator (for a fork of locator block hash).
+
+So basically a node collects all headers from active chains of all nodes in the blockchain (but not all blocks!).
+
+Nodes receive blocks by two ways (if not in IBD node):
+- When a node mines a block it broadcasts it to other nodes with "block" message. When another node receives such a block it stores it in the blockindex and block db. Note that this block is not necessary in the receiving node's active chain and may be even isolated (not connected to any fork on this node).
+- A node also periodically queries other nodes for new blocks for which this node has headers. Note that a node would query other nodes for blocks if their chain work > that this node active chain work (see FindNextBlocksToDownload function).
