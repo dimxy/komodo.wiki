@@ -716,7 +716,7 @@ Locator is a set of block hashes from tip to genesis.
 When a node responds to "getheaders" is searches the latest ancestor in its active chain for a block hash in the received locator (for a fork of locator block hash).
 
 So basically any node collects all block headers from active chains of all nodes in the blockchain (but not all blocks themselves!).
-In fact, when a block announced with an "inv" message the receiving node requests "getheaders" with a locator with previous headers (see the comments to PushMessage("getheaders"..) call).
+In fact, when a block announced with an "inv" message the receiving node requests "getheaders" with a locator to get the preceding headers (if they are not already in the blockindex db - see the comments to `PushMessage("getheaders"..)` call).
 
 Regarding to blocks, nodes receive blocks by two ways (if not in IBD node):
 - When some Node1 activates the best chain it adds new block to vInventoryToSend. Periodically Node1 advertises blocks from its vInventoryToSend to other nodes sending an "inv" message with the MSG_BLOCK param (with the blockhash). When another Node2 receives such a message it sends "getdata" for this blockhash to the sending Node1 and in response Node2 will receive a "block" message with the block itself. Upon receiving the block, Node2 stores it both in the blockindex (if it is not already there) and block db. Note that this block may be not in the Node2's active chain and may be even isolated (not connected to any fork on Node2).
