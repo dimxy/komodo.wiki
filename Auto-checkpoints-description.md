@@ -35,7 +35,7 @@ Import the master private key on exactly one node using:
 importprivkey
 ```
 
-Restart that node.
+Restart the master node (the master private key is loaded only on node start up).
 
 Verify that the key is correctly imported using:
 ```
@@ -67,9 +67,9 @@ For each newly created or received block, the master node:
 
 ### 2. Checkpoint Handling (All Nodes)
 
-When a node receives a checkpoint:
+When a node receives a checkpoint it validates and makes it as the new latest:
 
-**Verification**
+**Validation**
 
 * The signature is validated against the master public key.
 
