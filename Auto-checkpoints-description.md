@@ -31,16 +31,16 @@ Once updated, rebuild the daemon and restart all nodes on the network.
 Before the activation moment:
 
 Import the master private key on exactly one node using:
-
+```
 importprivkey
-
+```
 
 Restart that node.
 
 Verify that the key is correctly imported using:
-
+```
 validateaddress <addr>
-
+```
 
 where <addr> is the address returned by importprivkey.
 
@@ -50,29 +50,26 @@ If multiple nodes generate checkpoints, the network can diverge into inconsisten
 
 # How the Sync Checkpoint Feature Works
 
-Each node contains a built-in checkpoint master public key, used to authenticate signed checkpoint messages.
+Each node contains the built-in in code checkpoint master public key, used to authenticate signed checkpoint messages.
 
 ## Checkpointing Lifecycle
 ### 1. Checkpoint Creation (Master Node)
 
 For each newly created or received block, the master node:
 
-Looks up the block at height:
+* Looks up the block at height: checkpoint_height = current_tip_height - 4
 
-checkpoint_height = current_tip_height - 4
+* Constructs a checkpoint using the block hash at that height.
 
+* Signs the checkpoint with the master private key.
 
-Constructs a checkpoint using the block hash at that height.
-
-Signs the checkpoint with the master private key.
-
-Broadcasts the message as a checkpoint network message.
+* Broadcasts the message as a checkpoint network message.
 
 ### 2. Checkpoint Handling (All Nodes)
 
 When a node receives a checkpoint:
 
-Verification
+**Verification**
 
 * The signature is validated against the master public key.
 
@@ -80,17 +77,17 @@ Verification
 
 * It must be a descendant of the previously accepted checkpoint.
 
-Storage
+**Storage**
 
 * The checkpoint is written to the checkpoint file.
 
 * Only the most recent checkpoint is retained on disk.
 
-Chain Activation
+**Chain Activation**
 
 If the checkpoint is not on the node’s active chain, the node attempts to reorganize to a chain that includes the checkpoint.
 
-Pending Checkpoints
+**Pending Checkpoints**
 
 If the checkpoint hash is unknown, it is marked pending, and the node requests headers (getheaders) starting from the checkpoint hash.
 
@@ -98,9 +95,9 @@ If the checkpoint hash is unknown, it is marked pending, and the node requests h
 
 When processing new blocks, nodes ensure:
 
-The latest checkpoint block is an ancestor of every newly accepted block.
+* The latest checkpoint block is an ancestor of every newly accepted block.
 
-Blocks or chains violating this rule are rejected, preventing deep reorganizations.
+* Blocks or chains violating this rule are rejected, preventing deep reorganizations.
 
 ## Handling Missed Checkpoints
 
