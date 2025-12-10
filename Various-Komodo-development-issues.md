@@ -713,7 +713,7 @@ Comments below are when nodes are not in the IDB (initial block download) state:
 Nodes periodically ask peers for headers with "getheaders" message, which has a locator list (blockhashes since which headers are requested) and there is a "hashStop" block hash indicating that no headers below hashStop should be sent.
 Locator is a set of block hashes from tip to genesis.
 
-When a node responds to "getheaders" is searches the latest ancestor in its active chain for a block hash in the received locator (for a fork of locator block hash).
+When a node responds to a "getheaders" request it searches the latest ancestor in its active chain for a block hash in the received locator (for a fork of locator block hash).
 
 So basically any node collects all block headers from active chains of all nodes in the blockchain (but not all blocks themselves!).
 In fact, when a block announced with an "inv" message the receiving node requests "getheaders" with a locator to get the preceding headers (if they are not already in the blockindex db - see the comments to `PushMessage("getheaders"..)` call).
