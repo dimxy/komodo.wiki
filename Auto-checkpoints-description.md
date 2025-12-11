@@ -1,13 +1,13 @@
 # Dynamic Checkpointing Overview
 
 Dynamic checkpointing is a lightweight finality mechanism in Komodo-based blockchains.<br>
-A single designated master node periodically issues synchronization checkpoints, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
+A single designated master node for each block issues a synchronisation checkpoint, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
 
 Komodo’s implementation is derived from the Gulden (Munt) codebase and is used for both KMD mainnet and asset chains.
 
 # Configuration: Master Key and Activation Parameters
 
-Dynamic checkpointing is controlled by configuration constants in the codebase.
+Dynamic sync checkpointing is controlled by configuration constants in the codebase.
 
 ## 1. Configure Activation Parameters
 
@@ -78,7 +78,7 @@ When a node receives a checkpoint it validates and makes it as the new latest:
 
 **Storage**
 
-* The checkpoint is written to the checkpoint file (to be able to restore on nod restart).
+* The checkpoint is written to the checkpoint file (to be able to restore the last checkpoint on node restart).
 
 * Only the most recent checkpoint is retained.
 
