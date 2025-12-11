@@ -1,6 +1,7 @@
 # Dynamic Checkpointing Overview
 
-Dynamic checkpointing is a lightweight finality mechanism in Komodo-based blockchains. A single designated master node periodically issues synchronization checkpoints, ensuring that no chain reorganization is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
+Dynamic checkpointing is a lightweight finality mechanism in Komodo-based blockchains.<br>
+A single designated master node periodically issues synchronization checkpoints, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
 
 Komodo’s implementation is derived from the Gulden (Munt) codebase and is used for both KMD mainnet and asset chains.
 
@@ -32,9 +33,9 @@ Before the activation moment:
 
 Import the master private key on exactly one node using:
 ```
-importprivkey
+importprivkey <masterprivkey> "" false
 ```
-
+The "false" param means no wallet rescan is needed, assuming this is a fresh key.<br>
 Restart the master node (the master private key is loaded only on node start up).
 
 Verify that the key is correctly imported using:
@@ -42,7 +43,7 @@ Verify that the key is correctly imported using:
 validateaddress <addr>
 ```
 
-where <addr> is the address returned by importprivkey.
+where <addr> is the address returned by importprivkey. The validateaddress should return the master pubkey.
 
 ⚠️ Important:
 Only a single node must possess the master private key.
@@ -50,16 +51,14 @@ If multiple nodes generate checkpoints, the network can diverge into inconsisten
 
 # How the Sync Checkpoint Feature Works
 
-Each node contains the built-in in code checkpoint master public key, used to authenticate signed checkpoint messages.
+Each node contains the checkpoint master public key built-in in the code, used to authenticate signed checkpoint messages.
 
 ## Checkpointing Lifecycle
 ### 1. Checkpoint Creation (Master Node)
 
 For each newly created or received block, the master node:
 
-* Looks up the block at height: checkpoint_height = current_tip_height - 4
-
-* Constructs a checkpoint using the block hash at that height.
+* Looks up the block at checkpoint_height = current_tip_height - 4 and constructs a checkpoint using the block hash at that height.
 
 * Signs the checkpoint with the master private key.
 
@@ -79,9 +78,9 @@ When a node receives a checkpoint it validates and makes it as the new latest:
 
 **Storage**
 
-* The checkpoint is written to the checkpoint file.
+* The checkpoint is written to the checkpoint file (to be able to restore on nod restart).
 
-* Only the most recent checkpoint is retained on disk.
+* Only the most recent checkpoint is retained.
 
 **Chain Activation**
 
@@ -89,7 +88,7 @@ If the checkpoint is not on the node’s active chain, the node attempts to reor
 
 **Pending Checkpoints**
 
-If the checkpoint hash is unknown, it is marked pending, and the node requests headers (getheaders) starting from the checkpoint hash.
+If the checkpoint hash is not in the node block index, it is marked pending, and the node requests headers (getheaders) starting from the checkpoint hash.
 
 ### 3. Block Processing and Checkpoint Enforcement
 
@@ -105,7 +104,7 @@ If a node becomes temporarily disconnected and misses one or more checkpoints:
 
 * Once reconnected, it will begin receiving new checkpoints.
 
-* Even if the node has a longer or higher-work competing chain, it will stop extending that fork if it does not include the last valid checkpoint.
+* Even if this node has a longer or higher-work competing chain, it will stop extending that fork if it does not include the last valid checkpoint.
 
 * The node will reorganize onto the chain containing the checkpoint and continue syncing normally.
 
