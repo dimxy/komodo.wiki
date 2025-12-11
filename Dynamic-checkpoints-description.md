@@ -7,7 +7,7 @@ Komodo’s implementation is derived from the Gulden (Munt) codebase and is used
 
 # Configuration: Master Key and Activation Parameters
 
-Dynamic sync checkpoint feature is managed by configuration constants in the codebase.
+Dynamic (sync) checkpointing feature is managed by configuration constants in the codebase.
 
 ## 1. Configure Activation Parameters
 
@@ -23,7 +23,7 @@ Inside this file, update the CSyncCheckpointActivation struct initialization wit
 
 * Master checkpoint public key
 
-You may need to update values in mainnet_params (for KMD) asset_chains (for asset chains).
+You may need to update values in `mainnet_params` variable (for KMD) or `asset_chains` variable (for asset chains).
 
 Once updated, rebuild the daemon and restart all nodes on the network.
 
