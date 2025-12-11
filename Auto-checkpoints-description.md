@@ -10,7 +10,7 @@ Dynamic checkpointing is controlled by configuration constants in the codebase.
 
 ## 1. Configure Activation Parameters
 
-In the Komodo daemon repository, locate:
+In the [Komodo daemon repository](https://github.com/GLEECBTC/komodo-daemon), locate:
 
 ```
 src/auto_checkpoints_activation.cpp
