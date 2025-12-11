@@ -1,13 +1,13 @@
 # Dynamic Checkpointing Overview
 
-Dynamic checkpointing is a lightweight finality mechanism in Komodo-based blockchains.<br>
+Dynamic (or auto) checkpointing is a lightweight finality mechanism in Komodo-based blockchains.<br>
 A single designated master node for each block issues a synchronization checkpoint, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
 
 Komodo’s implementation is derived from the Gulden (Munt) codebase and is used for both KMD mainnet and asset chains.
 
 # Configuration: Master Key and Activation Parameters
 
-Dynamic (sync) checkpointing feature is managed by configuration constants in the codebase.
+Dynamic (auto) checkpointing feature is managed by configuration constants in the codebase.
 
 ## 1. Configure Activation Parameters
 
@@ -19,9 +19,9 @@ src/auto_checkpoints_activation.cpp
 
 Inside this file, update the CSyncCheckpointActivation struct initialization with:
 
-* Activation height or timestamp
+* Activation height or timestamp,
 
-* Master checkpoint public key
+* Master checkpoint public key.
 
 You may need to update values in `mainnet_params` variable (for KMD) or `asset_chains` variable (for asset chains).
 
@@ -45,13 +45,13 @@ validateaddress <addr>
 
 where <addr> is the address returned by importprivkey. The validateaddress should return the master pubkey.
 
-⚠️ Important:
+⚠️ Important:<br>
 Only a single node must possess the master private key.
 If multiple nodes generate checkpoints, the network can diverge into inconsistent forks.
 
 # How the Sync Checkpoint Feature Works
 
-Each node contains the checkpoint master public key built-in in the code, used to authenticate signed checkpoint messages.
+Each node contains the checkpoint master public key, built-in in the code and used to authenticate signed checkpoint messages.
 
 ## Checkpointing Lifecycle
 ### 1. Checkpoint Creation (Master Node)
