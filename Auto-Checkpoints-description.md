@@ -119,7 +119,7 @@ There is a new `getcheckpoint` RPC returning the latest checkpoint. The existing
 ## Test Chain
 There is a running chain (with a master node) to test auto checkpoints:
 ```
-~/repo/komodo/src/komodod -ac_name=GULDEN -ac_reward=300000000 -addnode=65.108.238.59
+~/repo/komodo/src/komodod -ac_name=GULDEN -ac_reward=300000000 -ac_nk="96,5" -addnode=65.108.238.59
 ```
 ## How to Test Auto Checkpoints
 
