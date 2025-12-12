@@ -120,7 +120,7 @@ There is a running chain (with a master node) to test auto checkpoints:
 ```
 ## How to Test Auto Checkpoints
 
-A test to verify the basic auto checkpointing feature is to start a mining node, disconnect it for 4+ blocks then reconnect back and ensure the latest checkpoint reappears (in 4 blocks after reconnection) - use the `getcheckpoint` RPC.<br>
+The main test to verify the basic auto checkpointing feature is to start a mining node, disconnect it for 4+ blocks then reconnect back and ensure the latest checkpoint reappears (in 4 blocks after reconnection) - use the `getcheckpoint` RPC.<br>
 You may continue mining on the node while it is disconnected and after it reconnects back:
 * If it is mining, note the fork which the node has created - use `getblockchaininfo` RPC.
 * Ensure that the node stops adding blocks to this fork when the latest checkpoint appears on the node.
