@@ -6,6 +6,8 @@ A single designated master node for each block issues a synchronization checkpoi
 
 Komodo’s implementation is derived from the Gulden (Munt) codebase and is used for both KMD mainnet and asset chains.
 
+Code: https://github.com/dimxy/komodo/commit/fb06d552ff466f85b5b831525eee77cd3765660e
+
 ## Configuration: Master Key and Activation Parameters
 
 Auto checkpointing feature is managed by configuration constants in the codebase.
