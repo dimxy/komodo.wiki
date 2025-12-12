@@ -1,15 +1,15 @@
-# Auto Checkpoints Overview
+## Auto Checkpoints Overview
 
 Auto Checkpoints is a lightweight finality mechanism in Komodo-based blockchains based on dynamically created checkpoints as the chain progresses.<br>
 A single designated master node for each block issues a synchronization checkpoint, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
 
 Komodo’s implementation is derived from the Gulden (Munt) codebase and is used for both KMD mainnet and asset chains.
 
-# Configuration: Master Key and Activation Parameters
+## Configuration: Master Key and Activation Parameters
 
 Dynamic (auto) checkpointing feature is managed by configuration constants in the codebase.
 
-## 1. Configure Activation Parameters
+### Configure Activation Parameters
 
 In the [Komodo daemon repository](https://github.com/GLEECBTC/komodo-daemon), locate:
 
@@ -27,7 +27,7 @@ You may need to update values in `mainnet_params` variable (for KMD) or `asset_c
 
 Once updated, rebuild the daemon and restart all nodes on the network.
 
-## 2. Configure the Master Node
+### Configure the Master Node
 
 Before the activation moment:
 
@@ -54,7 +54,7 @@ If multiple nodes generate checkpoints, the network can diverge into inconsisten
 Each node contains the checkpoint master public key, built-in in the code and used to authenticate signed checkpoint messages.
 
 ## Checkpointing Lifecycle
-### 1. Checkpoint Creation (Master Node)
+### Sync Checkpoint Creation (Master Node)
 
 For each newly created or received block, the master node:
 
@@ -64,7 +64,7 @@ For each newly created or received block, the master node:
 
 * Broadcasts the message as a checkpoint network message.
 
-### 2. Checkpoint Handling (All Nodes)
+### Checkpoint Processing (All Nodes)
 
 When a node receives a checkpoint it validates and makes it as the new latest:
 
@@ -90,7 +90,7 @@ If the checkpoint is not on the node’s active chain, the node attempts to reor
 
 If the checkpoint hash is not in the node block index, it is marked pending, and the node requests headers (getheaders) starting from the checkpoint hash.
 
-### 3. Block Processing and Checkpoint Enforcement
+### Block Processing and Checkpoint Enforcement
 
 When processing new blocks, nodes ensure:
 
@@ -109,3 +109,6 @@ If a node becomes temporarily disconnected and misses one or more checkpoints:
 * The node will reorganize onto the chain containing the checkpoint and continue syncing normally.
 
 This ensures network convergence and protects against long-range or deep-fork attacks.
+
+## How to Test Auto Checkpoints
+
