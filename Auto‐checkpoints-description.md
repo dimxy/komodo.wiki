@@ -1,6 +1,6 @@
-# Dynamic Checkpointing Overview
+# Auto-checkpoints Overview
 
-Auto-checkpoints is a lightweight finality mechanism in Komodo-based blockchains.<br>
+Auto-checkpoints is a lightweight finality mechanism in Komodo-based blockchains based on dynamically created checkpoints in the chain.<br>
 A single designated master node for each block issues a synchronization checkpoint, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
 
 Komodo’s implementation is derived from the Gulden (Munt) codebase and is used for both KMD mainnet and asset chains.
