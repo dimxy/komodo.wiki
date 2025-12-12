@@ -110,5 +110,15 @@ If a node becomes temporarily disconnected and misses one or more checkpoints:
 
 This ensures network convergence and protects against long-range or deep-fork attacks.
 
+## RPC for auto checkpoints
+There is a new `getcheckpoint` RPC returning the latest checkpoint. The existing `getblockchaininfo` RPC also returns the same latest checkpoint. 
+
+## Test Chain
+There is a running chain (with a master node) to test auto checkpoints:
+```
+~/repo/komodo/src/komodod -ac_name=GULDEN -ac_reward=300000000 -addnode=65.108.238.59
+```
 ## How to Test Auto Checkpoints
 
+A test to verify the basic auto checkpointing feature is to start a mining node, disconnect it for 4+ blocks then reconnect back and ensure the latest checkpoint reappear (in 4 blocks after reconnection), using the `getcheckpoint` RPC.<br>
+You may continue mining on the node while it is disconnected and when it reconnected back. If mining, note the fork which the node has created using `getblockchaininfo` RPC; ensure that the node stops adding blocks to this fork when the latest checkpoint appears on the node and the node reorganizes to the best chain with the latest checkpoint.
