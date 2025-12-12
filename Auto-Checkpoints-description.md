@@ -1,6 +1,7 @@
 ## Auto Checkpoints Overview
 
-Auto Checkpoints is a lightweight finality mechanism in Komodo-based blockchains based on dynamically created checkpoints as the chain progresses.<br>
+Auto Checkpoints is a lightweight finality mechanism in Komodo-based blockchains based on dynamically created checkpoints as the chain progresses.
+
 A single designated master node for each block issues a synchronization checkpoint, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
 
 Komodo’s implementation is derived from the Gulden (Munt) codebase and is used for both KMD mainnet and asset chains.
@@ -120,7 +121,8 @@ There is a running chain (with a master node) to test auto checkpoints:
 ```
 ## How to Test Auto Checkpoints
 
-The main test to verify the basic auto checkpointing feature is to start a mining node, disconnect it for 4+ blocks then reconnect back and ensure the latest checkpoint reappears (in 4 blocks after reconnection) - use the `getcheckpoint` RPC.<br>
+The main test to verify the basic auto checkpointing feature is to start a mining node, disconnect it for 4+ blocks then reconnect back and ensure the latest checkpoint reappears (in 4 blocks after reconnection) - use the `getcheckpoint` RPC.
+
 You may continue mining on the node while it is disconnected and after it reconnects back:
 * If it is mining, note the fork which the node has created - use `getblockchaininfo` RPC.
 * Ensure that the node stops adding blocks to this fork when the latest checkpoint appears on the node.
