@@ -8,7 +8,7 @@ Komodo’s implementation is derived from the Gulden (Munt) codebase and is used
 
 ## Configuration: Master Key and Activation Parameters
 
-Dynamic (auto) checkpointing feature is managed by configuration constants in the codebase.
+Auto checkpointing feature is managed by configuration constants in the codebase.
 
 ### Configure Activation Parameters
 
@@ -46,7 +46,7 @@ validateaddress <addr>
 
 where <addr> is the address returned by importprivkey. The validateaddress should return the master pubkey.
 
-⚠️ Important:<br>
+⚠️ **Important:**<br>
 Only a single node must possess the master private key.
 If multiple nodes generate checkpoints, the network can diverge into inconsistent forks.
 
