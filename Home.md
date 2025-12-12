@@ -85,4 +85,4 @@
 
 [[BIP47 informal technical description]]
 
-[[Auto checkpoints description]]
+[[Auto-checkpoints description]]
