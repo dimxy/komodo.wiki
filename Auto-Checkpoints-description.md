@@ -4,7 +4,7 @@ Auto Checkpoints is a lightweight finality mechanism in Komodo-based blockchains
 
 A single designated master node for each block issues a synchronization checkpoint, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
 
-Komodo’s auto checkpointing implementation is derived from the Gulden (Munt) codebase which, in turn, originates from Ppcoin codebase. Komodo’s auto checkpointing can be used for both KMD mainnet and asset chains.
+Komodo’s auto checkpointing implementation is derived from the Gulden (Munt) codebase which, in turn, originates from Peercoin codebase. Komodo’s auto checkpointing can be used for both KMD mainnet and asset chains.
 
 Code: https://github.com/dimxy/komodo/commit/fb06d552ff466f85b5b831525eee77cd3765660e
 
