@@ -87,7 +87,7 @@ When a node receives a checkpoint it validates and makes it as the new latest:
 
 **Chain Activation**
 
-If the checkpoint is not on the node’s active chain, the node attempts to reorganize to a chain that includes the checkpoint.
+If the checkpoint is not on the node’s active chain, the node attempts to reorganize to a chain that includes the last checkpoint.
 
 **Pending Checkpoints**
 
@@ -100,6 +100,8 @@ When processing new blocks, nodes ensure:
 * The latest checkpoint block is an ancestor of every newly accepted block.
 
 * Blocks or chains violating this rule are rejected, preventing deep reorganizations.
+
+Only the latest checkpoint matters for block validation. 
 
 ## Handling Missed Checkpoints
 
@@ -131,5 +133,18 @@ You may continue mining on the node while it is disconnected and after it reconn
 * Also ensure the node reorganizes to the best chain with the latest checkpoint.
 
 
-## More details about auto checkpointing
-There may be a situation where a node (or a group of nodes) temporarily disconnected and missed the latest checkpoint. When connected back, those nodes will start receiving the latest checkpoints again. Even if those nodes had a different best chain (fork) with more chain work, they will stop accepting blocks to this fork and soon switch to the chain with the checkpoint.
+## Node Re-synchronization Details
+
+A node (or a group of nodes) may become temporarily disconnected from the network and miss one or more recent checkpoints. When such nodes reconnect, they will begin receiving new checkpoint announcements again. Even if a disconnected node has built an alternative best chain (fork) with higher accumulated chain work, it will stop extending that fork and will eventually switch to the chain containing the latest valid checkpoint.
+
+For a node to accept a previously missed checkpoint, it must first obtain:
+
+the missing block headers, and
+
+the checkpoint block itself, stored in the local block database.
+
+Nodes periodically synchronize block headers with their peers and update their block index accordingly. Under normal conditions, if a node believes it has more total chain work than its peers, it may not request or download blocks from them.
+
+However, when a peer activates a new best chain, it announces the new chain tip to its connected peers. This announcement allows previously disconnected nodes to become aware of the newer chain and begin downloading the corresponding blocks into their block database.
+
+A checkpoint is only accepted once its associated block has been successfully received and stored locally in the block db. As a result, immediately after reconnecting, a node may continue to reject newly announced checkpoints until the checkpoint block itself is announced by peers and retrieved by the node. 
