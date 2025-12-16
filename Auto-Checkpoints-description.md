@@ -4,7 +4,7 @@ Auto Checkpoints is a lightweight finality mechanism in Komodo-based blockchains
 
 A single designated master node for each block issues a synchronization checkpoint, ensuring that no chain reorganisation is permitted below the most recent checkpoint. This effectively guarantees transaction finality up to a checkpoint depth of 4 blocks behind the chain tip.
 
-Komodo’s auto checkpointing implementation is derived from the Gulden (Munt) codebase which, in turn, originates from Peercoin codebase. Komodo’s auto checkpointing can be used for both KMD mainnet and asset chains.
+Komodo’s auto checkpointing implementation is derived from the Gulden (Munt) codebase which, in turn, originates from the Peercoin codebase. Komodo’s auto checkpointing can be used for both KMD mainnet and asset chains.
 
 Code: https://github.com/dimxy/komodo/commit/fb06d552ff466f85b5b831525eee77cd3765660e
 
@@ -129,3 +129,7 @@ You may continue mining on the node while it is disconnected and after it reconn
 * If it is mining, note the fork which the node has created - use `getblockchaininfo` RPC.
 * Ensure that the node stops adding blocks to this fork when the latest checkpoint appears on the node.
 * Also ensure the node reorganizes to the best chain with the latest checkpoint.
+
+
+## More details about auto checkpointing
+There may be a situation where a node (or a group of nodes) temporarily disconnected and missed the latest checkpoint. When connected back, those nodes will start receiving the latest checkpoints again. Even if those nodes had a different best chain (fork) with more chain work, they will stop accepting blocks to this fork and soon switch to the chain with the checkpoint.
