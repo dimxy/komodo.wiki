@@ -137,11 +137,7 @@ You may continue mining on the node while it is disconnected and after it reconn
 
 A node (or a group of nodes) may become temporarily disconnected from the network and miss one or more recent checkpoints. When such nodes reconnect, they will begin receiving new checkpoint announcements again. Even if a disconnected node has built an alternative best chain (fork) with higher accumulated chain work, it will stop extending that fork and will eventually switch to the chain containing the latest valid checkpoint.
 
-For a node to accept a previously missed checkpoint, it must first obtain:
-
-the missing block headers, and
-
-the checkpoint block itself, stored in the local block database.
+For a node to accept a previously missed checkpoint, it must first obtain the missing block headers and the checkpoint block itself, stored in the local block database.
 
 Nodes periodically synchronize block headers with their peers and update their block index accordingly. Under normal conditions, if a node believes it has more total chain work than its peers, it may not request or download blocks from them.
 
